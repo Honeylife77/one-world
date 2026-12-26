@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONE WORLD — 세상은 하나, 우리는 모두 연결되어 있습니다</title>
-  <meta name="description" content="Share your country. Discover the world. Connect with people. 국적과 언어의 장벽을 넘어 전 세계인이 소통하는 글로벌 커뮤니티 ONE WORLD" />
+  <title>ONE WORLD — One Planet. Many People. One World.</title>
+  <meta name="description" content="Share your country. Discover the world. Connect with people. Global communication platform with automatic translation." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ONE WORLD — 세상은 하나, 우리는 모두 연결되어 있습니다" />
+  <meta property="og:title" content="ONE WORLD — One Planet. Many People. One World." />
   <meta property="og:description" content="Share your country. Discover the world. Connect with people." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,132 +18,57 @@
   <script src="./countries.js"></script>
   <style>
     :root, [data-theme="ocean"] {
-      --primary: #2563eb;
-      --primary-2: #06b6d4;
-      --primary-soft: rgba(37, 99, 235, 0.1);
-      --accent: #10b981;
-      --rose: #f43f5e;
-      --amber: #f59e0b;
+      --primary: #2563eb; --primary-2: #06b6d4; --primary-soft: rgba(37, 99, 235, 0.1);
+      --accent: #10b981; --rose: #f43f5e; --amber: #f59e0b;
       --bg: linear-gradient(160deg, #eff6ff 0%, #f8fafc 45%, #ecfeff 100%);
-      --surface: rgba(255, 255, 255, 0.9);
-      --surface-solid: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: rgba(148, 163, 184, 0.25);
-      --ocean: #dbeafe;
-      --land: #cbd5e1;
-      --land-active: #38bdf8;
-      --shadow: 0 8px 28px rgba(37, 99, 235, 0.08);
+      --surface: rgba(255, 255, 255, 0.9); --surface-solid: #ffffff; --surface-2: #f1f5f9;
+      --text: #0f172a; --muted: #64748b; --border: rgba(148, 163, 184, 0.25);
+      --ocean: #dbeafe; --land: #cbd5e1; --land-active: #38bdf8; --shadow: 0 8px 28px rgba(37, 99, 235, 0.08);
     }
     [data-theme="midnight"] {
-      --primary: #38bdf8;
-      --primary-2: #818cf8;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --accent: #34d399;
-      --rose: #fb7185;
-      --amber: #fbbf24;
+      --primary: #38bdf8; --primary-2: #818cf8; --primary-soft: rgba(56, 189, 248, 0.14);
+      --accent: #34d399; --rose: #fb7185; --amber: #fbbf24;
       --bg: radial-gradient(circle at top right, #1e1b4b, #090d16 65%);
-      --surface: rgba(17, 24, 39, 0.88);
-      --surface-solid: #111827;
-      --surface-2: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.18);
-      --ocean: #0b1730;
-      --land: #334155;
-      --land-active: #0ea5e9;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --surface: rgba(17, 24, 39, 0.88); --surface-solid: #111827; --surface-2: #1e293b;
+      --text: #f1f5f9; --muted: #94a3b8; --border: rgba(148, 163, 184, 0.18);
+      --ocean: #0b1730; --land: #334155; --land-active: #0ea5e9; --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
     [data-theme="emerald"] {
-      --primary: #059669;
-      --primary-2: #14b8a6;
-      --primary-soft: rgba(5, 150, 105, 0.11);
-      --accent: #0ea5e9;
-      --rose: #f43f5e;
-      --amber: #d97706;
+      --primary: #059669; --primary-2: #14b8a6; --primary-soft: rgba(5, 150, 105, 0.11);
+      --accent: #0ea5e9; --rose: #f43f5e; --amber: #d97706;
       --bg: linear-gradient(155deg, #ecfdf5 0%, #f8fafc 50%, #f0fdfa 100%);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-2: #ecfdf5;
-      --text: #064e3b;
-      --muted: #4b7467;
-      --border: rgba(16, 185, 129, 0.22);
-      --ocean: #d1fae5;
-      --land: #a7f3d0;
-      --land-active: #059669;
-      --shadow: 0 8px 28px rgba(5, 150, 105, 0.08);
+      --surface: rgba(255, 255, 255, 0.92); --surface-solid: #ffffff; --surface-2: #ecfdf5;
+      --text: #064e3b; --muted: #4b7467; --border: rgba(16, 185, 129, 0.22);
+      --ocean: #d1fae5; --land: #a7f3d0; --land-active: #059669; --shadow: 0 8px 28px rgba(5, 150, 105, 0.08);
     }
     [data-theme="sunset"] {
-      --primary: #e11d48;
-      --primary-2: #f97316;
-      --primary-soft: rgba(225, 29, 72, 0.1);
-      --accent: #0d9488;
-      --rose: #e11d48;
-      --amber: #f59e0b;
+      --primary: #e11d48; --primary-2: #f97316; --primary-soft: rgba(225, 29, 72, 0.1);
+      --accent: #0d9488; --rose: #e11d48; --amber: #f59e0b;
       --bg: linear-gradient(150deg, #fff1f2 0%, #fffbeb 55%, #fff7ed 100%);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-2: #fff1f2;
-      --text: #3b0714;
-      --muted: #885460;
-      --border: rgba(244, 63, 94, 0.2);
-      --ocean: #ffe4e6;
-      --land: #fecdd3;
-      --land-active: #e11d48;
-      --shadow: 0 8px 28px rgba(225, 29, 72, 0.08);
+      --surface: rgba(255, 255, 255, 0.92); --surface-solid: #ffffff; --surface-2: #fff1f2;
+      --text: #3b0714; --muted: #885460; --border: rgba(244, 63, 94, 0.2);
+      --ocean: #ffe4e6; --land: #fecdd3; --land-active: #e11d48; --shadow: 0 8px 28px rgba(225, 29, 72, 0.08);
     }
     [data-theme="lavender"] {
-      --primary: #7c3aed;
-      --primary-2: #ec4899;
-      --primary-soft: rgba(124, 58, 237, 0.1);
-      --accent: #10b981;
-      --rose: #ec4899;
-      --amber: #f59e0b;
+      --primary: #7c3aed; --primary-2: #ec4899; --primary-soft: rgba(124, 58, 237, 0.1);
+      --accent: #10b981; --rose: #ec4899; --amber: #f59e0b;
       --bg: linear-gradient(155deg, #f5f3ff 0%, #fdf4ff 55%, #eff6ff 100%);
-      --surface: rgba(255, 255, 255, 0.92);
-      --surface-solid: #ffffff;
-      --surface-2: #f5f3ff;
-      --text: #1e1b4b;
-      --muted: #6d688a;
-      --border: rgba(124, 58, 237, 0.18);
-      --ocean: #ede9fe;
-      --land: #ddd6fe;
-      --land-active: #7c3aed;
-      --shadow: 0 8px 28px rgba(124, 58, 237, 0.08);
+      --surface: rgba(255, 255, 255, 0.92); --surface-solid: #ffffff; --surface-2: #f5f3ff;
+      --text: #1e1b4b; --muted: #6d688a; --border: rgba(124, 58, 237, 0.18);
+      --ocean: #ede9fe; --land: #ddd6fe; --land-active: #7c3aed; --shadow: 0 8px 28px rgba(124, 58, 237, 0.08);
     }
     [data-theme="paper"] {
-      --primary: #b45309;
-      --primary-2: #d97706;
-      --primary-soft: rgba(180, 83, 9, 0.1);
-      --accent: #15803d;
-      --rose: #be123c;
-      --amber: #b45309;
+      --primary: #b45309; --primary-2: #d97706; --primary-soft: rgba(180, 83, 9, 0.1);
+      --accent: #15803d; --rose: #be123c; --amber: #b45309;
       --bg: linear-gradient(160deg, #fefce8 0%, #faf5eb 100%);
-      --surface: rgba(255, 253, 247, 0.94);
-      --surface-solid: #fffdf7;
-      --surface-2: #f5efe2;
-      --text: #292524;
-      --muted: #78716c;
-      --border: rgba(168, 162, 158, 0.28);
-      --ocean: #f5ebd6;
-      --land: #e7dec8;
-      --land-active: #b45309;
-      --shadow: 0 8px 24px rgba(120, 113, 108, 0.1);
+      --surface: rgba(255, 253, 247, 0.94); --surface-solid: #fffdf7; --surface-2: #f5efe2;
+      --text: #292524; --muted: #78716c; --border: rgba(168, 162, 158, 0.28);
+      --ocean: #f5ebd6; --land: #e7dec8; --land-active: #b45309; --shadow: 0 8px 24px rgba(120, 113, 108, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    body { font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); background-attachment: fixed; color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
     button, input, select, textarea { font-family: inherit; color: inherit; }
     .container { max-width: 1280px; margin: 0 auto; padding: 0 18px; width: 100%; }
 
@@ -183,7 +108,6 @@
     .nav-tab:hover { background: var(--surface-2); color: var(--text); }
     .nav-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 4px 12px var(--primary-soft); }
 
-    /* Country Picker 2.0 */
     .cp-wrap { position: relative; width: 100%; }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 13px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
     .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -203,31 +127,19 @@
     .cp-item-sub { font-size: 0.72rem; color: var(--muted); }
     .cp-fav { background: none; border: none; cursor: pointer; font-size: 0.9rem; }
 
-    /* Main */
     main { flex: 1; padding: 20px 0 60px; }
-    .welcome-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
-      color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 18px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
-    }
+    .welcome-hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%); color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18); }
     .welcome-hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
     .welcome-tagline { font-size: 1rem; color: #7dd3fc; font-weight: 600; font-style: italic; margin-bottom: 10px; }
     .welcome-desc { font-size: 0.9rem; color: #e2e8f0; max-width: 640px; }
 
     .greeting-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
-
-    /* Unified Platform Status Strip */
     .counters-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
-    .counter-pill {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 13px 15px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 11px;
-    }
+    .counter-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 11px; }
     .counter-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
-    .counter-val { font-size: 0.98rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
+    .counter-val { font-size: 1.05rem; font-weight: 800; color: var(--primary); line-height: 1.25; font-variant-numeric: tabular-nums; }
     .counter-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
-    /* Globe Hero */
     .globe-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-bottom: 24px; }
     .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
     .map-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
@@ -239,8 +151,9 @@
     .active-countries-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
 
     .featured-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
-    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; gap: 8px; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; gap: 10px; }
     .feature-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .feature-preview { font-size: 0.8rem; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .other-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 26px; }
     .mini-svc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: transform 0.15s, border-color 0.15s; display: flex; flex-direction: column; gap: 4px; }
     .mini-svc:hover { transform: translateY(-2px); border-color: var(--primary); }
@@ -326,11 +239,11 @@
           </div>
         </div>
 
-        <button class="btn btn-outline btn-sm mobile-toggle" onclick="toggleMobileControls()">☰ 설정/로그인</button>
+        <button class="btn btn-outline btn-sm mobile-toggle" onclick="toggleMobileControls()" data-i18n="mobileMenu">☰ 메뉴</button>
 
         <div class="controls" id="headerControls">
           <div style="min-width: 215px; flex: 1;" id="globalCountryPicker"></div>
-          <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="언어 선택">
+          <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="Language">
             <option value="ko">🇰🇷 한국어</option>
             <option value="en">🇺🇸 English</option>
             <option value="ja">🇯🇵 日本語</option>
@@ -341,19 +254,19 @@
           </select>
 
           <div class="theme-wrap">
-            <button class="btn btn-outline btn-sm" onclick="toggleThemeMenu(event)">🎨 테마</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleThemeMenu(event)" data-i18n="btnTheme">🎨 테마</button>
             <div class="theme-menu" id="themeMenu">
-              <button class="theme-opt" data-t="ocean" onclick="setTheme('ocean')"><span>🌊 오션 블루</span><span class="theme-dot" style="background:#2563eb;"></span></button>
-              <button class="theme-opt" data-t="midnight" onclick="setTheme('midnight')"><span>🌙 미드나잇 다크</span><span class="theme-dot" style="background:#0f172a;"></span></button>
-              <button class="theme-opt" data-t="emerald" onclick="setTheme('emerald')"><span>🌿 에메랄드 민트</span><span class="theme-dot" style="background:#059669;"></span></button>
-              <button class="theme-opt" data-t="sunset" onclick="setTheme('sunset')"><span>🌅 선셋 코랄</span><span class="theme-dot" style="background:#e11d48;"></span></button>
-              <button class="theme-opt" data-t="lavender" onclick="setTheme('lavender')"><span>🪻 라벤더 드림</span><span class="theme-dot" style="background:#7c3aed;"></span></button>
-              <button class="theme-opt" data-t="paper" onclick="setTheme('paper')"><span>☀️ 웜 페이퍼</span><span class="theme-dot" style="background:#d97706;"></span></button>
+              <button class="theme-opt" data-t="ocean" onclick="setTheme('ocean')"><span>🌊 Ocean Blue</span><span class="theme-dot" style="background:#2563eb;"></span></button>
+              <button class="theme-opt" data-t="midnight" onclick="setTheme('midnight')"><span>🌙 Midnight Dark</span><span class="theme-dot" style="background:#0f172a;"></span></button>
+              <button class="theme-opt" data-t="emerald" onclick="setTheme('emerald')"><span>🌿 Emerald Mint</span><span class="theme-dot" style="background:#059669;"></span></button>
+              <button class="theme-opt" data-t="sunset" onclick="setTheme('sunset')"><span>🌅 Sunset Coral</span><span class="theme-dot" style="background:#e11d48;"></span></button>
+              <button class="theme-opt" data-t="lavender" onclick="setTheme('lavender')"><span>🪻 Lavender Dream</span><span class="theme-dot" style="background:#7c3aed;"></span></button>
+              <button class="theme-opt" data-t="paper" onclick="setTheme('paper')"><span>☀️ Warm Paper</span><span class="theme-dot" style="background:#d97706;"></span></button>
             </div>
           </div>
 
-          <button class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기 조절">가±</button>
-          <button id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()">👤 로그인</button>
+          <button class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="Font size">A±</button>
+          <button id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()" data-i18n="btnLogin">👤 로그인</button>
         </div>
       </div>
     </div>
@@ -378,22 +291,21 @@
     <!-- Status & Greeting Bar -->
     <div class="greeting-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span id="dbStatusBadge" class="badge badge-blue">🌍 글로벌 커뮤니티</span>
-        <span id="greetingText" style="font-size:0.86rem;font-weight:600;">ONE WORLD에 오신 것을 환영합니다!</span>
-        <button id="retryDbBtn" class="btn btn-soft btn-sm" style="display:none;" onclick="loadAllFromSupabase()">🔄 다시 연결</button>
+        <span id="dbStatusBadge" class="badge badge-blue" data-i18n="badgeCommunity">🌍 글로벌 커뮤니티</span>
+        <span id="greetingText" style="font-size:0.86rem;font-weight:600;" data-i18n="welcomeMsg">ONE WORLD에 오신 것을 환영합니다!</span>
+        <button id="retryDbBtn" class="btn btn-soft btn-sm" style="display:none;" onclick="loadAllFromSupabase()">🔄 Retry</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="btn btn-soft btn-sm" onclick="exploreRandomCountry()">🎲 랜덤 나라 탐험</button>
-        <button class="btn btn-outline btn-sm" onclick="openDisqusModal('global_lounge', 'ONE WORLD 글로벌 토론방 (Culture)')">💬 글로벌 토론방</button>
+        <button class="btn btn-soft btn-sm" onclick="exploreRandomCountry()" data-i18n="btnRandom">🎲 랜덤 나라 탐험</button>
+        <button class="btn btn-outline btn-sm" onclick="openDisqusModal('global_lounge', 'ONE WORLD Global Discussion (Culture)')" data-i18n="btnGlobalLounge">💬 글로벌 토론방</button>
       </div>
     </div>
 
     <!-- 1. HOME -->
     <section id="view-home" class="view active">
-      <!-- ① Hero 안내 배너 -->
       <div class="welcome-hero">
         <div>
-          <span class="badge" style="background:rgba(255,255,255,0.14);color:#7dd3fc;border:none;margin-bottom:10px;">
+          <span class="badge" style="background:rgba(255,255,255,0.14);color:#7dd3fc;border:none;margin-bottom:10px;" data-i18n="heroBadge">
             🌍 ONE WORLD · 글로벌 통합 소통 플랫폼
           </span>
           <h1 data-i18n="heroTitle">세상은 하나, 우리는 모두 연결되어 있습니다.</h1>
@@ -403,51 +315,51 @@
           </p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;min-width:220px;">
-          <button class="btn btn-primary" style="padding:12px 20px;font-size:0.95rem;" onclick="document.getElementById('globeSection').scrollIntoView({behavior:'smooth'})">
+          <button class="btn btn-primary" style="padding:12px 20px;font-size:0.95rem;" onclick="document.getElementById('globeSection').scrollIntoView({behavior:'smooth'})" data-i18n="btnExplore">
             🧭 세계 탐험 시작하기
           </button>
-          <button class="btn btn-outline" style="padding:12px 20px;font-size:0.95rem;color:#0f172a;background:#fff;" onclick="openComposer('talk')">
+          <button class="btn btn-outline" style="padding:12px 20px;font-size:0.95rem;color:#0f172a;background:#fff;" onclick="openComposer('talk')" data-i18n="btnWriteFirst">
             ✏️ 첫 이야기 작성하기
           </button>
         </div>
       </div>
 
-      <!-- 통일된 플랫폼 현황 바 -->
+      <!-- Platform Stats Strip (집계 중 -> 실제 DB 숫자 표시) -->
       <div class="counters-strip">
         <div class="counter-pill">
           <div class="counter-icon">🌍</div>
-          <div><div class="counter-val" id="cntCountries">195개국 지원</div><div class="counter-lbl">글로벌 국가 검색</div></div>
+          <div><div class="counter-val" id="cntCountries" data-i18n="statCountriesVal">195개국</div><div class="counter-lbl" data-i18n="statCountriesLbl">지원 국가</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">🌐</div>
-          <div><div class="counter-val" id="cntTrans">7개 언어 지원</div><div class="counter-lbl">실시간 자동 번역</div></div>
+          <div><div class="counter-val" id="cntTrans" data-i18n="statTransVal">7개 언어</div><div class="counter-lbl" data-i18n="statTransLbl">실시간 자동 번역</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">📝</div>
-          <div><div class="counter-val" id="cntPosts">이야기 준비 완료</div><div class="counter-lbl">세계인의 게시물</div></div>
+          <div><div class="counter-val" id="cntPosts" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statPostsLbl">등록된 이야기</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">📊</div>
-          <div><div class="counter-val" id="cntVotes">투표 참여 가능</div><div class="counter-lbl">실시간 세계 투표</div></div>
+          <div><div class="counter-val" id="cntVotes" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statVotesLbl">진행 중인 투표</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">🧩</div>
-          <div><div class="counter-val" id="cntMission">미션 참여 가능</div><div class="counter-lbl">세계 공동 미션</div></div>
+          <div><div class="counter-val" id="cntMission" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statMissionLbl">공동 미션 참여</div></div>
         </div>
       </div>
 
-      <!-- ② 인터랙티브 세계 지구본 & 활동 현황 -->
+      <!-- Interactive Globe & Activity Map -->
       <div class="globe-hero" id="globeSection">
         <div class="map-card">
           <div class="map-toolbar">
             <div>
-              <h2 style="font-size:1.1rem;font-weight:800;">🌐 인터랙티브 세계 지구본 & 활동 지도</h2>
-              <p style="font-size:0.78rem;color:var(--muted);">색상이 강조된 국가는 현재 이야기가 올라온 활성 국가입니다. 클릭해 탐험하세요.</p>
+              <h2 style="font-size:1.1rem;font-weight:800;" data-i18n="globeTitle">🌐 인터랙티브 세계 지구본 & 활동 지도</h2>
+              <p style="font-size:0.78rem;color:var(--muted);" data-i18n="globeSub">색상이 강조된 국가는 현재 이야기가 올라온 활성 국가입니다. 클릭해 탐험하세요.</p>
             </div>
             <div style="display:flex;gap:6px;">
-              <button id="btnModeGlobe" class="btn btn-primary btn-sm" onclick="setMapProjection('globe')">🌐 3D 지구본</button>
-              <button id="btnModeFlat" class="btn btn-outline btn-sm" onclick="setMapProjection('flat')">🗺️ 세계지도</button>
-              <button id="btnSpin" class="btn btn-soft btn-sm" onclick="toggleGlobeSpin()">⏸ 회전</button>
+              <button id="btnModeGlobe" class="btn btn-primary btn-sm" onclick="setMapProjection('globe')" data-i18n="btnGlobe">🌐 3D 지구본</button>
+              <button id="btnModeFlat" class="btn btn-outline btn-sm" onclick="setMapProjection('flat')" data-i18n="btnFlat">🗺️ 세계지도</button>
+              <button id="btnSpin" class="btn btn-soft btn-sm" onclick="toggleGlobeSpin()">⏸</button>
             </div>
           </div>
 
@@ -460,230 +372,164 @@
             </div>
           </div>
 
-          <div class="active-countries-bar" id="activeCountriesBar">
-            <span>🔥 활발한 국가:</span>
-          </div>
+          <div class="active-countries-bar" id="activeCountriesBar"></div>
         </div>
 
         <div class="card" style="justify-content:space-between;">
           <div>
-            <span class="badge badge-blue" style="margin-bottom:8px;">📍 선택된 국가 실시간 정보</span>
-            <h3 id="selectedCountryTitle" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">🌍 전 세계 (Global)</h3>
-            <p id="selectedCountryMeta" style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
+            <span class="badge badge-blue" style="margin-bottom:8px;" data-i18n="selectedBadge">📍 선택된 국가 실시간 정보</span>
+            <h3 id="selectedCountryTitle" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">🌍 Global</h3>
+            <p id="selectedCountryMeta" style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;" data-i18n="selectedGlobalMeta">
               지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.
             </p>
             <div style="background:var(--surface-2);border-radius:14px;padding:14px;display:grid;gap:8px;font-size:0.86rem;">
-              <div style="display:flex;justify-content:space-between;"><span>현지 시각</span><strong id="selectedCountryClock">국가 선택 시 표시</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span>대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span>해당 국가 게시물</span><strong id="selectedCountryPosts">탐험 준비 완료</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLocalTime">현지 시각</span><strong id="selectedCountryClock" data-i18n="valSelectCountry">국가 선택 시 표시</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLangCode">대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblCountryPosts">해당 국가 게시물</span><strong id="selectedCountryPosts" data-i18n="valReady">탐험 준비 완료</strong></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button id="followCountryBtn" class="btn btn-outline btn-sm" onclick="toggleFollowCurrentCountry()" style="grid-column:1/-1;">⭐ 관심 국가 팔로우 (전체)</button>
-            <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✏️ 이 나라 글쓰기</button>
-            <button class="btn btn-outline btn-sm" onclick="switchTab('ask')">❓ 이 나라에 질문</button>
-            <button class="btn btn-outline btn-sm" onclick="switchTab('country')">🏯 현지 소개 보기</button>
-            <button class="btn btn-outline btn-sm" onclick="shareCurrentView()">🔗 현재 화면 공유</button>
+            <button id="followCountryBtn" class="btn btn-outline btn-sm" onclick="toggleFollowCurrentCountry()" style="grid-column:1/-1;">⭐ Follow Country</button>
+            <button class="btn btn-primary btn-sm" onclick="openComposer('talk')" data-i18n="btnWriteCountry">✏️ 이 나라 글쓰기</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('ask')" data-i18n="btnAskCountry">❓ 이 나라에 질문</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('country')" data-i18n="btnViewCountry">🏯 현지 소개 보기</button>
+            <button class="btn btn-outline btn-sm" onclick="shareCurrentView()" data-i18n="btnShareView">🔗 현재 화면 공유</button>
           </div>
         </div>
       </div>
 
-      <!-- ③ 핵심 대표 서비스 3개 강조 -->
-      <div class="section-head"><h3>✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3</h3></div>
+      <!-- Featured 3 Core Services (실제 최신 게시물 1개씩 미리보기 포함) -->
+      <div class="section-head"><h3 data-i18n="coreSectionTitle">✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3</h3></div>
       <div class="featured-3">
         <div class="feature-card" onclick="switchTab('talk')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:1.7rem;">💬</span>
-            <span class="badge badge-blue" id="coreTalkCount">소통하기</span>
+            <span class="badge badge-blue" id="coreTalkCount">WORLD TALK</span>
           </div>
           <h4 style="font-size:1.08rem;font-weight:800;">WORLD TALK</h4>
-          <p style="font-size:0.86rem;color:var(--muted);">국적과 언어가 달라도 내 모국어로 일상, 여행, 취미를 자유롭게 나누는 공간입니다.</p>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;">세계인과 소통하기 →</span>
+          <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreTalkDesc">국적과 언어가 달라도 내 모국어로 일상, 여행, 취미를 자유롭게 나누는 공간입니다.</p>
+          <div class="feature-preview" id="coreTalkPreview">💬 ...</div>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreTalkCta">세계인과 소통하기 →</span>
         </div>
 
         <div class="feature-card" onclick="switchTab('country')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:1.7rem;">🏯</span>
-            <span class="badge badge-green" id="coreCountryCount">문화·생활</span>
+            <span class="badge badge-green" id="coreCountryCount">MY COUNTRY</span>
           </div>
           <h4 style="font-size:1.08rem;font-weight:800;">MY COUNTRY</h4>
-          <p style="font-size:0.86rem;color:var(--muted);">각 나라 현지인이 직접 알려주는 진짜 대표 음식, 숨은 명소, 생활비와 문화 이야기입니다.</p>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;">나라별 소개 보기 →</span>
+          <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreCountryDesc">각 나라 현지인이 직접 알려주는 진짜 대표 음식, 숨은 명소, 생활비와 문화 이야기입니다.</p>
+          <div class="feature-preview" id="coreCountryPreview">🏯 ...</div>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreCountryCta">나라별 소개 보기 →</span>
         </div>
 
         <div class="feature-card" onclick="switchTab('ask')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:1.7rem;">❓</span>
-            <span class="badge badge-amber" id="coreAskCount">질문·답변</span>
+            <span class="badge badge-amber" id="coreAskCount">ASK THE WORLD</span>
           </div>
           <h4 style="font-size:1.08rem;font-weight:800;">ASK THE WORLD</h4>
-          <p style="font-size:0.86rem;color:var(--muted);">특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.</p>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;">세계에 질문하기 →</span>
+          <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreAskDesc">특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.</p>
+          <div class="feature-preview" id="coreAskPreview">❓ ...</div>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">세계에 질문하기 →</span>
         </div>
       </div>
 
-      <!-- ④ 오늘의 세계 이야기 (초기 HTML 빈 상태 안내 포함) -->
+      <!-- Today's Stories -->
       <div class="section-box">
-        <div class="section-head"><h3>🔥 오늘의 세계 인기 콘텐츠</h3><button class="btn btn-outline btn-sm" onclick="switchTab('talk')">전체 보기 →</button></div>
-        <div class="grid-3" id="homePopularGrid">
-          <div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">✏️ 이야기 쓰기</button></div>
-        </div>
+        <div class="section-head"><h3 data-i18n="popTitle">🔥 오늘의 세계 인기 콘텐츠</h3><button class="btn btn-outline btn-sm" onclick="switchTab('talk')" data-i18n="moreBtn">전체 보기 →</button></div>
+        <div class="grid-3" id="homePopularGrid"></div>
       </div>
 
       <div class="grid-2 section-box">
         <div>
-          <div class="section-head"><h3>❓ 오늘의 질문</h3><button class="btn btn-outline btn-sm" onclick="switchTab('ask')">더보기 →</button></div>
-          <div id="homeQuestionBox">
-            <div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 질문을 등록해 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">❓ 질문하기</button></div>
-          </div>
+          <div class="section-head"><h3 data-i18n="qTitle">❓ 오늘의 질문</h3><button class="btn btn-outline btn-sm" onclick="switchTab('ask')" data-i18n="moreBtn">더보기 →</button></div>
+          <div id="homeQuestionBox"></div>
         </div>
         <div>
-          <div class="section-head"><h3>📊 실시간 세계 투표</h3><button class="btn btn-outline btn-sm" onclick="switchTab('vote')">더보기 →</button></div>
-          <div id="homeVoteBox">
-            <div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 세계 투표를 만들어 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">📊 투표 만들기</button></div>
-          </div>
+          <div class="section-head"><h3 data-i18n="vTitle">📊 실시간 세계 투표</h3><button class="btn btn-outline btn-sm" onclick="switchTab('vote')" data-i18n="moreBtn">더보기 →</button></div>
+          <div id="homeVoteBox"></div>
         </div>
       </div>
 
       <div class="section-box">
         <div class="section-head">
-          <h3>🆕 세계인의 최신 게시물</h3>
+          <h3 data-i18n="latestTitle">🆕 세계인의 최신 게시물</h3>
           <div style="display:flex;gap:10px;align-items:center;">
-            <label style="font-size:0.82rem;cursor:pointer;"><input type="checkbox" id="homeFollowOnly" onchange="renderHome()" /> ⭐ 팔로우한 국가·친구만 보기</label>
-            <button class="btn btn-outline btn-sm" onclick="switchTab('talk')">커뮤니티 →</button>
+            <label style="font-size:0.82rem;cursor:pointer;"><input type="checkbox" id="homeFollowOnly" onchange="renderHome()" /> <span data-i18n="followOnly">⭐ 팔로우만 보기</span></label>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('talk')" data-i18n="moreBtn">더보기 →</button>
           </div>
         </div>
-        <div class="grid-3" id="homeLatestGrid">
-          <div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p></div>
-        </div>
+        <div class="grid-3" id="homeLatestGrid"></div>
       </div>
 
-      <!-- ⑤ 나머지 5개 서비스 소개 -->
-      <div class="section-head"><h3>🧭 더 많은 글로벌 참여 서비스 5</h3></div>
+      <!-- Other 5 Services -->
+      <div class="section-head"><h3 data-i18n="more5Title">🧭 더 많은 글로벌 참여 서비스 5</h3></div>
       <div class="other-5">
-        <div class="mini-svc" onclick="switchTab('news')"><strong>📰 WORLD NEWS</strong><span style="font-size:0.78rem;color:var(--muted);">각국 주요 뉴스 & 보도 비교</span></div>
-        <div class="mini-svc" onclick="switchTab('vote')"><strong>📊 WORLD VOTE</strong><span style="font-size:0.78rem;color:var(--muted);">세계인과 함께하는 실시간 투표</span></div>
-        <div class="mini-svc" onclick="switchTab('sametime')"><strong>🕒 SAME TIME</strong><span style="font-size:0.78rem;color:var(--muted);">각 나라 현재 시각·날씨·일상</span></div>
-        <div class="mini-svc" onclick="switchTab('good')"><strong>💖 ONE GOOD THING</strong><span style="font-size:0.78rem;color:var(--muted);">세계의 따뜻하고 긍정적인 소식</span></div>
-        <div class="mini-svc" onclick="switchTab('challenge')"><strong>🧩 WORLD CHALLENGE</strong><span style="font-size:0.78rem;color:var(--muted);">세계인이 함께 달성하는 공동 미션</span></div>
+        <div class="mini-svc" onclick="switchTab('news')"><strong>📰 WORLD NEWS</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcNewsDesc">각국 주요 뉴스 & 보도 비교</span></div>
+        <div class="mini-svc" onclick="switchTab('vote')"><strong>📊 WORLD VOTE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcVoteDesc">세계인과 함께하는 실시간 투표</span></div>
+        <div class="mini-svc" onclick="switchTab('sametime')"><strong>🕒 SAME TIME</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcTimeDesc">각 나라 현재 시각·날씨·일상</span></div>
+        <div class="mini-svc" onclick="switchTab('good')"><strong>💖 ONE GOOD THING</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcGoodDesc">세계의 따뜻하고 긍정적인 소식</span></div>
+        <div class="mini-svc" onclick="switchTab('challenge')"><strong>🧩 WORLD CHALLENGE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcChalDesc">세계인이 함께 달성하는 공동 미션</span></div>
       </div>
 
-      <!-- ⑥ ONE WORLD 커뮤니티 & Disqus 글로벌 라운지 -->
+      <!-- Community CTA (Disqus 단독 역할) -->
       <div class="community-cta">
-        <span class="badge badge-blue">💬 ONE WORLD 글로벌 토론 라운지 (Culture)</span>
-        <h3 style="font-size:1.25rem;font-weight:800;">세계의 사람들과 연결되세요.</h3>
-        <p style="font-size:0.88rem;color:var(--muted);max-width:560px;">
+        <span class="badge badge-blue">💬 ONE WORLD Global Lounge (Culture)</span>
+        <h3 style="font-size:1.25rem;font-weight:800;" data-i18n="ctaTitle">세계의 사람들과 연결되세요.</h3>
+        <p style="font-size:0.88rem;color:var(--muted);max-width:560px;" data-i18n="ctaDesc">
           개별 게시물은 자체 자동번역 댓글·답글로 소통하고, 전체 문화 교류 토론은 Disqus 글로벌 라운지에서 자유롭게 이어갈 수 있습니다.
         </p>
-        <button class="btn btn-primary" onclick="openDisqusModal('global_lounge', 'ONE WORLD 글로벌 자유 토론방 (Culture)')">
+        <button class="btn btn-primary" onclick="openDisqusModal('global_lounge', 'ONE WORLD Global Discussion (Culture)')" data-i18n="ctaBtn">
           💬 Culture 글로벌 토론방 열기
         </button>
       </div>
     </section>
 
-    <!-- 2. WORLD NEWS -->
+    <!-- Other Service Views -->
     <section id="view-news" class="view">
-      <div class="section-head">
-        <h3>📰 WORLD NEWS</h3>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <label style="font-size:0.84rem;"><input type="checkbox" id="dedupeNewsChk" checked onchange="renderNews()" /> 중복 뉴스 자동 제거</label>
-          <button class="btn btn-primary btn-sm" onclick="openComposer('news')">+ 뉴스 등록</button>
-        </div>
-      </div>
-      <div class="toolbar">
-        <div style="width:240px;" id="newsCountryPicker"></div>
-        <select id="newsCatFilter" class="select" style="width:auto;" onchange="renderNews()">
-          <option value="ALL">전체 분야</option><option value="정치">정치</option><option value="경제">경제</option>
-          <option value="사회">사회</option><option value="IT">IT</option><option value="스포츠">스포츠</option><option value="문화">문화</option>
-        </select>
-        <input id="newsSearch" class="input" style="max-width:240px;" placeholder="뉴스 검색..." oninput="renderNews()" />
-      </div>
+      <div class="section-head"><h3>📰 WORLD NEWS</h3><div style="display:flex;gap:10px;align-items:center;"><label style="font-size:0.84rem;"><input type="checkbox" id="dedupeNewsChk" checked onchange="renderNews()" /> Deduplicate</label><button class="btn btn-primary btn-sm" onclick="openComposer('news')">+ News</button></div></div>
+      <div class="toolbar"><div style="width:240px;" id="newsCountryPicker"></div><select id="newsCatFilter" class="select" style="width:auto;" onchange="renderNews()"><option value="ALL">All</option><option value="정치">Politics</option><option value="경제">Economy</option><option value="사회">Society</option><option value="IT">IT</option><option value="스포츠">Sports</option><option value="문화">Culture</option></select><input id="newsSearch" class="input" style="max-width:240px;" placeholder="Search..." oninput="renderNews()" /></div>
       <div class="grid-3" id="newsGrid"></div>
     </section>
 
-    <!-- 3. WORLD TALK -->
     <section id="view-talk" class="view">
-      <div class="section-head">
-        <h3>💬 WORLD TALK — 세계인의 커뮤니티</h3>
-        <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✏️ 새 글 작성</button>
-      </div>
-      <div class="toolbar">
-        <div style="width:240px;" id="talkCountryPicker"></div>
-        <select id="talkCatFilter" class="select" style="width:auto;" onchange="renderTalk()">
-          <option value="ALL">전체 카테고리</option><option value="일상 이야기">일상 이야기</option>
-          <option value="여행 · 문화">여행 · 문화</option><option value="취미 · 관심사">취미 · 관심사</option><option value="자유게시판">자유게시판</option>
-        </select>
-        <label style="font-size:0.82rem;"><input type="checkbox" id="talkBookmarkOnly" onchange="renderTalk()" /> 🔖 북마크만</label>
-        <label style="font-size:0.82rem;"><input type="checkbox" id="talkFollowOnly" onchange="renderTalk()" /> ⭐ 팔로우만</label>
-        <input id="talkSearch" class="input" style="max-width:240px;" placeholder="제목, 본문, #해시태그 검색..." oninput="renderTalk()" />
-      </div>
+      <div class="section-head"><h3>💬 WORLD TALK</h3><button class="btn btn-primary btn-sm" onclick="openComposer('talk')" data-i18n="btnWritePost">✏️ 새 글 작성</button></div>
+      <div class="toolbar"><div style="width:240px;" id="talkCountryPicker"></div><select id="talkCatFilter" class="select" style="width:auto;" onchange="renderTalk()"><option value="ALL">All</option><option value="일상 이야기">Daily Life</option><option value="여행 · 문화">Travel · Culture</option><option value="취미 · 관심사">Hobby</option><option value="자유게시판">Free Talk</option></select><label style="font-size:0.82rem;"><input type="checkbox" id="talkBookmarkOnly" onchange="renderTalk()" /> 🔖</label><label style="font-size:0.82rem;"><input type="checkbox" id="talkFollowOnly" onchange="renderTalk()" /> ⭐</label><input id="talkSearch" class="input" style="max-width:240px;" placeholder="Search / #hashtag..." oninput="renderTalk()" /></div>
       <div class="grid-2" id="talkGrid"></div>
     </section>
 
-    <!-- 4. WORLD VOTE -->
     <section id="view-vote" class="view">
-      <div class="section-head">
-        <h3>📊 WORLD VOTE — 중복 방지 & 마감 설정 투표</h3>
-        <button class="btn btn-primary btn-sm" onclick="openModal('createVoteModal')">+ 새 투표 만들기</button>
-      </div>
+      <div class="section-head"><h3>📊 WORLD VOTE</h3><button class="btn btn-primary btn-sm" onclick="openModal('createVoteModal')" data-i18n="btnMakeVote">+ 새 투표 만들기</button></div>
       <div class="grid-2" id="voteGrid"></div>
     </section>
 
-    <!-- 5. MY COUNTRY -->
     <section id="view-country" class="view">
-      <div class="section-head">
-        <h3>🏯 MY COUNTRY — 현지인 경험담과 생활 정보</h3>
-        <button class="btn btn-primary btn-sm" onclick="openComposer('my_country')">+ 우리나라 소개 쓰기</button>
-      </div>
-      <div class="toolbar">
-        <div style="width:250px;" id="guideCountryPicker"></div>
-        <label style="font-size:0.82rem;"><input type="checkbox" id="localVerifiedOnly" onchange="renderGuides()" /> ✓ 실제 거주 현지인 글만</label>
-      </div>
+      <div class="section-head"><h3>🏯 MY COUNTRY</h3><button class="btn btn-primary btn-sm" onclick="openComposer('my_country')">+ Introduce Country</button></div>
+      <div class="toolbar"><div style="width:250px;" id="guideCountryPicker"></div><label style="font-size:0.82rem;"><input type="checkbox" id="localVerifiedOnly" onchange="renderGuides()" /> ✓ Verified Locals Only</label></div>
       <div class="grid-3" id="countryGrid"></div>
     </section>
 
-    <!-- 6. ASK THE WORLD -->
     <section id="view-ask" class="view">
-      <div class="section-head"><h3>❓ ASK THE WORLD — 질문 마감 & 답변 채택</h3></div>
-      <form class="card" style="margin-bottom:18px;" onsubmit="submitQuestion(event)">
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <div style="width:250px;" id="askTargetPicker"></div>
-          <input id="askTitleInput" class="input" style="flex:1;min-width:220px;" placeholder="전 세계 또는 특정 국가에 질문해 보세요..." required />
-          <button type="submit" class="btn btn-primary">질문 올리기</button>
-        </div>
-      </form>
+      <div class="section-head"><h3>❓ ASK THE WORLD</h3></div>
+      <form class="card" style="margin-bottom:18px;" onsubmit="submitQuestion(event)"><div style="display:flex;gap:10px;flex-wrap:wrap;"><div style="width:250px;" id="askTargetPicker"></div><input id="askTitleInput" class="input" style="flex:1;min-width:220px;" placeholder="Ask anything to the world or a specific country..." required /><button type="submit" class="btn btn-primary" data-i18n="btnAskQ">질문하기</button></div></form>
       <div class="toolbar"><div style="width:250px;" id="askFilterPicker"></div></div>
       <div class="grid-2" id="askGrid"></div>
     </section>
 
-    <!-- 7. SAME TIME -->
     <section id="view-sametime" class="view">
-      <div class="section-head">
-        <h3>🕒 SAME TIME — 세계는 지금</h3>
-        <button class="btn btn-primary btn-sm" onclick="openComposer('same_time')">+ 지금 내 일상 공유</button>
-      </div>
+      <div class="section-head"><h3>🕒 SAME TIME</h3><button class="btn btn-primary btn-sm" onclick="openComposer('same_time')">+ Share Right Now</button></div>
       <div class="grid-3" id="sameTimeGrid"></div>
     </section>
 
-    <!-- 8. ONE GOOD THING -->
     <section id="view-good" class="view">
-      <div class="section-head">
-        <h3>💖 ONE GOOD THING — 세계의 좋은 소식</h3>
-        <button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')">+ 따뜻한 소식 쓰기</button>
-      </div>
+      <div class="section-head"><h3>💖 ONE GOOD THING</h3><button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')">+ Share Good News</button></div>
       <div class="grid-3" id="goodGrid"></div>
     </section>
 
-    <!-- 9. WORLD CHALLENGE -->
     <section id="view-challenge" class="view">
-      <div class="section-head">
-        <h3>🧩 WORLD CHALLENGE — 국가별 & 개인 참여 기록</h3>
-        <button class="btn btn-primary btn-sm" onclick="joinChallenge()">🧩 공동 미션 참여 (+1)</button>
-      </div>
-      <div class="grid-2">
-        <div class="card"><h4>🏆 국가별 참여 기록</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div>
-        <div class="card"><h4>🙋 나의 개인 참여 기록</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div>
-      </div>
+      <div class="section-head"><h3>🧩 WORLD CHALLENGE</h3><button class="btn btn-primary btn-sm" onclick="joinChallenge()">🧩 Join Mission (+1)</button></div>
+      <div class="grid-2"><div class="card"><h4>🏆 Country Leaderboard</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div><div class="card"><h4>🙋 My Contributions</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div></div>
     </section>
   </main>
 
@@ -692,78 +538,58 @@
   <footer>
     <div class="container">
       <strong style="color:var(--text);">ONE WORLD</strong> · One Planet. Many People. One World.<br />
-      <span>세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다 <span id="adminFooterWrap" style="display:none;">· <a href="./admin.html" style="color:var(--primary);text-decoration:underline;">🛡️ 관리자 콘솔</a></span></span>
+      <span data-i18n="footerCopy">세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다</span> <span id="adminFooterWrap" style="display:none;">· <a href="./admin.html" style="color:var(--primary);text-decoration:underline;">🛡️ Admin</a></span>
     </div>
   </footer>
 
   <!-- Auth Modal -->
   <div class="modal-bg" id="authModal">
     <div class="modal-box">
-      <div class="modal-head"><h3>👤 ONE WORLD 계정</h3><button class="btn btn-sm" onclick="closeModal('authModal')">✕</button></div>
+      <div class="modal-head"><h3>👤 ONE WORLD Account</h3><button class="btn btn-sm" onclick="closeModal('authModal')">✕</button></div>
       <div id="authLoggedOutBox">
         <div style="display:flex;gap:6px;margin-bottom:14px;">
-          <button type="button" id="tabBtnLogin" class="btn btn-primary" style="flex:1;" onclick="setAuthMode('login')">로그인</button>
-          <button type="button" id="tabBtnSignup" class="btn btn-outline" style="flex:1;" onclick="setAuthMode('signup')">회원가입</button>
-          <button type="button" id="tabBtnReset" class="btn btn-outline" style="flex:1;" onclick="setAuthMode('reset')">비밀번호 찾기</button>
+          <button type="button" id="tabBtnLogin" class="btn btn-primary" style="flex:1;" onclick="setAuthMode('login')">Sign In</button>
+          <button type="button" id="tabBtnSignup" class="btn btn-outline" style="flex:1;" onclick="setAuthMode('signup')">Sign Up</button>
+          <button type="button" id="tabBtnReset" class="btn btn-outline" style="flex:1;" onclick="setAuthMode('reset')">Reset PW</button>
         </div>
         <form onsubmit="handleAuthSubmit(event)" style="display:grid;gap:10px;">
-          <div>
-            <label style="font-size:0.78rem;font-weight:700;">이메일</label>
-            <input id="authEmail" class="input" type="email" placeholder="example@email.com" required />
-          </div>
-          <div id="authPasswordWrap">
-            <label style="font-size:0.78rem;font-weight:700;">비밀번호 (6자 이상)</label>
-            <input id="authPassword" class="input" type="password" placeholder="비밀번호 입력" required minlength="6" oninput="checkPasswordMatch()" />
-          </div>
+          <div><label style="font-size:0.78rem;font-weight:700;">Email</label><input id="authEmail" class="input" type="email" placeholder="example@email.com" required /></div>
+          <div id="authPasswordWrap"><label style="font-size:0.78rem;font-weight:700;">Password (6+ chars)</label><input id="authPassword" class="input" type="password" placeholder="Password" required minlength="6" oninput="checkPasswordMatch()" /></div>
           <div id="signupOnlyFields" style="display:none;gap:10px;">
-            <div>
-              <label style="font-size:0.78rem;font-weight:700;">비밀번호 확인</label>
-              <input id="authPasswordConfirm" class="input" type="password" placeholder="비밀번호를 한 번 더 입력하세요" minlength="6" oninput="checkPasswordMatch()" />
-              <div id="pwMatchMsg" style="font-size:0.76rem;margin-top:4px;font-weight:600;"></div>
-            </div>
-            <div>
-              <label style="font-size:0.78rem;font-weight:700;">닉네임</label>
-              <input id="authNickname" class="input" placeholder="표시될 닉네임" />
-            </div>
-            <div>
-              <label style="font-size:0.78rem;font-weight:700;">실제 거주/설정 국가</label>
-              <div id="authCountryPicker"></div>
-            </div>
+            <div><label style="font-size:0.78rem;font-weight:700;">Confirm Password</label><input id="authPasswordConfirm" class="input" type="password" placeholder="Confirm password" minlength="6" oninput="checkPasswordMatch()" /><div id="pwMatchMsg" style="font-size:0.76rem;margin-top:4px;font-weight:600;"></div></div>
+            <div><label style="font-size:0.78rem;font-weight:700;">Nickname</label><input id="authNickname" class="input" placeholder="Your nickname" /></div>
+            <div><label style="font-size:0.78rem;font-weight:700;">Country</label><div id="authCountryPicker"></div></div>
           </div>
-          <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="margin-top:4px;">로그인하기</button>
+          <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="margin-top:4px;">Sign In</button>
         </form>
       </div>
       <div id="authLoggedInBox" style="display:none;gap:12px;">
-        <p style="font-size:0.88rem;">로그인 계정: <strong id="loggedEmail"></strong></p>
-        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;">
-          <input id="editNickname" class="input" required />
-          <div id="editCountryPicker"></div>
-          <button type="submit" class="btn btn-primary">프로필 수정</button>
-        </form>
+        <p style="font-size:0.88rem;">Account: <strong id="loggedEmail"></strong></p>
+        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;"><input id="editNickname" class="input" required /><div id="editCountryPicker"></div><button type="submit" class="btn btn-primary">Save Profile</button></form>
         <div id="followSummaryBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <div id="blockedUsersBox" style="font-size:0.82rem;color:var(--muted);"></div>
-        <button class="btn btn-danger btn-sm" onclick="logout()">로그아웃</button>
+        <button class="btn btn-danger btn-sm" onclick="logout()">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <!-- Password Recovery Update Modal -->
+  <!-- Password Recovery Modal -->
   <div class="modal-bg" id="recoveryModal">
     <div class="modal-box">
-      <div class="modal-head"><h3>🔑 새 비밀번호 설정</h3><button class="btn btn-sm" onclick="closeModal('recoveryModal')">✕</button></div>
+      <div class="modal-head"><h3>🔑 Set New Password</h3><button class="btn btn-sm" onclick="closeModal('recoveryModal')">✕</button></div>
       <form onsubmit="submitNewPassword(event)" style="display:grid;gap:10px;">
-        <input id="newRecoveryPw" class="input" type="password" placeholder="새 비밀번호 (6자 이상)" required minlength="6" />
-        <input id="newRecoveryPw2" class="input" type="password" placeholder="새 비밀번호 확인" required minlength="6" />
-        <button type="submit" class="btn btn-primary">비밀번호 변경하기</button>
+        <input id="newRecoveryPw" class="input" type="password" placeholder="New password (6+ chars)" required minlength="6" />
+        <input id="newRecoveryPw2" class="input" type="password" placeholder="Confirm new password" required minlength="6" />
+        <button type="submit" class="btn btn-primary">Update Password</button>
       </form>
     </div>
   </div>
 
-  <!-- Composer Modal (기본 편집 + 꾸미기 도구 분리) -->
+  <!-- Composer Modal -->
   <div class="modal-bg" id="composerModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="composerTitle">✏️ 새 글 작성</h3>
+        <h3 id="composerTitle">✏️ Write a Post</h3>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleRichTools()">🎨 꾸미기 도구</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="toggleComposerPreview()">👁️ 미리보기</button>
@@ -771,79 +597,25 @@
         </div>
       </div>
       <form onsubmit="submitComposer(event)" style="display:grid;gap:10px;">
-        <input type="hidden" id="compEditId" />
-        <input type="hidden" id="compServiceType" value="talk" />
-
+        <input type="hidden" id="compEditId" /><input type="hidden" id="compServiceType" value="talk" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div>
-            <label style="font-size:0.75rem;font-weight:700;">대상 국가</label>
-            <div id="compCountryPicker"></div>
-          </div>
-          <div>
-            <label style="font-size:0.75rem;font-weight:700;">카테고리</label>
-            <select id="compCategory" class="select">
-              <option value="일상 이야기">일상 이야기</option><option value="여행 · 문화">여행 · 문화</option>
-              <option value="취미 · 관심사">취미 · 관심사</option><option value="현지 생활정보">현지 생활정보</option>
-              <option value="자유게시판">자유게시판</option><option value="IT">IT</option>
-              <option value="정치">정치</option><option value="경제">경제</option><option value="사회">사회</option>
-            </select>
-          </div>
+          <div><label style="font-size:0.75rem;font-weight:700;">Country</label><div id="compCountryPicker"></div></div>
+          <div><label style="font-size:0.75rem;font-weight:700;">Category</label><select id="compCategory" class="select"><option value="일상 이야기">Daily Life</option><option value="여행 · 문화">Travel · Culture</option><option value="취미 · 관심사">Hobby</option><option value="현지 생활정보">Local Info</option><option value="자유게시판">Free Talk</option><option value="IT">IT</option><option value="정치">Politics</option><option value="경제">Economy</option><option value="사회">Society</option></select></div>
         </div>
-
-        <div id="newsExtraWrap" style="display:none;gap:8px;grid-template-columns:1fr 1fr;">
-          <input id="compSource" class="input" placeholder="뉴스 출처 (예: 연합뉴스)" />
-          <input id="compSourceUrl" class="input" placeholder="원문 기사 링크 (https://...)" />
-        </div>
-        <input id="compWeather" class="input" style="display:none;" placeholder="날씨·출처 (예: 맑음 7°C · 현지 체감)" />
-
-        <input id="compTitle" class="input" placeholder="제목을 입력하세요..." oninput="onComposerInput()" required />
-
-        <!-- 접이식 꾸미기 도구 -->
+        <div id="newsExtraWrap" style="display:none;gap:8px;grid-template-columns:1fr 1fr;"><input id="compSource" class="input" placeholder="Source (e.g. Reuters)" /><input id="compSourceUrl" class="input" placeholder="Article URL (https://...)" /></div>
+        <input id="compWeather" class="input" style="display:none;" placeholder="Weather & source (e.g. Sunny 12°C)" />
+        <input id="compTitle" class="input" placeholder="Title..." oninput="onComposerInput()" required />
         <div id="richToolsWrap" style="display:none;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <label style="font-size:0.75rem;font-weight:700;white-space:nowrap;">카드 분위기:</label>
-            <select id="compMood" class="select">
-              <option value="default">✨ 기본 깔끔 카드</option>
-              <option value="warm">🌅 따뜻한 감성 카드</option>
-              <option value="ocean">🌊 시원한 오션 카드</option>
-              <option value="highlight">💎 강조 테두리 카드</option>
-            </select>
-          </div>
-          <div class="rt-toolbar">
-            <button type="button" class="rt-btn" onclick="wrapSelection('**','**')" title="굵게"><b>B</b></button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('*','*')" title="기울임"><i>I</i></button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('__','__')" title="밑줄"><u>U</u></button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('~~','~~')" title="취소선"><s>S</s></button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('==','==')">🖍️ 형광펜</button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#2563eb]','[/color]')" style="color:#2563eb;">파랑</button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#e11d48]','[/color]')" style="color:#e11d48;">빨강</button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#059669]','[/color]')" style="color:#059669;">초록</button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('\n> ','\n')">❝ 인용</button>
-            <button type="button" class="rt-btn" onclick="wrapSelection('[box]','[/box]')">📦 강조박스</button>
-            <button type="button" class="rt-btn" onclick="insertEmoji('🌍')">🌍</button>
-            <button type="button" class="rt-btn" onclick="insertEmoji('❤️')">❤️</button>
-            <button type="button" class="rt-btn" onclick="insertEmoji('🔥')">🔥</button>
-            <button type="button" class="rt-btn" onclick="insertEmoji('🎉')">🎉</button>
-            <button type="button" class="rt-btn" onclick="insertEmoji('🍜')">🍜</button>
-          </div>
+          <div style="display:flex;align-items:center;gap:8px;"><label style="font-size:0.75rem;font-weight:700;white-space:nowrap;">Card Mood:</label><select id="compMood" class="select"><option value="default">Default</option><option value="warm">Warm</option><option value="ocean">Ocean</option><option value="highlight">Highlight</option></select></div>
+          <div class="rt-toolbar"><button type="button" class="rt-btn" onclick="wrapSelection('**','**')"><b>B</b></button><button type="button" class="rt-btn" onclick="wrapSelection('*','*')"><i>I</i></button><button type="button" class="rt-btn" onclick="wrapSelection('__','__')"><u>U</u></button><button type="button" class="rt-btn" onclick="wrapSelection('~~','~~')"><s>S</s></button><button type="button" class="rt-btn" onclick="wrapSelection('==','==')">🖍️</button><button type="button" class="rt-btn" onclick="wrapSelection('[color=#2563eb]','[/color]')" style="color:#2563eb;">Blue</button><button type="button" class="rt-btn" onclick="wrapSelection('[color=#e11d48]','[/color]')" style="color:#e11d48;">Red</button><button type="button" class="rt-btn" onclick="wrapSelection('\n> ','\n')">❝</button><button type="button" class="rt-btn" onclick="wrapSelection('[box]','[/box]')">📦</button><button type="button" class="rt-btn" onclick="insertEmoji('🌍')">🌍</button><button type="button" class="rt-btn" onclick="insertEmoji('❤️')">❤️</button><button type="button" class="rt-btn" onclick="insertEmoji('🔥')">🔥</button><button type="button" class="rt-btn" onclick="insertEmoji('🍜')">🍜</button></div>
         </div>
-
-        <textarea id="compBody" class="textarea" placeholder="이야기를 자유롭게 적어보세요... (상단 🎨 꾸미기 도구로 강조 효과 가능)" oninput="onComposerInput()" required></textarea>
+        <textarea id="compBody" class="textarea" placeholder="Write your story in any language..." oninput="onComposerInput()" required></textarea>
         <div id="compPreviewBox" class="card" style="display:none;min-height:110px;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
-          <span id="compDraftStatus">💾 임시저장 대기</span>
-          <span id="compCharCount">0 / 2,000자</span>
-        </div>
-
-        <input id="compHashtags" class="input" placeholder="해시태그 (예: #여행 #맛집 #문화)" />
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <input id="compPhotos" type="file" accept="image/*" multiple class="input" title="사진 여러 장 첨부" />
-          <input id="compVideoUrl" class="input" placeholder="동영상 URL (YouTube / MP4)" />
-        </div>
-        <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;">
-          <input type="checkbox" id="compAllowComments" checked /> 댓글·답글 허용
-        </label>
-        <button type="submit" class="btn btn-primary">게시물 발행하기</button>
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);"><span id="compDraftStatus">💾 Draft ready</span><span id="compCharCount">0 / 2,000</span></div>
+        <input id="compHashtags" class="input" placeholder="#travel #food #culture" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="compPhotos" type="file" accept="image/*" multiple class="input" /><input id="compVideoUrl" class="input" placeholder="Video URL (YouTube / MP4)" /></div>
+        <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="compAllowComments" checked /> Allow comments & replies</label>
+        <button type="submit" class="btn btn-primary">Publish</button>
       </form>
     </div>
   </div>
@@ -851,40 +623,39 @@
   <!-- Create Vote Modal -->
   <div class="modal-bg" id="createVoteModal">
     <div class="modal-box">
-      <div class="modal-head"><h3>📊 새 투표 등록</h3><button class="btn btn-sm" onclick="closeModal('createVoteModal')">✕</button></div>
-      <form onsubmit="submitNewVote(event)" style="display:grid;gap:10px;">
-        <input id="voteQ" class="input" placeholder="투표 질문" required />
-        <input id="voteO1" class="input" placeholder="선택지 1" required />
-        <input id="voteO2" class="input" placeholder="선택지 2" required />
-        <input id="voteO3" class="input" placeholder="선택지 3 (선택)" />
-        <select id="voteDays" class="select"><option value="3">3일간</option><option value="7" selected>7일간</option><option value="30">30일간</option></select>
-        <button type="submit" class="btn btn-primary">투표 생성</button>
-      </form>
+      <div class="modal-head"><h3>📊 Create World Vote</h3><button class="btn btn-sm" onclick="closeModal('createVoteModal')">✕</button></div>
+      <form onsubmit="submitNewVote(event)" style="display:grid;gap:10px;"><input id="voteQ" class="input" placeholder="Question" required /><input id="voteO1" class="input" placeholder="Option 1" required /><input id="voteO2" class="input" placeholder="Option 2" required /><input id="voteO3" class="input" placeholder="Option 3 (optional)" /><select id="voteDays" class="select"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="30">30 days</option></select><button type="submit" class="btn btn-primary">Create</button></form>
     </div>
   </div>
 
-  <!-- DISQUS Discussion Modal -->
+  <!-- DISQUS Discussion Modal (Culture 글로벌 라운지 전용) -->
   <div class="modal-bg" id="disqusModal">
-    <div class="modal-box" style="max-width:760px;">
-      <div class="modal-head">
-        <h3 id="disqusModalTitle">💬 Disqus 글로벌 토론방 (Culture)</h3>
-        <button class="btn btn-sm" onclick="closeModal('disqusModal')">✕</button>
-      </div>
-      <div id="disqus_thread"></div>
-    </div>
+    <div class="modal-box" style="max-width:760px;"><div class="modal-head"><h3 id="disqusModalTitle">💬 Disqus Global Lounge (Culture)</h3><button class="btn btn-sm" onclick="closeModal('disqusModal')">✕</button></div><div id="disqus_thread"></div></div>
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
-    /* =========================================================================
-       1. DIRECT SUPABASE & DISQUS CONFIGURATION
-    ========================================================================= */
     const SITE_URL = 'https://one-world-honeylife.pages.dev/';
     const SB_URL = 'https://ayybsrvkcysopxqypssz.supabase.co';
     const SB_KEY = 'sb_publishable_a1hynExNXuTk79IA-CKzXw_Fhs89vuf';
     const DISQUS_SHORTNAME = 'oneworld';
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
+    function detectBrowserLang() {
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      for (const l of langs) {
+        const base = String(l).toLowerCase().split('-')[0];
+        if (SUPPORTED_LANGS.includes(base)) return base;
+      }
+      return 'en';
+    }
+
+    const urlLangParam = new URLSearchParams(location.search).get('lang');
+    const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam))
+      ? urlLangParam
+      : (localStorage.getItem('ow_lang') || detectBrowserLang());
 
     const COUNTRIES = window.ONEWORLD_COUNTRIES || [];
     const COUNTRY_MAP = window.ONEWORLD_COUNTRY_MAP || {};
@@ -893,40 +664,226 @@
     const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     let currentUser = null;
-    let currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: localStorage.getItem('ow_lang') || 'ko', is_admin: false };
+    let currentProfile = { nickname: 'Guest', country_code: 'KR', preferred_lang: initialLang, is_admin: false };
     let authMode = 'login';
     let globalCountryFilter = 'ALL';
     let activeTab = 'home';
     let fontScale = parseFloat(localStorage.getItem('ow_font_scale') || '1');
-    let translationCount = parseInt(localStorage.getItem('ow_trans_cnt') || '0', 10);
 
     const dataStore = {
-      posts: [], commentsByPost: {},
-      myLikes: new Set(),
+      posts: [], commentsByPost: {}, myLikes: new Set(),
       bookmarks: new Set(JSON.parse(localStorage.getItem('ow_bookmarks') || '[]')),
       followedCountries: new Set(JSON.parse(localStorage.getItem('ow_follow_countries') || '[]')),
       followedUsers: new Set(JSON.parse(localStorage.getItem('ow_follow_users') || '[]')),
       blockedUsers: new Set(JSON.parse(localStorage.getItem('ow_blocked_users') || '[]')),
       votes: [], myVoteRecords: {}, questions: [], challengeLogs: [],
       transCache: JSON.parse(localStorage.getItem('ow_tcache') || '{}'),
-      failedTransSet: new Set(),
-      showOriginSet: new Set(),
-      countryActivity: {}
+      failedTransSet: new Set(), showOriginSet: new Set(), countryActivity: {}
     };
 
     const UI_I18N = {
-      ko: { slogan:'세상은 하나, 우리는 모두 연결되어 있습니다', navHome:'홈', heroTitle:'세상은 하나, 우리는 모두 연결되어 있습니다.', heroSub:'한국어로 작성해도 해외 친구에게는 그 나라의 언어로 자동 번역되어 전달됩니다. 지구본에서 나라를 선택하고, 내 나라를 소개하고, 세계인과 대화를 시작해 보세요.' },
-      en: { slogan:'One Planet. Many People. One World.', navHome:'Home', heroTitle:'One Planet. Many People. One World.', heroSub:'Write in your language and connect globally with automatic translation. Pick a country on the globe, introduce your homeland, and start conversations.' },
-      ja: { slogan:'世界はひとつ、私たちはつながっています', navHome:'ホーム', heroTitle:'世界はひとつ、私たちはつながっています。', heroSub:'母国語で書いても自動翻訳され、世界中の人々とつながります。地球儀から国を選んで、あなたの国を紹介してみましょう。' },
-      zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', heroTitle:'同一个地球，我们紧密相连。', heroSub:'使用母语发帖即可自动翻译并连接世界。点击地球仪探索各国文化吧。' },
-      es: { slogan:'Un planeta, muchas personas, un solo mundo', navHome:'Inicio', heroTitle:'Un planeta, muchas personas, un solo mundo.', heroSub:'Escribe en tu idioma y conéctate con el mundo gracias a la traducción automática.' },
-      vi: { slogan:'Một hành tinh, nhiều con người, một thế giới', navHome:'Trang chủ', heroTitle:'Một hành tinh, nhiều con người, một thế giới.', heroSub:'Viết bằng tiếng mẹ đẻ và kết nối toàn cầu với dịch tự động.' },
-      fr: { slogan:'Une planète, des peuples, un seul monde', navHome:'Accueil', heroTitle:'Une planète, des peuples, un seul monde.', heroSub:'Écrivez dans votre langue et échangez avec le monde entier.' }
+      ko: {
+        slogan:'세상은 하나, 우리는 모두 연결되어 있습니다', navHome:'홈', mobileMenu:'☰ 메뉴', btnTheme:'🎨 테마', btnLogin:'👤 로그인',
+        badgeCommunity:'🌍 글로벌 커뮤니티', welcomeMsg:'ONE WORLD에 오신 것을 환영합니다!', btnRandom:'🎲 랜덤 나라 탐험', btnGlobalLounge:'💬 글로벌 토론방',
+        heroBadge:'🌍 ONE WORLD · 글로벌 통합 소통 플랫폼', heroTitle:'세상은 하나, 우리는 모두 연결되어 있습니다.',
+        heroSub:'한국어로 작성해도 해외 친구에게는 그 나라의 언어로 자동 번역되어 전달됩니다. 지구본에서 나라를 선택하고, 내 나라를 소개하고, 세계인과 대화를 시작해 보세요.',
+        btnExplore:'🧭 세계 탐험 시작하기', btnWriteFirst:'✏️ 첫 이야기 작성하기',
+        statCountriesVal:'195개국', statCountriesLbl:'지원 국가', statTransVal:'7개 언어', statTransLbl:'실시간 자동 번역',
+        loadingCnt:'집계 중', unitPosts:'건', unitVotes:'개', unitMissions:'회',
+        statPostsLbl:'등록된 이야기', statVotesLbl:'진행 중인 투표', statMissionLbl:'공동 미션 참여',
+        globeTitle:'🌐 인터랙티브 세계 지구본 & 활동 지도', globeSub:'색상이 강조된 국가는 현재 이야기가 올라온 활성 국가입니다. 클릭해 탐험하세요.',
+        btnGlobe:'🌐 3D 지구본', btnFlat:'🗺️ 세계지도', selectedBadge:'📍 선택된 국가 실시간 정보',
+        selectedGlobalMeta:'지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.',
+        lblLocalTime:'현지 시각', lblLangCode:'대표 언어 / 코드', lblCountryPosts:'해당 국가 게시물', valSelectCountry:'국가 선택 시 표시', valReady:'탐험 준비 완료',
+        btnWriteCountry:'✏️ 이 나라 글쓰기', btnAskCountry:'❓ 이 나라에 질문', btnViewCountry:'🏯 현지 소개 보기', btnShareView:'🔗 현재 화면 공유',
+        coreSectionTitle:'✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3',
+        coreTalkDesc:'국적과 언어가 달라도 내 모국어로 일상, 여행, 취미를 자유롭게 나누는 공간입니다.', coreTalkCta:'세계인과 소통하기 →',
+        coreCountryDesc:'각 나라 현지인이 직접 알려주는 진짜 대표 음식, 숨은 명소, 생활비와 문화 이야기입니다.', coreCountryCta:'나라별 소개 보기 →',
+        coreAskDesc:'특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.', coreAskCta:'세계에 질문하기 →',
+        popTitle:'🔥 오늘의 세계 인기 콘텐츠', qTitle:'❓ 오늘의 질문', vTitle:'📊 실시간 세계 투표', latestTitle:'🆕 세계인의 최신 게시물',
+        followOnly:'⭐ 팔로우만 보기', moreBtn:'더보기 →', more5Title:'🧭 더 많은 글로벌 참여 서비스 5',
+        svcNewsDesc:'각국 주요 뉴스 & 보도 비교', svcVoteDesc:'세계인과 함께하는 실시간 투표', svcTimeDesc:'각 나라 현재 시각·날씨·일상', svcGoodDesc:'세계의 따뜻하고 긍정적인 소식', svcChalDesc:'세계인이 함께 달성하는 공동 미션',
+        ctaTitle:'세계의 사람들과 연결되세요.', ctaDesc:'개별 게시물은 자체 자동번역 댓글·답글로 소통하고, 전체 문화 교류 토론은 Disqus 글로벌 라운지에서 자유롭게 이어갈 수 있습니다.', ctaBtn:'💬 Culture 글로벌 토론방 열기',
+        emptyPosts:'아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.', emptyQ:'첫 번째 질문을 등록해 보세요.', emptyV:'첫 번째 세계 투표를 만들어 보세요.',
+        btnWritePost:'✏️ 새 글 작성', btnAskQ:'질문하기', btnMakeVote:'+ 새 투표 만들기',
+        footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다',
+        originBtn:'📄 원문 보기', transBtn:'🌐 번역 보기', followBtn:'+ 팔로우', followingBtn:'✓ 팔로잉', liveConn:'🟢 실시간 글로벌 연결됨'
+      },
+      en: {
+        slogan:'One Planet. Many People. One World.', navHome:'Home', mobileMenu:'☰ Menu', btnTheme:'🎨 Theme', btnLogin:'👤 Sign In',
+        badgeCommunity:'🌍 Global Community', welcomeMsg:'Welcome to ONE WORLD!', btnRandom:'🎲 Random Country', btnGlobalLounge:'💬 Global Lounge',
+        heroBadge:'🌍 ONE WORLD · Global Integrated Platform', heroTitle:'One Planet. Many People. One World.',
+        heroSub:'Write in your native language and connect worldwide with automatic translation. Pick any country on the globe, introduce your homeland, and talk with people globally.',
+        btnExplore:'🧭 Explore the World', btnWriteFirst:'✏️ Write First Story',
+        statCountriesVal:'195 Countries', statCountriesLbl:'Supported Countries', statTransVal:'7 Languages', statTransLbl:'Auto Translation',
+        loadingCnt:'Loading...', unitPosts:' posts', unitVotes:' polls', unitMissions:' joins',
+        statPostsLbl:'World Stories', statVotesLbl:'Active Votes', statMissionLbl:'Mission Joins',
+        globeTitle:'🌐 Interactive 3D Globe & Activity Map', globeSub:'Highlighted countries have active stories. Click any country to explore.',
+        btnGlobe:'🌐 3D Globe', btnFlat:'🗺️ World Map', selectedBadge:'📍 Selected Country Live Info',
+        selectedGlobalMeta:'Select a country on the globe to view its local time and details.',
+        lblLocalTime:'Local Time', lblLangCode:'Language / Code', lblCountryPosts:'Country Posts', valSelectCountry:'Select a country', valReady:'Ready to explore',
+        btnWriteCountry:'✏️ Write Here', btnAskCountry:'❓ Ask Country', btnViewCountry:'🏯 Local Guides', btnShareView:'🔗 Share View',
+        coreSectionTitle:'✨ Start Here — 3 Core Services',
+        coreTalkDesc:'Share daily life, travel, and hobbies freely in your own language.', coreTalkCta:'Join World Talk →',
+        coreCountryDesc:'Real food, hidden spots, living costs, and culture shared directly by locals.', coreCountryCta:'Explore Countries →',
+        coreAskDesc:'Ask questions to the world or a specific country and get local answers.', coreAskCta:'Ask the World →',
+        popTitle:'🔥 Trending Worldwide', qTitle:'❓ Today’s Question', vTitle:'📊 Live World Vote', latestTitle:'🆕 Latest Posts Worldwide',
+        followOnly:'⭐ Following Only', moreBtn:'See All →', more5Title:'🧭 5 More Global Services',
+        svcNewsDesc:'Global news & coverage comparison', svcVoteDesc:'Real-time global polls', svcTimeDesc:'Live local time, weather & life', svcGoodDesc:'Warm & uplifting stories', svcChalDesc:'Global missions together',
+        ctaTitle:'Connect with people around the world.', ctaDesc:'Comment directly on posts with auto-translation, or join our open Culture discussion in the Disqus Global Lounge.', ctaBtn:'💬 Open Culture Lounge',
+        emptyPosts:'No stories yet. Be the first to share your story!', emptyQ:'Ask the very first question!', emptyV:'Create the first global poll!',
+        btnWritePost:'✏️ New Post', btnAskQ:'Ask Question', btnMakeVote:'+ Create Vote',
+        footerCopy:'One Planet. Many People. One World. · All core communication features are free.',
+        originBtn:'📄 Original', transBtn:'🌐 Translated', followBtn:'+ Follow', followingBtn:'✓ Following', liveConn:'🟢 Connected Globally'
+      },
+      ja: {
+        slogan:'世界はひとつ、私たちはつながっています', navHome:'ホーム', mobileMenu:'☰ メニュー', btnTheme:'🎨 テーマ', btnLogin:'👤 ログイン',
+        badgeCommunity:'🌍 グローバルコミュニティ', welcomeMsg:'ONE WORLDへようこそ！', btnRandom:'🎲 ランダム探検', btnGlobalLounge:'💬 交流ラウンジ',
+        heroBadge:'🌍 ONE WORLD · グローバル統合プラットフォーム', heroTitle:'世界はひとつ、私たちはつながっています。',
+        heroSub:'母国語で書いても相手の言語へ自動翻訳されます。地球儀から国を選んで、あなたの国を紹介したり世界中の人と交流してみましょう。',
+        btnExplore:'🧭 世界を探検する', btnWriteFirst:'✏️ 最初の投稿を書く',
+        statCountriesVal:'195カ国', statCountriesLbl:'対応国', statTransVal:'7言語', statTransLbl:'自動翻訳',
+        loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
+        statPostsLbl:'投稿数', statVotesLbl:'開催中の投票', statMissionLbl:'共同ミッション',
+        globeTitle:'🌐 インタラクティブ地球儀＆活動マップ', globeSub:'色がついた国には投稿があります。クリックして探検しましょう。',
+        btnGlobe:'🌐 3D地球儀', btnFlat:'🗺️ 世界地図', selectedBadge:'📍 選択した国の情報',
+        selectedGlobalMeta:'地球儀から国を選ぶと現地時刻や情報を確認できます。',
+        lblLocalTime:'現地時刻', lblLangCode:'言語 / コード', lblCountryPosts:'投稿数', valSelectCountry:'国を選択すると表示', valReady:'探検準備完了',
+        btnWriteCountry:'✏️ この国で書く', btnAskCountry:'❓ この国に質問', btnViewCountry:'🏯 現地ガイド', btnShareView:'🔗 シェア',
+        coreSectionTitle:'✨ まずはここから — 3つの主要サービス',
+        coreTalkDesc:'母国語で日常や旅行、趣味を世界中の人と語り合う場所です。', coreTalkCta:'WORLD TALKへ →',
+        coreCountryDesc:'現地の人が直接教える料理、穴場スポット、物価や文化情報。', coreCountryCta:'国紹介を見る →',
+        coreAskDesc:'特定の国や世界中に気になる文化や生活を質問できます。', coreAskCta:'質問してみる →',
+        popTitle:'🔥 今日の人気コンテンツ', qTitle:'❓ 今日の質問', vTitle:'📊 リアルタイム世界投票', latestTitle:'🆕 最新の投稿',
+        followOnly:'⭐ フォローのみ', moreBtn:'もっと見る →', more5Title:'🧭 その他のグローバルサービス 5',
+        svcNewsDesc:'世界ニュース＆報道比較', svcVoteDesc:'リアルタイム世界投票', svcTimeDesc:'各国の現在時刻・天気・日常', svcGoodDesc:'世界の心温まるニュース', svcChalDesc:'みんなで達成する共同ミッション',
+        ctaTitle:'世界中の人々とつながりましょう。', ctaDesc:'投稿のコメントは自動翻訳され、Culture全体討論はDisqusラウンジで参加できます。', ctaBtn:'💬 Culture討論ラウンジを開く',
+        emptyPosts:'まだ投稿がありません。最初のストーリーを書いてみましょう！', emptyQ:'最初の質問を投稿してみましょう！', emptyV:'最初の世界投票を作ってみましょう！',
+        btnWritePost:'✏️ 新規投稿', btnAskQ:'質問する', btnMakeVote:'+ 投票を作成',
+        footerCopy:'One Planet. Many People. One World. · 基本機能はすべて無料です。',
+        originBtn:'📄 原文', transBtn:'🌐 翻訳', followBtn:'+ フォロー', followingBtn:'✓ フォロー中', liveConn:'🟢 リアルタイム接続中'
+      },
+      zh: {
+        slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnLogin:'👤 登录',
+        badgeCommunity:'🌍 全球社区', welcomeMsg:'欢迎来到 ONE WORLD！', btnRandom:'🎲 随机探索', btnGlobalLounge:'💬 全球讨论室',
+        heroBadge:'🌍 ONE WORLD · 全球交流平台', heroTitle:'同一个地球，我们紧密相连。',
+        heroSub:'用母语发帖即可自动翻译并连接世界。点击地球仪选择国家，介绍你的家乡，与全球朋友对话吧。',
+        btnExplore:'🧭 开始探索世界', btnWriteFirst:'✏️ 撰写第一篇故事',
+        statCountriesVal:'195个国家', statCountriesLbl:'支持国家', statTransVal:'7种语言', statTransLbl:'实时自动翻译',
+        loadingCnt:'统计中', unitPosts:'篇', unitVotes:'个', unitMissions:'次',
+        statPostsLbl:'已发布帖子', statVotesLbl:'进行中投票', statMissionLbl:'共同任务',
+        globeTitle:'🌐 互动 3D 地球仪与活跃地图', globeSub:'高亮显示的国家已有内容，点击即可探索。',
+        btnGlobe:'🌐 3D 地球仪', btnFlat:'🗺️ 世界地图', selectedBadge:'📍 所选国家实时信息',
+        selectedGlobalMeta:'在地球仪上选择国家即可查看当地时间和详情。',
+        lblLocalTime:'当地时间', lblLangCode:'语言 / 代码', lblCountryPosts:'相关帖子', valSelectCountry:'选择国家后显示', valReady:'准备就绪',
+        btnWriteCountry:'✏️ 在此发帖', btnAskCountry:'❓ 向该国提问', btnViewCountry:'🏯 当地介绍', btnShareView:'🔗 分享页面',
+        coreSectionTitle:'✨ 从这里开始 — 3大核心服务',
+        coreTalkDesc:'用母语自由分享日常、旅行与爱好。', coreTalkCta:'进入 WORLD TALK →',
+        coreCountryDesc:'当地人亲自介绍地道美食、景点与生活物价。', coreCountryCta:'查看国家介绍 →',
+        coreAskDesc:'向全世界或指定国家提问并获得本地解答。', coreAskCta:'去提问 →',
+        popTitle:'🔥 今日热门内容', qTitle:'❓ 今日问题', vTitle:'📊 实时世界投票', latestTitle:'🆕 最新全球帖子',
+        followOnly:'⭐ 仅看关注', moreBtn:'查看更多 →', more5Title:'🧭 更多全球服务 5',
+        svcNewsDesc:'全球新闻与报道对比', svcVoteDesc:'实时全球投票', svcTimeDesc:'各地实时时间与天气', svcGoodDesc:'温暖正能量故事', svcChalDesc:'全球共同任务',
+        ctaTitle:'与世界各地的人们相连。', ctaDesc:'帖子支持自动翻译评论，也可进入 Disqus 文化讨论室自由交流。', ctaBtn:'💬 打开文化讨论室',
+        emptyPosts:'暂无内容，快来发布第一篇故事吧！', emptyQ:'快来提出第一个问题吧！', emptyV:'创建第一个全球投票吧！',
+        btnWritePost:'✏️ 发帖', btnAskQ:'提问', btnMakeVote:'+ 创建投票',
+        footerCopy:'同一个地球，我们紧密相连 · 所有基础交流功能免费提供。',
+        originBtn:'📄 原文', transBtn:'🌐 译文', followBtn:'+ 关注', followingBtn:'✓ 已关注', liveConn:'🟢 已连接全球服务器'
+      },
+      es: {
+        slogan:'Un planeta, muchas personas, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnLogin:'👤 Acceder',
+        badgeCommunity:'🌍 Comunidad Global', welcomeMsg:'¡Bienvenido a ONE WORLD!', btnRandom:'🎲 País Aleatorio', btnGlobalLounge:'💬 Sala Global',
+        heroBadge:'🌍 ONE WORLD · Plataforma Global', heroTitle:'Un planeta, muchas personas, un solo mundo.',
+        heroSub:'Escribe en tu idioma y conéctate con todo el mundo mediante traducción automática.',
+        btnExplore:'🧭 Explorar el Mundo', btnWriteFirst:'✏️ Escribir Historia',
+        statCountriesVal:'195 Países', statCountriesLbl:'Países', statTransVal:'7 Idiomas', statTransLbl:'Traducción Auto',
+        loadingCnt:'Cargando...', unitPosts:' posts', unitVotes:' encuestas', unitMissions:' veces',
+        statPostsLbl:'Publicaciones', statVotesLbl:'Votaciones', statMissionLbl:'Reto Mundial',
+        globeTitle:'🌐 Globo 3D y Mapa', globeSub:'Los países resaltados tienen actividad.',
+        btnGlobe:'🌐 Globo 3D', btnFlat:'🗺️ Mapa Plano', selectedBadge:'📍 Info del País',
+        selectedGlobalMeta:'Selecciona un país en el globo para ver su hora local y detalles.',
+        lblLocalTime:'Hora Local', lblLangCode:'Idioma / Código', lblCountryPosts:'Publicaciones', valSelectCountry:'Elige un país', valReady:'Listo',
+        btnWriteCountry:'✏️ Escribir aquí', btnAskCountry:'❓ Preguntar', btnViewCountry:'🏯 Guías locales', btnShareView:'🔗 Compartir',
+        coreSectionTitle:'✨ Empieza aquí — 3 Servicios Clave',
+        coreTalkDesc:'Comparte tu día, viajes y pasatiempos en tu idioma.', coreTalkCta:'Ir a World Talk →',
+        coreCountryDesc:'Comida, lugares ocultos y cultura contada por locales.', coreCountryCta:'Ver Países →',
+        coreAskDesc:'Pregunta al mundo o a un país específico.', coreAskCta:'Preguntar →',
+        popTitle:'🔥 Tendencias Globales', qTitle:'❓ Pregunta del Día', vTitle:'📊 Votación Mundial', latestTitle:'🆕 Últimas Publicaciones',
+        followOnly:'⭐ Solo seguidos', moreBtn:'Ver más →', more5Title:'🧭 5 Servicios Más',
+        svcNewsDesc:'Noticias mundiales comparadas', svcVoteDesc:'Encuestas en tiempo real', svcTimeDesc:'Hora local y clima', svcGoodDesc:'Buenas noticias', svcChalDesc:'Misiones globales',
+        ctaTitle:'Conéctate con el mundo.', ctaDesc:'Comenta con traducción automática o únete a la sala global Culture en Disqus.', ctaBtn:'💬 Abrir Sala Culture',
+        emptyPosts:'Aún no hay historias. ¡Sé el primero en escribir!', emptyQ:'¡Haz la primera pregunta!', emptyV:'¡Crea la primera encuesta!',
+        btnWritePost:'✏️ Nueva Publicación', btnAskQ:'Preguntar', btnMakeVote:'+ Crear Encuesta',
+        footerCopy:'Un planeta, muchas personas, un solo mundo.', originBtn:'📄 Original', transBtn:'🌐 Traducción', followBtn:'+ Seguir', followingBtn:'✓ Siguiendo', liveConn:'🟢 Conectado'
+      },
+      vi: {
+        slogan:'Một hành tinh, nhiều con người, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnLogin:'👤 Đăng nhập',
+        badgeCommunity:'🌍 Cộng đồng Toàn cầu', welcomeMsg:'Chào mừng đến với ONE WORLD!', btnRandom:'🎲 Khám phá Ngẫu nhiên', btnGlobalLounge:'💬 Phòng Thảo luận',
+        heroBadge:'🌍 ONE WORLD · Nền tảng Toàn cầu', heroTitle:'Một hành tinh, nhiều con người, một thế giới.',
+        heroSub:'Viết bằng tiếng mẹ đẻ và kết nối toàn cầu với dịch tự động.',
+        btnExplore:'🧭 Bắt đầu Khám phá', btnWriteFirst:'✏️ Viết Bài Đầu Tiên',
+        statCountriesVal:'195 Quốc gia', statCountriesLbl:'Quốc gia', statTransVal:'7 Ngôn ngữ', statTransLbl:'Dịch Tự động',
+        loadingCnt:'Đang tải...', unitPosts:' bài', unitVotes:' phiếu', unitMissions:' lượt',
+        statPostsLbl:'Bài viết', statVotesLbl:'Bình chọn', statMissionLbl:'Thử thách',
+        globeTitle:'🌐 Quả địa cầu 3D & Bản đồ', globeSub:'Quốc gia nổi bật đã có bài viết.',
+        btnGlobe:'🌐 Địa cầu 3D', btnFlat:'🗺️ Bản đồ', selectedBadge:'📍 Thông tin Quốc gia',
+        selectedGlobalMeta:'Chọn một quốc gia trên quả địa cầu để xem giờ địa phương.',
+        lblLocalTime:'Giờ địa phương', lblLangCode:'Ngôn ngữ / Mã', lblCountryPosts:'Bài viết', valSelectCountry:'Chọn quốc gia', valReady:'Sẵn sàng',
+        btnWriteCountry:'✏️ Viết bài', btnAskCountry:'❓ Đặt câu hỏi', btnViewCountry:'🏯 Giới thiệu', btnShareView:'🔗 Chia sẻ',
+        coreSectionTitle:'✨ Bắt đầu tại đây — 3 Dịch vụ Chính',
+        coreTalkDesc:'Chia sẻ đời sống, du lịch bằng ngôn ngữ của bạn.', coreTalkCta:'Vào World Talk →',
+        coreCountryDesc:'Ẩm thực, điểm đến và chi phí sinh hoạt từ người bản địa.', coreCountryCta:'Xem Quốc gia →',
+        coreAskDesc:'Đặt câu hỏi cho thế giới hoặc một quốc gia cụ thể.', coreAskCta:'Hỏi ngay →',
+        popTitle:'🔥 Nổi bật Toàn cầu', qTitle:'❓ Câu hỏi Hôm nay', vTitle:'📊 Bình chọn Thế giới', latestTitle:'🆕 Bài viết Mới nhất',
+        followOnly:'⭐ Đang theo dõi', moreBtn:'Xem thêm →', more5Title:'🧭 5 Dịch vụ Khác',
+        svcNewsDesc:'Tin tức thế giới', svcVoteDesc:'Bình chọn trực tiếp', svcTimeDesc:'Giờ địa phương & thời tiết', svcGoodDesc:'Tin tốt lành', svcChalDesc:'Nhiệm vụ chung',
+        ctaTitle:'Kết nối với thế giới.', ctaDesc:'Bình luận dịch tự động hoặc tham gia phòng Culture trên Disqus.', ctaBtn:'💬 Mở Phòng Culture',
+        emptyPosts:'Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ!', emptyQ:'Hãy đặt câu hỏi đầu tiên!', emptyV:'Hãy tạo bình chọn đầu tiên!',
+        btnWritePost:'✏️ Viết bài mới', btnAskQ:'Gửi câu hỏi', btnMakeVote:'+ Tạo bình chọn',
+        footerCopy:'Một hành tinh, nhiều con người, một thế giới.', originBtn:'📄 Bản gốc', transBtn:'🌐 Bản dịch', followBtn:'+ Theo dõi', followingBtn:'✓ Đang theo dõi', liveConn:'🟢 Đã kết nối'
+      },
+      fr: {
+        slogan:'Une planète, des peuples, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnLogin:'👤 Connexion',
+        badgeCommunity:'🌍 Communauté Mondiale', welcomeMsg:'Bienvenue sur ONE WORLD !', btnRandom:'🎲 Pays Aléatoire', btnGlobalLounge:'💬 Salon Global',
+        heroBadge:'🌍 ONE WORLD · Plateforme Mondiale', heroTitle:'Une planète, des peuples, un seul monde.',
+        heroSub:'Écrivez dans votre langue et échangez avec le monde grâce à la traduction automatique.',
+        btnExplore:'🧭 Explorer le Monde', btnWriteFirst:'✏️ Écrire un Récit',
+        statCountriesVal:'195 Pays', statCountriesLbl:'Pays', statTransVal:'7 Langues', statTransLbl:'Traduction Auto',
+        loadingCnt:'Chargement...', unitPosts:' articles', unitVotes:' votes', unitMissions:' fois',
+        statPostsLbl:'Articles', statVotesLbl:'Sondages', statMissionLbl:'Défi Mondial',
+        globeTitle:'🌐 Globe 3D & Carte', globeSub:'Les pays colorés ont du contenu actif.',
+        btnGlobe:'🌐 Globe 3D', btnFlat:'🗺️ Carte', selectedBadge:'📍 Infos Pays',
+        selectedGlobalMeta:'Sélectionnez un pays sur le globe pour voir son heure locale.',
+        lblLocalTime:'Heure Locale', lblLangCode:'Langue / Code', lblCountryPosts:'Articles', valSelectCountry:'Choisir un pays', valReady:'Prêt',
+        btnWriteCountry:'✏️ Écrire ici', btnAskCountry:'❓ Poser question', btnViewCountry:'🏯 Guides locaux', btnShareView:'🔗 Partager',
+        coreSectionTitle:'✨ Commencez ici — 3 Services Clés',
+        coreTalkDesc:'Partagez votre quotidien et vos passions dans votre langue.', coreTalkCta:'Aller à World Talk →',
+        coreCountryDesc:'Cuisine, lieux secrets et culture racontés par les habitants.', coreCountryCta:'Voir les Pays →',
+        coreAskDesc:'Posez vos questions au monde ou à un pays précis.', coreAskCta:'Poser une question →',
+        popTitle:'🔥 Tendances Mondiales', qTitle:'❓ Question du Jour', vTitle:'📊 Vote en Direct', latestTitle:'🆕 Derniers Articles',
+        followOnly:'⭐ Abonnements', moreBtn:'Voir plus →', more5Title:'🧭 5 Autres Services',
+        svcNewsDesc:'Actualités mondiales', svcVoteDesc:'Sondages en direct', svcTimeDesc:'Heure locale & météo', svcGoodDesc:'Bonnes nouvelles', svcChalDesc:'Missions mondiales',
+        ctaTitle:'Connectez-vous avec le monde.', ctaDesc:'Commentez avec traduction automatique ou rejoignez notre salon Culture sur Disqus.', ctaBtn:'💬 Ouvrir Salon Culture',
+        emptyPosts:'Aucun article pour le moment. Soyez le premier à publier !', emptyQ:'Posez la première question !', emptyV:'Créez le premier sondage !',
+        btnWritePost:'✏️ Nouvel Article', btnAskQ:'Publier', btnMakeVote:'+ Créer Sondage',
+        footerCopy:'Une planète, des peuples, un seul monde.', originBtn:'📄 Original', transBtn:'🌐 Traduit', followBtn:'+ Suivre', followingBtn:'✓ Suivi', liveConn:'🟢 Connecté'
+      }
     };
 
-    /* =========================================================================
-       2. THEMES, STATUS BAR & ACTIVITY STATS
-    ========================================================================= */
+    function ui(key) {
+      const lang = currentProfile.preferred_lang || 'en';
+      return UI_I18N[lang]?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
+    }
+
+    function applyUiLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('uiLangSelect').value = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = UI_I18N[lang]?.[el.dataset.i18n] || UI_I18N.en[el.dataset.i18n];
+        if (val) el.textContent = val;
+      });
+    }
+
     function setTheme(name) {
       document.documentElement.setAttribute('data-theme', name);
       localStorage.setItem('ow_theme_name', name);
@@ -940,70 +897,57 @@
       fontScale = fontScale >= 1.15 ? 0.92 : +(fontScale + 0.08).toFixed(2);
       document.documentElement.style.fontSize = `${16 * fontScale}px`;
       localStorage.setItem('ow_font_scale', fontScale);
-      toast(`글자 크기: ${Math.round(fontScale * 100)}%`);
+      toast(`${Math.round(fontScale * 100)}%`);
     }
 
     function computeCountryActivity() {
       const act = {};
-      dataStore.posts.forEach(p => {
-        const c = p.target_country_code;
-        if (c && c !== 'ALL') {
-          act[c] = act[c] || { posts: 0, questions: 0 };
-          act[c].posts += 1;
-        }
-      });
-      dataStore.questions.forEach(q => {
-        const c = q.target_country_code;
-        if (c && c !== 'ALL') {
-          act[c] = act[c] || { posts: 0, questions: 0 };
-          act[c].questions += 1;
-        }
-      });
+      dataStore.posts.forEach(p => { const c = p.target_country_code; if (c && c !== 'ALL') { act[c] = act[c] || { posts: 0, questions: 0 }; act[c].posts += 1; } });
+      dataStore.questions.forEach(q => { const c = q.target_country_code; if (c && c !== 'ALL') { act[c] = act[c] || { posts: 0, questions: 0 }; act[c].questions += 1; } });
       dataStore.countryActivity = act;
 
       const bar = document.getElementById('activeCountriesBar');
-      const top = Object.entries(act)
-        .sort((a, b) => (b[1].posts + b[1].questions) - (a[1].posts + a[1].questions))
-        .slice(0, 6);
-      bar.innerHTML = `<span>🔥 활발한 국가:</span> ` + (top.length
-        ? top.map(([code, st]) => {
-            const c = COUNTRY_MAP[code];
-            return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${c?.ko||code} (${st.posts + st.questions})</button>`;
-          }).join('')
-        : `<span>첫 글을 올려 나라를 활성화해 보세요!</span>`);
+      const top = Object.entries(act).sort((a, b) => (b[1].posts + b[1].questions) - (a[1].posts + a[1].questions)).slice(0, 6);
+      bar.innerHTML = `<span>🔥</span> ` + (top.length
+        ? top.map(([code, st]) => { const c = COUNTRY_MAP[code]; return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${c?.en||code} (${st.posts + st.questions})</button>`; }).join('')
+        : `<span>${escapeHtml(ui('emptyPosts'))}</span>`);
     }
 
     function updateCountersAndGreeting(isConnected = true) {
       const c = COUNTRY_MAP[currentProfile.country_code] || COUNTRIES[0];
       let localStr = '';
-      try { localStr = new Intl.DateTimeFormat('ko-KR', { timeZone: c?.tz, hour:'2-digit', minute:'2-digit' }).format(new Date()); } catch {}
+      try { localStr = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c?.tz, hour:'2-digit', minute:'2-digit' }).format(new Date()); } catch {}
       if (isConnected) {
         document.getElementById('greetingText').textContent = currentUser
-          ? `${c?.flag || '🌍'} ${currentProfile.nickname}님 환영합니다! (${c?.ko || ''} ${localStr})`
-          : 'ONE WORLD에 오신 것을 환영합니다!';
+          ? `${c?.flag || '🌍'} ${currentProfile.nickname} (${localStr})`
+          : ui('welcomeMsg');
+        document.getElementById('cntPosts').textContent = `${dataStore.posts.length.toLocaleString()}${ui('unitPosts')}`;
+        document.getElementById('cntVotes').textContent = `${dataStore.votes.length.toLocaleString()}${ui('unitVotes')}`;
+        document.getElementById('cntMission').textContent = `${dataStore.challengeLogs.length.toLocaleString()}${ui('unitMissions')}`;
       }
+      document.getElementById('cntCountries').textContent = ui('statCountriesVal');
+      document.getElementById('cntTrans').textContent = ui('statTransVal');
 
-      document.getElementById('cntCountries').textContent = `${COUNTRIES.length || 195}개국 지원`;
-      document.getElementById('cntTrans').textContent = `7개 언어 지원`;
-      document.getElementById('cntPosts').textContent = dataStore.posts.length > 0 ? `${dataStore.posts.length.toLocaleString()}건 등록` : '첫 글 등록 대기';
-      document.getElementById('cntVotes').textContent = dataStore.votes.length > 0 ? `${dataStore.votes.length.toLocaleString()}개 진행` : '투표 참여 가능';
-      document.getElementById('cntMission').textContent = dataStore.challengeLogs.length > 0 ? `${dataStore.challengeLogs.length.toLocaleString()}회 참여` : '미션 참여 가능';
+      const talkList = dataStore.posts.filter(p => p.service_type === 'talk');
+      const countryList = dataStore.posts.filter(p => p.service_type === 'my_country');
+      document.getElementById('coreTalkCount').textContent = `${talkList.length}`;
+      document.getElementById('coreCountryCount').textContent = `${countryList.length}`;
+      document.getElementById('coreAskCount').textContent = `${dataStore.questions.length}`;
 
-      const talkCnt = dataStore.posts.filter(p => p.service_type === 'talk').length;
-      const countryCnt = dataStore.posts.filter(p => p.service_type === 'my_country').length;
-      document.getElementById('coreTalkCount').textContent = talkCnt > 0 ? `${talkCnt}개의 이야기` : '자유 소통';
-      document.getElementById('coreCountryCount').textContent = countryCnt > 0 ? `${countryCnt}개의 소개` : '문화·생활';
-      document.getElementById('coreAskCount').textContent = dataStore.questions.length > 0 ? `${dataStore.questions.length}개의 질문` : '질문·답변';
+      const tLatest = talkList[0];
+      const cLatest = countryList[0];
+      const qLatest = dataStore.questions[0];
+      document.getElementById('coreTalkPreview').textContent = tLatest ? `💬 ${getT(tLatest.id+'_t', tLatest.title, tLatest.origin_lang).text}` : `💬 ${ui('emptyPosts')}`;
+      document.getElementById('coreCountryPreview').textContent = cLatest ? `🏯 ${getT(cLatest.id+'_t', cLatest.title, cLatest.origin_lang).text}` : `🏯 ${ui('emptyPosts')}`;
+      document.getElementById('coreAskPreview').textContent = qLatest ? `❓ ${getT(qLatest.id, qLatest.title, qLatest.origin_lang).text}` : `❓ ${ui('emptyQ')}`;
     }
 
     function shareCurrentView() {
       const url = `${SITE_URL}?lang=${currentProfile.preferred_lang}&country=${globalCountryFilter}`;
-      navigator.clipboard?.writeText(url).then(() => toast('공유 링크가 클립보드에 복사되었습니다!')).catch(() => toast(url));
+      navigator.clipboard?.writeText(url).then(() => toast('Link copied!')).catch(() => toast(url));
     }
 
-    /* =========================================================================
-       3. REAL INTERACTIVE 3D GLOBE & WORLD MAP (활동량 하이라이트 포함)
-    ========================================================================= */
+    /* Globe & Map */
     const NAME_TO_CODE = {
       "United States of America":"US","South Korea":"KR","Korea":"KR","North Korea":"KP","Dem. Rep. Korea":"KP",
       "Russia":"RU","Vietnam":"VN","Viet Nam":"VN","Taiwan":"TW","Czechia":"CZ","Czech Rep.":"CZ",
@@ -1012,7 +956,6 @@
       "Eswatini":"SZ","Macedonia":"MK","North Macedonia":"MK","Tanzania":"TZ","Bolivia":"BO","Venezuela":"VE",
       "Iran":"IR","Syria":"SY","Laos":"LA","Brunei":"BN","Myanmar":"MM","United Kingdom":"GB","Greenland":"DK"
     };
-
     function resolveCountryFromFeature(feat) {
       const name = feat?.properties?.name || '';
       if (NAME_TO_CODE[name]) return COUNTRY_MAP[NAME_TO_CODE[name]];
@@ -1021,7 +964,6 @@
     }
 
     const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0] };
-
     async function initWorldMap() {
       const stage = document.getElementById('mapStage');
       if (!window.d3 || !window.topojson) return;
@@ -1029,34 +971,26 @@
         const topo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
         globeState.features = topojson.feature(topo, topo.objects.countries).features;
         globeState.ready = true;
-        setupMapSvg();
-        drawGlobe();
-      } catch {
-        stage.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);">지도를 불러오지 못했습니다. 상단 국가 검색창을 이용해 주세요.</div>';
-      }
+        setupMapSvg(); drawGlobe();
+      } catch { stage.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);">Map unavailable offline.</div>'; }
     }
 
     let mapSvg, mapG, globeProj, flatProj, pathGen;
     function setupMapSvg() {
-      const stage = document.getElementById('mapStage');
-      const w = stage.clientWidth || 640, h = stage.clientHeight || 350;
+      const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       d3.select(stage).select('svg').remove();
       mapSvg = d3.select(stage).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`);
       mapG = mapSvg.append('g');
       globeProj = d3.geoOrthographic().scale(Math.min(w, h) * 0.44).translate([w / 2, h / 2]).rotate(globeState.rotation);
       flatProj = d3.geoNaturalEarth1().scale(w / 5.4).translate([w / 2, h / 1.95]);
-
       mapSvg.call(d3.drag().on('drag', (event) => {
         if (globeState.mode !== 'globe') return;
-        globeState.spinning = false;
-        document.getElementById('btnSpin').textContent = '▶ 회전';
+        globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶';
         const sens = 75 / globeProj.scale();
         globeState.rotation[0] += event.dx * sens;
         globeState.rotation[1] = Math.max(-80, Math.min(80, globeState.rotation[1] - event.dy * sens));
-        globeProj.rotate(globeState.rotation);
-        drawGlobe();
+        globeProj.rotate(globeState.rotation); drawGlobe();
       }));
-
       mapSvg.on('wheel', (event) => { event.preventDefault(); zoomMap(event.deltaY < 0 ? 1.12 : 0.89); });
     }
 
@@ -1065,89 +999,27 @@
       const proj = globeState.mode === 'globe' ? globeProj : flatProj;
       pathGen = d3.geoPath(proj);
       const tooltip = document.getElementById('mapTooltip');
-
       mapG.selectAll('*').remove();
-      if (globeState.mode === 'globe') {
-        mapG.append('path').datum({ type: 'Sphere' })
-          .attr('d', pathGen).attr('fill', 'var(--ocean)').attr('stroke', 'var(--border)').attr('stroke-width', 1.5);
-      }
-      mapG.append('path').datum(d3.geoGraticule10())
-        .attr('d', pathGen).attr('fill', 'none').attr('stroke', 'rgba(148,163,184,0.22)').attr('stroke-width', 0.6);
-
-      mapG.selectAll('.country-path')
-        .data(globeState.features)
-        .enter().append('path')
-        .attr('class', 'country-path')
-        .attr('d', pathGen)
-        .attr('fill', d => {
-          const c = resolveCountryFromFeature(d);
-          if (!c) return 'var(--land)';
-          if (c.code === globalCountryFilter) return 'var(--rose)';
-          if (dataStore.countryActivity[c.code]) return 'var(--land-active)';
-          return 'var(--land)';
-        })
-        .attr('stroke', 'rgba(255,255,255,0.45)')
-        .attr('stroke-width', 0.6)
-        .style('cursor', 'pointer')
+      if (globeState.mode === 'globe') mapG.append('path').datum({ type: 'Sphere' }).attr('d', pathGen).attr('fill', 'var(--ocean)').attr('stroke', 'var(--border)').attr('stroke-width', 1.5);
+      mapG.append('path').datum(d3.geoGraticule10()).attr('d', pathGen).attr('fill', 'none').attr('stroke', 'rgba(148,163,184,0.22)').attr('stroke-width', 0.6);
+      mapG.selectAll('.country-path').data(globeState.features).enter().append('path').attr('class', 'country-path').attr('d', pathGen)
+        .attr('fill', d => { const c = resolveCountryFromFeature(d); if (!c) return 'var(--land)'; if (c.code === globalCountryFilter) return 'var(--rose)'; if (dataStore.countryActivity[c.code]) return 'var(--land-active)'; return 'var(--land)'; })
+        .attr('stroke', 'rgba(255,255,255,0.45)').attr('stroke-width', 0.6).style('cursor', 'pointer')
         .on('mousemove', (event, d) => {
-          const c = resolveCountryFromFeature(d);
-          const rect = document.getElementById('mapStage').getBoundingClientRect();
-          tooltip.style.display = 'block';
-          tooltip.style.left = `${event.clientX - rect.left + 12}px`;
-          tooltip.style.top = `${event.clientY - rect.top - 28}px`;
-          if (c) {
-            const act = dataStore.countryActivity[c.code];
-            tooltip.textContent = act
-              ? `${c.flag} ${c.ko} (${c.en}) · 글 ${act.posts} · 질문 ${act.questions}`
-              : `${c.flag} ${c.ko} (${c.en})`;
-          } else {
-            tooltip.textContent = d.properties?.name || 'Unknown';
-          }
+          const c = resolveCountryFromFeature(d), rect = document.getElementById('mapStage').getBoundingClientRect();
+          tooltip.style.display = 'block'; tooltip.style.left = `${event.clientX - rect.left + 12}px`; tooltip.style.top = `${event.clientY - rect.top - 28}px`;
+          if (c) { const act = dataStore.countryActivity[c.code]; tooltip.textContent = act ? `${c.flag} ${c.en} (${c.ko}) · ${act.posts + act.questions}` : `${c.flag} ${c.en} (${c.ko})`; }
+          else tooltip.textContent = d.properties?.name || 'Unknown';
         })
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
-        .on('click', (event, d) => {
-          const c = resolveCountryFromFeature(d);
-          if (c) {
-            selectGlobalCountry(c.code);
-            const centroid = d3.geoCentroid(d);
-            globeState.rotation = [-centroid[0], -centroid[1], 0];
-            globeProj.rotate(globeState.rotation);
-            drawGlobe();
-          }
-        });
+        .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) { selectGlobalCountry(c.code); const cent = d3.geoCentroid(d); globeState.rotation = [-cent[0], -cent[1], 0]; globeProj.rotate(globeState.rotation); drawGlobe(); } });
     }
 
-    function setMapProjection(mode) {
-      globeState.mode = mode;
-      document.getElementById('btnModeGlobe').className = mode === 'globe' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-      document.getElementById('btnModeFlat').className = mode === 'flat' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
-      document.getElementById('btnSpin').style.display = mode === 'globe' ? 'inline-flex' : 'none';
-      drawGlobe();
-    }
-    function zoomMap(factor) {
-      if (!globeState.ready) return;
-      if (globeState.mode === 'globe') globeProj.scale(Math.max(95, Math.min(550, globeProj.scale() * factor)));
-      else flatProj.scale(Math.max(70, Math.min(520, flatProj.scale() * factor)));
-      drawGlobe();
-    }
-    function resetMapView() {
-      const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
-      globeState.rotation = [-127, -36, 0];
-      globeProj.scale(Math.min(w, h) * 0.44).rotate(globeState.rotation);
-      flatProj.scale(w / 5.4).translate([w / 2, h / 1.95]);
-      drawGlobe();
-    }
-    function toggleGlobeSpin() {
-      globeState.spinning = !globeState.spinning;
-      document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸ 회전' : '▶ 회전';
-    }
-    setInterval(() => {
-      if (globeState.ready && globeState.mode === 'globe' && globeState.spinning && activeTab === 'home') {
-        globeState.rotation[0] += 0.35;
-        globeProj.rotate(globeState.rotation);
-        drawGlobe();
-      }
-    }, 60);
+    function setMapProjection(mode) { globeState.mode = mode; document.getElementById('btnModeGlobe').className = mode==='globe'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnModeFlat').className = mode==='flat'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnSpin').style.display = mode==='globe'?'inline-flex':'none'; drawGlobe(); }
+    function zoomMap(f) { if (!globeState.ready) return; if (globeState.mode==='globe') globeProj.scale(Math.max(95,Math.min(550,globeProj.scale()*f))); else flatProj.scale(Math.max(70,Math.min(520,flatProj.scale()*f))); drawGlobe(); }
+    function resetMapView() { const s = document.getElementById('mapStage'), w = s.clientWidth||640, h = s.clientHeight||350; globeState.rotation=[-127,-36,0]; globeProj.scale(Math.min(w,h)*0.44).rotate(globeState.rotation); flatProj.scale(w/5.4).translate([w/2,h/1.95]); drawGlobe(); }
+    function toggleGlobeSpin() { globeState.spinning = !globeState.spinning; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; }
+    setInterval(() => { if (globeState.ready && globeState.mode === 'globe' && globeState.spinning && activeTab === 'home') { globeState.rotation[0] += 0.35; globeProj.rotate(globeState.rotation); drawGlobe(); } }, 60);
 
     function exploreRandomCountry() {
       if (!COUNTRIES.length) return;
@@ -1155,76 +1027,48 @@
       selectGlobalCountry(rand.code);
       if (globeState.ready) {
         const feat = globeState.features.find(f => resolveCountryFromFeature(f)?.code === rand.code);
-        if (feat) {
-          const cent = d3.geoCentroid(feat);
-          globeState.spinning = false;
-          document.getElementById('btnSpin').textContent = '▶ 회전';
-          globeState.rotation = [-cent[0], -cent[1], 0];
-          globeProj.rotate(globeState.rotation);
-          drawGlobe();
-        }
+        if (feat) { const cent = d3.geoCentroid(feat); globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶'; globeState.rotation = [-cent[0], -cent[1], 0]; globeProj.rotate(globeState.rotation); drawGlobe(); }
       }
-      toast(`🎲 랜덤 탐험: ${rand.flag} ${rand.ko} (${rand.en})`);
+      toast(`🎲 ${rand.flag} ${rand.en} (${rand.ko})`);
     }
 
     function selectGlobalCountry(code) {
       globalCountryFilter = code || 'ALL';
-      ['globalCountryPicker','newsCountryPicker','talkCountryPicker','guideCountryPicker','askFilterPicker']
-        .forEach(id => pickers[id]?.setValue(globalCountryFilter, true));
-      updateSelectedCountryBox();
-      renderAll();
-      if (globeState.ready) drawGlobe();
+      ['globalCountryPicker','newsCountryPicker','talkCountryPicker','guideCountryPicker','askFilterPicker'].forEach(id => pickers[id]?.setValue(globalCountryFilter, true));
+      updateSelectedCountryBox(); renderAll(); if (globeState.ready) drawGlobe();
     }
 
     function updateSelectedCountryBox() {
-      const c = COUNTRY_MAP[globalCountryFilter];
-      const fBtn = document.getElementById('followCountryBtn');
+      const c = COUNTRY_MAP[globalCountryFilter], fBtn = document.getElementById('followCountryBtn');
       if (!c) {
-        document.getElementById('selectedCountryTitle').textContent = '🌍 전 세계 (Global)';
-        document.getElementById('selectedCountryMeta').textContent = '지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.';
+        document.getElementById('selectedCountryTitle').textContent = '🌍 Global';
+        document.getElementById('selectedCountryMeta').textContent = ui('selectedGlobalMeta');
         document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
-        document.getElementById('selectedCountryPosts').textContent = dataStore.posts.length > 0 ? `${dataStore.posts.length}건` : '탐험 준비 완료';
-        document.getElementById('selectedCountryClock').textContent = '국가 선택 시 표시';
-        fBtn.textContent = `⭐ 팔로우 국가 ${dataStore.followedCountries.size}개 관리`;
-        fBtn.className = 'btn btn-outline btn-sm';
+        document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.length}`;
+        document.getElementById('selectedCountryClock').textContent = ui('valSelectCountry');
+        fBtn.textContent = `⭐ ${ui('followBtn')} (${dataStore.followedCountries.size})`; fBtn.className = 'btn btn-outline btn-sm';
       } else {
-        document.getElementById('selectedCountryTitle').textContent = `${c.flag} ${c.ko} (${c.en})`;
-        document.getElementById('selectedCountryMeta').textContent = `${c.continent} 대륙 · 현지 표기: ${c.native} · 표준시: ${c.tz}`;
+        document.getElementById('selectedCountryTitle').textContent = `${c.flag} ${c.en} (${c.ko})`;
+        document.getElementById('selectedCountryMeta').textContent = `${c.continent} · ${c.native} · ${c.tz}`;
         document.getElementById('selectedCountryLang').textContent = `${c.lang.toUpperCase()} / ${c.code}`;
-        const cnt = dataStore.posts.filter(p => p.target_country_code === c.code).length;
-        document.getElementById('selectedCountryPosts').textContent = cnt > 0 ? `${cnt}건` : '첫 글을 기다리는 중';
-        try {
-          document.getElementById('selectedCountryClock').textContent = new Intl.DateTimeFormat('ko-KR', { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(new Date());
-        } catch {}
+        document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.filter(p => p.target_country_code === c.code).length}`;
+        try { document.getElementById('selectedCountryClock').textContent = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(new Date()); } catch {}
         const isF = dataStore.followedCountries.has(c.code);
-        fBtn.textContent = isF ? `✓ ${c.flag} ${c.ko} 팔로잉 중` : `⭐ ${c.flag} ${c.ko} 팔로우하기`;
-        fBtn.className = isF ? 'btn btn-soft btn-sm' : 'btn btn-outline btn-sm';
+        fBtn.textContent = isF ? `✓ ${c.flag} ${c.en}` : `⭐ ${c.flag} ${c.en}`; fBtn.className = isF ? 'btn btn-soft btn-sm' : 'btn btn-outline btn-sm';
       }
     }
 
     function toggleFollowCurrentCountry() {
-      if (globalCountryFilter === 'ALL') return toast('먼저 지구본이나 검색창에서 관심 국가를 선택해 주세요!');
+      if (globalCountryFilter === 'ALL') return toast(ui('valSelectCountry'));
       const c = COUNTRY_MAP[globalCountryFilter];
-      if (dataStore.followedCountries.has(c.code)) {
-        dataStore.followedCountries.delete(c.code);
-        toast(`${c.ko} 팔로우를 해제했습니다.`);
-      } else {
-        dataStore.followedCountries.add(c.code);
-        toast(`${c.flag} ${c.ko}을(를) 관심 국가로 팔로우했습니다!`);
-      }
+      if (dataStore.followedCountries.has(c.code)) dataStore.followedCountries.delete(c.code);
+      else dataStore.followedCountries.add(c.code);
       localStorage.setItem('ow_follow_countries', JSON.stringify([...dataStore.followedCountries]));
-      updateSelectedCountryBox();
-      renderFollowSummary();
+      updateSelectedCountryBox(); renderFollowSummary();
     }
 
-    /* =========================================================================
-       4. RICH TEXT EFFECTS & SAFE RENDERING (꾸미기 도구 분리)
-    ========================================================================= */
-    function toggleRichTools() {
-      const wrap = document.getElementById('richToolsWrap');
-      wrap.style.display = wrap.style.display === 'none' ? 'grid' : 'none';
-    }
-
+    /* Rich Text & Country Picker 2.0 */
+    function toggleRichTools() { const w = document.getElementById('richToolsWrap'); w.style.display = w.style.display === 'none' ? 'grid' : 'none'; }
     function renderRichBody(raw) {
       let s = escapeHtml(raw || '');
       s = s.replace(/\[box\]([\s\S]*?)\[\/box\]/g, '<div class="rich-box">$1</div>');
@@ -1237,34 +1081,13 @@
       s = s.replace(/\[color=(#[0-9a-fA-F]{3,6})\]([\s\S]*?)\[\/color\]/g, '<span style="color:$1;font-weight:700;">$2</span>');
       return s.replace(/\n/g, '<br/>');
     }
-
-    function wrapSelection(before, after) {
-      const ta = document.getElementById('compBody');
-      const start = ta.selectionStart, end = ta.selectionEnd;
-      const sel = ta.value.slice(start, end) || '텍스트';
-      ta.value = ta.value.slice(0, start) + before + sel + after + ta.value.slice(end);
-      ta.focus();
-      onComposerInput();
-    }
-    function insertEmoji(em) {
-      const ta = document.getElementById('compBody');
-      const pos = ta.selectionStart;
-      ta.value = ta.value.slice(0, pos) + em + ta.value.slice(pos);
-      ta.focus();
-      onComposerInput();
-    }
+    function wrapSelection(b, a) { const ta = document.getElementById('compBody'), s = ta.selectionStart, e = ta.selectionEnd; ta.value = ta.value.slice(0,s) + b + (ta.value.slice(s,e)||'text') + a + ta.value.slice(e); ta.focus(); onComposerInput(); }
+    function insertEmoji(em) { const ta = document.getElementById('compBody'), p = ta.selectionStart; ta.value = ta.value.slice(0,p) + em + ta.value.slice(p); ta.focus(); onComposerInput(); }
     function onComposerInput() {
       const body = document.getElementById('compBody').value;
-      document.getElementById('compCharCount').textContent = `${body.length} / 2,000자`;
-      if (!document.getElementById('compEditId').value) {
-        localStorage.setItem('ow_post_draft', JSON.stringify({ title: document.getElementById('compTitle').value, body }));
-        document.getElementById('compDraftStatus').textContent = '💾 자동 임시저장됨';
-      } else {
-        document.getElementById('compDraftStatus').textContent = '✏️ 수정 모드';
-      }
-      if (document.getElementById('compPreviewBox').style.display !== 'none') {
-        document.getElementById('compPreviewBox').innerHTML = renderRichBody(body);
-      }
+      document.getElementById('compCharCount').textContent = `${body.length} / 2,000`;
+      if (!document.getElementById('compEditId').value) { localStorage.setItem('ow_post_draft', JSON.stringify({ title: document.getElementById('compTitle').value, body })); document.getElementById('compDraftStatus').textContent = '💾 Draft saved'; }
+      if (document.getElementById('compPreviewBox').style.display !== 'none') document.getElementById('compPreviewBox').innerHTML = renderRichBody(body);
     }
     function toggleComposerPreview() {
       const ta = document.getElementById('compBody'), pv = document.getElementById('compPreviewBox');
@@ -1272,43 +1095,26 @@
       else { pv.style.display = 'none'; ta.style.display = 'block'; }
     }
 
-    /* =========================================================================
-       5. COUNTRY PICKER 2.0
-    ========================================================================= */
     const pickers = {};
     let recentCountries = JSON.parse(localStorage.getItem('ow_recent_c') || '["KR","US","JP"]');
     let favCountries = new Set(JSON.parse(localStorage.getItem('ow_fav_c') || '["KR","JP"]'));
 
     function createCountryPicker({ id, allowAll = false, initialCode = 'KR', onChange }) {
-      const el = document.getElementById(id);
-      if (!el) return null;
+      const el = document.getElementById(id); if (!el) return null;
       const st = { value: initialCode, open: false, query: '', continent: 'ALL', hi: 0 };
       el.className = 'cp-wrap';
-      el.innerHTML = `
-        <button type="button" class="cp-trigger"><span class="cp-trigger-main"></span><span>▼</span></button>
-        <div class="cp-dropdown">
-          <div class="cp-search-box"><input class="input cp-search" placeholder="국가 검색 (예: J, Japan, 일본, ㅎㄱ)..." /></div>
-          <div class="cp-continents">
-            ${['ALL','Asia','Europe','Americas','Africa','Oceania'].map(ct => `<button type="button" class="cp-cont-btn ${ct==='ALL'?'active':''}" data-cont="${ct}">${ct==='ALL'?'전체':ct}</button>`).join('')}
-          </div>
-          <div class="cp-quick"></div>
-          <div class="cp-list"></div>
-        </div>
-      `;
+      el.innerHTML = `<button type="button" class="cp-trigger"><span class="cp-trigger-main"></span><span>▼</span></button><div class="cp-dropdown"><div class="cp-search-box"><input class="input cp-search" placeholder="Search country (e.g. J, Japan, ㅎㄱ)..." /></div><div class="cp-continents">${['ALL','Asia','Europe','Americas','Africa','Oceania'].map(ct => `<button type="button" class="cp-cont-btn ${ct==='ALL'?'active':''}" data-cont="${ct}">${ct}</button>`).join('')}</div><div class="cp-quick"></div><div class="cp-list"></div></div>`;
       const trigMain = el.querySelector('.cp-trigger-main'), searchIn = el.querySelector('.cp-search'), quickEl = el.querySelector('.cp-quick'), listEl = el.querySelector('.cp-list');
 
       function renderTrigger() {
-        if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>전체 국가 (All)</span>`;
-        else {
-          const c = COUNTRY_MAP[st.value] || COUNTRIES[0];
-          trigMain.innerHTML = `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/><span>${c.flag} ${escapeHtml(c.en)} (${escapeHtml(c.ko)})</span>`;
-        }
+        if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>All Countries</span>`;
+        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/><span>${c.flag} ${escapeHtml(c.en)} (${escapeHtml(c.ko)})</span>`; }
       }
       function renderQuick() {
         const chips = [];
-        if (allowAll) chips.push(`<button type="button" class="cp-chip" data-code="ALL">🌍 전체</button>`);
-        [...favCountries].forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">★ ${c.flag} ${escapeHtml(c.ko)}</button>`); });
-        recentCountries.filter(code => !favCountries.has(code)).slice(0, 3).forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">🕒 ${c.flag} ${escapeHtml(c.ko)}</button>`); });
+        if (allowAll) chips.push(`<button type="button" class="cp-chip" data-code="ALL">🌍 All</button>`);
+        [...favCountries].forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">★ ${c.flag} ${escapeHtml(c.en)}</button>`); });
+        recentCountries.filter(code => !favCountries.has(code)).slice(0, 3).forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">🕒 ${c.flag} ${escapeHtml(c.en)}</button>`); });
         quickEl.innerHTML = chips.join('');
         quickEl.querySelectorAll('.cp-chip').forEach(b => b.onclick = e => { e.stopPropagation(); select(b.dataset.code); });
       }
@@ -1328,24 +1134,10 @@
       }
       function renderList() {
         const items = getItems();
-        listEl.innerHTML = items.map((c, idx) => `
-          <div class="cp-item ${c.code===st.value?'selected':''} ${idx===st.hi?'highlighted':''}" data-code="${c.code}">
-            <div style="display:flex;align-items:center;gap:8px;">
-              ${c.flagImg ? `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/>` : `<span>${c.flag}</span>`}
-              <div><div><strong>${escapeHtml(c.en)}</strong> (${escapeHtml(c.ko)})</div><div class="cp-item-sub">${escapeHtml(c.continent)} · ${c.code} · ${escapeHtml(c.native)}</div></div>
-            </div>
-            ${c.code !== 'ALL' ? `<button type="button" class="cp-fav" data-fav="${c.code}">${favCountries.has(c.code)?'★':'☆'}</button>` : ''}
-          </div>
-        `).join('') || `<div style="padding:14px;text-align:center;color:var(--muted);">검색 결과 없음</div>`;
+        listEl.innerHTML = items.map((c, idx) => `<div class="cp-item ${c.code===st.value?'selected':''} ${idx===st.hi?'highlighted':''}" data-code="${c.code}"><div style="display:flex;align-items:center;gap:8px;">${c.flagImg ? `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/>` : `<span>${c.flag}</span>`}<div><div><strong>${escapeHtml(c.en)}</strong> (${escapeHtml(c.ko)})</div><div class="cp-item-sub">${escapeHtml(c.continent)} · ${c.code} · ${escapeHtml(c.native)}</div></div></div>${c.code !== 'ALL' ? `<button type="button" class="cp-fav" data-fav="${c.code}">${favCountries.has(c.code)?'★':'☆'}</button>` : ''}</div>`).join('') || `<div style="padding:14px;text-align:center;color:var(--muted);">No results</div>`;
         listEl.querySelectorAll('.cp-item').forEach(row => {
           row.onclick = e => {
-            if (e.target.dataset.fav) {
-              e.stopPropagation();
-              const fc = e.target.dataset.fav;
-              favCountries.has(fc) ? favCountries.delete(fc) : favCountries.add(fc);
-              localStorage.setItem('ow_fav_c', JSON.stringify([...favCountries]));
-              renderQuick(); renderList(); return;
-            }
+            if (e.target.dataset.fav) { e.stopPropagation(); const fc = e.target.dataset.fav; favCountries.has(fc) ? favCountries.delete(fc) : favCountries.add(fc); localStorage.setItem('ow_fav_c', JSON.stringify([...favCountries])); renderQuick(); renderList(); return; }
             e.stopPropagation(); select(row.dataset.code);
           };
         });
@@ -1361,26 +1153,15 @@
         st.open = !st.open; el.classList.toggle('open', st.open);
         if (st.open) { st.query = ''; searchIn.value = ''; st.hi = 0; renderQuick(); renderList(); setTimeout(() => searchIn.focus(), 10); }
       };
-      el.querySelectorAll('.cp-cont-btn').forEach(b => b.onclick = e => {
-        e.stopPropagation(); el.querySelectorAll('.cp-cont-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active'); st.continent = b.dataset.cont; renderList();
-      });
+      el.querySelectorAll('.cp-cont-btn').forEach(b => b.onclick = e => { e.stopPropagation(); el.querySelectorAll('.cp-cont-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); st.continent = b.dataset.cont; renderList(); });
       searchIn.oninput = e => { st.query = e.target.value; st.hi = 0; renderList(); };
-      searchIn.onkeydown = e => {
-        const items = getItems();
-        if (e.key === 'ArrowDown') { e.preventDefault(); st.hi = Math.min(items.length - 1, st.hi + 1); renderList(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); st.hi = Math.max(0, st.hi - 1); renderList(); }
-        else if (e.key === 'Enter' && items[st.hi]) { e.preventDefault(); select(items[st.hi].code); }
-        else if (e.key === 'Escape') { st.open = false; el.classList.remove('open'); }
-      };
+      searchIn.onkeydown = e => { const items = getItems(); if (e.key === 'ArrowDown') { e.preventDefault(); st.hi = Math.min(items.length - 1, st.hi + 1); renderList(); } else if (e.key === 'ArrowUp') { e.preventDefault(); st.hi = Math.max(0, st.hi - 1); renderList(); } else if (e.key === 'Enter' && items[st.hi]) { e.preventDefault(); select(items[st.hi].code); } else if (e.key === 'Escape') { st.open = false; el.classList.remove('open'); } };
       renderTrigger();
       pickers[id] = { id, getValue: () => st.value, setValue: (c, s = true) => select(c, s), close: () => { st.open = false; el.classList.remove('open'); } };
       return pickers[id];
     }
 
-    /* =========================================================================
-       6. TRANSLATION, DISQUS & SUPABASE SYNC
-    ========================================================================= */
+    /* Translation, Disqus & Supabase Sync */
     function detectLang(text) {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
@@ -1393,7 +1174,7 @@
 
     const pendingTrans = new Set();
     function getT(id, text, originLang) {
-      const target = currentProfile.preferred_lang || 'ko';
+      const target = currentProfile.preferred_lang || 'en';
       if (!text || originLang === target || dataStore.showOriginSet.has(id)) return { text, translated: false, failed: false };
       const key = `${originLang}|${target}|${text}`;
       if (dataStore.transCache[key]) return { text: dataStore.transCache[key], translated: true, failed: false };
@@ -1404,15 +1185,13 @@
 
     async function queueTranslate(text, from, to, key) {
       if (pendingTrans.has(key) || text.length > 500) return;
-      pendingTrans.add(key);
-      dataStore.failedTransSet.delete(key);
+      pendingTrans.add(key); dataStore.failedTransSet.delete(key);
       try {
         const { data, error } = await sb.functions.invoke('translate', { body: { text, from, to } });
         if (!error && data?.translatedText) {
           dataStore.transCache[key] = data.translatedText;
-          translationCount++; localStorage.setItem('ow_trans_cnt', translationCount);
           localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache));
-          renderActiveView(); updateCountersAndGreeting(); return;
+          renderActiveView(); return;
         }
       } catch {}
       try {
@@ -1421,53 +1200,36 @@
         const tr = j?.responseData?.translatedText;
         if (tr && !tr.includes('MYMEMORY WARNING')) {
           dataStore.transCache[key] = tr;
-          translationCount++; localStorage.setItem('ow_trans_cnt', translationCount);
           localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache));
-          renderActiveView(); updateCountersAndGreeting(); return;
+          renderActiveView(); return;
         }
       } catch {}
-      pendingTrans.delete(key);
-      dataStore.failedTransSet.add(key);
-      renderActiveView();
+      pendingTrans.delete(key); dataStore.failedTransSet.add(key); renderActiveView();
     }
 
     function retryTranslation(key, originLang, text) {
-      dataStore.failedTransSet.delete(key);
-      pendingTrans.delete(key);
-      queueTranslate(text, originLang, currentProfile.preferred_lang || 'ko', key);
-      toast('번역을 다시 시도합니다...');
-    }
-
-    function openDisqusByPostId(postId) {
-      const p = dataStore.posts.find(x => x.id === postId);
-      openDisqusModal('post_' + postId, p?.title || 'ONE WORLD 토론');
+      dataStore.failedTransSet.delete(key); pendingTrans.delete(key);
+      queueTranslate(text, originLang, currentProfile.preferred_lang || 'en', key);
     }
 
     function openDisqusModal(identifier, title) {
-      document.getElementById('disqusModalTitle').textContent = `💬 Disqus 토론: ${title}`;
+      document.getElementById('disqusModalTitle').textContent = `💬 Disqus: ${title}`;
       openModal('disqusModal');
       if (location.protocol === 'file:') {
-        document.getElementById('disqus_thread').innerHTML = '<div class="rich-box">ℹ️ Disqus는 보안 정책상 웹 서버(http/https 또는 Pages/Vercel/localhost) 환경에서 로드됩니다.</div>';
+        document.getElementById('disqus_thread').innerHTML = '<div class="rich-box">ℹ️ Disqus loads on http/https domains.</div>';
         return;
       }
       const pageUrl = `${SITE_URL}#${identifier}`;
       if (window.DISQUS) {
-        window.DISQUS.reset({
-          reload: true,
-          config: function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; this.page.category_id = 'Culture'; }
-        });
+        window.DISQUS.reset({ reload: true, config: function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; this.page.category_id = 'Culture'; } });
       } else {
         window.disqus_config = function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; };
-        const s = document.createElement('script');
-        s.src = `https://${DISQUS_SHORTNAME}.disqus.com/embed.js`;
-        s.setAttribute('data-timestamp', +new Date());
-        document.body.appendChild(s);
+        const s = document.createElement('script'); s.src = `https://${DISQUS_SHORTNAME}.disqus.com/embed.js`; s.setAttribute('data-timestamp', +new Date()); document.body.appendChild(s);
       }
     }
 
     async function loadAllFromSupabase() {
-      const badge = document.getElementById('dbStatusBadge');
-      const retryBtn = document.getElementById('retryDbBtn');
+      const badge = document.getElementById('dbStatusBadge'), retryBtn = document.getElementById('retryDbBtn');
       try {
         retryBtn.style.display = 'none';
         const { data: sessionData } = await sb.auth.getSession();
@@ -1486,10 +1248,7 @@
 
         dataStore.posts = pRes.data || [];
         dataStore.commentsByPost = {};
-        (cRes.data || []).forEach(c => {
-          dataStore.commentsByPost[c.post_id] = dataStore.commentsByPost[c.post_id] || [];
-          dataStore.commentsByPost[c.post_id].push(c);
-        });
+        (cRes.data || []).forEach(c => { (dataStore.commentsByPost[c.post_id] = dataStore.commentsByPost[c.post_id] || []).push(c); });
         dataStore.votes = vRes.data || [];
         dataStore.questions = qRes.data || [];
         dataStore.challengeLogs = chRes.data || [];
@@ -1499,39 +1258,35 @@
           dataStore.myVoteRecords = Object.fromEntries((vr || []).map(r => [r.vote_id, r.option_id]));
           const { data: lk } = await sb.from('post_likes').select('post_id').eq('user_id', currentUser.id);
           dataStore.myLikes = new Set((lk || []).map(x => x.post_id));
-        } else {
-          dataStore.myVoteRecords = {};
-          dataStore.myLikes = new Set();
-        }
-        badge.textContent = '🟢 실시간 글로벌 연결됨';
+        } else { dataStore.myVoteRecords = {}; dataStore.myLikes = new Set(); }
+
+        badge.textContent = ui('liveConn');
         computeCountryActivity();
         if (globeState.ready) drawGlobe();
         renderAll();
       } catch (err) {
-        badge.textContent = '⚠️ 연결 오류';
-        document.getElementById('greetingText').textContent = `데이터 연결에 실패했습니다: ${err.message || '네트워크를 확인해 주세요'}`;
+        badge.textContent = '⚠️ Connection Error';
+        document.getElementById('greetingText').textContent = err.message || 'Network error';
         retryBtn.style.display = 'inline-flex';
         updateCountersAndGreeting(false);
       }
     }
 
-    /* =========================================================================
-       7. AUTH, FOLLOW & BLOCK
-    ========================================================================= */
+    /* Auth, Follow & Block */
     async function syncProfile() {
       if (!currentUser) return;
       const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
       if (data) currentProfile = data;
       else {
-        const up = { id: currentUser.id, nickname: currentUser.user_metadata?.nickname || currentUser.email.split('@')[0], country_code: currentUser.user_metadata?.country_code || 'KR', preferred_lang: currentProfile.preferred_lang || 'ko', is_admin: false };
+        const up = { id: currentUser.id, nickname: currentUser.user_metadata?.nickname || currentUser.email.split('@')[0], country_code: currentUser.user_metadata?.country_code || 'KR', preferred_lang: currentProfile.preferred_lang || 'en', is_admin: false };
         await sb.from('profiles').upsert(up);
         currentProfile = up;
       }
+      applyUiLanguage(currentProfile.preferred_lang || initialLang);
     }
 
     function updateAuthUI() {
-      const btn = document.getElementById('authBtn');
-      const adminWrap = document.getElementById('adminFooterWrap');
+      const btn = document.getElementById('authBtn'), adminWrap = document.getElementById('adminFooterWrap');
       if (currentUser) {
         const c = COUNTRY_MAP[currentProfile.country_code];
         btn.textContent = `${c?.flag || '👤'} ${currentProfile.nickname}`;
@@ -1541,10 +1296,9 @@
         document.getElementById('editNickname').value = currentProfile.nickname;
         pickers.editCountryPicker?.setValue(currentProfile.country_code, true);
         adminWrap.style.display = currentProfile.is_admin ? 'inline' : 'none';
-        renderFollowSummary();
-        renderBlockedList();
+        renderFollowSummary(); renderBlockedList();
       } else {
-        btn.textContent = '👤 로그인';
+        btn.textContent = ui('btnLogin');
         document.getElementById('authLoggedOutBox').style.display = 'grid';
         document.getElementById('authLoggedInBox').style.display = 'none';
         adminWrap.style.display = 'none';
@@ -1561,7 +1315,7 @@
       document.getElementById('authPassword').required = !isReset;
       document.getElementById('signupOnlyFields').style.display = isSignup ? 'grid' : 'none';
       document.getElementById('authPasswordConfirm').required = isSignup;
-      document.getElementById('authSubmitBtn').textContent = isSignup ? '회원가입하기' : (isReset ? '재설정 메일 보내기' : '로그인하기');
+      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Sign Up' : (isReset ? 'Send Reset Link' : 'Sign In');
       checkPasswordMatch();
     }
 
@@ -1570,49 +1324,41 @@
       if (!msg || authMode !== 'signup') { if (msg) msg.textContent = ''; return true; }
       const pw = document.getElementById('authPassword').value, pw2 = document.getElementById('authPasswordConfirm').value;
       if (!pw2) { msg.textContent = ''; return false; }
-      if (pw === pw2) { msg.textContent = '✓ 비밀번호가 서로 일치합니다.'; msg.style.color = 'var(--accent)'; return true; }
-      msg.textContent = '✗ 비밀번호가 서로 일치하지 않습니다.'; msg.style.color = 'var(--rose)'; return false;
+      if (pw === pw2) { msg.textContent = '✓ Passwords match'; msg.style.color = 'var(--accent)'; return true; }
+      msg.textContent = '✗ Passwords do not match'; msg.style.color = 'var(--rose)'; return false;
     }
 
-    function openAuthModal() {
-      updateAuthUI();
-      if (!currentUser) setAuthMode('login');
-      openModal('authModal');
-    }
+    function openAuthModal() { updateAuthUI(); if (!currentUser) setAuthMode('login'); openModal('authModal'); }
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('authEmail').value.trim();
       if (authMode === 'reset') {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
-        if (error) return toast('전송 실패: ' + error.message);
-        closeModal('authModal');
-        return toast('이메일로 비밀번호 재설정 링크를 발송했습니다.');
+        if (error) return toast(error.message);
+        closeModal('authModal'); return toast('Password reset link sent.');
       }
       const password = document.getElementById('authPassword').value;
       if (authMode === 'signup') {
-        const pw2 = document.getElementById('authPasswordConfirm').value;
-        if (password !== pw2) { checkPasswordMatch(); document.getElementById('authPasswordConfirm').focus(); return toast('비밀번호가 일치하지 않습니다.'); }
+        if (password !== document.getElementById('authPasswordConfirm').value) { checkPasswordMatch(); return toast('Passwords do not match.'); }
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: SITE_URL } });
-        if (error) return toast('가입 실패: ' + error.message);
-        toast(data.session ? '가입 및 로그인 완료!' : '가입 완료! 이메일의 인증 링크를 확인한 뒤 로그인해 주세요.');
+        if (error) return toast(error.message);
+        toast(data.session ? 'Signed up!' : 'Please check your email to confirm.');
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return toast('로그인 실패: ' + error.message);
-        toast('로그인되었습니다!');
+        if (error) return toast(error.message);
+        toast('Signed in!');
       }
-      document.getElementById('authPassword').value = '';
-      document.getElementById('authPasswordConfirm').value = '';
-      closeModal('authModal');
-      await loadAllFromSupabase();
+      document.getElementById('authPassword').value = ''; document.getElementById('authPasswordConfirm').value = '';
+      closeModal('authModal'); await loadAllFromSupabase();
     }
 
     sb.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') openModal('recoveryModal');
       if (event === 'SIGNED_IN' && (location.hash.includes('access_token') || location.search.includes('code='))) {
-        toast('🎉 이메일 인증이 완료되어 자동 로그인되었습니다!');
+        toast('🎉 Email confirmed & signed in!');
         history.replaceState(null, '', location.pathname);
         loadAllFromSupabase();
       }
@@ -1621,102 +1367,63 @@
     async function submitNewPassword(e) {
       e.preventDefault();
       const p1 = document.getElementById('newRecoveryPw').value, p2 = document.getElementById('newRecoveryPw2').value;
-      if (p1 !== p2) return toast('새 비밀번호가 서로 일치하지 않습니다.');
+      if (p1 !== p2) return toast('Passwords do not match.');
       const { error } = await sb.auth.updateUser({ password: p1 });
       if (error) return toast(error.message);
-      closeModal('recoveryModal');
-      toast('비밀번호가 성공적으로 변경되었습니다!');
+      closeModal('recoveryModal'); toast('Password updated!');
     }
 
     async function updateProfile(e) {
       e.preventDefault();
-      const nickname = document.getElementById('editNickname').value.trim();
-      const country_code = pickers.editCountryPicker.getValue();
+      const nickname = document.getElementById('editNickname').value.trim(), country_code = pickers.editCountryPicker.getValue();
       await sb.from('profiles').update({ nickname, country_code }).eq('id', currentUser.id);
       currentProfile.nickname = nickname; currentProfile.country_code = country_code;
-      updateAuthUI(); closeModal('authModal'); updateCountersAndGreeting();
-      toast('프로필이 업데이트되었습니다.');
+      updateAuthUI(); closeModal('authModal'); updateCountersAndGreeting(); toast('Profile saved.');
     }
 
     async function logout() {
-      await sb.auth.signOut();
-      currentUser = null;
-      currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
+      await sb.auth.signOut(); currentUser = null;
+      currentProfile = { nickname: 'Guest', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
       updateAuthUI(); closeModal('authModal'); await loadAllFromSupabase();
-      toast('로그아웃되었습니다.');
     }
 
     function toggleFollowAuthor(authorName) {
       if (!authorName || authorName === currentProfile.nickname) return;
-      if (dataStore.followedUsers.has(authorName)) {
-        dataStore.followedUsers.delete(authorName);
-        toast(`${authorName}님 팔로우를 취소했습니다.`);
-      } else {
-        dataStore.followedUsers.add(authorName);
-        toast(`⭐ ${authorName}님을 팔로우했습니다!`);
-      }
+      if (dataStore.followedUsers.has(authorName)) dataStore.followedUsers.delete(authorName);
+      else dataStore.followedUsers.add(authorName);
       localStorage.setItem('ow_follow_users', JSON.stringify([...dataStore.followedUsers]));
-      renderFollowSummary();
-      renderActiveView();
+      renderFollowSummary(); renderActiveView();
     }
-
     function renderFollowSummary() {
-      const box = document.getElementById('followSummaryBox');
-      if (!box) return;
-      const fc = [...dataStore.followedCountries].map(code => `${COUNTRY_MAP[code]?.flag||''}${COUNTRY_MAP[code]?.ko||code}`);
+      const box = document.getElementById('followSummaryBox'); if (!box) return;
+      const fc = [...dataStore.followedCountries].map(c => `${COUNTRY_MAP[c]?.flag||''}${COUNTRY_MAP[c]?.en||c}`);
       const fu = [...dataStore.followedUsers];
-      box.innerHTML = (fc.length || fu.length)
-        ? `⭐ 팔로우 국가: ${fc.join(', ') || '없음'} · 친구: ${fu.join(', ') || '없음'}`
-        : '관심 국가나 친구를 팔로우하면 모아볼 수 있습니다.';
+      box.innerHTML = (fc.length || fu.length) ? `⭐ Following: ${[...fc, ...fu].join(', ')}` : '';
     }
-
     function blockUser(authorName) {
       if (!authorName || authorName === currentProfile.nickname) return;
-      if (!confirm(`'${authorName}'님을 차단하시겠습니까? 차단된 사용자의 글과 댓글이 숨겨집니다.`)) return;
-      dataStore.blockedUsers.add(authorName);
-      localStorage.setItem('ow_blocked_users', JSON.stringify([...dataStore.blockedUsers]));
-      renderAll();
-      toast(`${authorName}님이 차단되었습니다.`);
-    }
-
-    function unblockUser(name) {
-      dataStore.blockedUsers.delete(name);
-      localStorage.setItem('ow_blocked_users', JSON.stringify([...dataStore.blockedUsers]));
-      renderBlockedList();
+      if (!confirm(`Block '${authorName}'?`)) return;
+      dataStore.blockedUsers.add(authorName); localStorage.setItem('ow_blocked_users', JSON.stringify([...dataStore.blockedUsers]));
       renderAll();
     }
-
+    function unblockUser(name) { dataStore.blockedUsers.delete(name); localStorage.setItem('ow_blocked_users', JSON.stringify([...dataStore.blockedUsers])); renderBlockedList(); renderAll(); }
     function renderBlockedList() {
-      const box = document.getElementById('blockedUsersBox');
-      if (!box) return;
+      const box = document.getElementById('blockedUsersBox'); if (!box) return;
       const list = [...dataStore.blockedUsers];
-      box.innerHTML = list.length
-        ? `차단된 사용자: ` + list.map(n => `<button type="button" class="btn btn-outline btn-sm" onclick="unblockUser('${escapeHtml(n)}')">${escapeHtml(n)} 해제 ✕</button>`).join(' ')
-        : '';
+      box.innerHTML = list.length ? `Blocked: ` + list.map(n => `<button type="button" class="btn btn-outline btn-sm" onclick="unblockUser('${escapeHtml(n)}')">${escapeHtml(n)} ✕</button>`).join(' ') : '';
     }
+    function matchesFollowFilter(p) { return dataStore.followedCountries.has(p.target_country_code) || dataStore.followedUsers.has(p.profiles?.nickname || ''); }
 
-    function matchesFollowFilter(p) {
-      const author = p.profiles?.nickname || '회원';
-      return dataStore.followedCountries.has(p.target_country_code) || dataStore.followedUsers.has(author);
-    }
-
-    /* =========================================================================
-       8. POSTS, NESTED REPLIES & SERVICES
-    ========================================================================= */
-    function editPostById(id) {
-      const p = dataStore.posts.find(x => x.id === id);
-      if (p) openComposer(p.service_type, p);
-    }
-
+    /* Posts & Services */
+    function editPostById(id) { const p = dataStore.posts.find(x => x.id === id); if (p) openComposer(p.service_type, p); }
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
-      document.getElementById('composerTitle').textContent = editPost ? '✏️ 게시물 수정' : '✨ 새 글 작성';
+      document.getElementById('composerTitle').textContent = editPost ? '✏️ Edit Post' : '✨ New Post';
       document.getElementById('compWeather').style.display = serviceType === 'same_time' ? 'block' : 'none';
       document.getElementById('newsExtraWrap').style.display = serviceType === 'news' ? 'grid' : 'none';
       document.getElementById('richToolsWrap').style.display = 'none';
-
       const draft = !editPost ? JSON.parse(localStorage.getItem('ow_post_draft') || '{}') : {};
       document.getElementById('compTitle').value = editPost ? (editPost.title || '') : (draft.title || '');
       document.getElementById('compBody').value = editPost ? (editPost.body || '') : (draft.body || '');
@@ -1728,12 +1435,9 @@
       document.getElementById('compMood').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'mood')?.mood || 'default') : 'default';
       document.getElementById('compVideoUrl').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'video')?.url || '') : '';
       document.getElementById('compAllowComments').checked = editPost ? editPost.allow_comments : true;
-      document.getElementById('compPhotos').value = '';
-      document.getElementById('compPreviewBox').style.display = 'none';
-      document.getElementById('compBody').style.display = 'block';
+      document.getElementById('compPhotos').value = ''; document.getElementById('compPreviewBox').style.display = 'none'; document.getElementById('compBody').style.display = 'block';
       pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile.country_code), true);
-      onComposerInput();
-      openModal('composerModal');
+      onComposerInput(); openModal('composerModal');
     }
 
     async function optimizeImage(file) {
@@ -1754,148 +1458,73 @@
     }
 
     async function submitComposer(e) {
-      e.preventDefault();
-      if (!currentUser) return openAuthModal();
-      const editId = document.getElementById('compEditId').value;
-      const service_type = document.getElementById('compServiceType').value;
-      const target_country_code = pickers.compCountryPicker.getValue();
-      const mood = document.getElementById('compMood').value;
-      const category = document.getElementById('compCategory').value;
-      const title = document.getElementById('compTitle').value.trim();
-      const body = document.getElementById('compBody').value.trim();
-      const weather_info = document.getElementById('compWeather').value.trim();
-      const source_name = document.getElementById('compSource').value.trim();
-      const source_url = document.getElementById('compSourceUrl').value.trim();
-      const allow_comments = document.getElementById('compAllowComments').checked;
-      const hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
-      const videoUrl = document.getElementById('compVideoUrl').value.trim();
-      const files = [...document.getElementById('compPhotos').files];
+      e.preventDefault(); if (!currentUser) return openAuthModal();
+      const editId = document.getElementById('compEditId').value, service_type = document.getElementById('compServiceType').value;
+      const target_country_code = pickers.compCountryPicker.getValue(), mood = document.getElementById('compMood').value;
+      const category = document.getElementById('compCategory').value, title = document.getElementById('compTitle').value.trim(), body = document.getElementById('compBody').value.trim();
+      const weather_info = document.getElementById('compWeather').value.trim(), source_name = document.getElementById('compSource').value.trim(), source_url = document.getElementById('compSourceUrl').value.trim();
+      const allow_comments = document.getElementById('compAllowComments').checked, hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
+      const videoUrl = document.getElementById('compVideoUrl').value.trim(), files = [...document.getElementById('compPhotos').files];
 
       const media_urls = mood !== 'default' ? [{ type: 'mood', mood }] : [];
       if (source_url) media_urls.push({ type: 'link', url: source_url });
       if (files.length > 0) {
         for (const f of files.slice(0, 4)) {
-          const blob = await optimizeImage(f);
-          const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+          const blob = await optimizeImage(f), path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
           const { error: upErr } = await sb.storage.from('oneworld-media').upload(path, blob, { contentType: 'image/jpeg' });
           if (!upErr) media_urls.push({ type: 'image', url: sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl });
         }
       } else if (editId) {
-        const old = dataStore.posts.find(x => x.id === editId);
-        (old?.media_urls || []).filter(m => m.type === 'image').forEach(img => media_urls.push(img));
+        (dataStore.posts.find(x => x.id === editId)?.media_urls || []).filter(m => m.type === 'image').forEach(img => media_urls.push(img));
       }
       if (videoUrl) media_urls.push({ type: 'video', url: videoUrl });
 
-      const payload = {
-        service_type, author_id: currentUser.id, author_country_code: currentProfile.country_code,
-        target_country_code, category, title, body, hashtags, allow_comments,
-        origin_lang: detectLang(title + ' ' + body), weather_info, source_name: source_name || null,
-        published_at: service_type === 'news' ? new Date().toISOString() : null, media_urls
-      };
-
-      const { error } = editId
-        ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id)
-        : await sb.from('posts').insert(payload);
+      const payload = { service_type, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, source_name: source_name || null, published_at: service_type === 'news' ? new Date().toISOString() : null, media_urls };
+      const { error } = editId ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id) : await sb.from('posts').insert(payload);
       if (error) return toast(error.message);
-      localStorage.removeItem('ow_post_draft');
-      closeModal('composerModal');
-      e.target.reset();
-      await loadAllFromSupabase();
-      toast(editId ? '게시물이 수정되었습니다!' : '게시물이 등록되었습니다!');
+      localStorage.removeItem('ow_post_draft'); closeModal('composerModal'); e.target.reset(); await loadAllFromSupabase(); toast('Published!');
     }
 
-    async function deletePost(id) {
-      if (!confirm('삭제하시겠습니까?')) return;
-      await sb.from('posts').delete().eq('id', id).eq('author_id', currentUser.id);
-      await loadAllFromSupabase();
-      toast('삭제되었습니다.');
-    }
+    async function deletePost(id) { if (confirm('Delete?')) { await sb.from('posts').delete().eq('id', id).eq('author_id', currentUser.id); await loadAllFromSupabase(); } }
     async function toggleLike(id) {
       if (!currentUser) return openAuthModal();
       if (dataStore.myLikes.has(id)) await sb.from('post_likes').delete().eq('post_id', id).eq('user_id', currentUser.id);
       else await sb.from('post_likes').insert({ post_id: id, user_id: currentUser.id });
       await loadAllFromSupabase();
     }
-    function toggleBookmark(id) {
-      dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id);
-      localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
-      renderActiveView();
-    }
-
-    function showReplyInput(commentId) {
-      const el = document.getElementById(`reply-form-${commentId}`);
-      if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none';
-    }
+    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
+    function showReplyInput(cid) { const el = document.getElementById(`reply-form-${cid}`); if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none'; }
     async function submitComment(e, postId, parentId = null) {
-      e.preventDefault();
-      if (!currentUser) return openAuthModal();
-      const body = e.target.querySelector('input').value.trim();
-      if (!body) return;
+      e.preventDefault(); if (!currentUser) return openAuthModal();
+      const body = e.target.querySelector('input').value.trim(); if (!body) return;
       const { error } = await sb.from('comments').insert({ post_id: postId, parent_id: parentId, author_id: currentUser.id, author_country_code: currentProfile.country_code, body, origin_lang: detectLang(body) });
-      if (error) return toast(error.message);
-      await loadAllFromSupabase();
+      if (error) return toast(error.message); await loadAllFromSupabase();
     }
-    async function deleteComment(cid) {
-      if (!currentUser) return;
-      await sb.from('comments').delete().eq('id', cid).eq('author_id', currentUser.id);
-      await loadAllFromSupabase();
-    }
+    async function deleteComment(cid) { if (currentUser) { await sb.from('comments').delete().eq('id', cid).eq('author_id', currentUser.id); await loadAllFromSupabase(); } }
 
     function renderCommentsTree(postId, comments) {
       const visible = comments.filter(c => !dataStore.blockedUsers.has(c.profiles?.nickname));
-      const parents = visible.filter(c => !c.parent_id);
-      const childrenMap = {};
+      const parents = visible.filter(c => !c.parent_id), childrenMap = {};
       visible.filter(c => c.parent_id).forEach(c => { (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c); });
-
       const renderOne = (c, isReply = false) => {
-        const ct = getT(c.id, c.body, c.origin_lang);
-        const cc = COUNTRY_MAP[c.author_country_code];
-        const mine = currentUser && c.author_id === currentUser.id;
-        return `
-          <div class="comment-item ${isReply ? 'comment-reply' : ''}">
-            <div style="font-size:0.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;">
-              <strong>${cc?.flag||''} ${escapeHtml(c.profiles?.nickname||'회원')}</strong>
-              <div style="display:flex;gap:6px;">
-                ${!isReply ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="showReplyInput('${c.id}')">↩️ 답글</button>` : ''}
-                ${mine ? `<button type="button" class="btn btn-danger btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="deleteComment('${c.id}')">삭제</button>` : ''}
-              </div>
-            </div>
-            <div style="margin-top:3px;">${escapeHtml(ct.text)}</div>
-            ${!isReply ? `
-              <form id="reply-form-${c.id}" onsubmit="submitComment(event,'${postId}','${c.id}')" style="display:none;gap:5px;margin-top:6px;">
-                <input class="input" style="padding:5px 9px;font-size:0.8rem;" placeholder="답글 입력..." required />
-                <button type="submit" class="btn btn-primary btn-sm">등록</button>
-              </form>
-            ` : ''}
-          </div>
-          ${(childrenMap[c.id] || []).map(rep => renderOne(rep, true)).join('')}
-        `;
+        const ct = getT(c.id, c.body, c.origin_lang), cc = COUNTRY_MAP[c.author_country_code], mine = currentUser && c.author_id === currentUser.id;
+        return `<div class="comment-item ${isReply ? 'comment-reply' : ''}"><div style="font-size:0.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;"><strong>${cc?.flag||''} ${escapeHtml(c.profiles?.nickname||'Member')}</strong><div style="display:flex;gap:6px;">${!isReply?`<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="showReplyInput('${c.id}')">↩️</button>`:''}${mine?`<button type="button" class="btn btn-danger btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="deleteComment('${c.id}')">✕</button>`:''}</div></div><div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${!isReply?`<form id="reply-form-${c.id}" onsubmit="submitComment(event,'${postId}','${c.id}')" style="display:none;gap:5px;margin-top:6px;"><input class="input" style="padding:5px 9px;font-size:0.8rem;" placeholder="Reply..." required /><button type="submit" class="btn btn-primary btn-sm">OK</button></form>`:''}</div>${(childrenMap[c.id] || []).map(rep => renderOne(rep, true)).join('')}`;
       };
       return parents.map(p => renderOne(p, false)).join('');
     }
 
     function renderPostCard(p) {
-      const authorName = p.profiles?.nickname || '회원';
+      const authorName = p.profiles?.nickname || 'Member';
       if (dataStore.blockedUsers.has(authorName)) return '';
-
-      const tt = getT(p.id + '_t', p.title, p.origin_lang);
-      const tb = getT(p.id + '_b', p.body, p.origin_lang);
+      const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
       const ac = COUNTRY_MAP[p.author_country_code], tc = COUNTRY_MAP[p.target_country_code];
-      const isMine = currentUser && p.author_id === currentUser.id;
-      const isGuide = (p.title || '').startsWith('[예시') || p.source_name === 'ONE WORLD 가이드';
-      const isFollowing = dataStore.followedUsers.has(authorName);
-      const comments = dataStore.commentsByPost[p.id] || [];
-      const moodObj = (p.media_urls || []).find(m => m.type === 'mood');
-      const linkObj = (p.media_urls || []).find(m => m.type === 'link');
+      const isMine = currentUser && p.author_id === currentUser.id, isGuide = (p.title || '').startsWith('[예시') || p.source_name === 'ONE WORLD 가이드';
+      const isFollowing = dataStore.followedUsers.has(authorName), comments = dataStore.commentsByPost[p.id] || [];
+      const moodObj = (p.media_urls || []).find(m => m.type === 'mood'), linkObj = (p.media_urls || []).find(m => m.type === 'link');
       const moodClass = moodObj ? `card-mood-${moodObj.mood}` : '';
-      const readMin = Math.max(1, Math.ceil((p.body || '').length / 300));
-
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
         if (m.type === 'image') return `<img src="${escapeHtml(m.url)}" alt="" />`;
-        if (m.url.includes('youtube.com') || m.url.includes('youtu.be')) {
-          const vid = m.url.split('v=')[1]?.split('&')[0] || m.url.split('/').pop();
-          return `<iframe style="width:100%;height:200px;border-radius:12px;border:none;" src="https://www.youtube.com/embed/${escapeHtml(vid)}" allowfullscreen></iframe>`;
-        }
+        if (m.url.includes('youtube.com') || m.url.includes('youtu.be')) { const vid = m.url.split('v=')[1]?.split('&')[0] || m.url.split('/').pop(); return `<iframe style="width:100%;height:200px;border-radius:12px;border:none;" src="https://www.youtube.com/embed/${escapeHtml(vid)}" allowfullscreen></iframe>`; }
         return `<video src="${escapeHtml(m.url)}" controls></video>`;
       }).join('');
 
@@ -1903,189 +1532,78 @@
         <article class="card ${moodClass}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(tc?.ko||p.target_country_code)}</span>
-              ${isGuide ? `<span class="badge badge-amber">📌 운영자 가이드</span>` : ''}
+              <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(tc?.en||p.target_country_code)}</span>
+              ${isGuide ? `<span class="badge badge-amber">📌 Guide</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(p.category)}</span>` : ''}
-              ${!isGuide && p.author_country_code === p.target_country_code ? `<span class="badge badge-green">✓ 현지인</span>` : ''}
+              ${!isGuide && p.author_country_code === p.target_country_code ? `<span class="badge badge-green">✓ Local</span>` : ''}
             </div>
-            <span>⏱ ${readMin}분 읽기</span>
           </div>
-          ${p.source_name || linkObj ? `<div style="font-size:0.75rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;">
-            ${p.source_name ? `<span>출처: <strong>${escapeHtml(p.source_name)}</strong></span>` : ''}
-            ${linkObj ? `<a href="${escapeHtml(linkObj.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">🔗 원문 기사 보기 ↗</a>` : ''}
-          </div>` : ''}
+          ${p.source_name || linkObj ? `<div style="font-size:0.75rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;">${p.source_name ? `<span><strong>${escapeHtml(p.source_name)}</strong></span>` : ''}${linkObj ? `<a href="${escapeHtml(linkObj.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">🔗 Source ↗</a>` : ''}</div>` : ''}
           ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(p.weather_info)}</div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
-          ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">🔄 번역 실패 · 다시 시도</button>` : ''}
+          ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">🔄 Retry Translation</button>` : ''}
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map(h => `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(h)}</span>`).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
               <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleBookmark('${p.id}')">🔖</button>
-              <button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?'🌐 번역 보기':'📄 원문 보기'}</button>
-              <button class="btn btn-soft btn-sm" onclick="openDisqusByPostId('${p.id}')">💬 Disqus</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">수정</button>
-                <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">삭제</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?'✓ 팔로잉':'+ 팔로우'}</button>
-                <button class="btn btn-outline btn-sm" title="신고" onclick="reportTarget('post','${p.id}')">🚨</button>
-                <button class="btn btn-outline btn-sm" title="작성자 차단" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
+              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">Edit</button><button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">Del</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `
-            <div class="comments-box">
-              ${renderCommentsTree(p.id, comments)}
-              <form onsubmit="submitComment(event,'${p.id}')" style="display:flex;gap:6px;">
-                <input class="input" placeholder="댓글 남기기 (자동 번역)..." required />
-                <button type="submit" class="btn btn-primary btn-sm">등록</button>
-              </form>
-            </div>
-          ` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form onsubmit="submitComment(event,'${p.id}')" style="display:flex;gap:6px;"><input class="input" placeholder="Comment..." required /><button type="submit" class="btn btn-primary btn-sm">OK</button></form></div>` : ''}
         </article>
       `;
     }
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
-    async function reportTarget(type, id) {
-      if (!currentUser) return openAuthModal();
-      const reason = prompt('신고 사유를 입력해 주세요:');
-      if (!reason) return;
-      await sb.from('reports').insert({ reporter_id: currentUser.id, target_type: type, target_id: id, reason });
-      toast('신고가 접수되었습니다.');
-    }
+    async function reportTarget(type, id) { if (!currentUser) return openAuthModal(); const reason = prompt('Reason:'); if (reason) { await sb.from('reports').insert({ reporter_id: currentUser.id, target_type: type, target_id: id, reason }); toast('Reported.'); } }
 
     function renderHome() {
-      updateCountersAndGreeting();
-      updateSelectedCountryBox();
-      const gf = globalCountryFilter;
-      const followOnly = document.getElementById('homeFollowOnly')?.checked;
+      updateCountersAndGreeting(); updateSelectedCountryBox();
+      const gf = globalCountryFilter, followOnly = document.getElementById('homeFollowOnly')?.checked;
       const filtered = dataStore.posts.filter(p => (gf === 'ALL' || p.target_country_code === gf) && !dataStore.blockedUsers.has(p.profiles?.nickname));
       const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
-      document.getElementById('homePopularGrid').innerHTML = pop.map(renderPostCard).join('') || '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer(\'talk\')">✏️ 이야기 쓰기</button></div>';
+      document.getElementById('homePopularGrid').innerHTML = pop.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
-      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 질문을 등록해 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab(\'ask\')">❓ 질문하기</button></div>';
+      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
-      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 세계 투표를 만들어 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal(\'createVoteModal\')">📊 투표 만들기</button></div>';
-
+      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
       const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
-      document.getElementById('homeLatestGrid').innerHTML = latestList.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${followOnly ? '팔로우한 국가나 친구의 글이 아직 없습니다.' : '아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.'}</p></div>`;
+      document.getElementById('homeLatestGrid').innerHTML = latestList.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
 
     function renderNews() {
       const c = pickers.newsCountryPicker?.getValue() || 'ALL', cat = document.getElementById('newsCatFilter').value, q = document.getElementById('newsSearch').value.trim().toLowerCase(), dedupe = document.getElementById('dedupeNewsChk').checked, seen = new Set();
-      const items = dataStore.posts.filter(p => {
-        if (p.service_type !== 'news') return false;
-        if (c !== 'ALL' && p.target_country_code !== c) return false;
-        if (cat !== 'ALL' && p.category !== cat) return false;
-        if (q && !(p.title + p.body).toLowerCase().includes(q)) return false;
-        if (dedupe) { const k = (p.title||'').trim().toLowerCase().slice(0,25); if (seen.has(k)) return false; seen.add(k); }
-        return true;
-      });
-      document.getElementById('newsGrid').innerHTML = items.map(renderPostCard).join('') || '<div class="card">등록된 뉴스가 없습니다.</div>';
+      const items = dataStore.posts.filter(p => { if (p.service_type!=='news') return false; if (c!=='ALL'&&p.target_country_code!==c) return false; if (cat!=='ALL'&&p.category!==cat) return false; if (q&&!(p.title+p.body).toLowerCase().includes(q)) return false; if (dedupe){const k=(p.title||'').trim().toLowerCase().slice(0,25); if(seen.has(k))return false; seen.add(k);} return true; });
+      document.getElementById('newsGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
     }
-
     function renderTalk() {
       const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value, bm = document.getElementById('talkBookmarkOnly').checked, fl = document.getElementById('talkFollowOnly').checked, q = document.getElementById('talkSearch').value.trim().toLowerCase();
-      const items = dataStore.posts.filter(p => p.service_type === 'talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
-      document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || '<div class="card">아직 등록된 이야기가 없습니다. 우측 상단 버튼으로 첫 글을 작성해 보세요!</div>';
+      const items = dataStore.posts.filter(p => p.service_type==='talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
+      document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
     }
-
     function renderVoteCard(v) {
       const opts = v.vote_options || [], total = opts.reduce((s, o) => s + (o.votes_count || 0), 0), myOpt = dataStore.myVoteRecords[v.id], expired = v.ends_at && new Date(v.ends_at) < new Date();
-      return `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);">
-            <span class="badge ${expired?'badge-rose':'badge-blue'}">${expired?'🔒 마감':'🗳️ 진행중'}</span>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span>총 ${total}명 참여</span>
-              <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id)?'🌐 번역':'📄 원문'}</button>
-            </div>
-          </div>
-          <h4 style="font-size:1.02rem;font-weight:700;">${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}</h4>
-          <div>${opts.map(o => {
-            const pct = total ? Math.round(((o.votes_count||0)/total)*100) : 0;
-            return `<div class="vote-opt ${myOpt===o.id?'voted':''}" onclick="castVote('${v.id}','${o.id}',${expired})"><div class="vote-fill" style="width:${pct}%"></div><div class="vote-row"><span>${myOpt===o.id?'✓ ':''}${escapeHtml(o.label)}</span><span>${pct}% (${o.votes_count||0})</span></div></div>`;
-          }).join('')}</div>
-        </div>
-      `;
+      return `<div class="card"><div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);"><span class="badge ${expired?'badge-rose':'badge-blue'}">${expired?'🔒':'🗳️'}</span><div style="display:flex;gap:8px;align-items:center;"><span>${total}</span><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id)?ui('transBtn'):ui('originBtn')}</button></div></div><h4 style="font-size:1.02rem;font-weight:700;">${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}</h4><div>${opts.map(o => { const pct = total ? Math.round(((o.votes_count||0)/total)*100) : 0; return `<div class="vote-opt ${myOpt===o.id?'voted':''}" onclick="castVote('${v.id}','${o.id}',${expired})"><div class="vote-fill" style="width:${pct}%"></div><div class="vote-row"><span>${myOpt===o.id?'✓ ':''}${escapeHtml(o.label)}</span><span>${pct}% (${o.votes_count||0})</span></div></div>`; }).join('')}</div></div>`;
     }
-    function renderVotes() { document.getElementById('voteGrid').innerHTML = dataStore.votes.map(renderVoteCard).join('') || '<div class="card">첫 번째 세계 투표를 만들어 보세요.</div>'; }
-    async function castVote(vid, oid, expired) {
-      if (expired) return toast('마감된 투표입니다.');
-      if (!currentUser) return openAuthModal();
-      if (dataStore.myVoteRecords[vid]) return toast('중복 투표는 불가능합니다.');
-      const { error } = await sb.from('vote_records').insert({ vote_id: vid, option_id: oid, user_id: currentUser.id, country_code: currentProfile.country_code });
-      if (error) return toast(error.message);
-      await loadAllFromSupabase(); toast('투표 완료!');
-    }
-    async function submitNewVote(e) {
-      e.preventDefault(); if (!currentUser) return openAuthModal();
-      const q = document.getElementById('voteQ').value.trim(), days = parseInt(document.getElementById('voteDays').value, 10), ends_at = new Date(Date.now()+days*86400000).toISOString();
-      const labels = ['voteO1','voteO2','voteO3'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
-      const { data: vData, error } = await sb.from('votes').insert({ author_id: currentUser.id, question: q, origin_lang: detectLang(q), ends_at }).select().single();
-      if (error) return toast(error.message);
-      await sb.from('vote_options').insert(labels.map(label => ({ vote_id: vData.id, label })));
-      e.target.reset(); closeModal('createVoteModal'); await loadAllFromSupabase();
-    }
-
-    function renderGuides() {
-      const c = pickers.guideCountryPicker?.getValue() || 'ALL', localOnly = document.getElementById('localVerifiedOnly').checked;
-      const items = dataStore.posts.filter(p => p.service_type==='my_country' && (c==='ALL'||p.target_country_code===c) && (!localOnly||p.author_country_code===p.target_country_code));
-      document.getElementById('countryGrid').innerHTML = items.map(renderPostCard).join('') || '<div class="card">국가 소개 글이 없습니다.</div>';
-    }
-
+    function renderVotes() { document.getElementById('voteGrid').innerHTML = dataStore.votes.map(renderVoteCard).join('') || `<div class="card">${escapeHtml(ui('emptyV'))}</div>`; }
+    async function castVote(vid, oid, expired) { if (expired) return toast('Closed'); if (!currentUser) return openAuthModal(); if (dataStore.myVoteRecords[vid]) return toast('Already voted.'); const { error } = await sb.from('vote_records').insert({ vote_id: vid, option_id: oid, user_id: currentUser.id, country_code: currentProfile.country_code }); if (error) return toast(error.message); await loadAllFromSupabase(); }
+    async function submitNewVote(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const q = document.getElementById('voteQ').value.trim(), days = parseInt(document.getElementById('voteDays').value, 10), ends_at = new Date(Date.now()+days*86400000).toISOString(); const labels = ['voteO1','voteO2','voteO3'].map(id => document.getElementById(id).value.trim()).filter(Boolean); const { data: vData, error } = await sb.from('votes').insert({ author_id: currentUser.id, question: q, origin_lang: detectLang(q), ends_at }).select().single(); if (error) return toast(error.message); await sb.from('vote_options').insert(labels.map(label => ({ vote_id: vData.id, label }))); e.target.reset(); closeModal('createVoteModal'); await loadAllFromSupabase(); }
+    function renderGuides() { const c = pickers.guideCountryPicker?.getValue() || 'ALL', localOnly = document.getElementById('localVerifiedOnly').checked; document.getElementById('countryGrid').innerHTML = dataStore.posts.filter(p => p.service_type==='my_country' && (c==='ALL'||p.target_country_code===c) && (!localOnly||p.author_country_code===p.target_country_code)).map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`; }
     function renderQuestionCard(q) {
-      const tc = COUNTRY_MAP[q.target_country_code], isAuthor = currentUser && q.author_id === currentUser.id;
-      const isGuide = (q.title || '').startsWith('[예시');
+      const tc = COUNTRY_MAP[q.target_country_code], isAuthor = currentUser && q.author_id === currentUser.id, isGuide = (q.title || '').startsWith('[예시');
       const answers = [...(q.answers||[])].sort((a,b) => (b.is_accepted - a.is_accepted) || (b.helpful_count - a.helpful_count));
-      return `
-        <article class="card">
-          <div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;">
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge ${q.is_closed?'badge-rose':'badge-amber'}">${q.is_closed?'🔒 마감':'❓ 질문'} · ${tc?tc.flag+' '+tc.ko:'🌍 전체'}</span>
-              ${isGuide ? `<span class="badge badge-amber">📌 운영자 가이드</span>` : ''}
-            </div>
-            <div style="display:flex;gap:4px;">
-              <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id)?'🌐 번역':'📄 원문'}</button>
-              ${isAuthor ? `<button class="btn btn-outline btn-sm" onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">${q.is_closed?'열기':'마감'}</button>` : ''}
-            </div>
-          </div>
-          <h4 style="font-size:1.02rem;font-weight:700;">Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}</h4>
-          <div class="comments-box">
-            ${answers.map(a => `<div class="comment-item" style="${a.is_accepted?'border:2px solid var(--accent);':''}">
-              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);">
-                <strong>${COUNTRY_MAP[a.country_code]?.flag||''} ${escapeHtml(a.profiles?.nickname||'회원')} ${a.is_accepted?'<span class="badge badge-green">✓ 채택</span>':''}</strong>
-                <div style="display:flex;gap:4px;">
-                  <button class="btn btn-outline btn-sm" onclick="markHelpful('answer','${a.id}')">💡 ${a.helpful_count||0}</button>
-                  ${isAuthor && !a.is_accepted ? `<button class="btn btn-soft btn-sm" onclick="acceptAnswer('${q.id}','${a.id}')">채택</button>` : ''}
-                </div>
-              </div>
-              <div style="margin-top:3px;">A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}</div>
-            </div>`).join('') || '<div style="font-size:0.8rem;color:var(--muted);">첫 답변을 달아보세요!</div>'}
-            ${!q.is_closed ? `<form onsubmit="submitAnswer(event,'${q.id}')" style="display:flex;gap:6px;"><input class="input" placeholder="답변 작성..." required /><button type="submit" class="btn btn-primary btn-sm">답변</button></form>` : ''}
-          </div>
-        </article>
-      `;
+      return `<article class="card"><div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;"><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="badge ${q.is_closed?'badge-rose':'badge-amber'}">${q.is_closed?'🔒':'❓'} · ${tc?tc.flag+' '+tc.en:'🌍 Global'}</span>${isGuide?`<span class="badge badge-amber">📌 Guide</span>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id)?ui('transBtn'):ui('originBtn')}</button>${isAuthor?`<button class="btn btn-outline btn-sm" onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">${q.is_closed?'Open':'Close'}</button>`:''}</div></div><h4 style="font-size:1.02rem;font-weight:700;">Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}</h4><div class="comments-box">${answers.map(a => `<div class="comment-item" style="${a.is_accepted?'border:2px solid var(--accent);':''}"><div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);"><strong>${COUNTRY_MAP[a.country_code]?.flag||''} ${escapeHtml(a.profiles?.nickname||'Member')} ${a.is_accepted?'<span class="badge badge-green">✓</span>':''}</strong><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="markHelpful('answer','${a.id}')">💡 ${a.helpful_count||0}</button>${isAuthor&&!a.is_accepted?`<button class="btn btn-soft btn-sm" onclick="acceptAnswer('${q.id}','${a.id}')">✓</button>`:''}</div></div><div style="margin-top:3px;">A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}</div></div>`).join('')}${!q.is_closed?`<form onsubmit="submitAnswer(event,'${q.id}')" style="display:flex;gap:6px;"><input class="input" placeholder="Answer..." required /><button type="submit" class="btn btn-primary btn-sm">OK</button></form>`:''}</div></article>`;
     }
-    function renderAsk() {
-      const c = pickers.askFilterPicker?.getValue() || 'ALL';
-      document.getElementById('askGrid').innerHTML = dataStore.questions.filter(q => c==='ALL'||q.target_country_code===c||q.target_country_code==='ALL').map(renderQuestionCard).join('') || '<div class="card">첫 번째 질문을 등록해 보세요.</div>';
-    }
-    async function submitQuestion(e) {
-      e.preventDefault(); if (!currentUser) return openAuthModal();
-      const title = document.getElementById('askTitleInput').value.trim();
-      await sb.from('questions').insert({ author_id: currentUser.id, target_country_code: pickers.askTargetPicker.getValue(), title, origin_lang: detectLang(title) });
-      e.target.reset(); await loadAllFromSupabase();
-    }
-    async function submitAnswer(e, qid) {
-      e.preventDefault(); if (!currentUser) return openAuthModal();
-      const body = e.target.querySelector('input').value.trim();
-      await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) });
-      await loadAllFromSupabase();
-    }
+    function renderAsk() { const c = pickers.askFilterPicker?.getValue() || 'ALL'; document.getElementById('askGrid').innerHTML = dataStore.questions.filter(q => c==='ALL'||q.target_country_code===c||q.target_country_code==='ALL').map(renderQuestionCard).join('') || `<div class="card">${escapeHtml(ui('emptyQ'))}</div>`; }
+    async function submitQuestion(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const title = document.getElementById('askTitleInput').value.trim(); await sb.from('questions').insert({ author_id: currentUser.id, target_country_code: pickers.askTargetPicker.getValue(), title, origin_lang: detectLang(title) }); e.target.reset(); await loadAllFromSupabase(); }
+    async function submitAnswer(e, qid) { e.preventDefault(); if (!currentUser) return openAuthModal(); const body = e.target.querySelector('input').value.trim(); await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) }); await loadAllFromSupabase(); }
     async function acceptAnswer(qid, aid) { await sb.rpc('accept_answer', { p_question_id: qid, p_answer_id: aid }); await loadAllFromSupabase(); }
     async function markHelpful(type, id) { await sb.rpc('increment_helpful', { p_type: type, p_id: id }); await loadAllFromSupabase(); }
     async function toggleCloseQuestion(qid, closed) { await sb.from('questions').update({ is_closed: closed }).eq('id', qid).eq('author_id', currentUser.id); await loadAllFromSupabase(); }
@@ -2094,56 +1612,28 @@
       const now = new Date();
       document.getElementById('sameTimeGrid').innerHTML = dataStore.posts.filter(p => p.service_type === 'same_time').map(p => {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
-        let clock = '--:--'; try { clock = new Intl.DateTimeFormat('ko-KR', { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(now); } catch {}
-        return `<div style="display:grid;gap:6px;"><div class="badge badge-green" style="justify-content:space-between;"><span>🕒 ${c.flag} ${c.ko}</span><strong>${clock}</strong></div>${renderPostCard(p)}</div>`;
-      }).join('') || '<div class="card">지금 내 모습을 첫 번째로 공유해 보세요!</div>';
+        let clock = '--:--'; try { clock = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(now); } catch {}
+        return `<div style="display:grid;gap:6px;"><div class="badge badge-green" style="justify-content:space-between;"><span>🕒 ${c.flag} ${c.en}</span><strong>${clock}</strong></div>${renderPostCard(p)}</div>`;
+      }).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
     }
-    function renderGood() { document.getElementById('goodGrid').innerHTML = [...dataStore.posts.filter(p => p.service_type==='good_thing')].sort((a,b)=>(b.likes_count||0)-(a.likes_count||0)).map(renderPostCard).join('') || '<div class="card">따뜻한 소식을 공유해 보세요!</div>'; }
+    function renderGood() { document.getElementById('goodGrid').innerHTML = [...dataStore.posts.filter(p => p.service_type==='good_thing')].sort((a,b)=>(b.likes_count||0)-(a.likes_count||0)).map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`; }
     function renderChallenge() {
-      const byC = {};
-      dataStore.challengeLogs.forEach(l => { byC[l.country_code] = (byC[l.country_code]||0) + l.points; });
+      const byC = {}; dataStore.challengeLogs.forEach(l => { byC[l.country_code] = (byC[l.country_code]||0) + l.points; });
       const sorted = Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,10);
-      document.getElementById('challengeCountryRank').innerHTML = sorted.length
-        ? sorted.map(([code,pts],i) => `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;background:var(--surface-2);"><span>${i+1}위 · ${COUNTRY_MAP[code]?.flag||''} ${COUNTRY_MAP[code]?.ko||code}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('')
-        : '<div style="font-size:0.84rem;color:var(--muted);">아직 참여 기록이 없습니다. 첫 번째 국가 점수를 기록해 보세요!</div>';
+      document.getElementById('challengeCountryRank').innerHTML = sorted.length ? sorted.map(([code,pts],i) => `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;background:var(--surface-2);"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${COUNTRY_MAP[code]?.en||code}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">Be the first to join!</div>';
       const my = currentUser ? dataStore.challengeLogs.filter(l => l.user_id === currentUser.id) : [];
-      document.getElementById('challengeMyLogs').innerHTML = my.slice(0,10).map(l => `<div style="font-size:0.84rem;padding:6px 0;border-bottom:1px solid var(--border);">${COUNTRY_MAP[l.country_code]?.flag||''} +${l.points}점 참여</div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">참여 기록이 없습니다.</div>';
+      document.getElementById('challengeMyLogs').innerHTML = my.slice(0,10).map(l => `<div style="font-size:0.84rem;padding:6px 0;border-bottom:1px solid var(--border);">${COUNTRY_MAP[l.country_code]?.flag||''} +${l.points} pt</div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">-</div>';
     }
-    async function joinChallenge() {
-      if (!currentUser) return openAuthModal();
-      await sb.from('challenge_logs').insert({ user_id: currentUser.id, country_code: currentProfile.country_code, points: 1 });
-      await loadAllFromSupabase(); toast('공동 미션에 1점 기여했습니다! 🧩');
-    }
-
-    /* =========================================================================
-       9. UI INIT & SEO META
-    ========================================================================= */
-    const TAB_SEO = {
-      home: ['ONE WORLD — 세상은 하나, 우리는 모두 연결되어 있습니다', 'Share your country. Discover the world. Connect with people.'],
-      talk: ['WORLD TALK — ONE WORLD', '전 세계 사람들이 모국어로 자유롭게 소통하는 글로벌 커뮤니티'],
-      country: ['MY COUNTRY — ONE WORLD', '각국 현지인이 직접 전하는 문화, 음식, 숨은 명소와 생활 정보'],
-      ask: ['ASK THE WORLD — ONE WORLD', '특정 국가나 전 세계 사람들에게 질문하고 답변을 받아보세요'],
-      news: ['WORLD NEWS — ONE WORLD', '전 세계 주요 국가별 뉴스와 자동 번역 비교'],
-      vote: ['WORLD VOTE — ONE WORLD', '전 세계인이 함께 참여하는 실시간 글로벌 투표'],
-      sametime: ['SAME TIME — ONE WORLD', '세계 각국의 실시간 현지 시각, 날씨, 일상을 공유하세요'],
-      good: ['ONE GOOD THING — ONE WORLD', '전 세계의 따뜻하고 긍정적인 미담과 좋은 소식'],
-      challenge: ['WORLD CHALLENGE — ONE WORLD', '전 세계인이 함께 목표를 달성하는 글로벌 공동 미션']
-    };
+    async function joinChallenge() { if (!currentUser) return openAuthModal(); await sb.from('challenge_logs').insert({ user_id: currentUser.id, country_code: currentProfile.country_code, points: 1 }); await loadAllFromSupabase(); toast('+1 pt! 🧩'); }
 
     function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
-      const seo = TAB_SEO[tab];
-      if (seo) {
-        document.title = seo[0];
-        document.querySelector('meta[name="description"]')?.setAttribute('content', seo[1]);
-      }
+      document.title = tab === 'home' ? `ONE WORLD — ${ui('slogan')}` : `${tab.toUpperCase()} — ONE WORLD`;
       renderActiveView();
     }
-    function renderActiveView() {
-      ({ home:renderHome, news:renderNews, talk:renderTalk, vote:renderVotes, country:renderGuides, ask:renderAsk, sametime:renderSameTime, good:renderGood, challenge:renderChallenge })[activeTab]?.();
-    }
+    function renderActiveView() { ({ home:renderHome, news:renderNews, talk:renderTalk, vote:renderVotes, country:renderGuides, ask:renderAsk, sametime:renderSameTime, good:renderGood, challenge:renderChallenge })[activeTab]?.(); }
     function renderAll() { renderHome(); renderActiveView(); }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -2166,9 +1656,7 @@
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
       if (currentUser) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      const ui = UI_I18N[lang] || UI_I18N.ko;
-      document.querySelectorAll('[data-i18n]').forEach(el => { if (ui[el.dataset.i18n]) el.textContent = ui[el.dataset.i18n]; });
-      renderAll();
+      applyUiLanguage(lang); updateAuthUI(); renderAll();
     };
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
@@ -2180,19 +1668,12 @@
 
     setTheme(localStorage.getItem('ow_theme_name') || 'ocean');
     document.documentElement.style.fontSize = `${16 * fontScale}px`;
-    const urlLang = new URLSearchParams(location.search).get('lang');
-    if (urlLang && UI_I18N[urlLang]) {
-      currentProfile.preferred_lang = urlLang;
-      document.getElementById('uiLangSelect').value = urlLang;
-    }
+    applyUiLanguage(initialLang);
 
     initPickers();
     initWorldMap();
     loadAllFromSupabase();
-    setInterval(() => {
-      updateSelectedCountryBox();
-      if (activeTab === 'sametime') renderSameTime();
-    }, 1000);
+    setInterval(() => { updateSelectedCountryBox(); if (activeTab === 'sametime') renderSameTime(); }, 1000);
   </script>
 </body>
 </html>
