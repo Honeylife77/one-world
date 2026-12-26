@@ -1450,14 +1450,19 @@ async function deleteChatMessage(id) {
   }
 
   if (!data || data.length === 0) {
-    return toast('메시지를 삭제하지 못했습니다. 삭제 권한을 확인해 주세요.');
+    return toast('메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.');
   }
 
-  // 채팅 메시지 목록 갱신
-  await loadAllFromSupabase();
+  // 현재 메모리의 메시지 목록에서 삭제
+  chatState.messages = chatState.messages.filter(m => m.id !== id);
+
+  // 화면 즉시 갱신
+  renderChatMessages(false);
 
   toast('메시지가 삭제되었습니다.');
 }
+
+
     function toggleFavRoom() {
       const id = chatState.currentRoomId;
       if (chatState.favRooms.has(id)) chatState.favRooms.delete(id); else chatState.favRooms.add(id);
