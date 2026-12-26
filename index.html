@@ -908,7 +908,7 @@
 
     function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
-      return UI_I18N[lang]?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
+      return UI_I18N[lang]?.[key] || UI_I18N.ko[key] || UI_I18N.en[key] || '';
     }
 
     function applyUiLanguage(lang) {
@@ -987,23 +987,67 @@
       navigator.clipboard?.writeText(url).then(() => toast(ui('toastCopied'))).catch(() => toast(url));
     }
 
-    /* Globe & Map */
+    /* =========================================================================
+       GLOBE & MAP WITH AUTO-FOCUS ON COUNTRY SELECTION
+    ========================================================================= */
     const NAME_TO_CODE = {
       "United States of America":"US","South Korea":"KR","Korea":"KR","North Korea":"KP","Dem. Rep. Korea":"KP",
       "Russia":"RU","Vietnam":"VN","Viet Nam":"VN","Taiwan":"TW","Czechia":"CZ","Czech Rep.":"CZ",
       "Dominican Rep.":"DO","Central African Rep.":"CF","Dem. Rep. Congo":"CD","Congo":"CG","S. Sudan":"SS",
       "Bosnia and Herz.":"BA","Eq. Guinea":"GQ","Solomon Is.":"SB","Côte d'Ivoire":"CI","eSwatini":"SZ",
       "Eswatini":"SZ","Macedonia":"MK","North Macedonia":"MK","Tanzania":"TZ","Bolivia":"BO","Venezuela":"VE",
-      "Iran":"IR","Syria":"SY","Laos":"LA","Brunei":"BN","Myanmar":"MM","United Kingdom":"GB","Greenland":"DK"
+      "Iran":"IR","Syria":"SY","Laos":"LA","Brunei":"BN","Myanmar":"MM","United Kingdom":"GB","Greenland":"DK",
+      "Somaliland":"SO","W. Sahara":"MA","Timor-Leste":"TL","Bahamas":"BS","The Bahamas":"BS","Falkland Is.":"GB",
+      "N. Cyprus":"CY","Kosovo":"XK","Palestine":"PS","Antigua and Barb.":"AG","St. Kitts and Nevis":"KN",
+      "St. Vin. and Gren.":"VC","Trinidad and Tobago":"TT","Marshall Is.":"MH","Vatican":"VA"
     };
+
+    const COUNTRY_COORDS_OVERRIDE = {
+      KR:[127.8,36.3], JP:[138.2,36.2], US:[-98.5,39.5], FR:[2.3,46.6], RU:[95.0,60.0],
+      GB:[-2.5,54.0], DK:[10.0,56.0], NL:[5.3,52.1], NO:[10.0,61.5], NZ:[172.5,-41.5],
+      ID:[114.0,-2.0], MY:[102.0,4.2], SG:[103.8,1.35], MV:[73.5,3.2], MT:[14.4,35.9],
+      BH:[50.55,26.07], VA:[12.45,41.9], MC:[7.42,43.73], AD:[1.52,42.5], LI:[9.55,47.16],
+      SM:[12.45,43.94], JM:[-77.3,18.1], JO:[36.2,31.2], HK:[114.17,22.3], MO:[113.54,22.2],
+      MU:[57.55,-20.3], SC:[55.45,-4.68], BB:[-59.54,13.19], LC:[-60.98,13.91], GD:[-61.68,12.11],
+      KN:[-62.78,17.36], VC:[-61.2,13.25], AG:[-61.8,17.05], DM:[-61.37,15.41], CV:[-23.6,15.1],
+      ST:[6.61,0.19], KM:[43.33,-11.65], PW:[134.58,7.51], NR:[166.93,-0.52], TV:[179.2,-7.1],
+      TO:[-175.2,-21.1], WS:[-172.1,-13.76], KI:[-157.4,1.87], FM:[158.16,6.92], MH:[171.38,7.13]
+    };
+
     function resolveCountryFromFeature(feat) {
       const name = feat?.properties?.name || '';
       if (NAME_TO_CODE[name]) return COUNTRY_MAP[NAME_TO_CODE[name]];
       const low = name.toLowerCase();
-      return COUNTRIES.find(c => c.en.toLowerCase() === low || c.en.toLowerCase().includes(low)) || null;
+      return COUNTRIES.find(c => c.en.toLowerCase() === low)
+          || COUNTRIES.find(c => c.en.toLowerCase().includes(low))
+          || null;
     }
 
-    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0] };
+    function getLargestPolygonCentroid(feat) {
+      if (!feat?.geometry) return null;
+      if (feat.geometry.type === 'Polygon') return d3.geoCentroid(feat);
+      if (feat.geometry.type === 'MultiPolygon') {
+        let bestPoly = null, bestArea = -1;
+        for (const coords of feat.geometry.coordinates) {
+          const poly = { type: 'Polygon', coordinates: coords };
+          const area = d3.geoArea(poly);
+          if (area > bestArea) { bestArea = area; bestPoly = poly; }
+        }
+        return bestPoly ? d3.geoCentroid(bestPoly) : d3.geoCentroid(feat);
+      }
+      return d3.geoCentroid(feat);
+    }
+
+    function getCountryCenter(code) {
+      if (!code || code === 'ALL') return null;
+      if (COUNTRY_COORDS_OVERRIDE[code]) return COUNTRY_COORDS_OVERRIDE[code];
+      const feat = globeState.features.find(f => resolveCountryFromFeature(f)?.code === code);
+      return feat ? getLargestPolygonCentroid(feat) : null;
+    }
+
+    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
+    let animFrame = null;
+
     async function initWorldMap() {
       const stage = document.getElementById('mapStage');
       if (!window.d3 || !window.topojson) return;
@@ -1011,7 +1055,13 @@
         const topo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
         globeState.features = topojson.feature(topo, topo.objects.countries).features;
         globeState.ready = true;
-        setupMapSvg(); drawGlobe();
+        setupMapSvg();
+        if (globeState.pendingFocus) {
+          focusCountryOnGlobe(globeState.pendingFocus);
+          globeState.pendingFocus = null;
+        } else {
+          drawGlobe();
+        }
       } catch { stage.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);">Map unavailable offline.</div>'; }
     }
 
@@ -1024,14 +1074,68 @@
       globeProj = d3.geoOrthographic().scale(Math.min(w, h) * 0.44).translate([w / 2, h / 2]).rotate(globeState.rotation);
       flatProj = d3.geoNaturalEarth1().scale(w / 5.4).translate([w / 2, h / 1.95]);
       mapSvg.call(d3.drag().on('drag', (event) => {
-        if (globeState.mode !== 'globe') return;
-        globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶';
-        const sens = 75 / globeProj.scale();
-        globeState.rotation[0] += event.dx * sens;
-        globeState.rotation[1] = Math.max(-80, Math.min(80, globeState.rotation[1] - event.dy * sens));
-        globeProj.rotate(globeState.rotation); drawGlobe();
+        if (animFrame) cancelAnimationFrame(animFrame);
+        if (globeState.mode === 'globe') {
+          globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶';
+          const sens = 75 / globeProj.scale();
+          globeState.rotation[0] += event.dx * sens;
+          globeState.rotation[1] = Math.max(-80, Math.min(80, globeState.rotation[1] - event.dy * sens));
+          globeProj.rotate(globeState.rotation);
+        } else {
+          const [tx, ty] = flatProj.translate();
+          flatProj.translate([tx + event.dx, ty + event.dy]);
+        }
+        drawGlobe();
       }));
       mapSvg.on('wheel', (event) => { event.preventDefault(); zoomMap(event.deltaY < 0 ? 1.12 : 0.89); });
+    }
+
+    function focusCountryOnGlobe(code) {
+      if (!code || code === 'ALL') {
+        globeState.spinning = true;
+        document.getElementById('btnSpin').textContent = '⏸';
+        if (globeState.ready) drawGlobe();
+        return;
+      }
+      if (!globeState.ready) {
+        globeState.pendingFocus = code;
+        return;
+      }
+      globeState.spinning = false;
+      document.getElementById('btnSpin').textContent = '▶';
+
+      const targetCoords = getCountryCenter(code);
+      if (!targetCoords) { drawGlobe(); return; }
+
+      if (globeState.mode === 'globe') {
+        const startRot = [...globeState.rotation];
+        const endRot = [-targetCoords[0], -targetCoords[1], 0];
+        let dLon = endRot[0] - startRot[0];
+        if (dLon > 180) dLon -= 360;
+        if (dLon < -180) dLon += 360;
+        const dLat = endRot[1] - startRot[1];
+
+        if (animFrame) cancelAnimationFrame(animFrame);
+        const startTime = performance.now();
+        const duration = 650;
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          globeState.rotation = [startRot[0] + dLon * eased, startRot[1] + dLat * eased, 0];
+          globeProj.rotate(globeState.rotation);
+          drawGlobe();
+          if (t < 1) animFrame = requestAnimationFrame(step);
+        }
+        animFrame = requestAnimationFrame(step);
+      } else {
+        const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
+        const pt = flatProj(targetCoords);
+        if (pt) {
+          const [tx, ty] = flatProj.translate();
+          flatProj.translate([tx + (w / 2 - pt[0]), ty + (h / 2 - pt[1])]);
+        }
+        drawGlobe();
+      }
     }
 
     function drawGlobe() {
@@ -1048,14 +1152,29 @@
         .on('mousemove', (event, d) => {
           const c = resolveCountryFromFeature(d), rect = document.getElementById('mapStage').getBoundingClientRect();
           tooltip.style.display = 'block'; tooltip.style.left = `${event.clientX - rect.left + 12}px`; tooltip.style.top = `${event.clientY - rect.top - 28}px`;
-          if (c) {
-            const act = dataStore.countryActivity[c.code];
-            const cname = currentProfile.preferred_lang === 'ko' ? `${c.ko} (${c.en})` : `${c.en} (${c.ko})`;
-            tooltip.textContent = act ? `${c.flag} ${cname} · ${act.posts + act.questions}` : `${c.flag} ${cname}`;
-          } else tooltip.textContent = d.properties?.name || '';
+          if (c) { const act = dataStore.countryActivity[c.code]; const cname = currentProfile.preferred_lang === 'ko' ? `${c.ko} (${c.en})` : `${c.en} (${c.ko})`; tooltip.textContent = act ? `${c.flag} ${cname} · ${act.posts + act.questions}` : `${c.flag} ${cname}`; }
+          else tooltip.textContent = d.properties?.name || '';
         })
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
-        .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) { selectGlobalCountry(c.code); const cent = d3.geoCentroid(d); globeState.rotation = [-cent[0], -cent[1], 0]; globeProj.rotate(globeState.rotation); drawGlobe(); } });
+        .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) selectGlobalCountry(c.code); });
+
+      // 선택된 국가 타겟 핀 + 국기/국가명 라벨
+      if (globalCountryFilter !== 'ALL') {
+        const coords = getCountryCenter(globalCountryFilter);
+        if (coords) {
+          const projected = proj(coords);
+          const isVisible = globeState.mode !== 'globe' || d3.geoDistance(coords, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2;
+          if (projected && isVisible) {
+            const cInfo = COUNTRY_MAP[globalCountryFilter];
+            const gPin = mapG.append('g').attr('transform', `translate(${projected[0]}, ${projected[1]})`).style('pointer-events', 'none');
+            gPin.append('circle').attr('r', 13).attr('fill', 'rgba(244, 63, 94, 0.28)');
+            gPin.append('circle').attr('r', 5.5).attr('fill', '#f43f5e').attr('stroke', '#fff').attr('stroke-width', 2);
+            gPin.append('text').attr('y', -13).attr('text-anchor', 'middle').attr('fill', 'var(--text)').attr('font-size', '12px').attr('font-weight', '800')
+              .style('paint-order', 'stroke').style('stroke', 'var(--surface-solid)').style('stroke-width', '3px')
+              .text(`${cInfo?.flag || ''} ${currentProfile.preferred_lang === 'ko' ? (cInfo?.ko || '') : (cInfo?.en || '')}`);
+          }
+        }
+      }
     }
 
     function setMapProjection(mode) { globeState.mode = mode; document.getElementById('btnModeGlobe').className = mode==='globe'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnModeFlat').className = mode==='flat'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnSpin').style.display = mode==='globe'?'inline-flex':'none'; drawGlobe(); }
@@ -1068,17 +1187,15 @@
       if (!COUNTRIES.length) return;
       const rand = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
       selectGlobalCountry(rand.code);
-      if (globeState.ready) {
-        const feat = globeState.features.find(f => resolveCountryFromFeature(f)?.code === rand.code);
-        if (feat) { const cent = d3.geoCentroid(feat); globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶'; globeState.rotation = [-cent[0], -cent[1], 0]; globeProj.rotate(globeState.rotation); drawGlobe(); }
-      }
       toast(`🎲 ${rand.flag} ${currentProfile.preferred_lang==='ko'?rand.ko:rand.en}`);
     }
 
     function selectGlobalCountry(code) {
       globalCountryFilter = code || 'ALL';
       ['globalCountryPicker','newsCountryPicker','talkCountryPicker','guideCountryPicker','askFilterPicker'].forEach(id => pickers[id]?.setValue(globalCountryFilter, true));
-      updateSelectedCountryBox(); renderAll(); if (globeState.ready) drawGlobe();
+      updateSelectedCountryBox();
+      renderAll();
+      focusCountryOnGlobe(globalCountryFilter);
     }
 
     function updateSelectedCountryBox() {
@@ -1696,7 +1813,7 @@
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
       if (currentUser) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); renderAll();
+      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); if (globeState.ready) drawGlobe(); renderAll();
     };
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
