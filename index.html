@@ -1921,16 +1921,20 @@ function getT(id, text, originLang) {
 // 열려 있는 답글 입력창 기억
 window.openReplyInputs = window.openReplyInputs || new Set();
 
-function showReplyInput(cid) {
-  const el = document.getElementById(`reply-form-${cid}`);
+function showReplyInput(button, cid) {
+  const commentItem = button.closest('.comment-item');
+  const el = commentItem?.querySelector('form[id^="reply-form-"]');
+
   if (!el) return;
+
+  window.openReplyInputs = window.openReplyInputs || new Set();
 
   if (window.openReplyInputs.has(cid)) {
     window.openReplyInputs.delete(cid);
-    el.style.display = 'none';
+    el.style.setProperty('display', 'none', 'important');
   } else {
     window.openReplyInputs.add(cid);
-    el.style.display = 'flex';
+    el.style.setProperty('display', 'flex', 'important');
   }
 }
 
@@ -2060,7 +2064,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button"
                 class="btn btn-outline btn-sm"
                 style="padding:1px 7px;font-size:0.7rem;"
-                onclick="event.stopPropagation(); showReplyInput('${c.id}')">↩️</button>
+                onclick="showReplyInput(this, '${c.id}')">↩️</button>
             ` : ''}
 
             ${mine ? `
