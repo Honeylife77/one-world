@@ -32,7 +32,8 @@
       --muted: #64748b;
       --border: rgba(148, 163, 184, 0.25);
       --ocean: #dbeafe;
-      --land: #93c5fd;
+      --land: #cbd5e1;
+      --land-active: #38bdf8;
       --shadow: 0 8px 28px rgba(37, 99, 235, 0.08);
     }
     [data-theme="midnight"] {
@@ -51,6 +52,7 @@
       --border: rgba(148, 163, 184, 0.18);
       --ocean: #0b1730;
       --land: #334155;
+      --land-active: #0ea5e9;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
     [data-theme="emerald"] {
@@ -68,7 +70,8 @@
       --muted: #4b7467;
       --border: rgba(16, 185, 129, 0.22);
       --ocean: #d1fae5;
-      --land: #6ee7b7;
+      --land: #a7f3d0;
+      --land-active: #059669;
       --shadow: 0 8px 28px rgba(5, 150, 105, 0.08);
     }
     [data-theme="sunset"] {
@@ -86,7 +89,8 @@
       --muted: #885460;
       --border: rgba(244, 63, 94, 0.2);
       --ocean: #ffe4e6;
-      --land: #fda4af;
+      --land: #fecdd3;
+      --land-active: #e11d48;
       --shadow: 0 8px 28px rgba(225, 29, 72, 0.08);
     }
     [data-theme="lavender"] {
@@ -104,7 +108,8 @@
       --muted: #6d688a;
       --border: rgba(124, 58, 237, 0.18);
       --ocean: #ede9fe;
-      --land: #c4b5fd;
+      --land: #ddd6fe;
+      --land-active: #7c3aed;
       --shadow: 0 8px 28px rgba(124, 58, 237, 0.08);
     }
     [data-theme="paper"] {
@@ -122,7 +127,8 @@
       --muted: #78716c;
       --border: rgba(168, 162, 158, 0.28);
       --ocean: #f5ebd6;
-      --land: #d6c5a3;
+      --land: #e7dec8;
+      --land-active: #b45309;
       --shadow: 0 8px 24px rgba(120, 113, 108, 0.1);
     }
 
@@ -141,55 +147,29 @@
     button, input, select, textarea { font-family: inherit; color: inherit; }
     .container { max-width: 1280px; margin: 0 auto; padding: 0 18px; width: 100%; }
 
-    header {
-      position: sticky; top: 0; z-index: 300;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; min-height: 66px; padding: 8px 0; flex-wrap: wrap;
-    }
+    header { position: sticky; top: 0; z-index: 300; background: var(--surface); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 66px; padding: 8px 0; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-logo {
-      width: 40px; height: 40px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; color: #fff; box-shadow: 0 6px 16px var(--primary-soft);
-    }
+    .brand-logo { width: 40px; height: 40px; border-radius: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; color: #fff; box-shadow: 0 6px 16px var(--primary-soft); }
     .brand-text strong { display: block; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
     .brand-text span { font-size: 0.72rem; color: var(--muted); display: block; }
     .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
-      border: 1px solid transparent; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
-      white-space: nowrap; background: var(--surface-2);
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; white-space: nowrap; background: var(--surface-2); }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 4px 14px var(--primary-soft); }
     .btn-outline { background: var(--surface-solid); border-color: var(--border); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-danger { background: rgba(244, 63, 94, 0.14); color: var(--rose); }
     .btn-sm { padding: 5px 11px; font-size: 0.76rem; }
+    .mobile-toggle { display: none; }
 
-    .input, .select, .textarea {
-      width: 100%; padding: 10px 14px; border-radius: 14px;
-      border: 1px solid var(--border); background: var(--surface-solid);
-      font-size: 0.88rem; outline: none;
-    }
+    .input, .select, .textarea { width: 100%; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-solid); font-size: 0.88rem; outline: none; }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .textarea { resize: vertical; min-height: 110px; }
 
     .theme-wrap { position: relative; }
-    .theme-menu {
-      position: absolute; top: calc(100% + 8px); right: 0; width: 220px;
-      background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: 16px; padding: 8px; box-shadow: 0 16px 36px rgba(0,0,0,0.18);
-      display: none; z-index: 600;
-    }
+    .theme-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 220px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 8px; box-shadow: 0 16px 36px rgba(0,0,0,0.18); display: none; z-index: 600; }
     .theme-menu.open { display: grid; gap: 4px; }
     .theme-opt { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; border: none; background: transparent; cursor: pointer; font-size: 0.83rem; font-weight: 600; }
     .theme-opt:hover { background: var(--surface-2); }
@@ -223,66 +203,48 @@
     .cp-item-sub { font-size: 0.72rem; color: var(--muted); }
     .cp-fav { background: none; border: none; cursor: pointer; font-size: 0.9rem; }
 
-    /* Hero Intro Banner (처음 방문자를 위한 안내) */
+    /* Main */
     main { flex: 1; padding: 20px 0 60px; }
     .welcome-hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 28px 28px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
+      color: #fff; border-radius: 24px; padding: 28px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
       box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18);
     }
     .welcome-hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
     .welcome-tagline { font-size: 1rem; color: #7dd3fc; font-weight: 600; font-style: italic; margin-bottom: 10px; }
     .welcome-desc { font-size: 0.9rem; color: #e2e8f0; max-width: 640px; }
 
-    .greeting-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 12px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
-    }
+    .greeting-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+
+    /* Unified Platform Status Strip */
     .counters-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 22px; }
     .counter-pill {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px;
+      padding: 13px 15px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 11px;
     }
-    .counter-icon { width: 42px; height: 42px; border-radius: 14px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
-    .counter-num { font-size: 1.12rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .counter-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--primary-soft); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .counter-val { font-size: 0.98rem; font-weight: 800; color: var(--primary); line-height: 1.25; }
     .counter-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
     /* Globe Hero */
     .globe-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-bottom: 24px; }
     .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
     .map-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .map-stage { position: relative; width: 100%; height: 360px; border-radius: 18px; background: radial-gradient(circle at center, var(--ocean), rgba(15,23,42,0.06)); overflow: hidden; cursor: grab; user-select: none; }
+    .map-stage { position: relative; width: 100%; height: 350px; border-radius: 18px; background: radial-gradient(circle at center, var(--ocean), rgba(15,23,42,0.06)); overflow: hidden; cursor: grab; user-select: none; }
     .map-stage:active { cursor: grabbing; }
     .map-stage svg { width: 100%; height: 100%; display: block; }
     .map-zoom-controls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; z-index: 10; }
     .map-tooltip { position: absolute; pointer-events: none; background: rgba(15,23,42,0.92); color: #fff; padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; display: none; z-index: 20; white-space: nowrap; }
+    .active-countries-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
 
-    /* Featured 3 Core Services & Secondary 5 Services */
     .featured-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 26px; }
-    .feature-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s, border-color 0.2s;
-      display: flex; flex-direction: column; gap: 8px;
-    }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); cursor: pointer; transition: transform 0.2s, border-color 0.2s; display: flex; flex-direction: column; gap: 8px; }
     .feature-card:hover { transform: translateY(-3px); border-color: var(--primary); }
     .other-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 26px; }
-    .mini-svc {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; cursor: pointer; transition: transform 0.15s, border-color 0.15s;
-      display: flex; flex-direction: column; gap: 4px;
-    }
+    .mini-svc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; transition: transform 0.15s, border-color 0.15s; display: flex; flex-direction: column; gap: 4px; }
     .mini-svc:hover { transform: translateY(-2px); border-color: var(--primary); }
 
-    /* Views & Cards */
     .view { display: none; }
     .view.active { display: block; animation: fadeIn 0.22s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -324,11 +286,7 @@
     .comment-item { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.83rem; }
     .comment-reply { margin-left: 20px; border-left: 3px solid var(--primary); }
 
-    .community-cta {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 24px; text-align: center; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
+    .community-cta { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
     .scroll-top-btn { position: fixed; bottom: 24px; left: 24px; z-index: 400; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,0.2); cursor: pointer; display: none; }
     .scroll-top-btn.show { display: flex; align-items: center; justify-content: center; }
@@ -342,7 +300,6 @@
 
     footer { background: var(--surface); border-top: 1px solid var(--border); color: var(--muted); padding: 24px 0; text-align: center; font-size: 0.83rem; }
 
-    .mobile-toggle { display: none; }
     @media (max-width: 980px) {
       .counters-strip, .featured-3, .other-5 { grid-template-columns: repeat(2, 1fr); }
       .globe-hero, .grid-2 { grid-template-columns: 1fr; }
@@ -369,7 +326,7 @@
           </div>
         </div>
 
-        <button class="btn btn-outline btn-sm mobile-toggle" onclick="toggleMobileControls()">☰ 메뉴</button>
+        <button class="btn btn-outline btn-sm mobile-toggle" onclick="toggleMobileControls()">☰ 설정/로그인</button>
 
         <div class="controls" id="headerControls">
           <div style="min-width: 215px; flex: 1;" id="globalCountryPicker"></div>
@@ -418,7 +375,7 @@
   </header>
 
   <main class="container">
-    <!-- Status & Greeting Bar (초기값부터 친절하게 표시) -->
+    <!-- Status & Greeting Bar -->
     <div class="greeting-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="dbStatusBadge" class="badge badge-blue">🌍 글로벌 커뮤니티</span>
@@ -431,7 +388,7 @@
       </div>
     </div>
 
-    <!-- 1. HOME (권장 메인 화면 순서 반영) -->
+    <!-- 1. HOME -->
     <section id="view-home" class="view active">
       <!-- ① Hero 안내 배너 -->
       <div class="welcome-hero">
@@ -455,37 +412,37 @@
         </div>
       </div>
 
-      <!-- 실시간 현황 카운터 (0 대신 안내 문구 우선 표기) -->
+      <!-- 통일된 플랫폼 현황 바 -->
       <div class="counters-strip">
         <div class="counter-pill">
           <div class="counter-icon">🌍</div>
-          <div><div class="counter-num" id="cntCountries">195개국</div><div class="counter-lbl">지원 국가</div></div>
-        </div>
-        <div class="counter-pill">
-          <div class="counter-icon">📝</div>
-          <div><div class="counter-num" id="cntPosts">이야기 연결 중</div><div class="counter-lbl">등록된 이야기</div></div>
-        </div>
-        <div class="counter-pill">
-          <div class="counter-icon">📊</div>
-          <div><div class="counter-num" id="cntVotes">참여 대기</div><div class="counter-lbl">진행 중인 투표</div></div>
+          <div><div class="counter-val" id="cntCountries">195개국 지원</div><div class="counter-lbl">글로벌 국가 검색</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">🌐</div>
-          <div><div class="counter-num" id="cntTrans">7개 언어</div><div class="counter-lbl">실시간 자동 번역</div></div>
+          <div><div class="counter-val" id="cntTrans">7개 언어 지원</div><div class="counter-lbl">실시간 자동 번역</div></div>
+        </div>
+        <div class="counter-pill">
+          <div class="counter-icon">📝</div>
+          <div><div class="counter-val" id="cntPosts">이야기 준비 완료</div><div class="counter-lbl">세계인의 게시물</div></div>
+        </div>
+        <div class="counter-pill">
+          <div class="counter-icon">📊</div>
+          <div><div class="counter-val" id="cntVotes">투표 참여 가능</div><div class="counter-lbl">실시간 세계 투표</div></div>
         </div>
         <div class="counter-pill">
           <div class="counter-icon">🧩</div>
-          <div><div class="counter-num" id="cntMission">함께 시작</div><div class="counter-lbl">공동 미션 참여</div></div>
+          <div><div class="counter-val" id="cntMission">미션 참여 가능</div><div class="counter-lbl">세계 공동 미션</div></div>
         </div>
       </div>
 
-      <!-- ② 인터랙티브 세계 지구본 & 지도 -->
+      <!-- ② 인터랙티브 세계 지구본 & 활동 현황 -->
       <div class="globe-hero" id="globeSection">
         <div class="map-card">
           <div class="map-toolbar">
             <div>
-              <h2 style="font-size:1.1rem;font-weight:800;">🌐 인터랙티브 세계 지구본</h2>
-              <p style="font-size:0.78rem;color:var(--muted);">국가를 선택하고 현지 정보를 탐험하세요. (드래그 회전 · 휠 확대/축소)</p>
+              <h2 style="font-size:1.1rem;font-weight:800;">🌐 인터랙티브 세계 지구본 & 활동 지도</h2>
+              <p style="font-size:0.78rem;color:var(--muted);">색상이 강조된 국가는 현재 이야기가 올라온 활성 국가입니다. 클릭해 탐험하세요.</p>
             </div>
             <div style="display:flex;gap:6px;">
               <button id="btnModeGlobe" class="btn btn-primary btn-sm" onclick="setMapProjection('globe')">🌐 3D 지구본</button>
@@ -502,6 +459,10 @@
               <button class="btn btn-outline btn-sm" onclick="resetMapView()">⟲</button>
             </div>
           </div>
+
+          <div class="active-countries-bar" id="activeCountriesBar">
+            <span>🔥 활발한 국가:</span>
+          </div>
         </div>
 
         <div class="card" style="justify-content:space-between;">
@@ -509,27 +470,26 @@
             <span class="badge badge-blue" style="margin-bottom:8px;">📍 선택된 국가 실시간 정보</span>
             <h3 id="selectedCountryTitle" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">🌍 전 세계 (Global)</h3>
             <p id="selectedCountryMeta" style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
-              지구본에서 나라를 클릭하거나 상단 검색창에서 <strong>J</strong>나 <strong>ㅎㄱ</strong>를 입력해 보세요!
+              지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.
             </p>
             <div style="background:var(--surface-2);border-radius:14px;padding:14px;display:grid;gap:8px;font-size:0.86rem;">
-              <div style="display:flex;justify-content:space-between;"><span>현지 시각</span><strong id="selectedCountryClock">--:--:--</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>현지 시각</span><strong id="selectedCountryClock">국가 선택 시 표시</strong></div>
               <div style="display:flex;justify-content:space-between;"><span>대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
               <div style="display:flex;justify-content:space-between;"><span>해당 국가 게시물</span><strong id="selectedCountryPosts">탐험 준비 완료</strong></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✏️ 이 나라 이야기 쓰기</button>
-            <button class="btn btn-outline btn-sm" onclick="switchTab('ask')">❓ 이 나라에 질문하기</button>
+            <button id="followCountryBtn" class="btn btn-outline btn-sm" onclick="toggleFollowCurrentCountry()" style="grid-column:1/-1;">⭐ 관심 국가 팔로우 (전체)</button>
+            <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✏️ 이 나라 글쓰기</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('ask')">❓ 이 나라에 질문</button>
             <button class="btn btn-outline btn-sm" onclick="switchTab('country')">🏯 현지 소개 보기</button>
             <button class="btn btn-outline btn-sm" onclick="shareCurrentView()">🔗 현재 화면 공유</button>
           </div>
         </div>
       </div>
 
-      <!-- ③ 핵심 대표 서비스 3개 강조 배치 -->
-      <div class="section-head">
-        <h3>✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3</h3>
-      </div>
+      <!-- ③ 핵심 대표 서비스 3개 강조 -->
+      <div class="section-head"><h3>✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3</h3></div>
       <div class="featured-3">
         <div class="feature-card" onclick="switchTab('talk')">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -562,53 +522,50 @@
         </div>
       </div>
 
-      <!-- ④ 오늘의 세계 이야기 (인기 게시물 · 최신 질문 · 실시간 투표) -->
+      <!-- ④ 오늘의 세계 이야기 (초기 HTML 빈 상태 안내 포함) -->
       <div class="section-box">
         <div class="section-head"><h3>🔥 오늘의 세계 인기 콘텐츠</h3><button class="btn btn-outline btn-sm" onclick="switchTab('talk')">전체 보기 →</button></div>
-        <div class="grid-3" id="homePopularGrid"></div>
+        <div class="grid-3" id="homePopularGrid">
+          <div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">✏️ 이야기 쓰기</button></div>
+        </div>
       </div>
 
       <div class="grid-2 section-box">
         <div>
           <div class="section-head"><h3>❓ 오늘의 질문</h3><button class="btn btn-outline btn-sm" onclick="switchTab('ask')">더보기 →</button></div>
-          <div id="homeQuestionBox"></div>
+          <div id="homeQuestionBox">
+            <div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 질문을 등록해 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">❓ 질문하기</button></div>
+          </div>
         </div>
         <div>
           <div class="section-head"><h3>📊 실시간 세계 투표</h3><button class="btn btn-outline btn-sm" onclick="switchTab('vote')">더보기 →</button></div>
-          <div id="homeVoteBox"></div>
+          <div id="homeVoteBox">
+            <div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 세계 투표를 만들어 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">📊 투표 만들기</button></div>
+          </div>
         </div>
       </div>
 
       <div class="section-box">
-        <div class="section-head"><h3>🆕 세계인의 최신 게시물</h3><button class="btn btn-outline btn-sm" onclick="switchTab('talk')">커뮤니티 →</button></div>
-        <div class="grid-3" id="homeLatestGrid"></div>
+        <div class="section-head">
+          <h3>🆕 세계인의 최신 게시물</h3>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <label style="font-size:0.82rem;cursor:pointer;"><input type="checkbox" id="homeFollowOnly" onchange="renderHome()" /> ⭐ 팔로우한 국가·친구만 보기</label>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('talk')">커뮤니티 →</button>
+          </div>
+        </div>
+        <div class="grid-3" id="homeLatestGrid">
+          <div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p></div>
+        </div>
       </div>
 
       <!-- ⑤ 나머지 5개 서비스 소개 -->
-      <div class="section-head">
-        <h3>🧭 더 많은 글로벌 참여 서비스 5</h3>
-      </div>
+      <div class="section-head"><h3>🧭 더 많은 글로벌 참여 서비스 5</h3></div>
       <div class="other-5">
-        <div class="mini-svc" onclick="switchTab('news')">
-          <strong>📰 WORLD NEWS</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">각국 주요 뉴스 & 보도 비교</span>
-        </div>
-        <div class="mini-svc" onclick="switchTab('vote')">
-          <strong>📊 WORLD VOTE</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">세계인과 함께하는 실시간 투표</span>
-        </div>
-        <div class="mini-svc" onclick="switchTab('sametime')">
-          <strong>🕒 SAME TIME</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">각 나라 현재 시각·날씨·일상</span>
-        </div>
-        <div class="mini-svc" onclick="switchTab('good')">
-          <strong>💖 ONE GOOD THING</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">세계의 따뜻하고 긍정적인 소식</span>
-        </div>
-        <div class="mini-svc" onclick="switchTab('challenge')">
-          <strong>🧩 WORLD CHALLENGE</strong>
-          <span style="font-size:0.78rem;color:var(--muted);">세계인이 함께 달성하는 공동 미션</span>
-        </div>
+        <div class="mini-svc" onclick="switchTab('news')"><strong>📰 WORLD NEWS</strong><span style="font-size:0.78rem;color:var(--muted);">각국 주요 뉴스 & 보도 비교</span></div>
+        <div class="mini-svc" onclick="switchTab('vote')"><strong>📊 WORLD VOTE</strong><span style="font-size:0.78rem;color:var(--muted);">세계인과 함께하는 실시간 투표</span></div>
+        <div class="mini-svc" onclick="switchTab('sametime')"><strong>🕒 SAME TIME</strong><span style="font-size:0.78rem;color:var(--muted);">각 나라 현재 시각·날씨·일상</span></div>
+        <div class="mini-svc" onclick="switchTab('good')"><strong>💖 ONE GOOD THING</strong><span style="font-size:0.78rem;color:var(--muted);">세계의 따뜻하고 긍정적인 소식</span></div>
+        <div class="mini-svc" onclick="switchTab('challenge')"><strong>🧩 WORLD CHALLENGE</strong><span style="font-size:0.78rem;color:var(--muted);">세계인이 함께 달성하는 공동 미션</span></div>
       </div>
 
       <!-- ⑥ ONE WORLD 커뮤니티 & Disqus 글로벌 라운지 -->
@@ -648,7 +605,7 @@
     <section id="view-talk" class="view">
       <div class="section-head">
         <h3>💬 WORLD TALK — 세계인의 커뮤니티</h3>
-        <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✨ 글효과로 새 글 작성</button>
+        <button class="btn btn-primary btn-sm" onclick="openComposer('talk')">✏️ 새 글 작성</button>
       </div>
       <div class="toolbar">
         <div style="width:240px;" id="talkCountryPicker"></div>
@@ -657,6 +614,7 @@
           <option value="여행 · 문화">여행 · 문화</option><option value="취미 · 관심사">취미 · 관심사</option><option value="자유게시판">자유게시판</option>
         </select>
         <label style="font-size:0.82rem;"><input type="checkbox" id="talkBookmarkOnly" onchange="renderTalk()" /> 🔖 북마크만</label>
+        <label style="font-size:0.82rem;"><input type="checkbox" id="talkFollowOnly" onchange="renderTalk()" /> ⭐ 팔로우만</label>
         <input id="talkSearch" class="input" style="max-width:240px;" placeholder="제목, 본문, #해시태그 검색..." oninput="renderTalk()" />
       </div>
       <div class="grid-2" id="talkGrid"></div>
@@ -738,7 +696,7 @@
     </div>
   </footer>
 
-  <!-- Auth Modal (로그인 / 회원가입 + 비밀번호 확인 + 비밀번호 재설정) -->
+  <!-- Auth Modal -->
   <div class="modal-bg" id="authModal">
     <div class="modal-box">
       <div class="modal-head"><h3>👤 ONE WORLD 계정</h3><button class="btn btn-sm" onclick="closeModal('authModal')">✕</button></div>
@@ -782,6 +740,7 @@
           <div id="editCountryPicker"></div>
           <button type="submit" class="btn btn-primary">프로필 수정</button>
         </form>
+        <div id="followSummaryBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <div id="blockedUsersBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <button class="btn btn-danger btn-sm" onclick="logout()">로그아웃</button>
       </div>
@@ -800,12 +759,13 @@
     </div>
   </div>
 
-  <!-- Rich Composer 2.0 Modal -->
+  <!-- Composer Modal (기본 편집 + 꾸미기 도구 분리) -->
   <div class="modal-bg" id="composerModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="composerTitle">✨ 새 글 작성</h3>
+        <h3 id="composerTitle">✏️ 새 글 작성</h3>
         <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleRichTools()">🎨 꾸미기 도구</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="toggleComposerPreview()">👁️ 미리보기</button>
           <button class="btn btn-sm" onclick="closeModal('composerModal')">✕</button>
         </div>
@@ -813,13 +773,35 @@
       <form onsubmit="submitComposer(event)" style="display:grid;gap:10px;">
         <input type="hidden" id="compEditId" />
         <input type="hidden" id="compServiceType" value="talk" />
+
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div>
             <label style="font-size:0.75rem;font-weight:700;">대상 국가</label>
             <div id="compCountryPicker"></div>
           </div>
           <div>
-            <label style="font-size:0.75rem;font-weight:700;">카드 분위기 효과</label>
+            <label style="font-size:0.75rem;font-weight:700;">카테고리</label>
+            <select id="compCategory" class="select">
+              <option value="일상 이야기">일상 이야기</option><option value="여행 · 문화">여행 · 문화</option>
+              <option value="취미 · 관심사">취미 · 관심사</option><option value="현지 생활정보">현지 생활정보</option>
+              <option value="자유게시판">자유게시판</option><option value="IT">IT</option>
+              <option value="정치">정치</option><option value="경제">경제</option><option value="사회">사회</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="newsExtraWrap" style="display:none;gap:8px;grid-template-columns:1fr 1fr;">
+          <input id="compSource" class="input" placeholder="뉴스 출처 (예: 연합뉴스)" />
+          <input id="compSourceUrl" class="input" placeholder="원문 기사 링크 (https://...)" />
+        </div>
+        <input id="compWeather" class="input" style="display:none;" placeholder="날씨·출처 (예: 맑음 7°C · 현지 체감)" />
+
+        <input id="compTitle" class="input" placeholder="제목을 입력하세요..." oninput="onComposerInput()" required />
+
+        <!-- 접이식 꾸미기 도구 -->
+        <div id="richToolsWrap" style="display:none;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label style="font-size:0.75rem;font-weight:700;white-space:nowrap;">카드 분위기:</label>
             <select id="compMood" class="select">
               <option value="default">✨ 기본 깔끔 카드</option>
               <option value="warm">🌅 따뜻한 감성 카드</option>
@@ -827,38 +809,26 @@
               <option value="highlight">💎 강조 테두리 카드</option>
             </select>
           </div>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <select id="compCategory" class="select" style="flex:1;">
-            <option value="일상 이야기">일상 이야기</option><option value="여행 · 문화">여행 · 문화</option>
-            <option value="취미 · 관심사">취미 · 관심사</option><option value="현지 생활정보">현지 생활정보</option>
-            <option value="자유게시판">자유게시판</option><option value="IT">IT</option>
-            <option value="정치">정치</option><option value="경제">경제</option><option value="사회">사회</option>
-          </select>
-          <input id="compSource" class="input" style="flex:1;display:none;" placeholder="뉴스 출처 (예: 연합뉴스)" />
-          <input id="compWeather" class="input" style="flex:1;display:none;" placeholder="날씨·출처 (예: 맑음 7°C)" />
-        </div>
-        <input id="compTitle" class="input" placeholder="제목을 입력하세요..." oninput="onComposerInput()" required />
-
-        <div class="rt-toolbar">
-          <button type="button" class="rt-btn" onclick="wrapSelection('**','**')" title="굵게"><b>B</b></button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('*','*')" title="기울임"><i>I</i></button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('__','__')" title="밑줄"><u>U</u></button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('~~','~~')" title="취소선"><s>S</s></button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('==','==')" title="형광펜">🖍️ 형광펜</button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('[color=#2563eb]','[/color]')" style="color:#2563eb;">파랑</button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('[color=#e11d48]','[/color]')" style="color:#e11d48;">빨강</button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('[color=#059669]','[/color]')" style="color:#059669;">초록</button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('\n> ','\n')">❝ 인용</button>
-          <button type="button" class="rt-btn" onclick="wrapSelection('[box]','[/box]')">📦 강조박스</button>
-          <button type="button" class="rt-btn" onclick="insertEmoji('🌍')">🌍</button>
-          <button type="button" class="rt-btn" onclick="insertEmoji('❤️')">❤️</button>
-          <button type="button" class="rt-btn" onclick="insertEmoji('🔥')">🔥</button>
-          <button type="button" class="rt-btn" onclick="insertEmoji('🎉')">🎉</button>
-          <button type="button" class="rt-btn" onclick="insertEmoji('🍜')">🍜</button>
+          <div class="rt-toolbar">
+            <button type="button" class="rt-btn" onclick="wrapSelection('**','**')" title="굵게"><b>B</b></button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('*','*')" title="기울임"><i>I</i></button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('__','__')" title="밑줄"><u>U</u></button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('~~','~~')" title="취소선"><s>S</s></button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('==','==')">🖍️ 형광펜</button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#2563eb]','[/color]')" style="color:#2563eb;">파랑</button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#e11d48]','[/color]')" style="color:#e11d48;">빨강</button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('[color=#059669]','[/color]')" style="color:#059669;">초록</button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('\n> ','\n')">❝ 인용</button>
+            <button type="button" class="rt-btn" onclick="wrapSelection('[box]','[/box]')">📦 강조박스</button>
+            <button type="button" class="rt-btn" onclick="insertEmoji('🌍')">🌍</button>
+            <button type="button" class="rt-btn" onclick="insertEmoji('❤️')">❤️</button>
+            <button type="button" class="rt-btn" onclick="insertEmoji('🔥')">🔥</button>
+            <button type="button" class="rt-btn" onclick="insertEmoji('🎉')">🎉</button>
+            <button type="button" class="rt-btn" onclick="insertEmoji('🍜')">🍜</button>
+          </div>
         </div>
 
-        <textarea id="compBody" class="textarea" placeholder="글효과 버튼을 눌러 예쁘게 꾸며보세요! (자동 임시저장 중)" oninput="onComposerInput()" required></textarea>
+        <textarea id="compBody" class="textarea" placeholder="이야기를 자유롭게 적어보세요... (상단 🎨 꾸미기 도구로 강조 효과 가능)" oninput="onComposerInput()" required></textarea>
         <div id="compPreviewBox" class="card" style="display:none;min-height:110px;"></div>
         <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);">
           <span id="compDraftStatus">💾 임시저장 대기</span>
@@ -910,6 +880,7 @@
     /* =========================================================================
        1. DIRECT SUPABASE & DISQUS CONFIGURATION
     ========================================================================= */
+    const SITE_URL = 'https://one-world-honeylife.pages.dev/';
     const SB_URL = 'https://ayybsrvkcysopxqypssz.supabase.co';
     const SB_KEY = 'sb_publishable_a1hynExNXuTk79IA-CKzXw_Fhs89vuf';
     const DISQUS_SHORTNAME = 'oneworld';
@@ -933,11 +904,14 @@
       posts: [], commentsByPost: {},
       myLikes: new Set(),
       bookmarks: new Set(JSON.parse(localStorage.getItem('ow_bookmarks') || '[]')),
+      followedCountries: new Set(JSON.parse(localStorage.getItem('ow_follow_countries') || '[]')),
+      followedUsers: new Set(JSON.parse(localStorage.getItem('ow_follow_users') || '[]')),
       blockedUsers: new Set(JSON.parse(localStorage.getItem('ow_blocked_users') || '[]')),
       votes: [], myVoteRecords: {}, questions: [], challengeLogs: [],
       transCache: JSON.parse(localStorage.getItem('ow_tcache') || '{}'),
       failedTransSet: new Set(),
-      showOriginSet: new Set()
+      showOriginSet: new Set(),
+      countryActivity: {}
     };
 
     const UI_I18N = {
@@ -951,7 +925,7 @@
     };
 
     /* =========================================================================
-       2. THEMES, SEO & CONVENIENCES
+       2. THEMES, STATUS BAR & ACTIVITY STATS
     ========================================================================= */
     function setTheme(name) {
       document.documentElement.setAttribute('data-theme', name);
@@ -969,6 +943,36 @@
       toast(`글자 크기: ${Math.round(fontScale * 100)}%`);
     }
 
+    function computeCountryActivity() {
+      const act = {};
+      dataStore.posts.forEach(p => {
+        const c = p.target_country_code;
+        if (c && c !== 'ALL') {
+          act[c] = act[c] || { posts: 0, questions: 0 };
+          act[c].posts += 1;
+        }
+      });
+      dataStore.questions.forEach(q => {
+        const c = q.target_country_code;
+        if (c && c !== 'ALL') {
+          act[c] = act[c] || { posts: 0, questions: 0 };
+          act[c].questions += 1;
+        }
+      });
+      dataStore.countryActivity = act;
+
+      const bar = document.getElementById('activeCountriesBar');
+      const top = Object.entries(act)
+        .sort((a, b) => (b[1].posts + b[1].questions) - (a[1].posts + a[1].questions))
+        .slice(0, 6);
+      bar.innerHTML = `<span>🔥 활발한 국가:</span> ` + (top.length
+        ? top.map(([code, st]) => {
+            const c = COUNTRY_MAP[code];
+            return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${c?.ko||code} (${st.posts + st.questions})</button>`;
+          }).join('')
+        : `<span>첫 글을 올려 나라를 활성화해 보세요!</span>`);
+    }
+
     function updateCountersAndGreeting(isConnected = true) {
       const c = COUNTRY_MAP[currentProfile.country_code] || COUNTRIES[0];
       let localStr = '';
@@ -979,11 +983,11 @@
           : 'ONE WORLD에 오신 것을 환영합니다!';
       }
 
-      document.getElementById('cntCountries').textContent = `${COUNTRIES.length || 195}개국`;
-      document.getElementById('cntPosts').textContent = dataStore.posts.length > 0 ? `${dataStore.posts.length.toLocaleString()}건` : '첫 글 쓰기';
-      document.getElementById('cntVotes').textContent = dataStore.votes.length > 0 ? `${dataStore.votes.length.toLocaleString()}개` : '투표 등록';
-      document.getElementById('cntTrans').textContent = translationCount > 0 ? `${translationCount.toLocaleString()}회` : '7개 언어';
-      document.getElementById('cntMission').textContent = dataStore.challengeLogs.length > 0 ? `${dataStore.challengeLogs.length.toLocaleString()}회` : '함께 시작';
+      document.getElementById('cntCountries').textContent = `${COUNTRIES.length || 195}개국 지원`;
+      document.getElementById('cntTrans').textContent = `7개 언어 지원`;
+      document.getElementById('cntPosts').textContent = dataStore.posts.length > 0 ? `${dataStore.posts.length.toLocaleString()}건 등록` : '첫 글 등록 대기';
+      document.getElementById('cntVotes').textContent = dataStore.votes.length > 0 ? `${dataStore.votes.length.toLocaleString()}개 진행` : '투표 참여 가능';
+      document.getElementById('cntMission').textContent = dataStore.challengeLogs.length > 0 ? `${dataStore.challengeLogs.length.toLocaleString()}회 참여` : '미션 참여 가능';
 
       const talkCnt = dataStore.posts.filter(p => p.service_type === 'talk').length;
       const countryCnt = dataStore.posts.filter(p => p.service_type === 'my_country').length;
@@ -993,12 +997,12 @@
     }
 
     function shareCurrentView() {
-      const url = `${location.origin}${location.pathname}?lang=${currentProfile.preferred_lang}&country=${globalCountryFilter}`;
+      const url = `${SITE_URL}?lang=${currentProfile.preferred_lang}&country=${globalCountryFilter}`;
       navigator.clipboard?.writeText(url).then(() => toast('공유 링크가 클립보드에 복사되었습니다!')).catch(() => toast(url));
     }
 
     /* =========================================================================
-       3. REAL INTERACTIVE 3D GLOBE & FLAT WORLD MAP
+       3. REAL INTERACTIVE 3D GLOBE & WORLD MAP (활동량 하이라이트 포함)
     ========================================================================= */
     const NAME_TO_CODE = {
       "United States of America":"US","South Korea":"KR","Korea":"KR","North Korea":"KP","Dem. Rep. Korea":"KP",
@@ -1035,7 +1039,7 @@
     let mapSvg, mapG, globeProj, flatProj, pathGen;
     function setupMapSvg() {
       const stage = document.getElementById('mapStage');
-      const w = stage.clientWidth || 640, h = stage.clientHeight || 360;
+      const w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       d3.select(stage).select('svg').remove();
       mapSvg = d3.select(stage).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`);
       mapG = mapSvg.append('g');
@@ -1075,7 +1079,13 @@
         .enter().append('path')
         .attr('class', 'country-path')
         .attr('d', pathGen)
-        .attr('fill', d => { const c = resolveCountryFromFeature(d); return (c && c.code === globalCountryFilter) ? 'var(--rose)' : 'var(--land)'; })
+        .attr('fill', d => {
+          const c = resolveCountryFromFeature(d);
+          if (!c) return 'var(--land)';
+          if (c.code === globalCountryFilter) return 'var(--rose)';
+          if (dataStore.countryActivity[c.code]) return 'var(--land-active)';
+          return 'var(--land)';
+        })
         .attr('stroke', 'rgba(255,255,255,0.45)')
         .attr('stroke-width', 0.6)
         .style('cursor', 'pointer')
@@ -1085,7 +1095,14 @@
           tooltip.style.display = 'block';
           tooltip.style.left = `${event.clientX - rect.left + 12}px`;
           tooltip.style.top = `${event.clientY - rect.top - 28}px`;
-          tooltip.textContent = c ? `${c.flag} ${c.ko} (${c.en})` : (d.properties?.name || 'Unknown');
+          if (c) {
+            const act = dataStore.countryActivity[c.code];
+            tooltip.textContent = act
+              ? `${c.flag} ${c.ko} (${c.en}) · 글 ${act.posts} · 질문 ${act.questions}`
+              : `${c.flag} ${c.ko} (${c.en})`;
+          } else {
+            tooltip.textContent = d.properties?.name || 'Unknown';
+          }
         })
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
         .on('click', (event, d) => {
@@ -1114,7 +1131,7 @@
       drawGlobe();
     }
     function resetMapView() {
-      const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 360;
+      const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       globeState.rotation = [-127, -36, 0];
       globeProj.scale(Math.min(w, h) * 0.44).rotate(globeState.rotation);
       flatProj.scale(w / 5.4).translate([w / 2, h / 1.95]);
@@ -1161,12 +1178,15 @@
 
     function updateSelectedCountryBox() {
       const c = COUNTRY_MAP[globalCountryFilter];
+      const fBtn = document.getElementById('followCountryBtn');
       if (!c) {
         document.getElementById('selectedCountryTitle').textContent = '🌍 전 세계 (Global)';
-        document.getElementById('selectedCountryMeta').innerHTML = '지구본에서 나라를 클릭하거나 상단 검색창에서 <strong>J</strong>나 <strong>ㅎㄱ</strong>를 입력해 보세요!';
+        document.getElementById('selectedCountryMeta').textContent = '지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.';
         document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
         document.getElementById('selectedCountryPosts').textContent = dataStore.posts.length > 0 ? `${dataStore.posts.length}건` : '탐험 준비 완료';
-        document.getElementById('selectedCountryClock').textContent = new Date().toLocaleTimeString('ko-KR', { hour12: false });
+        document.getElementById('selectedCountryClock').textContent = '국가 선택 시 표시';
+        fBtn.textContent = `⭐ 팔로우 국가 ${dataStore.followedCountries.size}개 관리`;
+        fBtn.className = 'btn btn-outline btn-sm';
       } else {
         document.getElementById('selectedCountryTitle').textContent = `${c.flag} ${c.ko} (${c.en})`;
         document.getElementById('selectedCountryMeta').textContent = `${c.continent} 대륙 · 현지 표기: ${c.native} · 표준시: ${c.tz}`;
@@ -1176,12 +1196,35 @@
         try {
           document.getElementById('selectedCountryClock').textContent = new Intl.DateTimeFormat('ko-KR', { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(new Date());
         } catch {}
+        const isF = dataStore.followedCountries.has(c.code);
+        fBtn.textContent = isF ? `✓ ${c.flag} ${c.ko} 팔로잉 중` : `⭐ ${c.flag} ${c.ko} 팔로우하기`;
+        fBtn.className = isF ? 'btn btn-soft btn-sm' : 'btn btn-outline btn-sm';
       }
     }
 
+    function toggleFollowCurrentCountry() {
+      if (globalCountryFilter === 'ALL') return toast('먼저 지구본이나 검색창에서 관심 국가를 선택해 주세요!');
+      const c = COUNTRY_MAP[globalCountryFilter];
+      if (dataStore.followedCountries.has(c.code)) {
+        dataStore.followedCountries.delete(c.code);
+        toast(`${c.ko} 팔로우를 해제했습니다.`);
+      } else {
+        dataStore.followedCountries.add(c.code);
+        toast(`${c.flag} ${c.ko}을(를) 관심 국가로 팔로우했습니다!`);
+      }
+      localStorage.setItem('ow_follow_countries', JSON.stringify([...dataStore.followedCountries]));
+      updateSelectedCountryBox();
+      renderFollowSummary();
+    }
+
     /* =========================================================================
-       4. RICH TEXT EFFECTS & SAFE RENDERING
+       4. RICH TEXT EFFECTS & SAFE RENDERING (꾸미기 도구 분리)
     ========================================================================= */
+    function toggleRichTools() {
+      const wrap = document.getElementById('richToolsWrap');
+      wrap.style.display = wrap.style.display === 'none' ? 'grid' : 'none';
+    }
+
     function renderRichBody(raw) {
       let s = escapeHtml(raw || '');
       s = s.replace(/\[box\]([\s\S]*?)\[\/box\]/g, '<div class="rich-box">$1</div>');
@@ -1336,7 +1379,7 @@
     }
 
     /* =========================================================================
-       6. TRANSLATION (재시도 포함) & DISQUS & SUPABASE SYNC
+       6. TRANSLATION, DISQUS & SUPABASE SYNC
     ========================================================================= */
     function detectLang(text) {
       if (/[가-힣]/.test(text)) return 'ko';
@@ -1407,7 +1450,7 @@
         document.getElementById('disqus_thread').innerHTML = '<div class="rich-box">ℹ️ Disqus는 보안 정책상 웹 서버(http/https 또는 Pages/Vercel/localhost) 환경에서 로드됩니다.</div>';
         return;
       }
-      const pageUrl = `${location.origin}${location.pathname}#${identifier}`;
+      const pageUrl = `${SITE_URL}#${identifier}`;
       if (window.DISQUS) {
         window.DISQUS.reset({
           reload: true,
@@ -1461,6 +1504,8 @@
           dataStore.myLikes = new Set();
         }
         badge.textContent = '🟢 실시간 글로벌 연결됨';
+        computeCountryActivity();
+        if (globeState.ready) drawGlobe();
         renderAll();
       } catch (err) {
         badge.textContent = '⚠️ 연결 오류';
@@ -1471,7 +1516,7 @@
     }
 
     /* =========================================================================
-       7. AUTH (로그인 / 회원가입 + 비밀번호 확인 / 비밀번호 재설정 / 관리자 전용 링크)
+       7. AUTH, FOLLOW & BLOCK
     ========================================================================= */
     async function syncProfile() {
       if (!currentUser) return;
@@ -1496,6 +1541,7 @@
         document.getElementById('editNickname').value = currentProfile.nickname;
         pickers.editCountryPicker?.setValue(currentProfile.country_code, true);
         adminWrap.style.display = currentProfile.is_admin ? 'inline' : 'none';
+        renderFollowSummary();
         renderBlockedList();
       } else {
         btn.textContent = '👤 로그인';
@@ -1538,7 +1584,7 @@
       e.preventDefault();
       const email = document.getElementById('authEmail').value.trim();
       if (authMode === 'reset') {
-        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
         if (error) return toast('전송 실패: ' + error.message);
         closeModal('authModal');
         return toast('이메일로 비밀번호 재설정 링크를 발송했습니다.');
@@ -1549,7 +1595,7 @@
         if (password !== pw2) { checkPasswordMatch(); document.getElementById('authPasswordConfirm').focus(); return toast('비밀번호가 일치하지 않습니다.'); }
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: location.origin + location.pathname } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: SITE_URL } });
         if (error) return toast('가입 실패: ' + error.message);
         toast(data.session ? '가입 및 로그인 완료!' : '가입 완료! 이메일의 인증 링크를 확인한 뒤 로그인해 주세요.');
       } else {
@@ -1565,6 +1611,11 @@
 
     sb.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') openModal('recoveryModal');
+      if (event === 'SIGNED_IN' && (location.hash.includes('access_token') || location.search.includes('code='))) {
+        toast('🎉 이메일 인증이 완료되어 자동 로그인되었습니다!');
+        history.replaceState(null, '', location.pathname);
+        loadAllFromSupabase();
+      }
     });
 
     async function submitNewPassword(e) {
@@ -1595,6 +1646,30 @@
       toast('로그아웃되었습니다.');
     }
 
+    function toggleFollowAuthor(authorName) {
+      if (!authorName || authorName === currentProfile.nickname) return;
+      if (dataStore.followedUsers.has(authorName)) {
+        dataStore.followedUsers.delete(authorName);
+        toast(`${authorName}님 팔로우를 취소했습니다.`);
+      } else {
+        dataStore.followedUsers.add(authorName);
+        toast(`⭐ ${authorName}님을 팔로우했습니다!`);
+      }
+      localStorage.setItem('ow_follow_users', JSON.stringify([...dataStore.followedUsers]));
+      renderFollowSummary();
+      renderActiveView();
+    }
+
+    function renderFollowSummary() {
+      const box = document.getElementById('followSummaryBox');
+      if (!box) return;
+      const fc = [...dataStore.followedCountries].map(code => `${COUNTRY_MAP[code]?.flag||''}${COUNTRY_MAP[code]?.ko||code}`);
+      const fu = [...dataStore.followedUsers];
+      box.innerHTML = (fc.length || fu.length)
+        ? `⭐ 팔로우 국가: ${fc.join(', ') || '없음'} · 친구: ${fu.join(', ') || '없음'}`
+        : '관심 국가나 친구를 팔로우하면 모아볼 수 있습니다.';
+    }
+
     function blockUser(authorName) {
       if (!authorName || authorName === currentProfile.nickname) return;
       if (!confirm(`'${authorName}'님을 차단하시겠습니까? 차단된 사용자의 글과 댓글이 숨겨집니다.`)) return;
@@ -1620,6 +1695,11 @@
         : '';
     }
 
+    function matchesFollowFilter(p) {
+      const author = p.profiles?.nickname || '회원';
+      return dataStore.followedCountries.has(p.target_country_code) || dataStore.followedUsers.has(author);
+    }
+
     /* =========================================================================
        8. POSTS, NESTED REPLIES & SERVICES
     ========================================================================= */
@@ -1634,7 +1714,8 @@
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
       document.getElementById('composerTitle').textContent = editPost ? '✏️ 게시물 수정' : '✨ 새 글 작성';
       document.getElementById('compWeather').style.display = serviceType === 'same_time' ? 'block' : 'none';
-      document.getElementById('compSource').style.display = serviceType === 'news' ? 'block' : 'none';
+      document.getElementById('newsExtraWrap').style.display = serviceType === 'news' ? 'grid' : 'none';
+      document.getElementById('richToolsWrap').style.display = 'none';
 
       const draft = !editPost ? JSON.parse(localStorage.getItem('ow_post_draft') || '{}') : {};
       document.getElementById('compTitle').value = editPost ? (editPost.title || '') : (draft.title || '');
@@ -1643,6 +1724,7 @@
       document.getElementById('compHashtags').value = editPost ? (editPost.hashtags || []).join(' ') : '';
       document.getElementById('compWeather').value = editPost ? (editPost.weather_info || '') : '';
       document.getElementById('compSource').value = editPost ? (editPost.source_name || '') : '';
+      document.getElementById('compSourceUrl').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'link')?.url || '') : '';
       document.getElementById('compMood').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'mood')?.mood || 'default') : 'default';
       document.getElementById('compVideoUrl').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'video')?.url || '') : '';
       document.getElementById('compAllowComments').checked = editPost ? editPost.allow_comments : true;
@@ -1683,12 +1765,14 @@
       const body = document.getElementById('compBody').value.trim();
       const weather_info = document.getElementById('compWeather').value.trim();
       const source_name = document.getElementById('compSource').value.trim();
+      const source_url = document.getElementById('compSourceUrl').value.trim();
       const allow_comments = document.getElementById('compAllowComments').checked;
       const hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
       const videoUrl = document.getElementById('compVideoUrl').value.trim();
       const files = [...document.getElementById('compPhotos').files];
 
       const media_urls = mood !== 'default' ? [{ type: 'mood', mood }] : [];
+      if (source_url) media_urls.push({ type: 'link', url: source_url });
       if (files.length > 0) {
         for (const f of files.slice(0, 4)) {
           const blob = await optimizeImage(f);
@@ -1799,12 +1883,14 @@
       const ac = COUNTRY_MAP[p.author_country_code], tc = COUNTRY_MAP[p.target_country_code];
       const isMine = currentUser && p.author_id === currentUser.id;
       const isGuide = (p.title || '').startsWith('[예시') || p.source_name === 'ONE WORLD 가이드';
+      const isFollowing = dataStore.followedUsers.has(authorName);
       const comments = dataStore.commentsByPost[p.id] || [];
       const moodObj = (p.media_urls || []).find(m => m.type === 'mood');
+      const linkObj = (p.media_urls || []).find(m => m.type === 'link');
       const moodClass = moodObj ? `card-mood-${moodObj.mood}` : '';
       const readMin = Math.max(1, Math.ceil((p.body || '').length / 300));
 
-      const mediaHtml = (p.media_urls || []).filter(m => m.type !== 'mood').map(m => {
+      const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
         if (m.type === 'image') return `<img src="${escapeHtml(m.url)}" alt="" />`;
         if (m.url.includes('youtube.com') || m.url.includes('youtu.be')) {
           const vid = m.url.split('v=')[1]?.split('&')[0] || m.url.split('/').pop();
@@ -1824,7 +1910,10 @@
             </div>
             <span>⏱ ${readMin}분 읽기</span>
           </div>
-          ${p.source_name ? `<div style="font-size:0.74rem;color:var(--muted);">출처: <strong>${escapeHtml(p.source_name)}</strong></div>` : ''}
+          ${p.source_name || linkObj ? `<div style="font-size:0.75rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;">
+            ${p.source_name ? `<span>출처: <strong>${escapeHtml(p.source_name)}</strong></span>` : ''}
+            ${linkObj ? `<a href="${escapeHtml(linkObj.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;">🔗 원문 기사 보기 ↗</a>` : ''}
+          </div>` : ''}
           ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(p.weather_info)}</div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
@@ -1835,12 +1924,13 @@
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
               <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleBookmark('${p.id}')">🔖</button>
-              <button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?'번역':'원문'}</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?'🌐 번역 보기':'📄 원문 보기'}</button>
               <button class="btn btn-soft btn-sm" onclick="openDisqusByPostId('${p.id}')">💬 Disqus</button>
             </div>
             <div style="display:flex;gap:5px;">
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">수정</button>
-                <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">삭제</button>` : `<button class="btn btn-outline btn-sm" title="신고" onclick="reportTarget('post','${p.id}')">🚨</button>
+                <button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">삭제</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?'✓ 팔로잉':'+ 팔로우'}</button>
+                <button class="btn btn-outline btn-sm" title="신고" onclick="reportTarget('post','${p.id}')">🚨</button>
                 <button class="btn btn-outline btn-sm" title="작성자 차단" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
@@ -1871,14 +1961,17 @@
       updateCountersAndGreeting();
       updateSelectedCountryBox();
       const gf = globalCountryFilter;
+      const followOnly = document.getElementById('homeFollowOnly')?.checked;
       const filtered = dataStore.posts.filter(p => (gf === 'ALL' || p.target_country_code === gf) && !dataStore.blockedUsers.has(p.profiles?.nickname));
       const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
-      document.getElementById('homePopularGrid').innerHTML = pop.map(renderPostCard).join('') || '<div class="card">아직 등록된 이야기가 없습니다. <strong>첫 이야기 작성하기</strong>를 눌러 시작해 보세요!</div>';
+      document.getElementById('homePopularGrid').innerHTML = pop.map(renderPostCard).join('') || '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer(\'talk\')">✏️ 이야기 쓰기</button></div>';
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
-      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : '<div class="card">아직 질문이 없습니다. 세계인에게 첫 질문을 남겨보세요!</div>';
+      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 질문을 등록해 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab(\'ask\')">❓ 질문하기</button></div>';
       const v = dataStore.votes[0];
-      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : '<div class="card">진행 중인 투표가 없습니다. 세계인이 함께할 투표를 만들어 보세요!</div>';
-      document.getElementById('homeLatestGrid').innerHTML = filtered.slice(0, 3).map(renderPostCard).join('') || '<div class="card">최신 이야기가 곧 채워집니다.</div>';
+      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : '<div class="card"><p style="color:var(--muted);font-size:0.9rem;">첫 번째 세계 투표를 만들어 보세요.</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal(\'createVoteModal\')">📊 투표 만들기</button></div>';
+
+      const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
+      document.getElementById('homeLatestGrid').innerHTML = latestList.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${followOnly ? '팔로우한 국가나 친구의 글이 아직 없습니다.' : '아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.'}</p></div>`;
     }
 
     function renderNews() {
@@ -1895,9 +1988,9 @@
     }
 
     function renderTalk() {
-      const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value, bm = document.getElementById('talkBookmarkOnly').checked, q = document.getElementById('talkSearch').value.trim().toLowerCase();
-      const items = dataStore.posts.filter(p => p.service_type === 'talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
-      document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || '<div class="card">게시물이 없습니다. 우측 상단 버튼으로 첫 글을 작성해 보세요!</div>';
+      const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value, bm = document.getElementById('talkBookmarkOnly').checked, fl = document.getElementById('talkFollowOnly').checked, q = document.getElementById('talkSearch').value.trim().toLowerCase();
+      const items = dataStore.posts.filter(p => p.service_type === 'talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
+      document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || '<div class="card">아직 등록된 이야기가 없습니다. 우측 상단 버튼으로 첫 글을 작성해 보세요!</div>';
     }
 
     function renderVoteCard(v) {
@@ -1906,7 +1999,10 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);">
             <span class="badge ${expired?'badge-rose':'badge-blue'}">${expired?'🔒 마감':'🗳️ 진행중'}</span>
-            <span>총 ${total}명 참여</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span>총 ${total}명 참여</span>
+              <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id)?'🌐 번역':'📄 원문'}</button>
+            </div>
           </div>
           <h4 style="font-size:1.02rem;font-weight:700;">${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}</h4>
           <div>${opts.map(o => {
@@ -1916,7 +2012,7 @@
         </div>
       `;
     }
-    function renderVotes() { document.getElementById('voteGrid').innerHTML = dataStore.votes.map(renderVoteCard).join('') || '<div class="card">등록된 투표가 없습니다.</div>'; }
+    function renderVotes() { document.getElementById('voteGrid').innerHTML = dataStore.votes.map(renderVoteCard).join('') || '<div class="card">첫 번째 세계 투표를 만들어 보세요.</div>'; }
     async function castVote(vid, oid, expired) {
       if (expired) return toast('마감된 투표입니다.');
       if (!currentUser) return openAuthModal();
@@ -1952,7 +2048,10 @@
               <span class="badge ${q.is_closed?'badge-rose':'badge-amber'}">${q.is_closed?'🔒 마감':'❓ 질문'} · ${tc?tc.flag+' '+tc.ko:'🌍 전체'}</span>
               ${isGuide ? `<span class="badge badge-amber">📌 운영자 가이드</span>` : ''}
             </div>
-            ${isAuthor ? `<button class="btn btn-outline btn-sm" onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">${q.is_closed?'열기':'마감'}</button>` : ''}
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id)?'🌐 번역':'📄 원문'}</button>
+              ${isAuthor ? `<button class="btn btn-outline btn-sm" onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">${q.is_closed?'열기':'마감'}</button>` : ''}
+            </div>
           </div>
           <h4 style="font-size:1.02rem;font-weight:700;">Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}</h4>
           <div class="comments-box">
@@ -1973,7 +2072,7 @@
     }
     function renderAsk() {
       const c = pickers.askFilterPicker?.getValue() || 'ALL';
-      document.getElementById('askGrid').innerHTML = dataStore.questions.filter(q => c==='ALL'||q.target_country_code===c||q.target_country_code==='ALL').map(renderQuestionCard).join('') || '<div class="card">등록된 질문이 없습니다.</div>';
+      document.getElementById('askGrid').innerHTML = dataStore.questions.filter(q => c==='ALL'||q.target_country_code===c||q.target_country_code==='ALL').map(renderQuestionCard).join('') || '<div class="card">첫 번째 질문을 등록해 보세요.</div>';
     }
     async function submitQuestion(e) {
       e.preventDefault(); if (!currentUser) return openAuthModal();
