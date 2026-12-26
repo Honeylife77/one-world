@@ -755,8 +755,8 @@ async function admLoadWorldChallengeArchiveStatus() {
     return new Date(value).toLocaleString('ko-KR');
   };
 
-  logsCount.textContent = Number(data.logs_archived || 0).toLocaleString('ko-KR');
-  claimsCount.textContent = Number(data.claims_archived || 0).toLocaleString('ko-KR');
+logsCount.textContent = Number(data.archived_logs || 0).toLocaleString('ko-KR');
+claimsCount.textContent = Number(data.archived_claims || 0).toLocaleString('ko-KR');
   logsDate.textContent = formatDate(data.logs_last_backup);
   claimsDate.textContent = formatDate(data.claims_last_backup);
 }
