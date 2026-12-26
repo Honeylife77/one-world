@@ -224,9 +224,13 @@
   <div style="margin-bottom:20px;">
     <h4>전체 초기화</h4>
     <p>현재 WORLD CHALLENGE 참여 기록과 점수를 백업한 뒤 모두 초기화합니다.</p>
-    <button class="btn btn-danger" onclick="admResetWorldChallenge()">
-      전체 초기화
-    </button>
+<button
+  id="btnResetWorldChallenge"
+  class="btn btn-danger"
+  onclick="admResetWorldChallenge()"
+>
+  전체 초기화
+</button>
   </div>
 
   <hr style="margin:20px 0;">
@@ -234,9 +238,13 @@
   <div>
     <h4>백업 기록 삭제</h4>
     <p>보관된 WORLD CHALLENGE 백업 기록을 영구 삭제합니다.</p>
-    <button class="btn btn-danger" onclick="admDeleteWorldChallengeArchive()">
-      백업 기록 삭제
-    </button>
+<button
+  id="admChallengeArchiveDeleteBtn"
+  class="btn btn-danger"
+  onclick="admDeleteWorldChallengeArchive()"
+>
+  백업 기록 삭제
+</button>
   </div>
 </div>
 </div>
@@ -321,13 +329,12 @@ async function admResetWorldChallenge() {
     return;
   }
 
-  const btn = document.querySelector(
-    '#tab-challenge button[onclick="admResetWorldChallenge()"]'
-  );
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = '초기화 진행 중...';
-  }
+const btn = document.getElementById('btnResetWorldChallenge');
+
+if (btn) {
+  btn.disabled = true;
+  btn.textContent = '초기화 진행 중...';
+}
 
   try {
     console.log('초기화 RPC 호출 시작');
@@ -372,9 +379,7 @@ async function admDeleteWorldChallengeArchive() {
     return;
   }
 
-  const btn = document.querySelector(
-    '#tab-challenge button[onclick="admDeleteWorldChallengeArchive()"]'
-  );
+  const btn = document.getElementById('btnDeleteWorldChallengeArchive');
   if (btn) {
     btn.disabled = true;
     btn.textContent = '삭제 진행 중...';
