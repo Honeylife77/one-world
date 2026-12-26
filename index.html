@@ -1576,15 +1576,58 @@
     }
 
     const pendingTrans = new Set();
-    function getT(id, text, originLang) {
-      const target = currentProfile.preferred_lang || 'ko';
-      if (!text || originLang === target || dataStore.showOriginSet.has(id)) return { text, translated: false, failed: false };
-      const key = `${originLang}|${target}|${text}`;
-      if (dataStore.transCache[key]) return { text: dataStore.transCache[key], translated: true, failed: false };
-      if (dataStore.failedTransSet.has(key)) return { text, translated: false, failed: true, key, originLang };
-      queueTranslate(text, originLang, target, key);
-      return { text, translated: false, failed: false };
-    }
+
+function getT(id, text, originLang) {
+  const target = currentProfile.preferred_lang || 'ko';
+
+  // 숫자, 기호, 이모지만 있는 텍스트는 번역하지 않음
+  if (!text || !/\p{L}/u.test(text)) {
+    return {
+      text,
+      translated: false,
+      failed: false
+    };
+  }
+
+  if (
+    originLang === target ||
+    dataStore.showOriginSet.has(id)
+  ) {
+    return {
+      text,
+      translated: false,
+      failed: false
+    };
+  }
+
+  const key = `${originLang}|${target}|${text}`;
+
+  if (dataStore.transCache[key]) {
+    return {
+      text: dataStore.transCache[key],
+      translated: true,
+      failed: false
+    };
+  }
+
+  if (dataStore.failedTransSet.has(key)) {
+    return {
+      text,
+      translated: false,
+      failed: true,
+      key,
+      originLang
+    };
+  }
+
+  queueTranslate(text, originLang, target, key);
+
+  return {
+    text,
+    translated: false,
+    failed: false
+  };
+}
 
     async function queueTranslate(text, from, to, key) {
       if (pendingTrans.has(key) || text.length > 500 || !sb) return;
