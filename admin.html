@@ -27,6 +27,48 @@
     .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     .panel { display: none; }
     .panel.active { display: block; }
+    /* 게시물 관리 테이블 */
+#tab-posts {
+  overflow-x: auto;
+}
+
+#tab-posts table {
+  min-width: 850px;
+  table-layout: fixed;
+}
+
+#tab-posts th:nth-child(1),
+#tab-posts td:nth-child(1) {
+  width: 130px;
+}
+
+#tab-posts th:nth-child(2),
+#tab-posts td:nth-child(2) {
+  width: 120px;
+}
+
+#tab-posts th:nth-child(3),
+#tab-posts td:nth-child(3) {
+  width: auto;
+}
+
+#tab-posts th:nth-child(4),
+#tab-posts td:nth-child(4) {
+  width: 140px;
+  white-space: nowrap;
+}
+
+#tab-posts th:nth-child(5),
+#tab-posts td:nth-child(5) {
+  width: 150px;
+  white-space: nowrap;
+}
+
+#tab-posts td:nth-child(1),
+#tab-posts td:nth-child(2),
+#tab-posts td:nth-child(3) {
+  overflow-wrap: anywhere;
+}
   </style>
 </head>
 <body>
