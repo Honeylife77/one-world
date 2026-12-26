@@ -352,29 +352,113 @@
       await loadAdminData();
     }
 
-    function renderAdmPosts() {
-      const q = document.getElementById('admPostSearch').value.trim().toLowerCase();
-      const list = allPosts.filter(p => !q || (p.title + p.body).toLowerCase().includes(q));
-      document.getElementById('postsTbody').innerHTML = list.map(p => `
-        <tr>
-          <td>${esc(p.service_type)}</td>
-          <td>${esc(p.target_country_code)}</td>
-          <td><strong>${esc(p.title || '')}</strong><div style="color:#94a3b8;">${esc((p.body||'').slice(0,80))}</div></td>
-          <td>${esc(p.profiles?.nickname || '-')}</td>
-          <td style="display:flex;gap:5px;flex-wrap:wrap;">
-  <button class="btn btn-primary"
-    onclick="admEditPost('${p.id}')">수정</button>
-  <button class="btn btn-danger"
-    onclick="admDeletePost('${p.id}')">삭제</button>
-</td>
-        </tr>
-      `).join('');
-    }
-    async function admDeletePost(id) {
-      if (!confirm('관리자 권한으로 삭제하시겠습니까?')) return;
-      await sb.from('posts').delete().eq('id', id);
-      await loadAdminData();
-    }
+
+function renderAdmPosts() {
+  const q = document.getElementById('admPostSearch').value.trim().toLowerCase();
+  const list = allPosts.filter(p =>
+    !q || ((p.title || '') + (p.body || '')).toLowerCase().includes(q)
+  );
+
+  document.getElementById('postsTbody').innerHTML = list.map(p => `
+    <tr>
+      <td>${esc(p.service_type)}</td>
+      <td>${esc(p.target_country_code)}</td>
+      <td>
+        <strong>${esc(p.title || '')}</strong>
+        <div style="color:#94a3b8;">${esc((p.body || '').slice(0,80))}</div>
+      </td>
+      <td>${esc(p.profiles?.nickname || '-')}</td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-primary"
+            onclick="admEditPost('${p.id}')">수정</button>
+          <button class="btn btn-danger"
+            onclick="admDeletePost('${p.id}')">삭제</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+
+async function admDeletePost(id) {
+  if (!confirm('관리자 권한으로 삭제하시겠습니까?')) return;
+
+  const { data, error } = await sb
+    .from('posts')
+    .delete()
+    .eq('id', id)
+    .select('id');
+
+  if (error) {
+    console.error('관리자 게시물 삭제 오류:', error);
+    return alert('게시물 삭제 실패: ' + error.message);
+  }
+
+  if (!data || data.length === 0) {
+    return alert('게시물을 삭제하지 못했습니다. 관리자 권한을 확인해 주세요.');
+  }
+
+  alert('게시물이 삭제되었습니다.');
+  await loadAdminData();
+}
+
+
+function admDetectLang(text) {
+  if (/[가-힣]/.test(text)) return 'ko';
+  if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
+  if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
+  if (/[ăâđêôơưàáảãạ]/i.test(text)) return 'vi';
+  if (/[áéíóúñ¿¡]/i.test(text)) return 'es';
+  if (/[àâçéèêëîïôûùüÿœ]/i.test(text)) return 'fr';
+  return 'en';
+}
+
+// 관리자 게시물 수정
+async function admEditPost(id) {
+  const post = allPosts.find(p => p.id === id);
+
+  if (!post) {
+    return alert('게시물을 찾을 수 없습니다.');
+  }
+
+  const title = prompt('게시물 제목을 수정하세요:', post.title || '');
+  if (title === null) return;
+
+  const body = prompt('게시물 내용을 수정하세요:', post.body || '');
+  if (body === null) return;
+
+  if (!body.trim()) {
+    return alert('게시물 내용을 입력해 주세요.');
+  }
+
+  if (title === post.title && body === post.body) return;
+
+  const { data, error } = await sb
+    .from('posts')
+    .update({
+      title: title.trim(),
+      body: body.trim(),
+      origin_lang: admDetectLang(title + ' ' + body),
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('관리자 게시물 수정 오류:', error);
+    return alert('게시물 수정 실패: ' + error.message);
+  }
+
+  if (!data) {
+    return alert('게시물을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.');
+  }
+
+  alert('게시물이 수정되었습니다.');
+  await loadAdminData();
+}
+
     
     function admDetectLang(text) {
   if (/[가-힣]/.test(text)) return 'ko';
