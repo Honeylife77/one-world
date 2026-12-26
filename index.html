@@ -1987,15 +1987,54 @@
     async function acceptAnswer(qid, aid) { await sb.rpc('accept_answer', { p_question_id: qid, p_answer_id: aid }); await loadAllFromSupabase(); }
     async function markHelpful(type, id) { await sb.rpc('increment_helpful', { p_type: type, p_id: id }); await loadAllFromSupabase(); }
     async function toggleCloseQuestion(qid, closed) { await sb.from('questions').update({ is_closed: closed }).eq('id', qid).eq('author_id', currentUser.id); await loadAllFromSupabase(); }
-
     function renderSameTime() {
-      const now = new Date(), isKo = currentProfile.preferred_lang === 'ko';
-      document.getElementById('sameTimeGrid').innerHTML = dataStore.posts.filter(p => p.service_type === 'same_time').map(p => {
+  const isKo = currentProfile.preferred_lang === 'ko';
+
+  document.getElementById('sameTimeGrid').innerHTML =
+    dataStore.posts
+      .filter(p => p.service_type === 'same_time')
+      .map(p => {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
-        let clock = '--:--'; try { clock = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(now); } catch {}
-        return `<div style="display:grid;gap:6px;"><div class="badge badge-green" style="justify-content:space-between;"><span>🕒 ${c.flag} ${isKo?c.ko:c.en}</span><strong>${clock}</strong></div>${renderPostCard(p)}</div>`;
-      }).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
+
+        return `
+          <div style="display:grid;gap:6px;">
+            <div class="badge badge-green" style="justify-content:space-between;">
+              <span>🕒 ${c.flag} ${isKo ? c.ko : c.en}</span>
+              <strong
+                data-sametime-clock
+                data-timezone="${escapeHtml(c.tz)}"
+              >--:--:--</strong>
+            </div>
+            ${renderPostCard(p)}
+          </div>
+        `;
+      })
+      .join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
+
+  updateSameTimeClocks();
+}
+
+// 시계 숫자만 갱신하고 게시물 및 입력창은 다시 만들지 않음
+function updateSameTimeClocks() {
+  document.querySelectorAll('[data-sametime-clock]').forEach(el => {
+    const timezone = el.dataset.timezone;
+
+    try {
+      el.textContent = new Intl.DateTimeFormat(
+        currentProfile.preferred_lang,
+        {
+          timeZone: timezone,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }
+      ).format(new Date());
+    } catch (error) {
+      console.error('SAME TIME 시계 갱신 오류:', error);
     }
+  });
+}
     function renderGood() { document.getElementById('goodGrid').innerHTML = [...dataStore.posts.filter(p => p.service_type==='good_thing')].sort((a,b)=>(b.likes_count||0)-(a.likes_count||0)).map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`; }
     function renderChallenge() {
       const byC = {}, isKo = currentProfile.preferred_lang === 'ko';
@@ -2058,7 +2097,13 @@
     try { initWorldMap(); } catch (e) { console.error(e); }
     try { recordAndRenderVisitors(); } catch (e) { console.error(e); }
     try { loadAllFromSupabase(); } catch (e) { console.error(e); }
-    setInterval(() => { updateSelectedCountryBox(); if (activeTab === 'sametime') renderSameTime(); }, 1000);
+    setInterval(() => {
+  updateSelectedCountryBox();
+
+  if (activeTab === 'sametime') {
+    updateSameTimeClocks();
+  }
+}, 1000);
   </script>
 </body>
 </html>
