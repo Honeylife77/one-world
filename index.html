@@ -1875,26 +1875,186 @@
       await loadAllFromSupabase();
     }
     function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
-    function showReplyInput(cid) { const el = document.getElementById(`reply-form-${cid}`); if (el) el.style.display = el.style.display === 'none' ? 'flex' : 'none'; }
-    async function submitComment(e, postId, parentId = null) {
-      e.preventDefault(); if (!currentUser) return openAuthModal();
-      const body = e.target.querySelector('input').value.trim(); if (!body) return;
-      const { error } = await sb.from('comments').insert({ post_id: postId, parent_id: parentId, author_id: currentUser.id, author_country_code: currentProfile.country_code, body, origin_lang: detectLang(body) });
-      if (error) return toast(error.message); await loadAllFromSupabase();
-    }
-    async function deleteComment(cid) { if (currentUser) { await sb.from('comments').delete().eq('id', cid).eq('author_id', currentUser.id); await loadAllFromSupabase(); } }
+function showReplyInput(cid) {
+  const el = document.getElementById(`reply-form-${cid}`);
+  if (el) {
+    el.style.display =
+      el.style.display === 'none' ? 'flex' : 'none';
+  }
+}
 
-    function renderCommentsTree(postId, comments) {
-      const visible = comments.filter(c => !dataStore.blockedUsers.has(c.profiles?.nickname));
-      const parents = visible.filter(c => !c.parent_id), childrenMap = {};
-      visible.filter(c => c.parent_id).forEach(c => { (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c); });
-      const renderOne = (c, isReply = false) => {
-        const ct = getT(c.id, c.body, c.origin_lang), cc = COUNTRY_MAP[c.author_country_code], mine = currentUser && c.author_id === currentUser.id;
-        return `<div class="comment-item ${isReply ? 'comment-reply' : ''}"><div style="font-size:0.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;"><strong>${cc?.flag||''} ${escapeHtml(c.profiles?.nickname||'')}</strong><div style="display:flex;gap:6px;">${!isReply?`<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="showReplyInput('${c.id}')">↩️</button>`:''}${mine?`<button type="button" class="btn btn-danger btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="deleteComment('${c.id}')">✕</button>`:''}</div></div><div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${!isReply?`<form id="reply-form-${c.id}" onsubmit="submitComment(event,'${postId}','${c.id}')" style="display:none;gap:5px;margin-top:6px;"><input class="input" style="padding:5px 9px;font-size:0.8rem;" placeholder="${escapeHtml(ui('phReply'))}" required /><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></form>`:''}</div>${(childrenMap[c.id] || []).map(rep => renderOne(rep, true)).join('')}`;
-      };
-      return parents.map(p => renderOne(p, false)).join('');
-    }
+// 댓글 및 답글 작성
+async function submitComment(e, postId, parentId = null) {
+  e.preventDefault();
 
+  if (!currentUser) return openAuthModal();
+  if (!sb) return toast('데이터베이스에 연결할 수 없습니다.');
+
+  const input = e.currentTarget.querySelector('input');
+  const body = input?.value.trim();
+
+  if (!body) return;
+
+  const { error } = await sb.from('comments').insert({
+    post_id: postId,
+    parent_id: parentId,
+    author_id: currentUser.id,
+    author_country_code: currentProfile.country_code,
+    body,
+    origin_lang: detectLang(body)
+  });
+
+  if (error) {
+    console.error('댓글 작성 오류:', error);
+    return toast('댓글 작성 실패: ' + error.message);
+  }
+
+  await loadAllFromSupabase();
+  toast('댓글이 등록되었습니다.');
+}
+
+// 본인 댓글 및 답글 수정
+async function editComment(cid) {
+  if (!currentUser) return openAuthModal();
+
+  const comment = Object.values(dataStore.commentsByPost)
+    .flat()
+    .find(c => c.id === cid);
+
+  if (!comment || comment.author_id !== currentUser.id) {
+    return toast('수정할 권한이 없습니다.');
+  }
+
+  const body = prompt('댓글 내용을 수정하세요.', comment.body);
+  if (body === null) return;
+
+  const newBody = body.trim();
+  if (!newBody) return toast('댓글 내용을 입력해 주세요.');
+
+  const { data, error } = await sb
+    .from('comments')
+    .update({
+      body: newBody,
+      origin_lang: detectLang(newBody)
+    })
+    .eq('id', cid)
+    .eq('author_id', currentUser.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('댓글 수정 오류:', error);
+    return toast('댓글 수정 실패: ' + error.message);
+  }
+
+  if (!data) return toast('댓글을 수정하지 못했습니다. 권한을 확인해 주세요.');
+
+  await loadAllFromSupabase();
+  toast('댓글이 수정되었습니다.');
+}
+
+// 본인 댓글 및 답글 삭제
+async function deleteComment(cid) {
+  if (!currentUser) return openAuthModal();
+
+  if (!confirm('댓글을 삭제하시겠습니까?')) return;
+
+  const { data, error } = await sb
+    .from('comments')
+    .delete()
+    .eq('id', cid)
+    .eq('author_id', currentUser.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('댓글 삭제 오류:', error);
+    return toast('댓글 삭제 실패: ' + error.message);
+  }
+
+  if (!data) return toast('댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+
+  await loadAllFromSupabase();
+  toast('댓글이 삭제되었습니다.');
+}
+
+// 댓글 및 답글 표시
+function renderCommentsTree(postId, comments) {
+  const visible = comments.filter(c =>
+    !dataStore.blockedUsers.has(c.profiles?.nickname)
+  );
+
+  const parents = visible.filter(c => !c.parent_id);
+  const childrenMap = {};
+
+  visible.filter(c => c.parent_id).forEach(c => {
+    (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c);
+  });
+
+  const renderOne = (c, isReply = false) => {
+    const ct = getT(c.id, c.body, c.origin_lang);
+    const cc = COUNTRY_MAP[c.author_country_code];
+    const mine = currentUser && c.author_id === currentUser.id;
+
+    return `
+      <div class="comment-item ${isReply ? 'comment-reply' : ''}">
+        <div style="font-size:0.73rem;color:var(--muted);
+                    display:flex;justify-content:space-between;gap:6px;">
+          <strong>
+            ${cc?.flag || ''} ${escapeHtml(c.profiles?.nickname || '')}
+          </strong>
+
+          <div style="display:flex;gap:6px;">
+            ${!isReply ? `
+              <button type="button"
+                class="btn btn-outline btn-sm"
+                style="padding:1px 7px;font-size:0.7rem;"
+                onclick="showReplyInput('${c.id}')">↩️</button>
+            ` : ''}
+
+            ${mine ? `
+              <button type="button"
+                class="btn btn-outline btn-sm"
+                style="padding:1px 7px;font-size:0.7rem;"
+                onclick="editComment('${c.id}')">수정</button>
+
+              <button type="button"
+                class="btn btn-danger btn-sm"
+                style="padding:1px 7px;font-size:0.7rem;"
+                onclick="deleteComment('${c.id}')">삭제</button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div style="margin-top:3px;">
+          ${escapeHtml(ct.text)}
+        </div>
+
+        ${!isReply ? `
+          <form id="reply-form-${c.id}"
+            onsubmit="submitComment(event,'${postId}','${c.id}')"
+            style="display:none;gap:5px;margin-top:6px;">
+            <input class="input"
+              style="padding:5px 9px;font-size:0.8rem;"
+              placeholder="${escapeHtml(ui('phReply'))}"
+              required />
+
+            <button type="submit"
+              class="btn btn-primary btn-sm">
+              ${escapeHtml(ui('btnSubmit'))}
+            </button>
+          </form>
+        ` : ''}
+      </div>
+
+      ${(childrenMap[c.id] || [])
+        .map(rep => renderOne(rep, true))
+        .join('')}
+    `;
+  };
+
+  return parents.map(p => renderOne(p, false)).join('');
+}
     function renderPostCard(p) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       if (dataStore.blockedUsers.has(authorName)) return '';
