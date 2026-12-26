@@ -2642,8 +2642,8 @@ async function joinChallenge() {
 
   const { data, error } = await sb.rpc('join_daily_challenge');
 
-  console.log('WORLD CHALLENGE RPC 결과:', data);
-  console.log('WORLD CHALLENGE RPC 오류:', error);
+  console.log('WORLD CHALLENGE RPC 결과:', JSON.stringify(data, null, 2));
+  console.log('WORLD CHALLENGE RPC 오류:', error ? JSON.stringify(error, null, 2) : '없음');
 
   if (error) {
     console.error('참여 처리 오류:', error);
