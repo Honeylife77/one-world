@@ -1433,11 +1433,31 @@
       input.value = '';
     }
 
-    async function deleteChatMessage(id) {
-      if (!confirm('메시지를 삭제하시겠습니까?')) return;
-      await sb.from('chat_messages').delete().eq('id', id);
-    }
+async function deleteChatMessage(id) {
+  if (!currentUser) return openAuthModal();
 
+  if (!confirm('메시지를 삭제하시겠습니까?')) return;
+
+  const { data, error } = await sb
+    .from('chat_messages')
+    .delete()
+    .eq('id', id)
+    .select('id');
+
+  if (error) {
+    console.error('채팅 메시지 삭제 오류:', error);
+    return toast('메시지 삭제 실패: ' + error.message);
+  }
+
+  if (!data || data.length === 0) {
+    return toast('메시지를 삭제하지 못했습니다. 삭제 권한을 확인해 주세요.');
+  }
+
+  // 채팅 메시지 목록 갱신
+  await loadAllFromSupabase();
+
+  toast('메시지가 삭제되었습니다.');
+}
     function toggleFavRoom() {
       const id = chatState.currentRoomId;
       if (chatState.favRooms.has(id)) chatState.favRooms.delete(id); else chatState.favRooms.add(id);
