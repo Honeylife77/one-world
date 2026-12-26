@@ -110,6 +110,7 @@
         <button class="tab" onclick="openAdmTab('chat', this)">🗨️ WORLD CHAT 관리</button>
         <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
+        <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
       </div>
 
       <!-- 1. 신고 관리 -->
@@ -178,16 +179,39 @@
         </table>
       </div>
 
-      <!-- 4. 번역 캐시 관리 -->
-      <div id="tab-cache" class="panel card">
-        <h3 style="margin-bottom:12px;">공용 번역 캐시 (오역 삭제 가능)</h3>
-        <table>
-          <thead><tr><th>언어쌍</th><th>원문</th><th>번역문</th><th>관리</th></tr></thead>
-          <tbody id="cacheTbody"></tbody>
-        </table>
-      </div>
-    </div>
+<!-- 4. 번역 캐시 관리 -->
+<div id="tab-cache" class="panel card">
+  <h3 style="margin-bottom:12px;">공용 번역 캐시 (오역 삭제 가능)</h3>
+  <table>
+    <thead><tr><th>언어쌍</th><th>원문</th><th>번역문</th><th>관리</th></tr></thead>
+    <tbody id="cacheTbody"></tbody>
+  </table>
+</div>
+
+<!-- 5. WORLD CHALLENGE 관리 -->
+<div id="tab-challenge" class="panel card">
+  <h3 style="margin-bottom:12px;">🧩 WORLD CHALLENGE 관리</h3>
+
+  <div style="margin-bottom:20px;">
+    <h4>전체 초기화</h4>
+    <p>현재 WORLD CHALLENGE 참여 기록과 점수를 백업한 뒤 모두 초기화합니다.</p>
+    <button class="btn btn-danger" onclick="admResetWorldChallenge()">
+      전체 초기화
+    </button>
   </div>
+
+  <hr style="margin:20px 0;">
+
+  <div>
+    <h4>백업 기록 삭제</h4>
+    <p>보관된 WORLD CHALLENGE 백업 기록을 영구 삭제합니다.</p>
+    <button class="btn btn-danger" onclick="admDeleteWorldChallengeArchive()">
+      백업 기록 삭제
+    </button>
+  </div>
+</div>
+</div>
+</div>
 
   <script>
     const SB_URL = 'https://ayybsrvkcysopxqypssz.supabase.co';
@@ -253,6 +277,103 @@
 
       renderReports(); renderAdmChat(); renderAdmPosts(); renderCache();
     }
+    
+    
+// WORLD CHALLENGE 전체 초기화
+async function admResetWorldChallenge() {
+  const firstCheck = confirm(
+    'WORLD CHALLENGE의 모든 참여 기록과 점수를 백업한 뒤 초기화합니다.\n계속하시겠습니까?'
+  );
+  if (!firstCheck) return;
+
+  const typed = prompt('실행하려면 RESET WORLD CHALLENGE를 입력하세요.');
+  if (typed !== 'RESET WORLD CHALLENGE') {
+    alert('입력 문구가 일치하지 않습니다. 초기화를 취소했습니다.');
+    return;
+  }
+
+  const btn = document.querySelector(
+    '#tab-challenge button[onclick="admResetWorldChallenge()"]'
+  );
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '초기화 진행 중...';
+  }
+
+  try {
+    const { data, error } = await sb.rpc('admin_reset_world_challenge');
+
+    if (error) throw error;
+
+    if (!data || data.success !== true) {
+      throw new Error(data?.message || '초기화 결과를 확인할 수 없습니다.');
+    }
+
+    alert(
+      '초기화가 완료되었습니다.\n\n' +
+      '백업된 참여 기록: ' + (data.archived_logs ?? 0) + '건\n' +
+      '백업된 일일 참여 기록: ' + (data.archived_claims ?? 0) + '건'
+    );
+
+    await loadAdminData();
+  } catch (error) {
+    console.error('WORLD CHALLENGE 초기화 오류:', error);
+    alert('초기화 실패: ' + error.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '전체 초기화';
+    }
+  }
+}
+
+
+// WORLD CHALLENGE 백업 기록 삭제
+async function admDeleteWorldChallengeArchive() {
+  const firstCheck = confirm(
+    '백업된 WORLD CHALLENGE 기록을 영구 삭제합니다.\n이 작업은 되돌릴 수 없습니다.\n계속하시겠습니까?'
+  );
+  if (!firstCheck) return;
+
+  const typed = prompt('실행하려면 DELETE BACKUP을 입력하세요.');
+  if (typed !== 'DELETE BACKUP') {
+    alert('입력 문구가 일치하지 않습니다. 삭제를 취소했습니다.');
+    return;
+  }
+
+  const btn = document.querySelector(
+    '#tab-challenge button[onclick="admDeleteWorldChallengeArchive()"]'
+  );
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '삭제 진행 중...';
+  }
+
+  try {
+    const { data, error } = await sb.rpc('admin_clear_world_challenge_archive');
+
+    if (error) throw error;
+
+    if (!data || data.success !== true) {
+      throw new Error(data?.message || '삭제 결과를 확인할 수 없습니다.');
+    }
+
+    alert(
+      '백업 기록 삭제가 완료되었습니다.\n\n' +
+      '삭제된 참여 기록: ' + (data.deleted_logs ?? 0) + '건\n' +
+      '삭제된 일일 참여 기록: ' + (data.deleted_claims ?? 0) + '건'
+    );
+  } catch (error) {
+    console.error('WORLD CHALLENGE 백업 삭제 오류:', error);
+    alert('백업 삭제 실패: ' + error.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '백업 기록 삭제';
+    }
+  }
+}
+
 
     function renderReports() {
       document.getElementById('reportsTbody').innerHTML = allReports.map(r => `
@@ -508,6 +629,98 @@ function admOpenPost(id) {
       btn.classList.add('active');
       document.getElementById('tab-' + name).classList.add('active');
     }
+    
+    // WORLD CHALLENGE 전체 초기화
+async function admResetWorldChallenge() {
+  if (!confirm(
+    'WORLD CHALLENGE의 모든 점수와 참여 기록을 초기화하시겠습니까?\n\n기존 기록은 백업됩니다.'
+  )) return;
+
+  const confirmText = prompt(
+    '초기화를 진행하려면 RESET WORLD CHALLENGE를 입력하세요.'
+  );
+
+  if (confirmText !== 'RESET WORLD CHALLENGE') {
+    alert('초기화가 취소되었습니다.');
+    return;
+  }
+
+  const btn = document.getElementById('admChallengeResetBtn');
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await sb.rpc(
+      'admin_reset_world_challenge'
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error('초기화 결과를 확인할 수 없습니다.');
+    }
+
+    alert(
+      'WORLD CHALLENGE 초기화 완료!\n\n' +
+      '백업된 점수 기록: ' + data.logs_archived + '건\n' +
+      '백업된 참여 기록: ' + data.claims_archived + '건\n\n' +
+      '모든 회원이 다시 참여할 수 있습니다.'
+    );
+
+  } catch (error) {
+    console.error('WORLD CHALLENGE 초기화 오류:', error);
+    alert('초기화 실패: ' + error.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+
+// WORLD CHALLENGE 백업 기록 영구 삭제
+async function admDeleteWorldChallengeArchive() {
+  if (!confirm(
+    '백업된 WORLD CHALLENGE 기록을 모두 영구 삭제하시겠습니까?\n\n현재 점수와 참여 기록은 유지됩니다.'
+  )) return;
+
+  const confirmText = prompt(
+    '백업 삭제를 진행하려면 DELETE BACKUP을 입력하세요.'
+  );
+
+  if (confirmText !== 'DELETE BACKUP') {
+    alert('백업 삭제가 취소되었습니다.');
+    return;
+  }
+
+  const btn = document.getElementById(
+    'admChallengeArchiveDeleteBtn'
+  );
+
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await sb.rpc(
+      'admin_clear_world_challenge_archive'
+    );
+
+    if (error) throw error;
+
+    if (!data?.success) {
+      throw new Error('백업 삭제 결과를 확인할 수 없습니다.');
+    }
+
+    alert(
+      '백업 기록 삭제 완료!\n\n' +
+      '삭제된 점수 백업: ' + data.deleted_logs + '건\n' +
+      '삭제된 참여 백업: ' + data.deleted_claims + '건\n\n' +
+      '현재 점수와 참여 기록은 그대로 유지됩니다.'
+    );
+
+  } catch (error) {
+    console.error('WORLD CHALLENGE 백업 삭제 오류:', error);
+    alert('백업 삭제 실패: ' + error.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
 
     bootAdmin();
   </script>
