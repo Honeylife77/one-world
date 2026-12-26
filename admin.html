@@ -330,7 +330,9 @@ async function admResetWorldChallenge() {
   }
 
   try {
+    console.log('초기화 RPC 호출 시작');
     const { data, error } = await sb.rpc('admin_reset_world_challenge');
+    console.log('초기화 RPC 응답:', { data, error });
 
     if (error) throw error;
 
