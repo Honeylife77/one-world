@@ -2195,6 +2195,14 @@ function renderCommentsTree(postId, comments) {
 function renderQuestionCard(q) {
   const tc = COUNTRY_MAP[q.target_country_code];
   const isAuthor = currentUser && q.author_id === currentUser.id;
+const authorCountry = COUNTRY_MAP[q.profiles?.country_code];
+const authorNickname = q.profiles?.nickname || 'Unknown';
+const questionDate = q.created_at
+  ? new Date(q.created_at).toLocaleDateString(
+      currentProfile.preferred_lang || 'ko',
+      { year: 'numeric', month: '2-digit', day: '2-digit' }
+    )
+  : '';
   const canAccept = isAuthor || currentProfile?.is_admin === true;
   const isGuide = (q.title || '').startsWith('[예시');
   const isKo = currentProfile.preferred_lang === 'ko';
@@ -2235,7 +2243,13 @@ function renderQuestionCard(q) {
       <h4 style="font-size:1.02rem;font-weight:700;">
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
       </h4>
-
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.78rem;color:var(--muted);padding:5px 2px;">
+        <strong style="color:var(--text);">
+          ${authorCountry?.flag || '🌍'}
+          ${escapeHtml(authorNickname)}
+        </strong>
+        <span>📅 ${questionDate}</span>
+      </div>
       <div class="comments-box">
         ${answers.map(a => `
           <div class="comment-item"
