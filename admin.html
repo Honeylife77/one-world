@@ -671,10 +671,11 @@ function admOpenPost(id) {
 async function admResetWorldChallenge() {
   alert('WORLD CHALLENGE 초기화 함수가 실행되었습니다.');
 
-  const firstCheck = confirm(
-  if (!confirm(
+    const firstCheck = confirm(
     'WORLD CHALLENGE의 모든 점수와 참여 기록을 초기화하시겠습니까?\n\n기존 기록은 백업됩니다.'
-  )) return;
+  );
+
+  if (!firstCheck) return;
 
   const confirmText = prompt(
     '초기화를 진행하려면 RESET WORLD CHALLENGE를 입력하세요.'
