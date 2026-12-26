@@ -2060,7 +2060,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button"
                 class="btn btn-outline btn-sm"
                 style="padding:1px 7px;font-size:0.7rem;"
-                onclick="showReplyInput('${c.id}')">↩️</button>
+                onclick="event.stopPropagation(); showReplyInput('${c.id}')">↩️</button>
             ` : ''}
 
             ${mine ? `
