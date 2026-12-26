@@ -2203,6 +2203,7 @@ const questionDate = q.created_at
       { year: 'numeric', month: '2-digit', day: '2-digit' }
     )
   : '';
+  const canManageQuestion = isAuthor || currentProfile?.is_admin === true;
   const canAccept = isAuthor || currentProfile?.is_admin === true;
   const isGuide = (q.title || '').startsWith('[예시');
   const isKo = currentProfile.preferred_lang === 'ko';
@@ -2230,6 +2231,18 @@ const questionDate = q.created_at
             onclick="toggleOrigin('${q.id}')">
             ${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}
           </button>
+
+${canManageQuestion ? `
+  <button class="btn btn-outline btn-sm"
+    onclick="editQuestion('${q.id}')">
+    ✏️ ${escapeHtml(ui('btnEdit'))}
+  </button>
+
+  <button class="btn btn-danger btn-sm"
+    onclick="deleteQuestion('${q.id}')">
+    🗑️ ${escapeHtml(ui('btnDel'))}
+  </button>
+` : ''}
 
           ${isAuthor ? `
             <button class="btn btn-outline btn-sm"
@@ -2366,6 +2379,104 @@ async function editAnswer(aid) {
 
   await loadAllFromSupabase();
   toast(isKo ? '답변이 수정되었습니다.' : 'Answer updated.');
+}
+
+
+// ASK THE WORLD 질문 수정
+async function editQuestion(qid) {
+  if (!currentUser) return openAuthModal();
+
+  const question = dataStore.questions.find(q => q.id === qid);
+  if (!question) return toast('질문을 찾을 수 없습니다.');
+
+  const isAuthor = question.author_id === currentUser.id;
+  const isAdmin = currentProfile?.is_admin === true;
+
+  if (!isAuthor && !isAdmin) {
+    return toast('질문 작성자 또는 관리자만 수정할 수 있습니다.');
+  }
+
+  const isKo = currentProfile?.preferred_lang === 'ko';
+
+  const title = prompt(
+    isKo ? '질문을 수정하세요:' : 'Edit your question:',
+    question.title
+  );
+
+  if (title === null) return;
+
+  const newTitle = title.trim();
+
+  if (!newTitle) {
+    return toast(isKo ? '질문을 입력해 주세요.' : 'Please enter a question.');
+  }
+
+  if (newTitle === question.title) return;
+
+  const { data, error } = await sb
+    .from('questions')
+    .update({
+      title: newTitle,
+      origin_lang: detectLang(newTitle)
+    })
+    .eq('id', qid)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('질문 수정 오류:', error);
+    return toast('질문 수정 실패: ' + error.message);
+  }
+
+  if (!data) {
+    return toast('질문을 수정하지 못했습니다. 권한을 확인해 주세요.');
+  }
+
+  await loadAllFromSupabase();
+  toast(isKo ? '질문이 수정되었습니다.' : 'Question updated.');
+}
+
+
+// ASK THE WORLD 질문 삭제
+async function deleteQuestion(qid) {
+  if (!currentUser) return openAuthModal();
+
+  const question = dataStore.questions.find(q => q.id === qid);
+  if (!question) return toast('질문을 찾을 수 없습니다.');
+
+  const isAuthor = question.author_id === currentUser.id;
+  const isAdmin = currentProfile?.is_admin === true;
+
+  if (!isAuthor && !isAdmin) {
+    return toast('질문 작성자 또는 관리자만 삭제할 수 있습니다.');
+  }
+
+  const isKo = currentProfile?.preferred_lang === 'ko';
+
+  if (!confirm(
+    isKo
+      ? '질문을 삭제하시겠습니까?\n연결된 답변도 함께 삭제됩니다.'
+      : 'Delete this question?\nAll associated answers will also be deleted.'
+  )) return;
+
+  const { data, error } = await sb
+    .from('questions')
+    .delete()
+    .eq('id', qid)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('질문 삭제 오류:', error);
+    return toast('질문 삭제 실패: ' + error.message);
+  }
+
+  if (!data) {
+    return toast('질문을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+  }
+
+  await loadAllFromSupabase();
+  toast(isKo ? '질문이 삭제되었습니다.' : 'Question deleted.');
 }
 
 // ASK THE WORLD 답변 삭제
