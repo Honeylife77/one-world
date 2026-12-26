@@ -314,57 +314,6 @@
 
       renderReports(); renderAdmChat(); renderAdmPosts(); renderCache();
     }
-    
-    
-// WORLD CHALLENGE 전체 초기화
-async function admResetWorldChallenge() {
-  const firstCheck = confirm(
-    'WORLD CHALLENGE의 모든 참여 기록과 점수를 백업한 뒤 초기화합니다.\n계속하시겠습니까?'
-  );
-  if (!firstCheck) return;
-
-  const typed = prompt('실행하려면 RESET WORLD CHALLENGE를 입력하세요.');
-  if (typed !== 'RESET WORLD CHALLENGE') {
-    alert('입력 문구가 일치하지 않습니다. 초기화를 취소했습니다.');
-    return;
-  }
-
-const btn = document.getElementById('btnResetWorldChallenge');
-
-if (btn) {
-  btn.disabled = true;
-  btn.textContent = '초기화 진행 중...';
-}
-
-  try {
-    console.log('초기화 RPC 호출 시작');
-    const { data, error } = await sb.rpc('admin_reset_world_challenge');
-    console.log('초기화 RPC 응답:', { data, error });
-
-    if (error) throw error;
-
-    if (!data || data.success !== true) {
-      throw new Error(data?.message || '초기화 결과를 확인할 수 없습니다.');
-    }
-
-    alert(
-      '초기화가 완료되었습니다.\n\n' +
-      '백업된 참여 기록: ' + (data.archived_logs ?? 0) + '건\n' +
-      '백업된 일일 참여 기록: ' + (data.archived_claims ?? 0) + '건'
-    );
-
-    await loadAdminData();
-  } catch (error) {
-    console.error('WORLD CHALLENGE 초기화 오류:', error);
-    alert('초기화 실패: ' + error.message);
-  } finally {
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = '전체 초기화';
-    }
-  }
-}
-
 
 // WORLD CHALLENGE 백업 기록 삭제
 async function admDeleteWorldChallengeArchive() {
@@ -725,7 +674,6 @@ async function admResetWorldChallenge() {
     }
   }
 }
-
 
 
 // WORLD CHALLENGE 백업 기록 영구 삭제
