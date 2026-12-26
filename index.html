@@ -167,25 +167,6 @@
     .comments-box form { display: flex; gap: 6px; width: 100%; min-width: 0; }
     .comments-box form input { flex: 1; min-width: 0; }
     .comment-item { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.83rem; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
-    .comments-box .comment-item > form[id^="reply-form-"] {
-  display: none;
-  width: 100%;
-  min-width: 200px;
-  min-height: 40px;
-  box-sizing: border-box;
-  flex-wrap: nowrap;
-  align-items: center;
-}
-
-.comments-box .comment-item > form[id^="reply-form-"][style*="display: flex"] {
-  display: flex !important;
-}
-
-.comments-box .comment-item > form[id^="reply-form-"] input {
-  flex: 1 1 auto;
-  width: 0;
-  min-width: 0;
-}
     .comment-reply { margin-left: 16px; border-left: 3px solid var(--primary); }
 
     /* WORLD CHAT UI */
@@ -1937,11 +1918,19 @@ function getT(id, text, originLang) {
       await loadAllFromSupabase();
     }
     function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
+// 열려 있는 답글 입력창 기억
+window.openReplyInputs = window.openReplyInputs || new Set();
+
 function showReplyInput(cid) {
   const el = document.getElementById(`reply-form-${cid}`);
-  if (el) {
-    el.style.display =
-      el.style.display === 'none' ? 'flex' : 'none';
+  if (!el) return;
+
+  if (window.openReplyInputs.has(cid)) {
+    window.openReplyInputs.delete(cid);
+    el.style.display = 'none';
+  } else {
+    window.openReplyInputs.add(cid);
+    el.style.display = 'flex';
   }
 }
 
@@ -2095,7 +2084,7 @@ function renderCommentsTree(postId, comments) {
         ${!isReply ? `
           <form id="reply-form-${c.id}"
             onsubmit="submitComment(event,'${postId}','${c.id}')"
-            style="display:none;gap:5px;margin-top:6px;">
+              style="display:${window.openReplyInputs?.has(c.id) ? 'flex' : 'none'};gap:5px;margin-top:6px;"
             <input class="input"
               style="padding:5px 9px;font-size:0.8rem;"
               placeholder="${escapeHtml(ui('phReply'))}"
