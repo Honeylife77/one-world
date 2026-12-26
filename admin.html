@@ -11,16 +11,17 @@
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #f1f5f9; min-height: 100vh; }
     .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
     header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid #334155; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; }
+    .grid-stat { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .stat-num { font-size: 1.8rem; font-weight: 800; color: #38bdf8; }
     .btn { padding: 7px 12px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
     .btn-primary { background: #2563eb; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-outline { background: #334155; color: #e2e8f0; }
     .input, .select, .textarea { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.86rem; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; vertical-align: top; word-break: break-word; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab { padding: 8px 14px; border-radius: 8px; background: #1e293b; color: #94a3b8; border: 1px solid #334155; cursor: pointer; font-weight: 600; }
     .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
@@ -33,7 +34,7 @@
     <header>
       <div>
         <h1 style="font-size:1.35rem;">🛡️ ONE WORLD Admin Console</h1>
-        <p style="font-size:0.82rem;color:#94a3b8;">신고 처리, 콘텐츠 검수, 뉴스 큐레이션, 번역 캐시 관리</p>
+        <p style="font-size:0.82rem;color:#94a3b8;">신고 처리, 게시물·WORLD CHAT 관리, 이용 제한, 번역 캐시 관리</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span id="adminUserBadge" style="font-size:0.82rem;color:#38bdf8;"></span>
@@ -42,6 +43,7 @@
       </div>
     </header>
 
+    <!-- 관리자 로그인 -->
     <div id="adminLoginBox" class="card" style="max-width:400px;margin:60px auto;display:none;">
       <h3 style="margin-bottom:12px;">관리자 로그인</h3>
       <form onsubmit="adminLogin(event)" style="display:grid;gap:10px;">
@@ -51,29 +53,78 @@
       </form>
     </div>
 
+    <!-- 관리자 대시보드 -->
     <div id="adminDashboard" style="display:none;">
-      <div class="grid-4">
+      <div class="grid-stat">
         <div class="card"><div class="stat-num" id="admUsers">0</div><div>전체 가입 회원</div></div>
         <div class="card"><div class="stat-num" id="admPosts">0</div><div>전체 게시물</div></div>
         <div class="card"><div class="stat-num" id="admPendingReports" style="color:#f43f5e;">0</div><div>미처리 신고</div></div>
+        <div class="card"><div class="stat-num" id="admChatMsgs" style="color:#38bdf8;">0</div><div>채팅 메시지</div></div>
         <div class="card"><div class="stat-num" id="admCacheCount" style="color:#10b981;">0</div><div>번역 캐시 문장</div></div>
       </div>
 
       <div class="tabs">
         <button class="tab active" onclick="openAdmTab('reports', this)">🚨 신고 관리</button>
-        <button class="tab" onclick="openAdmTab('posts', this)">📝 전체 게시물 관리</button>
-        <button class="tab" onclick="openAdmTab('news', this)">📰 WORLD NEWS 등록</button>
+        <button class="tab" onclick="openAdmTab('chat', this)">🗨️ WORLD CHAT 관리</button>
+        <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
       </div>
 
+      <!-- 1. 신고 관리 -->
       <div id="tab-reports" class="panel active card">
-        <h3 style="margin-bottom:12px;">접수된 신고 목록</h3>
+        <h3 style="margin-bottom:12px;">접수된 신고 목록 (게시물 · 댓글 · 채팅)</h3>
         <table>
           <thead><tr><th>유형</th><th>신고 사유</th><th>상태</th><th>접수일</th><th>조치</th></tr></thead>
           <tbody id="reportsTbody"></tbody>
         </table>
       </div>
 
+      <!-- 2. WORLD CHAT 관리 -->
+      <div id="tab-chat" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">➕ 새 채팅방 만들기</h3>
+            <form onsubmit="admCreateRoom(event)" style="display:grid;gap:9px;">
+              <input id="admRoomId" class="input" placeholder="방 고유 ID (예: hobby_music)" required />
+              <select id="admRoomType" class="select">
+                <option value="global">공용 (Global)</option>
+                <option value="language">언어 교류 (Language)</option>
+                <option value="country">국가별 (Country)</option>
+              </select>
+              <input id="admRoomTitle" class="input" placeholder="채팅방 이름 (예: 🎵 글로벌 음악방)" required />
+              <input id="admRoomDesc" class="input" placeholder="채팅방 설명" required />
+              <input id="admRoomRules" class="input" placeholder="운영 규칙" value="서로 존중하며 욕설과 스팸을 금지합니다." />
+              <button type="submit" class="btn btn-primary">채팅방 생성</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;">📊 채팅방 목록 & 통계</h3>
+            <table>
+              <thead><tr><th>방 이름</th><th>유형</th><th>메시지</th><th>관리</th></tr></thead>
+              <tbody id="admRoomsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">💬 최근 채팅 메시지 & 사용자 이용 제한</h3>
+          <table>
+            <thead><tr><th>채팅방</th><th>작성자</th><th>메시지 내용</th><th>시각</th><th>관리</th></tr></thead>
+            <tbody id="admChatMsgsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">🚫 채팅 이용 제한(강제 퇴장) 목록</h3>
+          <table>
+            <thead><tr><th>사용자</th><th>제한 사유</th><th>조치일</th><th>해제</th></tr></thead>
+            <tbody id="admBansTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. 게시물 관리 -->
       <div id="tab-posts" class="panel card">
         <div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
           <h3>전체 게시물 (최신 100건)</h3>
@@ -85,21 +136,7 @@
         </table>
       </div>
 
-      <div id="tab-news" class="panel card">
-        <h3 style="margin-bottom:12px;">WORLD NEWS 직접 등록 (중복 제목 체크)</h3>
-        <form onsubmit="createOfficialNews(event)" style="display:grid;gap:10px;max-width:600px;">
-          <select id="admNewsCountry" class="select"></select>
-          <select id="admNewsCat" class="select">
-            <option value="정치">정치</option><option value="경제">경제</option><option value="사회">사회</option>
-            <option value="IT">IT</option><option value="스포츠">스포츠</option><option value="문화">문화</option>
-          </select>
-          <input id="admNewsSource" class="input" placeholder="언론사 출처 (예: Reuters, 연합뉴스)" required />
-          <input id="admNewsTitle" class="input" placeholder="뉴스 제목" required />
-          <textarea id="admNewsBody" class="textarea" rows="4" placeholder="핵심 요약 내용" required></textarea>
-          <button type="submit" class="btn btn-primary">뉴스 발행</button>
-        </form>
-      </div>
-
+      <!-- 4. 번역 캐시 관리 -->
       <div id="tab-cache" class="panel card">
         <h3 style="margin-bottom:12px;">공용 번역 캐시 (오역 삭제 가능)</h3>
         <table>
@@ -116,14 +153,7 @@
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    let allPosts = [], allReports = [], allCache = [];
-
-    const cSel = document.getElementById('admNewsCountry');
-    (window.ONEWORLD_COUNTRIES || []).forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c.code; opt.textContent = `${c.flag} ${c.ko} (${c.en})`;
-      cSel.appendChild(opt);
-    });
+    let allPosts = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], currentAdminId = null;
 
     async function bootAdmin() {
       const { data: { session } } = await sb.auth.getSession();
@@ -137,6 +167,7 @@
         return;
       }
 
+      currentAdminId = session.user.id;
       document.getElementById('adminLoginBox').style.display = 'none';
       document.getElementById('adminDashboard').style.display = 'block';
       document.getElementById('adminUserBadge').textContent = `관리자: ${prof.nickname}`;
@@ -155,22 +186,30 @@
     async function adminLogout() { await sb.auth.signOut(); location.reload(); }
 
     async function loadAdminData() {
-      const [uCnt, pRes, rRes, cRes] = await Promise.all([
+      const [uCnt, pRes, rRes, cRes, rmRes, cmRes, bRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
         sb.from('reports').select('*').order('created_at', { ascending: false }),
-        sb.from('translation_cache').select('*').order('created_at', { ascending: false }).limit(100)
+        sb.from('translation_cache').select('*').order('created_at', { ascending: false }).limit(100),
+        sb.from('chat_rooms').select('*').order('created_at', { ascending: true }),
+        sb.from('chat_messages').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(80),
+        sb.from('chat_bans').select('*, profiles!user_id(nickname)').order('created_at', { ascending: false })
       ]);
+
       allPosts = pRes.data || [];
       allReports = rRes.data || [];
       allCache = cRes.data || [];
+      allRooms = rmRes.data || [];
+      allChatMsgs = cmRes.data || [];
+      allBans = bRes.data || [];
 
       document.getElementById('admUsers').textContent = uCnt.count || 0;
       document.getElementById('admPosts').textContent = allPosts.length;
       document.getElementById('admPendingReports').textContent = allReports.filter(r => r.status === 'pending').length;
+      document.getElementById('admChatMsgs').textContent = allChatMsgs.length;
       document.getElementById('admCacheCount').textContent = allCache.length;
 
-      renderReports(); renderAdmPosts(); renderCache();
+      renderReports(); renderAdmChat(); renderAdmPosts(); renderCache();
     }
 
     function renderReports() {
@@ -180,8 +219,8 @@
           <td>${esc(r.reason)}</td>
           <td><strong>${esc(r.status)}</strong></td>
           <td>${new Date(r.created_at).toLocaleString()}</td>
-          <td style="display:flex;gap:5px;">
-            <button class="btn btn-danger" onclick="resolveAndDelete('${r.id}','${r.target_type}','${r.target_id}')">대상 삭제+완료</button>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-danger" onclick="resolveAndDelete('${r.id}','${esc(r.target_type)}','${r.target_id}')">대상 삭제+완료</button>
             <button class="btn btn-outline" onclick="setReportStatus('${r.id}','dismissed')">기각</button>
           </td>
         </tr>
@@ -191,11 +230,83 @@
     async function resolveAndDelete(rid, type, tid) {
       if (type === 'post') await sb.from('posts').delete().eq('id', tid);
       if (type === 'comment') await sb.from('comments').delete().eq('id', tid);
+      if (type === 'chat') await sb.from('chat_messages').delete().eq('id', tid);
       await sb.from('reports').update({ status: 'resolved' }).eq('id', rid);
       await loadAdminData();
     }
     async function setReportStatus(rid, status) {
       await sb.from('reports').update({ status }).eq('id', rid);
+      await loadAdminData();
+    }
+
+    function renderAdmChat() {
+      const msgCountByRoom = {};
+      allChatMsgs.forEach(m => { msgCountByRoom[m.room_id] = (msgCountByRoom[m.room_id] || 0) + 1; });
+
+      document.getElementById('admRoomsTbody').innerHTML = allRooms.map(r => `
+        <tr>
+          <td><strong>${esc(r.title)}</strong><div style="font-size:0.75rem;color:#94a3b8;">${esc(r.id)}</div></td>
+          <td>${esc(r.room_type)}</td>
+          <td>${msgCountByRoom[r.id] || 0}건</td>
+          <td><button class="btn btn-danger" onclick="admDeleteRoom('${esc(r.id)}')">삭제</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4">채팅방이 없습니다.</td></tr>';
+
+      document.getElementById('admChatMsgsTbody').innerHTML = allChatMsgs.map(m => `
+        <tr>
+          <td>${esc(m.room_id)}</td>
+          <td>${esc(m.profiles?.nickname || m.author_id)}</td>
+          <td>${esc(m.body)}</td>
+          <td>${new Date(m.created_at).toLocaleString()}</td>
+          <td style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="btn btn-danger" onclick="admDeleteChatMsg('${m.id}')">삭제</button>
+            <button class="btn btn-outline" onclick="admBanUser('${m.author_id}','${esc(m.profiles?.nickname || '')}')">채팅 제한</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="5">채팅 메시지가 없습니다.</td></tr>';
+
+      document.getElementById('admBansTbody').innerHTML = allBans.map(b => `
+        <tr>
+          <td>${esc(b.profiles?.nickname || b.user_id)}</td>
+          <td>${esc(b.reason || '-')}</td>
+          <td>${new Date(b.created_at).toLocaleString()}</td>
+          <td><button class="btn btn-primary" onclick="admUnbanUser('${b.user_id}')">제한 해제</button></td>
+        </tr>
+      `).join('') || '<tr><td colspan="4">이용 제한된 사용자가 없습니다.</td></tr>';
+    }
+
+    async function admCreateRoom(e) {
+      e.preventDefault();
+      const id = document.getElementById('admRoomId').value.trim().replace(/\s+/g, '_');
+      const { error } = await sb.from('chat_rooms').insert({
+        id,
+        room_type: document.getElementById('admRoomType').value,
+        title: document.getElementById('admRoomTitle').value.trim(),
+        description: document.getElementById('admRoomDesc').value.trim(),
+        rules: document.getElementById('admRoomRules').value.trim(),
+        created_by: currentAdminId
+      });
+      if (error) return alert(error.message);
+      e.target.reset();
+      await loadAdminData();
+    }
+    async function admDeleteRoom(id) {
+      if (!confirm(`'${id}' 채팅방과 모든 대화를 삭제하시겠습니까?`)) return;
+      await sb.from('chat_rooms').delete().eq('id', id);
+      await loadAdminData();
+    }
+    async function admDeleteChatMsg(id) {
+      await sb.from('chat_messages').delete().eq('id', id);
+      await loadAdminData();
+    }
+    async function admBanUser(uid, name) {
+      const reason = prompt(`'${name || uid}' 회원의 채팅 제한 사유:`);
+      if (!reason) return;
+      await sb.from('chat_bans').upsert({ user_id: uid, reason, banned_by: currentAdminId });
+      await loadAdminData();
+    }
+    async function admUnbanUser(uid) {
+      await sb.from('chat_bans').delete().eq('user_id', uid);
       await loadAdminData();
     }
 
@@ -216,27 +327,6 @@
       if (!confirm('관리자 권한으로 삭제하시겠습니까?')) return;
       await sb.from('posts').delete().eq('id', id);
       await loadAdminData();
-    }
-
-    async function createOfficialNews(e) {
-      e.preventDefault();
-      const { data: { session } } = await sb.auth.getSession();
-      const title = document.getElementById('admNewsTitle').value.trim();
-      const dup = allPosts.find(p => p.service_type === 'news' && p.title?.toLowerCase() === title.toLowerCase());
-      if (dup) return alert('동일한 제목의 뉴스가 이미 등록되어 있습니다!');
-
-      const { error } = await sb.from('posts').insert({
-        service_type: 'news', author_id: session.user.id, author_country_code: 'KR',
-        target_country_code: document.getElementById('admNewsCountry').value,
-        category: document.getElementById('admNewsCat').value,
-        source_name: document.getElementById('admNewsSource').value.trim(),
-        published_at: new Date().toISOString(),
-        title, body: document.getElementById('admNewsBody').value.trim(), origin_lang: 'ko'
-      });
-      if (error) return alert(error.message);
-      e.target.reset();
-      await loadAdminData();
-      alert('뉴스가 발행되었습니다.');
     }
 
     function renderCache() {
