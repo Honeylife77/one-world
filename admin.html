@@ -666,12 +666,12 @@ function admOpenPost(id) {
       document.getElementById('tab-' + name).classList.add('active');
     }
     
-    // WORLD CHALLENGE 전체 초기화
 
+// WORLD CHALLENGE 전체 초기화
 async function admResetWorldChallenge() {
   alert('WORLD CHALLENGE 초기화 함수가 실행되었습니다.');
 
-    const firstCheck = confirm(
+  const firstCheck = confirm(
     'WORLD CHALLENGE의 모든 점수와 참여 기록을 초기화하시겠습니까?\n\n기존 기록은 백업됩니다.'
   );
 
@@ -686,8 +686,12 @@ async function admResetWorldChallenge() {
     return;
   }
 
-  const btn = document.getElementById('admChallengeResetBtn');
-  btn.disabled = true;
+  const btn = document.getElementById('btnResetWorldChallenge');
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '초기화 진행 중...';
+  }
 
   try {
     const { data, error } = await sb.rpc(
@@ -696,24 +700,32 @@ async function admResetWorldChallenge() {
 
     if (error) throw error;
 
-    if (!data?.success) {
-      throw new Error('초기화 결과를 확인할 수 없습니다.');
+    if (!data || data.success !== true) {
+      throw new Error(data?.message || '초기화 결과를 확인할 수 없습니다.');
     }
 
     alert(
       'WORLD CHALLENGE 초기화 완료!\n\n' +
-      '백업된 점수 기록: ' + data.logs_archived + '건\n' +
-      '백업된 참여 기록: ' + data.claims_archived + '건\n\n' +
+      '백업된 점수 기록: ' + (data.logs_archived ?? 0) + '건\n' +
+      '백업된 참여 기록: ' + (data.claims_archived ?? 0) + '건\n\n' +
       '모든 회원이 다시 참여할 수 있습니다.'
     );
+
+    await loadAdminData();
+    await admLoadWorldChallengeArchiveStatus();
 
   } catch (error) {
     console.error('WORLD CHALLENGE 초기화 오류:', error);
     alert('초기화 실패: ' + error.message);
+
   } finally {
-    btn.disabled = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '전체 초기화';
+    }
   }
 }
+
 
 
 // WORLD CHALLENGE 백업 기록 영구 삭제
@@ -795,8 +807,8 @@ async function admLoadWorldChallengeArchiveStatus() {
     return new Date(value).toLocaleString('ko-KR');
   };
 
-  logsCount.textContent = Number(data.archived_logs || 0).toLocaleString('ko-KR');
-  claimsCount.textContent = Number(data.archived_claims || 0).toLocaleString('ko-KR');
+  logsCount.textContent = Number(data.logs_archived || 0).toLocaleString('ko-KR');
+  claimsCount.textContent = Number(data.claims_archived || 0).toLocaleString('ko-KR');
   logsDate.textContent = formatDate(data.logs_last_backup);
   claimsDate.textContent = formatDate(data.claims_last_backup);
 }
