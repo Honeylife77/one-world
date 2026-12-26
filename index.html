@@ -56,9 +56,8 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
     .textarea { resize: vertical; min-height: 110px; }
 
-    /* Theme & Font Popovers (20 Themes + 20 Fonts) */
     .pop-wrap { position: relative; }
-    .pop-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; max-width: 92vw; max-height: 390px; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.24); display: none; z-index: 650; }
+    .pop-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 330px; max-width: 90vw; max-height: 390px; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.28); display: none; z-index: 999; }
     .pop-menu.open { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .pop-opt { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.78rem; font-weight: 600; text-align: left; }
     .pop-opt.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
@@ -71,7 +70,6 @@
     .nav-tab:hover { background: var(--surface-2); color: var(--text); }
     .nav-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; box-shadow: 0 4px 12px var(--primary-soft); }
 
-    /* Country Picker 2.0 */
     .cp-wrap { position: relative; width: 100%; }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 13px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.84rem; font-weight: 600; color: var(--text); }
     .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -90,7 +88,6 @@
     .cp-item-sub { font-size: 0.72rem; color: var(--muted); }
     .cp-fav { background: none; border: none; cursor: pointer; font-size: 0.9rem; }
 
-    /* Main & Cards */
     main { flex: 1; padding: 20px 0 60px; }
     .welcome-hero { background: var(--hero-bg); color: var(--hero-text); border-radius: 24px; padding: 28px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; box-shadow: var(--shadow); }
     .welcome-hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
@@ -104,12 +101,7 @@
     .counter-val { font-size: 1.02rem; font-weight: 800; color: var(--primary); line-height: 1.25; font-variant-numeric: tabular-nums; }
     .counter-lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
 
-    /* Visitor Counter Bar */
-    .visitor-bar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 12px 18px; margin-bottom: 22px; box-shadow: var(--shadow);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
+    .visitor-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 18px; margin-bottom: 22px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .visitor-metrics { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
     .v-stat { display: flex; align-items: baseline; gap: 6px; font-size: 0.85rem; }
     .v-stat span { color: var(--muted); font-weight: 600; }
@@ -121,6 +113,7 @@
     .map-stage { position: relative; width: 100%; height: 350px; border-radius: 18px; background: radial-gradient(circle at center, var(--ocean), rgba(15,23,42,0.06)); overflow: hidden; cursor: grab; user-select: none; }
     .map-stage:active { cursor: grabbing; }
     .map-stage svg { width: 100%; height: 100%; display: block; }
+    .map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; color: var(--muted); pointer-events: none; }
     .map-zoom-controls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; z-index: 10; }
     .map-tooltip { position: absolute; pointer-events: none; background: rgba(15,23,42,0.92); color: #fff; padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; display: none; z-index: 20; white-space: nowrap; }
     .active-countries-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
@@ -223,17 +216,17 @@
           </select>
 
           <div class="pop-wrap">
-            <button class="btn btn-outline btn-sm" onclick="togglePopMenu('themeMenu', event)" data-i18n="btnTheme">🎨 테마</button>
+            <button type="button" id="btnThemeToggle" class="btn btn-outline btn-sm" data-i18n="btnTheme">🎨 테마</button>
             <div class="pop-menu" id="themeMenu"></div>
           </div>
 
           <div class="pop-wrap">
-            <button class="btn btn-outline btn-sm" onclick="togglePopMenu('fontMenu', event)" data-i18n="btnFont">🔤 글씨체</button>
+            <button type="button" id="btnFontToggle" class="btn btn-outline btn-sm" data-i18n="btnFont">🔤 글씨체</button>
             <div class="pop-menu" id="fontMenu"></div>
           </div>
 
-          <button class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기">가±</button>
-          <button id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()" data-i18n="btnLogin">👤 로그인</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기">가±</button>
+          <button type="button" id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()" data-i18n="btnLogin">👤 로그인</button>
         </div>
       </div>
     </div>
@@ -288,7 +281,6 @@
         <div class="counter-pill"><div class="counter-icon">🧩</div><div><div class="counter-val" id="cntMission" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statMissionLbl">공동 미션 참여</div></div></div>
       </div>
 
-      <!-- 실시간 방문자 카운터 -->
       <div class="visitor-bar">
         <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:0.9rem;">
           <span>👥</span>
@@ -316,6 +308,7 @@
             </div>
           </div>
           <div class="map-stage" id="mapStage">
+            <div class="map-loading" id="mapLoadingMsg">🌐 지구본 불러오는 중...</div>
             <div class="map-tooltip" id="mapTooltip"></div>
             <div class="map-zoom-controls">
               <button class="btn btn-outline btn-sm" onclick="zoomMap(1.35)">＋</button>
@@ -551,15 +544,17 @@
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
+    function safeJson(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+
     const SITE_URL = 'https://one-world-honeylife.pages.dev/';
     const SB_URL = 'https://ayybsrvkcysopxqypssz.supabase.co';
     const SB_KEY = 'sb_publishable_a1hynExNXuTk79IA-CKzXw_Fhs89vuf';
     const DISQUS_SHORTNAME = 'oneworld';
-    const sb = window.supabase.createClient(SB_URL, SB_KEY);
+    let sb = null;
+    try { if (window.supabase?.createClient) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { console.error(e); }
 
-    /* =========================================================================
-       20 THEMES & 20 FONTS CONFIGURATION (모든 게시판 일괄 적용)
-    ========================================================================= */
     const THEMES = [
       { id:'ocean', name:'🌊 오션 블루', dot:'#2563eb', dark:false, bg:'linear-gradient(160deg,#eff6ff,#f8fafc 45%,#ecfeff)', hero:'linear-gradient(135deg,#0f172a,#1e3a8a 60%,#0369a1)', htxt:'#fff', surf:'rgba(255,255,255,0.9)', solid:'#ffffff', s2:'#f1f5f9', txt:'#0f172a', mut:'#64748b', bdr:'rgba(148,163,184,0.28)', p:'#2563eb', p2:'#06b6d4', ps:'rgba(37,99,235,0.12)', oc:'#dbeafe', ld:'#cbd5e1', la:'#38bdf8' },
       { id:'midnight', name:'🌙 미드나잇', dot:'#38bdf8', dark:true, bg:'radial-gradient(circle at top right,#1e1b4b,#090d16 65%)', hero:'linear-gradient(135deg,#0f172a,#312e81)', htxt:'#f8fafc', surf:'rgba(17,24,39,0.9)', solid:'#111827', s2:'#1e293b', txt:'#f1f5f9', mut:'#94a3b8', bdr:'rgba(148,163,184,0.2)', p:'#38bdf8', p2:'#818cf8', ps:'rgba(56,189,248,0.16)', oc:'#0b1730', ld:'#334155', la:'#0ea5e9' },
@@ -606,13 +601,19 @@
       { id:'East Sea Dokdo', label:'동해독도체 (캘리)', gf:'East+Sea+Dokdo' }
     ];
 
+    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
+    let animFrame = null;
+
     function buildThemeAndFontMenus() {
       document.getElementById('themeMenu').innerHTML = THEMES.map(t =>
-        `<button class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')"><span>${t.name}</span><span class="theme-dot" style="background:${t.dot};"></span></button>`
+        `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')"><span>${t.name}</span><span class="theme-dot" style="background:${t.dot};"></span></button>`
       ).join('');
       document.getElementById('fontMenu').innerHTML = FONTS.map(f =>
-        `<button class="pop-opt" data-f="${f.id}" onclick="setFont('${f.id}')"><span>${f.label}</span><span style="font-size:0.7rem;color:var(--muted);">가A</span></button>`
+        `<button type="button" class="pop-opt" data-f="${f.id}" onclick="setFont('${f.id}')"><span>${f.label}</span><span style="font-size:0.7rem;color:var(--muted);">가A</span></button>`
       ).join('');
+
+      document.getElementById('btnThemeToggle').addEventListener('click', e => togglePopMenu('themeMenu', e));
+      document.getElementById('btnFontToggle').addEventListener('click', e => togglePopMenu('fontMenu', e));
     }
 
     function setTheme(id) {
@@ -630,7 +631,7 @@
       if (globeState.ready) drawGlobe();
     }
 
-    function setFont(fontId) {
+    function setFont(fontId, silent = false) {
       const f = FONTS.find(x => x.id === fontId) || FONTS[0];
       const linkId = 'gf-' + f.id.replace(/\s+/g, '-');
       if (!document.getElementById(linkId)) {
@@ -643,26 +644,26 @@
       localStorage.setItem('ow_font_name', f.id);
       document.querySelectorAll('#fontMenu .pop-opt').forEach(b => b.classList.toggle('active', b.dataset.f === f.id));
       document.getElementById('fontMenu').classList.remove('open');
-      toast(`${f.label}`);
+      if (!silent) toast(`🔤 ${f.label}`);
     }
 
     function togglePopMenu(menuId, e) {
       e.stopPropagation();
-      ['themeMenu','fontMenu'].forEach(id => {
-        if (id !== menuId) document.getElementById(id).classList.remove('open');
-      });
-      document.getElementById(menuId).classList.toggle('open');
+      const menu = document.getElementById(menuId);
+      const btn = e.currentTarget;
+      ['themeMenu','fontMenu'].forEach(id => { if (id !== menuId) document.getElementById(id).classList.remove('open'); });
+      const willOpen = !menu.classList.contains('open');
+      if (willOpen && btn) {
+        const rect = btn.getBoundingClientRect();
+        if (rect.right < 350) { menu.style.left = '0'; menu.style.right = 'auto'; }
+        else { menu.style.right = '0'; menu.style.left = 'auto'; }
+      }
+      menu.classList.toggle('open', willOpen);
     }
 
     /* =========================================================================
-       CONFIG, LANGUAGE & VISITOR COUNTER
+       LANGUAGE, COUNTRIES & STATE
     ========================================================================= */
-    const SITE_URL = 'https://one-world-honeylife.pages.dev/';
-    const SB_URL = 'https://ayybsrvkcysopxqypssz.supabase.co';
-    const SB_KEY = 'sb_publishable_a1hynExNXuTk79IA-CKzXw_Fhs89vuf';
-    const DISQUS_SHORTNAME = 'oneworld';
-    const sb = window.supabase.createClient(SB_URL, SB_KEY);
-
     const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
     function detectBrowserLang() {
       const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
@@ -672,8 +673,19 @@
     const urlLangParam = new URLSearchParams(location.search).get('lang');
     const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam)) ? urlLangParam : (localStorage.getItem('ow_lang') || detectBrowserLang());
 
-    const COUNTRIES = window.ONEWORLD_COUNTRIES || [];
-    const COUNTRY_MAP = window.ONEWORLD_COUNTRY_MAP || {};
+    const FALLBACK_COUNTRIES = [
+      { code:'KR', flag:'🇰🇷', ko:'대한민국', en:'South Korea', native:'한국', continent:'Asia', lang:'ko', tz:'Asia/Seoul', flagImg:'https://flagcdn.com/w40/kr.png' },
+      { code:'US', flag:'🇺🇸', ko:'미국', en:'United States', native:'United States', continent:'Americas', lang:'en', tz:'America/New_York', flagImg:'https://flagcdn.com/w40/us.png' },
+      { code:'JP', flag:'🇯🇵', ko:'일본', en:'Japan', native:'日本', continent:'Asia', lang:'ja', tz:'Asia/Tokyo', flagImg:'https://flagcdn.com/w40/jp.png' },
+      { code:'CN', flag:'🇨🇳', ko:'중국', en:'China', native:'中国', continent:'Asia', lang:'zh', tz:'Asia/Shanghai', flagImg:'https://flagcdn.com/w40/cn.png' },
+      { code:'VN', flag:'🇻🇳', ko:'베트남', en:'Vietnam', native:'Việt Nam', continent:'Asia', lang:'vi', tz:'Asia/Ho_Chi_Minh', flagImg:'https://flagcdn.com/w40/vn.png' },
+      { code:'FR', flag:'🇫🇷', ko:'프랑스', en:'France', native:'France', continent:'Europe', lang:'fr', tz:'Europe/Paris', flagImg:'https://flagcdn.com/w40/fr.png' }
+    ];
+    const COUNTRIES = (window.ONEWORLD_COUNTRIES && window.ONEWORLD_COUNTRIES.length) ? window.ONEWORLD_COUNTRIES : FALLBACK_COUNTRIES;
+    const COUNTRY_MAP = (window.ONEWORLD_COUNTRY_MAP && Object.keys(window.ONEWORLD_COUNTRY_MAP).length)
+      ? window.ONEWORLD_COUNTRY_MAP
+      : Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
+
     const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
     const getChosung = s => [...s].map(ch => { const c = ch.charCodeAt(0) - 44032; return (c >= 0 && c <= 11171) ? CHOSUNG[Math.floor(c / 588)] : ch; }).join('');
     const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -683,16 +695,16 @@
     let authMode = 'login';
     let globalCountryFilter = 'ALL';
     let activeTab = 'home';
-    let fontScale = parseFloat(localStorage.getItem('ow_font_scale') || '1');
+    let fontScale = parseFloat(localStorage.getItem('ow_font_scale') || '1') || 1;
 
     const dataStore = {
       posts: [], commentsByPost: {}, myLikes: new Set(),
-      bookmarks: new Set(JSON.parse(localStorage.getItem('ow_bookmarks') || '[]')),
-      followedCountries: new Set(JSON.parse(localStorage.getItem('ow_follow_countries') || '[]')),
-      followedUsers: new Set(JSON.parse(localStorage.getItem('ow_follow_users') || '[]')),
-      blockedUsers: new Set(JSON.parse(localStorage.getItem('ow_blocked_users') || '[]')),
+      bookmarks: new Set(safeJson('ow_bookmarks', [])),
+      followedCountries: new Set(safeJson('ow_follow_countries', [])),
+      followedUsers: new Set(safeJson('ow_follow_users', [])),
+      blockedUsers: new Set(safeJson('ow_blocked_users', [])),
       votes: [], myVoteRecords: {}, questions: [], challengeLogs: [],
-      transCache: JSON.parse(localStorage.getItem('ow_tcache') || '{}'),
+      transCache: safeJson('ow_tcache', {}),
       failedTransSet: new Set(), showOriginSet: new Set(), countryActivity: {}
     };
 
@@ -849,7 +861,6 @@
       toast(`${Math.round(fontScale * 100)}%`);
     }
 
-    /* Visitor Counter (Supabase RPC + Local Fallback) */
     async function recordAndRenderVisitors() {
       let vid = localStorage.getItem('ow_visitor_uuid');
       if (!vid) {
@@ -858,6 +869,7 @@
       }
       const unit = ui('unitPerson');
       try {
+        if (!sb) throw new Error('no db');
         const { data, error } = await sb.rpc('record_visit', { p_visitor_id: vid, p_country_code: currentProfile.country_code || 'KR' });
         if (error) throw error;
         if (data) {
@@ -869,7 +881,7 @@
         }
       } catch {
         const todayKey = new Date().toISOString().slice(0, 10);
-        const log = JSON.parse(localStorage.getItem('ow_local_vis') || '{}');
+        const log = safeJson('ow_local_vis', {});
         log[todayKey] = log[todayKey] || 1;
         localStorage.setItem('ow_local_vis', JSON.stringify(log));
         const keys = Object.keys(log);
@@ -978,27 +990,38 @@
       return feat ? getLargestPolygonCentroid(feat) : null;
     }
 
-    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
-    let animFrame = null;
-
     async function initWorldMap() {
       const stage = document.getElementById('mapStage');
-      if (!window.d3 || !window.topojson) return;
-      try {
-        const topo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
-        globeState.features = topojson.feature(topo, topo.objects.countries).features;
-        globeState.ready = true;
-        setupMapSvg();
-        if (globeState.pendingFocus) { focusCountryOnGlobe(globeState.pendingFocus); globeState.pendingFocus = null; }
-        else drawGlobe();
-      } catch { stage.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);">Map unavailable offline.</div>'; }
+      const msgEl = document.getElementById('mapLoadingMsg');
+      if (!window.d3 || !window.topojson) {
+        if (msgEl) msgEl.textContent = '지도 라이브러리 로딩 실패';
+        return;
+      }
+      const urls = [
+        'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',
+        'https://unpkg.com/world-atlas@2/countries-110m.json'
+      ];
+      let topo = null;
+      for (const url of urls) {
+        try { topo = await d3.json(url); if (topo?.objects?.countries) break; } catch {}
+      }
+      if (!topo) {
+        if (msgEl) msgEl.textContent = '오프라인 상태에서는 지도를 불러올 수 없습니다.';
+        return;
+      }
+      if (msgEl) msgEl.style.display = 'none';
+      globeState.features = topojson.feature(topo, topo.objects.countries).features;
+      globeState.ready = true;
+      setupMapSvg();
+      if (globeState.pendingFocus) { focusCountryOnGlobe(globeState.pendingFocus); globeState.pendingFocus = null; }
+      else drawGlobe();
     }
 
     let mapSvg, mapG, globeProj, flatProj, pathGen;
     function setupMapSvg() {
       const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       d3.select(stage).select('svg').remove();
-      mapSvg = d3.select(stage).insert('svg', ':first-child').attr('viewBox', `0 0 ${w} ${h}`);
+      mapSvg = d3.select(stage).insert('svg', ':first-child').attr('width', '100%').attr('height', '100%').attr('viewBox', `0 0 ${w} ${h}`);
       mapG = mapSvg.append('g');
       globeProj = d3.geoOrthographic().scale(Math.min(w, h) * 0.44).translate([w / 2, h / 2]).rotate(globeState.rotation);
       flatProj = d3.geoNaturalEarth1().scale(w / 5.4).translate([w / 2, h / 1.95]);
@@ -1135,7 +1158,7 @@
       updateSelectedCountryBox(); renderFollowSummary();
     }
 
-    /* Rich Text & Country Picker 2.0 */
+    /* Rich Text & Country Picker */
     function toggleRichTools() { const w = document.getElementById('richToolsWrap'); w.style.display = w.style.display === 'none' ? 'grid' : 'none'; }
     function renderRichBody(raw) {
       let s = escapeHtml(raw || '');
@@ -1164,8 +1187,8 @@
     }
 
     const pickers = {};
-    let recentCountries = JSON.parse(localStorage.getItem('ow_recent_c') || '["KR","US","JP"]');
-    let favCountries = new Set(JSON.parse(localStorage.getItem('ow_fav_c') || '["KR","JP"]'));
+    let recentCountries = safeJson('ow_recent_c', ['KR','US','JP']);
+    let favCountries = new Set(safeJson('ow_fav_c', ['KR','JP']));
 
     function createCountryPicker({ id, allowAll = false, initialCode = 'KR', onChange }) {
       const el = document.getElementById(id); if (!el) return null;
@@ -1178,7 +1201,7 @@
         searchIn.placeholder = ui('searchCountryPh');
         const isKo = currentProfile.preferred_lang === 'ko';
         if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>${escapeHtml(ui('allCountries'))}</span>`;
-        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/><span>${c.flag} ${escapeHtml(isKo ? `${c.ko} (${c.en})` : `${c.en} (${c.ko})`)}</span>`; }
+        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span>${c?.flag||''} ${escapeHtml(isKo ? `${c?.ko||''} (${c?.en||''})` : `${c?.en||''} (${c?.ko||''})`)}</span>`; }
       }
       function renderQuick() {
         const isKo = currentProfile.preferred_lang === 'ko', chips = [];
@@ -1231,7 +1254,7 @@
       return pickers[id];
     }
 
-    /* Translation, Disqus & Supabase Sync */
+    /* Translation, Disqus & Supabase */
     function detectLang(text) {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
@@ -1254,7 +1277,7 @@
     }
 
     async function queueTranslate(text, from, to, key) {
-      if (pendingTrans.has(key) || text.length > 500) return;
+      if (pendingTrans.has(key) || text.length > 500 || !sb) return;
       pendingTrans.add(key); dataStore.failedTransSet.delete(key);
       try {
         const { data, error } = await sb.functions.invoke('translate', { body: { text, from, to } });
@@ -1282,6 +1305,7 @@
 
     async function loadAllFromSupabase() {
       const badge = document.getElementById('dbStatusBadge'), retryBtn = document.getElementById('retryDbBtn');
+      if (!sb) { badge.textContent = '⚠️ DB SDK 미로드'; return; }
       try {
         retryBtn.style.display = 'none';
         const { data: sessionData } = await sb.auth.getSession();
@@ -1324,9 +1348,8 @@
       }
     }
 
-    /* Auth, Follow & Block */
     async function syncProfile() {
-      if (!currentUser) return;
+      if (!currentUser || !sb) return;
       const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
       if (data) currentProfile = data;
       else {
@@ -1383,7 +1406,7 @@
     function openAuthModal() { updateAuthUI(); if (!currentUser) setAuthMode('login'); openModal('authModal'); }
 
     async function handleAuthSubmit(e) {
-      e.preventDefault();
+      e.preventDefault(); if (!sb) return;
       const email = document.getElementById('authEmail').value.trim();
       if (authMode === 'reset') {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
@@ -1407,14 +1430,16 @@
       closeModal('authModal'); await loadAllFromSupabase();
     }
 
-    sb.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') openModal('recoveryModal');
-      if (event === 'SIGNED_IN' && (location.hash.includes('access_token') || location.search.includes('code='))) {
-        toast('🎉 ' + ui('toastSignedIn'));
-        history.replaceState(null, '', location.pathname);
-        loadAllFromSupabase();
-      }
-    });
+    if (sb?.auth) {
+      sb.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') openModal('recoveryModal');
+        if (event === 'SIGNED_IN' && (location.hash.includes('access_token') || location.search.includes('code='))) {
+          toast('🎉 ' + ui('toastSignedIn'));
+          history.replaceState(null, '', location.pathname);
+          loadAllFromSupabase();
+        }
+      });
+    }
 
     async function submitNewPassword(e) {
       e.preventDefault();
@@ -1434,7 +1459,7 @@
     }
 
     async function logout() {
-      await sb.auth.signOut(); currentUser = null;
+      await sb?.auth.signOut(); currentUser = null;
       currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
       updateAuthUI(); closeModal('authModal'); await loadAllFromSupabase();
     }
@@ -1475,7 +1500,7 @@
       document.getElementById('composerTitle').textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
       document.getElementById('compWeather').style.display = serviceType === 'same_time' ? 'block' : 'none';
       document.getElementById('richToolsWrap').style.display = 'none';
-      const draft = !editPost ? JSON.parse(localStorage.getItem('ow_post_draft') || '{}') : {};
+      const draft = !editPost ? safeJson('ow_post_draft', {}) : {};
       document.getElementById('compTitle').value = editPost ? (editPost.title || '') : (draft.title || '');
       document.getElementById('compBody').value = editPost ? (editPost.body || '') : (draft.body || '');
       document.getElementById('compCategory').value = editPost?.category || (serviceType === 'my_country' ? '현지 생활정보' : '일상 이야기');
@@ -1705,7 +1730,7 @@
     document.getElementById('uiLangSelect').onchange = async e => {
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
-      if (currentUser) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
+      if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
       applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); if (globeState.ready) drawGlobe(); renderAll();
     };
     document.addEventListener('click', e => {
@@ -1717,18 +1742,19 @@
     });
     document.querySelectorAll('.modal-bg').forEach(bg => bg.onclick = e => { if (e.target === bg) bg.classList.remove('open'); });
     window.addEventListener('scroll', () => document.getElementById('scrollTopBtn').classList.toggle('show', window.scrollY > 280));
+    window.addEventListener('resize', () => { if (globeState.ready) { setupMapSvg(); drawGlobe(); } });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-bg.open').forEach(m => m.classList.remove('open')); });
 
-    buildThemeAndFontMenus();
-    setTheme(localStorage.getItem('ow_theme_name') || 'ocean');
-    setFont(localStorage.getItem('ow_font_name') || 'Noto Sans KR');
+    // 독립적이고 안전한 부트 시퀀스
+    try { buildThemeAndFontMenus(); } catch (e) { console.error(e); }
+    try { setTheme(localStorage.getItem('ow_theme_name') || 'ocean'); } catch (e) { console.error(e); }
+    try { setFont(localStorage.getItem('ow_font_name') || 'Noto Sans KR', true); } catch (e) { console.error(e); }
     document.documentElement.style.fontSize = `${16 * fontScale}px`;
-
-    initPickers();
-    applyUiLanguage(initialLang);
-    initWorldMap();
-    recordAndRenderVisitors();
-    loadAllFromSupabase();
+    try { initPickers(); } catch (e) { console.error(e); }
+    try { applyUiLanguage(initialLang); } catch (e) { console.error(e); }
+    try { initWorldMap(); } catch (e) { console.error(e); }
+    try { recordAndRenderVisitors(); } catch (e) { console.error(e); }
+    try { loadAllFromSupabase(); } catch (e) { console.error(e); }
     setInterval(() => { updateSelectedCountryBox(); if (activeTab === 'sametime') renderSameTime(); }, 1000);
   </script>
 </body>
