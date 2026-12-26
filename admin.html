@@ -353,6 +353,7 @@
     }
 
 
+
 function renderAdmPosts() {
   const q = document.getElementById('admPostSearch').value.trim().toLowerCase();
   const list = allPosts.filter(p =>
@@ -369,18 +370,19 @@ function renderAdmPosts() {
       </td>
       <td>${esc(p.profiles?.nickname || '-')}</td>
       <td>
-<div style="display:flex;gap:5px;flex-wrap:wrap;">
-  <button class="btn btn-primary"
-    onclick="admOpenPost('${p.id}')">바로가기</button>
-  <button class="btn btn-primary"
-    onclick="admEditPost('${p.id}')">수정</button>
-  <button class="btn btn-danger"
-    onclick="admDeletePost('${p.id}')">삭제</button>
-</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn btn-primary"
+            onclick="admOpenPost('${p.id}')">바로가기</button>
+          <button class="btn btn-primary"
+            onclick="admEditPost('${p.id}')">수정</button>
+          <button class="btn btn-danger"
+            onclick="admDeletePost('${p.id}')">삭제</button>
+        </div>
       </td>
     </tr>
   `).join('');
 }
+
 
 
 async function admDeletePost(id) {
