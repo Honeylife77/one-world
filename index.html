@@ -2082,20 +2082,20 @@ function renderCommentsTree(postId, comments) {
         </div>
 
         ${!isReply ? `
-          <form id="reply-form-${c.id}"
-            onsubmit="submitComment(event,'${postId}','${c.id}')"
-              style="display:${window.openReplyInputs?.has(c.id) ? 'flex' : 'none'};gap:5px;margin-top:6px;"
-            <input class="input"
-              style="padding:5px 9px;font-size:0.8rem;"
-              placeholder="${escapeHtml(ui('phReply'))}"
-              required />
+<form id="reply-form-${c.id}"
+  onsubmit="submitComment(event,'${postId}','${c.id}')"
+  style="display:${window.openReplyInputs?.has(c.id) ? 'flex' : 'none'};gap:5px;margin-top:6px;">
 
-            <button type="submit"
-              class="btn btn-primary btn-sm">
-              ${escapeHtml(ui('btnSubmit'))}
-            </button>
-          </form>
-        ` : ''}
+  <input class="input"
+    style="padding:5px 9px;font-size:0.8rem;"
+    placeholder="${escapeHtml(ui('phReply'))}"
+    required />
+
+  <button type="submit"
+    class="btn btn-primary btn-sm">
+    ${escapeHtml(ui('btnSubmit'))}
+  </button>
+</form>        ` : ''}
       </div>
 
       ${(childrenMap[c.id] || [])
