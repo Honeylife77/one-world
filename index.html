@@ -1718,6 +1718,7 @@ function getT(id, text, originLang) {
         computeCountryActivity();
         if (globeState.ready) drawGlobe();
         renderAll();
+        await openAdminPostLink();
       } catch (err) {
         badge.textContent = '⚠️ Error';
         document.getElementById('greetingText').textContent = err.message || 'Network error';
@@ -2151,7 +2152,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article class="card ${moodClass}">
+        <article id="post-${p.id}" class="card ${moodClass}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
@@ -2637,6 +2638,83 @@ function updateSameTimeClocks() {
       document.getElementById('challengeMyLogs').innerHTML = my.slice(0,10).map(l => `<div style="font-size:0.84rem;padding:6px 0;border-bottom:1px solid var(--border);">${COUNTRY_MAP[l.country_code]?.flag||''} +${l.points} pt</div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">-</div>';
     }
     async function joinChallenge() { if (!currentUser) return openAuthModal(); await sb.from('challenge_logs').insert({ user_id: currentUser.id, country_code: currentProfile.country_code, points: 1 }); await loadAllFromSupabase(); toast(ui('toastChallenge')); }
+
+
+// 관리자 게시물 바로가기 처리
+async function openAdminPostLink() {
+  const params = new URLSearchParams(location.search);
+  const postId = params.get('admin_post');
+
+  if (!postId) return;
+
+  let post = dataStore.posts.find(p => p.id === postId);
+
+  // 기본 게시물 목록에 없는 경우 해당 게시물만 추가 조회
+  if (!post) {
+    const { data, error } = await sb
+      .from('posts')
+      .select('*, profiles!author_id(nickname, country_code)')
+      .eq('id', postId)
+      .maybeSingle();
+
+    if (error || !data) {
+      toast('해당 게시물을 찾을 수 없습니다.');
+      return;
+    }
+
+    post = data;
+    dataStore.posts.push(post);
+  }
+
+  const tabMap = {
+    talk: 'talk',
+    my_country: 'country',
+    same_time: 'sametime',
+    good_thing: 'good'
+  };
+
+  const targetTab = tabMap[post.service_type];
+
+  if (!targetTab) {
+    toast('이 게시물의 서비스 메뉴를 찾을 수 없습니다.');
+    return;
+  }
+
+  // 게시물이 필터에 가려지지 않도록 초기화
+  if (post.service_type === 'talk') {
+    pickers.talkCountryPicker.setValue('ALL', true);
+    document.getElementById('talkCatFilter').value = 'ALL';
+    document.getElementById('talkBookmarkOnly').checked = false;
+    document.getElementById('talkFollowOnly').checked = false;
+    document.getElementById('talkSearch').value = '';
+  }
+
+  if (post.service_type === 'my_country') {
+    pickers.guideCountryPicker.setValue('ALL', true);
+    document.getElementById('localVerifiedOnly').checked = false;
+  }
+
+  switchTab(targetTab);
+
+  // 게시물 표시 후 해당 위치로 이동
+  requestAnimationFrame(() => {
+    const card = document.getElementById(`post-${postId}`);
+
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.style.outline = '3px solid #f59e0b';
+      card.style.outlineOffset = '4px';
+
+      setTimeout(() => {
+        card.style.outline = '';
+        card.style.outlineOffset = '';
+      }, 4000);
+    }
+  });
+
+  // 주소에서 관리자 이동용 파라미터 제거
+  history.replaceState(null, '', location.pathname);
+}
 
     function switchTab(tab) {
       activeTab = tab;
