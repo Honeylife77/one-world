@@ -2387,7 +2387,42 @@ async function deleteAnswer(aid) {
 }
     
     async function acceptAnswer(qid, aid) { await sb.rpc('accept_answer', { p_question_id: qid, p_answer_id: aid }); await loadAllFromSupabase(); }
-    async function markHelpful(type, id) { await sb.rpc('increment_helpful', { p_type: type, p_id: id }); await loadAllFromSupabase(); }
+
+async function markHelpful(type, id) {
+  if (!currentUser) return openAuthModal();
+
+  try {
+    const { error } = await sb.rpc('increment_helpful', {
+      p_type: type,
+      p_id: id
+    });
+
+    if (error) throw error;
+
+    const { data, error: checkError } = await sb
+      .from('helpful_votes')
+      .select('id')
+      .eq('user_id', currentUser.id)
+      .eq('target_type', type)
+      .eq('target_id', id)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    await loadAllFromSupabase();
+
+    if (data) {
+      toast(
+        currentProfile.preferred_lang === 'ko'
+          ? '도움돼요가 반영되었습니다.'
+          : 'Thank you for your helpful vote!'
+      );
+    }
+  } catch (error) {
+    console.error('추천 처리 오류:', error);
+    toast('추천 처리 중 오류가 발생했습니다.');
+  }
+}
     async function toggleCloseQuestion(qid, closed) { await sb.from('questions').update({ is_closed: closed }).eq('id', qid).eq('author_id', currentUser.id); await loadAllFromSupabase(); }
     function renderSameTime() {
   const isKo = currentProfile.preferred_lang === 'ko';
