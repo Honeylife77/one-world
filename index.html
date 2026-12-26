@@ -2195,6 +2195,7 @@ function renderCommentsTree(postId, comments) {
 function renderQuestionCard(q) {
   const tc = COUNTRY_MAP[q.target_country_code];
   const isAuthor = currentUser && q.author_id === currentUser.id;
+  const canAccept = isAuthor || currentProfile?.is_admin === true;
   const isGuide = (q.title || '').startsWith('[예시');
   const isKo = currentProfile.preferred_lang === 'ko';
 
@@ -2259,7 +2260,7 @@ function renderQuestionCard(q) {
   💡 ${a.helpful_count || 0}
 </button>
 
-                ${isAuthor && !a.is_accepted ? `
+                ${canAccept && !a.is_accepted ? `
                   <button class="btn btn-soft btn-sm"
                     onclick="acceptAnswer('${q.id}','${a.id}')">
                     ✓
