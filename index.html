@@ -2191,14 +2191,201 @@ function renderCommentsTree(postId, comments) {
     async function castVote(vid, oid, expired) { if (expired) return; if (!currentUser) return openAuthModal(); if (dataStore.myVoteRecords[vid]) return toast(ui('toastDupVote')); const { error } = await sb.from('vote_records').insert({ vote_id: vid, option_id: oid, user_id: currentUser.id, country_code: currentProfile.country_code }); if (error) return toast(error.message); await loadAllFromSupabase(); toast(ui('toastVoted')); }
     async function submitNewVote(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const q = document.getElementById('voteQ').value.trim(), days = parseInt(document.getElementById('voteDays').value, 10), ends_at = new Date(Date.now()+days*86400000).toISOString(); const labels = ['voteO1','voteO2','voteO3'].map(id => document.getElementById(id).value.trim()).filter(Boolean); const { data: vData, error } = await sb.from('votes').insert({ author_id: currentUser.id, question: q, origin_lang: detectLang(q), ends_at }).select().single(); if (error) return toast(error.message); await sb.from('vote_options').insert(labels.map(label => ({ vote_id: vData.id, label }))); e.target.reset(); closeModal('createVoteModal'); await loadAllFromSupabase(); }
     function renderGuides() { const c = pickers.guideCountryPicker?.getValue() || 'ALL', localOnly = document.getElementById('localVerifiedOnly').checked; document.getElementById('countryGrid').innerHTML = dataStore.posts.filter(p => p.service_type==='my_country' && (c==='ALL'||p.target_country_code===c) && (!localOnly||p.author_country_code===p.target_country_code)).map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`; }
-    function renderQuestionCard(q) {
-      const tc = COUNTRY_MAP[q.target_country_code], isAuthor = currentUser && q.author_id === currentUser.id, isGuide = (q.title || '').startsWith('[예시'), isKo = currentProfile.preferred_lang === 'ko';
-      const answers = [...(q.answers||[])].sort((a,b) => (b.is_accepted - a.is_accepted) || (b.helpful_count - a.helpful_count));
-      return `<article class="card"><div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;"><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="badge ${q.is_closed?'badge-rose':'badge-amber'}">${q.is_closed?'🔒':'❓'} · ${tc?tc.flag+' '+(isKo?tc.ko:tc.en):'🌍 '+ui('optAll')}</span>${isGuide?`<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>`:''}</div><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id)?ui('transBtn'):ui('originBtn')}</button>${isAuthor?`<button class="btn btn-outline btn-sm" onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">${q.is_closed?ui('btnOpen'):ui('btnClose')}</button>`:''}</div></div><h4 style="font-size:1.02rem;font-weight:700;">Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}</h4><div class="comments-box">${answers.map(a => `<div class="comment-item" style="${a.is_accepted?'border:2px solid var(--accent);':''}"><div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);"><strong>${COUNTRY_MAP[a.country_code]?.flag||''} ${escapeHtml(a.profiles?.nickname||'')} ${a.is_accepted?'<span class="badge badge-green">✓</span>':''}</strong><div style="display:flex;gap:4px;"><button class="btn btn-outline btn-sm" onclick="markHelpful('answer','${a.id}')">💡 ${a.helpful_count||0}</button>${isAuthor&&!a.is_accepted?`<button class="btn btn-soft btn-sm" onclick="acceptAnswer('${q.id}','${a.id}')">✓</button>`:''}</div></div><div style="margin-top:3px;">A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}</div></div>`).join('')}${!q.is_closed?`<form onsubmit="submitAnswer(event,'${q.id}')" style="display:flex;gap:6px;"><input class="input" placeholder="${escapeHtml(ui('phAnswer'))}" required /><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></form>`:''}</div></article>`;
-    }
+
+function renderQuestionCard(q) {
+  const tc = COUNTRY_MAP[q.target_country_code];
+  const isAuthor = currentUser && q.author_id === currentUser.id;
+  const isGuide = (q.title || '').startsWith('[예시');
+  const isKo = currentProfile.preferred_lang === 'ko';
+
+  const answers = [...(q.answers || [])].sort(
+    (a, b) =>
+      (b.is_accepted - a.is_accepted) ||
+      ((b.helpful_count || 0) - (a.helpful_count || 0))
+  );
+
+  return `
+    <article class="card">
+      <div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <span class="badge ${q.is_closed ? 'badge-rose' : 'badge-amber'}">
+            ${q.is_closed ? '🔒' : '❓'} ·
+            ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
+          </span>
+          ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
+        </div>
+
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-outline btn-sm"
+            style="padding:2px 8px;"
+            onclick="toggleOrigin('${q.id}')">
+            ${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}
+          </button>
+
+          ${isAuthor ? `
+            <button class="btn btn-outline btn-sm"
+              onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">
+              ${q.is_closed ? ui('btnOpen') : ui('btnClose')}
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <h4 style="font-size:1.02rem;font-weight:700;">
+        Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
+      </h4>
+
+      <div class="comments-box">
+        ${answers.map(a => `
+          <div class="comment-item"
+            style="${a.is_accepted ? 'border:2px solid var(--accent);' : ''}">
+
+            <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);gap:6px;flex-wrap:wrap;">
+
+              <strong>
+                ${COUNTRY_MAP[a.country_code]?.flag || ''}
+                ${escapeHtml(a.profiles?.nickname || '')}
+                ${a.is_accepted ? '<span class="badge badge-green">✓</span>' : ''}
+              </strong>
+
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+
+                <button class="btn btn-outline btn-sm"
+                  onclick="markHelpful('answer','${a.id}')">
+                  💡 ${a.helpful_count || 0}
+                </button>
+
+                ${isAuthor && !a.is_accepted ? `
+                  <button class="btn btn-soft btn-sm"
+                    onclick="acceptAnswer('${q.id}','${a.id}')">
+                    ✓
+                  </button>
+                ` : ''}
+
+                ${currentUser && a.author_id === currentUser.id ? `
+                  <button class="btn btn-outline btn-sm"
+                    onclick="editAnswer('${a.id}')">
+                    ${escapeHtml(ui('btnEdit'))}
+                  </button>
+
+                  <button class="btn btn-danger btn-sm"
+                    onclick="deleteAnswer('${a.id}')">
+                    ${escapeHtml(ui('btnDel'))}
+                  </button>
+                ` : ''}
+
+              </div>
+            </div>
+
+            <div style="margin-top:3px;">
+              A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}
+            </div>
+          </div>
+        `).join('')}
+
+        ${!q.is_closed ? `
+          <form onsubmit="submitAnswer(event,'${q.id}')"
+            style="display:flex;gap:6px;">
+            <input class="input"
+              placeholder="${escapeHtml(ui('phAnswer'))}"
+              required />
+            <button type="submit" class="btn btn-primary btn-sm">
+              ${escapeHtml(ui('btnSubmit'))}
+            </button>
+          </form>
+        ` : ''}
+      </div>
+    </article>
+  `;
+}
+
     function renderAsk() { const c = pickers.askFilterPicker?.getValue() || 'ALL'; document.getElementById('askGrid').innerHTML = dataStore.questions.filter(q => c==='ALL'||q.target_country_code===c||q.target_country_code==='ALL').map(renderQuestionCard).join('') || `<div class="card">${escapeHtml(ui('emptyQ'))}</div>`; }
     async function submitQuestion(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const title = document.getElementById('askTitleInput').value.trim(); await sb.from('questions').insert({ author_id: currentUser.id, target_country_code: pickers.askTargetPicker.getValue(), title, origin_lang: detectLang(title) }); e.target.reset(); await loadAllFromSupabase(); }
     async function submitAnswer(e, qid) { e.preventDefault(); if (!currentUser) return openAuthModal(); const body = e.target.querySelector('input').value.trim(); await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) }); await loadAllFromSupabase(); }
+    
+// ASK THE WORLD 답변 수정
+async function editAnswer(aid) {
+  if (!currentUser) return openAuthModal();
+
+  const answer = dataStore.questions
+    .flatMap(q => q.answers || [])
+    .find(a => a.id === aid);
+
+  if (!answer || answer.author_id !== currentUser.id) {
+    return toast('본인의 답변만 수정할 수 있습니다.');
+  }
+
+  const isKo = currentProfile.preferred_lang === 'ko';
+  const body = prompt(
+    isKo ? '답변을 수정하세요:' : 'Edit your answer:',
+    answer.body
+  );
+
+  if (body === null) return;
+
+  const newBody = body.trim();
+  if (!newBody) return toast(isKo ? '답변을 입력해 주세요.' : 'Please enter an answer.');
+  if (newBody === answer.body) return;
+
+  const { data, error } = await sb
+    .from('answers')
+    .update({
+      body: newBody,
+      origin_lang: detectLang(newBody)
+    })
+    .eq('id', aid)
+    .eq('author_id', currentUser.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('답변 수정 오류:', error);
+    return toast('답변 수정 실패: ' + error.message);
+  }
+
+  if (!data) return toast('답변을 수정하지 못했습니다. 권한을 확인해 주세요.');
+
+  await loadAllFromSupabase();
+  toast(isKo ? '답변이 수정되었습니다.' : 'Answer updated.');
+}
+
+// ASK THE WORLD 답변 삭제
+async function deleteAnswer(aid) {
+  if (!currentUser) return openAuthModal();
+
+  const answer = dataStore.questions
+    .flatMap(q => q.answers || [])
+    .find(a => a.id === aid);
+
+  if (!answer || answer.author_id !== currentUser.id) {
+    return toast('본인의 답변만 삭제할 수 있습니다.');
+  }
+
+  const isKo = currentProfile.preferred_lang === 'ko';
+
+  if (!confirm(
+    isKo ? '이 답변을 삭제하시겠습니까?' : 'Delete this answer?'
+  )) return;
+
+  const { data, error } = await sb
+    .from('answers')
+    .delete()
+    .eq('id', aid)
+    .eq('author_id', currentUser.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('답변 삭제 오류:', error);
+    return toast('답변 삭제 실패: ' + error.message);
+  }
+
+  if (!data) return toast('답변을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+
+  await loadAllFromSupabase();
+  toast(isKo ? '답변이 삭제되었습니다.' : 'Answer deleted.');
+}
+    
     async function acceptAnswer(qid, aid) { await sb.rpc('accept_answer', { p_question_id: qid, p_answer_id: aid }); await loadAllFromSupabase(); }
     async function markHelpful(type, id) { await sb.rpc('increment_helpful', { p_type: type, p_id: id }); await loadAllFromSupabase(); }
     async function toggleCloseQuestion(qid, closed) { await sb.from('questions').update({ is_closed: closed }).eq('id', qid).eq('author_id', currentUser.id); await loadAllFromSupabase(); }
