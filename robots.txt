@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Sitemap: https://one-world-honeylife.pages.dev/sitemap.xml
