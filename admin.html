@@ -221,6 +221,58 @@
   </button>
 </div>
 
+<!-- 백업 기록 복원 -->
+<div style="margin-bottom:24px;padding:16px;background:#172554;color:#ffffff;border:1px solid #3b82f6;border-radius:10px;">
+  <h4 style="margin-bottom:12px;color:#ffffff;">♻️ 백업 기록 복원</h4>
+
+  <p style="margin-bottom:12px;">
+    보관된 백업을 선택하여 WORLD CHALLENGE 기록을 복원합니다.
+  </p>
+
+  <div style="margin-bottom:12px;">
+    <label for="restoreChallengeBackupSelect" style="display:block;margin-bottom:8px;">
+      복원할 백업 선택
+    </label>
+
+    <select
+      id="restoreChallengeBackupSelect"
+      style="width:100%;padding:10px;border-radius:6px;"
+      onchange="admUpdateWorldChallengeRestoreButton()"
+    >
+      <option value="">백업 목록을 불러와 주세요.</option>
+    </select>
+  </div>
+
+  <button
+    class="btn btn-primary"
+    onclick="admLoadWorldChallengeRestoreOptions()"
+  >
+    🔄 백업 목록 새로고침
+  </button>
+
+  <button
+    id="btnRestoreWorldChallenge"
+    class="btn btn-danger"
+    onclick="admRestoreWorldChallenge()"
+    disabled
+    style="margin-left:6px;"
+  >
+    선택한 백업 복원
+  </button>
+
+  <p
+    id="worldChallengeRestoreStatus"
+    style="margin-top:12px;color:#bfdbfe;"
+  >
+    복원할 백업을 선택해 주세요.
+  </p>
+
+  <p style="margin-top:10px;color:#fca5a5;font-size:13px;">
+    ⚠️ 복원하면 현재 기록이 선택한 백업 기록으로 교체됩니다.
+    복원 직전 현재 기록은 자동으로 별도 백업되며, 기존 백업 원본은 보존됩니다.
+  </p>
+</div>
+
   <div style="margin-bottom:20px;">
     <h4>전체 초기화</h4>
     <p>현재 WORLD CHALLENGE 참여 기록과 점수를 백업한 뒤 모두 초기화합니다.</p>
@@ -761,6 +813,136 @@ claimsCount.textContent = Number(data.archived_claims || 0).toLocaleString('ko-K
   claimsDate.textContent = formatDate(data.claims_last_backup);
 }
 
+
+// WORLD CHALLENGE 복원용 백업 목록 조회
+async function admLoadWorldChallengeRestoreOptions() {
+  const select = document.getElementById('restoreChallengeBackupSelect');
+  const button = document.getElementById('btnRestoreWorldChallenge');
+  const status = document.getElementById('worldChallengeRestoreStatus');
+
+  select.innerHTML = '<option value="">백업 목록 조회 중...</option>';
+  button.disabled = true;
+  status.textContent = '백업 목록을 불러오고 있습니다.';
+
+  const { data, error } = await sb.rpc(
+    'admin_get_world_challenge_restore_options'
+  );
+
+  if (error || !data || data.success !== true) {
+    console.error('복원 백업 목록 조회 오류:', error);
+    select.innerHTML = '<option value="">조회 실패</option>';
+    status.textContent = '백업 목록을 불러오지 못했습니다.';
+    alert('백업 목록 조회 실패: ' + (error?.message || '응답 오류'));
+    return;
+  }
+
+  const backups = data.backups || [];
+
+  if (backups.length === 0) {
+    select.innerHTML = '<option value="">보관된 백업이 없습니다.</option>';
+    status.textContent = '복원할 백업이 없습니다.';
+    return;
+  }
+
+  select.innerHTML = '<option value="">복원할 백업을 선택하세요.</option>';
+
+  backups.forEach(backup => {
+    const option = document.createElement('option');
+    option.value = backup.archived_at;
+
+    const date = new Date(backup.archived_at).toLocaleString('ko-KR');
+
+    option.textContent =
+      `${date} | 참여 기록 ${backup.archived_logs}건 | 일일 참여 ${backup.archived_claims}건`;
+
+    select.appendChild(option);
+  });
+
+  status.textContent = `${backups.length}개의 백업 묶음을 불러왔습니다.`;
+  admUpdateWorldChallengeRestoreButton();
+}
+
+
+// 복원 버튼 활성화 상태
+function admUpdateWorldChallengeRestoreButton() {
+  const select = document.getElementById('restoreChallengeBackupSelect');
+  const button = document.getElementById('btnRestoreWorldChallenge');
+
+  button.disabled = !select.value;
+}
+
+
+// WORLD CHALLENGE 백업 기록 복원
+async function admRestoreWorldChallenge() {
+  const select = document.getElementById('restoreChallengeBackupSelect');
+  const button = document.getElementById('btnRestoreWorldChallenge');
+  const status = document.getElementById('worldChallengeRestoreStatus');
+
+  const archivedAt = select.value;
+
+  if (!archivedAt) {
+    alert('복원할 백업을 먼저 선택해 주세요.');
+    return;
+  }
+
+  const selectedText = select.options[select.selectedIndex].textContent;
+
+  const firstConfirm = confirm(
+    '다음 백업 기록을 복원하시겠습니까?\n\n' +
+    selectedText +
+    '\n\n현재 WORLD CHALLENGE 기록은 선택한 백업 내용으로 교체됩니다.\n' +
+    '복원 직전 현재 기록은 자동으로 별도 백업됩니다.'
+  );
+
+  if (!firstConfirm) return;
+
+  const secondConfirm = prompt(
+    '복원을 최종 승인하려면 RESTORE CHALLENGE를 입력하세요.'
+  );
+
+  if (secondConfirm !== 'RESTORE CHALLENGE') {
+    alert('확인 문구가 일치하지 않아 복원을 취소했습니다.');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = '복원 진행 중...';
+  status.textContent = '복원을 진행하고 있습니다. 페이지를 닫지 마세요.';
+
+  try {
+    const { data, error } = await sb.rpc(
+      'admin_restore_world_challenge',
+      { p_archived_at: archivedAt }
+    );
+
+    if (error || !data || data.success !== true) {
+      console.error('WORLD CHALLENGE 복원 오류:', error);
+      alert('복원에 실패했습니다: ' + (error?.message || '응답 오류'));
+      status.textContent = '복원 실패. 기존 기록을 확인해 주세요.';
+      return;
+    }
+
+    alert(
+      'WORLD CHALLENGE 복원이 완료되었습니다.\n\n' +
+      '참여 기록: ' + data.restored_logs + '건\n' +
+      '일일 참여 기록: ' + data.restored_claims + '건\n\n' +
+      '복원 직전 기록도 별도 백업으로 보관했습니다.'
+    );
+
+    status.textContent = '복원이 완료되었습니다.';
+
+    await admLoadWorldChallengeArchiveStatus();
+    await admLoadWorldChallengeRestoreOptions();
+
+  } catch (err) {
+    console.error('WORLD CHALLENGE 복원 예외:', err);
+    alert('복원 중 오류가 발생했습니다: ' + err.message);
+    status.textContent = '복원 중 오류가 발생했습니다.';
+  } finally {
+    button.textContent = '선택한 백업 복원';
+    admUpdateWorldChallengeRestoreButton();
+  }
+}
 
     bootAdmin();
   </script>
