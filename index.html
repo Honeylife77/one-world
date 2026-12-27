@@ -846,6 +846,18 @@ console.log(
 }
 
 function buildThemeAndFontMenus() {
+  // 버튼 클릭 이벤트를 먼저 연결
+  document.getElementById('btnThemeToggle').addEventListener(
+    'click',
+    e => togglePopMenu('themeMenu', e)
+  );
+
+  document.getElementById('btnFontToggle').addEventListener(
+    'click',
+    e => togglePopMenu('fontMenu', e)
+  );
+
+  // 테마 메뉴 생성
   document.getElementById('themeMenu').innerHTML = THEMES.map(t =>
     `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')">
       <span>${t.name}</span>
@@ -853,10 +865,8 @@ function buildThemeAndFontMenus() {
     </button>`
   ).join('');
 
+  // 언어별 글꼴 메뉴 생성
   refreshFontMenu();
-
-  document.getElementById('btnThemeToggle').addEventListener('click', e => togglePopMenu('themeMenu', e));
-  document.getElementById('btnFontToggle').addEventListener('click', e => togglePopMenu('fontMenu', e));
 }
 
     function setTheme(id) {
