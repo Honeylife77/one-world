@@ -1969,9 +1969,36 @@ function getT(id, text, originLang) {
       try {
         retryBtn.style.display = 'none';
         const { data: sessionData } = await sb.auth.getSession();
-        currentUser = sessionData?.session?.user || null;
-        if (currentUser) await syncProfile();
-        updateAuthUI();
+currentUser = sessionData?.session?.user || null;
+
+// 사이트 전체 정지 여부 확인
+if (currentUser) {
+  const { data: banData, error: banError } =
+    await sb.rpc('check_my_site_ban');
+
+  if (banError) throw banError;
+
+  if (banData?.banned) {
+    const banReason = banData.reason || '운영 정책 위반';
+
+    alert(
+      '🚫 사이트 이용이 정지된 계정입니다.\n\n' +
+      '정지 사유: ' + banReason +
+      '\n\n관리자에게 문의해주세요.'
+    );
+
+    await sb.auth.signOut();
+    currentUser = null;
+    updateAuthUI();
+
+    badge.textContent = '🚫 이용 정지';
+    return;
+  }
+
+  await syncProfile();
+}
+
+updateAuthUI();
 
         const [pRes, cRes, vRes, qRes, chRes] = await Promise.all([
           sb.from('posts').select('*, profiles!author_id(nickname, country_code)').neq('service_type', 'news').order('created_at', { ascending: false }).limit(80),
@@ -2092,16 +2119,28 @@ await openAdminPostLink();
       closeModal('authModal'); await loadAllFromSupabase();
     }
 
-    if (sb?.auth) {
-      sb.auth.onAuthStateChange((event) => {
-        if (event === 'PASSWORD_RECOVERY') openModal('recoveryModal');
-        if (event === 'SIGNED_IN' && (location.hash.includes('access_token') || location.search.includes('code='))) {
-          toast('🎉 ' + ui('toastSignedIn'));
-          history.replaceState(null, '', location.pathname);
-          loadAllFromSupabase();
-        }
-      });
+if (sb?.auth) {
+  sb.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      openModal('recoveryModal');
     }
+
+    if (event === 'SIGNED_IN') {
+      toast('🎉 ' + ui('toastSignedIn'));
+
+      if (
+        location.hash.includes('access_token') ||
+        location.search.includes('code=')
+      ) {
+        history.replaceState(null, '', location.pathname);
+      }
+
+      setTimeout(() => {
+        loadAllFromSupabase();
+      }, 0);
+    }
+  });
+}
 
     async function submitNewPassword(e) {
       e.preventDefault();
