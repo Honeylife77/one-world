@@ -821,6 +821,7 @@ FONT_LISTS.vi = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.vi[i] })
 let FONTS = FONT_LISTS[initialLang] || FONT_LISTS.en;
 
 let selectedCountryMemberRequest = 0;
+let selectedCountryMemberLastCode = '__not_loaded__';
 
 
     const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
@@ -1401,10 +1402,16 @@ function updateSelectedCountryBox() {
   const fBtn = document.getElementById('followCountryBtn');
   const isKo = currentProfile.preferred_lang === 'ko';
 
+// 국가가 변경된 경우에만 회원 수 조회
+const memberCountryCode = c ? c.code : null;
+
+if (selectedCountryMemberLastCode !== memberCountryCode) {
+  selectedCountryMemberLastCode = memberCountryCode;
+
   const requestId = ++selectedCountryMemberRequest;
 
-  // 선택 국가가 없으면 전체 회원 수, 있으면 해당 국가 회원 수
-  refreshSelectedCountryMemberCount(c ? c.code : null, requestId);
+  refreshSelectedCountryMemberCount(memberCountryCode, requestId);
+}
 
   if (!c) {
     document.getElementById('selectedCountryTitle').textContent = ui('globalTitle');
