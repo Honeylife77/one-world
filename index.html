@@ -2151,13 +2151,40 @@ if (sb?.auth) {
       closeModal('recoveryModal'); toast(ui('toastPwUpdated'));
     }
 
-    async function updateProfile(e) {
-      e.preventDefault();
-      const nickname = document.getElementById('editNickname').value.trim(), country_code = pickers.editCountryPicker.getValue();
-      await sb.from('profiles').update({ nickname, country_code }).eq('id', currentUser.id);
-      currentProfile.nickname = nickname; currentProfile.country_code = country_code;
-      updateAuthUI(); closeModal('authModal'); updateCountersAndGreeting(); toast(ui('toastProfileSaved'));
-    }
+async function updateProfile(e) {
+  e.preventDefault();
+
+  if (!currentUser || !sb) return;
+
+  const nickname = document.getElementById('editNickname').value.trim();
+  const country_code = pickers.editCountryPicker.getValue();
+
+  if (!nickname) {
+    toast('닉네임을 입력해 주세요.');
+    return;
+  }
+
+  const { data, error } = await sb
+    .from('profiles')
+    .update({ nickname, country_code })
+    .eq('id', currentUser.id)
+    .select('id')
+    .maybeSingle();
+
+  if (error || !data) {
+    console.error('프로필 수정 실패:', error);
+    toast('프로필 수정에 실패했습니다. 다시 시도해 주세요.');
+    return;
+  }
+
+  currentProfile.nickname = nickname;
+  currentProfile.country_code = country_code;
+
+  updateAuthUI();
+  closeModal('authModal');
+  updateCountersAndGreeting();
+  toast(ui('toastProfileSaved'));
+}
 
     async function logout() {
       await sb?.auth.signOut(); currentUser = null;
