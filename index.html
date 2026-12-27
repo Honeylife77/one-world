@@ -689,6 +689,14 @@
       { id:'peach', name:'🍑 피치블러쉬', dot:'#fb7185', dark:false, bg:'linear-gradient(155deg,#fff1f2,#ffe4e6)', hero:'linear-gradient(135deg,#be123c,#fb7185)', htxt:'#fff', surf:'rgba(255,255,255,0.92)', solid:'#ffffff', s2:'#ffe4e6', txt:'#4c0519', mut:'#9f1239', bdr:'rgba(251,113,133,0.25)', p:'#f43f5e', p2:'#fb923c', ps:'rgba(244,63,94,0.12)', oc:'#fecdd3', ld:'#fda4af', la:'#e11d48' }
     ];
 
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
+    function detectBrowserLang() {
+      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+      for (const l of langs) { const b = String(l).toLowerCase().split('-')[0]; if (SUPPORTED_LANGS.includes(b)) return b; }
+      return 'en';
+    }
+    const urlLangParam = new URLSearchParams(location.search).get('lang');
+    const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam)) ? urlLangParam : (localStorage.getItem('ow_lang') || detectBrowserLang());
 
 const FONT_LISTS = {
   ko: [
@@ -933,15 +941,6 @@ function setFont(fontId, silent = false) {
       }
       menu.classList.toggle('open', willOpen);
     }
-
-    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
-    function detectBrowserLang() {
-      const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
-      for (const l of langs) { const b = String(l).toLowerCase().split('-')[0]; if (SUPPORTED_LANGS.includes(b)) return b; }
-      return 'en';
-    }
-    const urlLangParam = new URLSearchParams(location.search).get('lang');
-    const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam)) ? urlLangParam : (localStorage.getItem('ow_lang') || detectBrowserLang());
 
     const FALLBACK_COUNTRIES = [
       { code:'KR', flag:'🇰🇷', ko:'대한민국', en:'South Korea', native:'한국', continent:'Asia', lang:'ko', tz:'Asia/Seoul', flagImg:'https://flagcdn.com/w40/kr.png' },
