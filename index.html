@@ -216,6 +216,21 @@
       .toolbar > *, .ask-form-row > * { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
       .chat-bubble { max-width: 94%; }
     }
+    
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
   </style>
 </head>
 <body>
@@ -224,7 +239,9 @@
     <div class="container">
       <div class="topbar">
         <div class="brand" onclick="switchTab('home')">
-          <div class="brand-logo">🌍</div>
+          <div class="brand-logo">
+  <img src="./one-world-globe.png" alt="ONE WORLD">
+</div>
           <div class="brand-text">
             <strong>ONE WORLD</strong>
             <span data-i18n="slogan">세상은 하나, 우리는 모두 연결되어 있습니다</span>
