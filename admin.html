@@ -111,6 +111,7 @@
         <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
         <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
+        <button class="tab" onclick="openAdmTab('members', this)">👥 회원 관리</button>
       </div>
 
       <!-- 1. 신고 관리 -->
@@ -300,6 +301,71 @@
   </div>
 </div>
 </div>
+</div>
+
+<!-- 6. 회원 관리 -->
+<div id="tab-members" class="panel card" style="display:none;">
+  <h3 style="margin-bottom:16px;">👥 회원 관리</h3>
+
+  <!-- 회원 통계 -->
+  <div class="grid-stat" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="stat-num" id="admMemberTotal">0</div>
+      <div>전체 회원</div>
+    </div>
+    <div class="card">
+      <div class="stat-num" id="admMemberAdmins">0</div>
+      <div>관리자</div>
+    </div>
+  </div>
+
+  <!-- 검색 및 국가 필터 -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+    <input
+      type="text"
+      id="admMemberSearch"
+      placeholder="닉네임 검색"
+      oninput="admFilterMembers()"
+      style="flex:1;min-width:180px;"
+    >
+
+    <select
+      id="admMemberCountry"
+      onchange="admFilterMembers()"
+      style="min-width:150px;"
+    >
+      <option value="">전체 국가</option>
+    </select>
+  </div>
+
+  <!-- 회원 목록 -->
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>닉네임</th>
+          <th>국가</th>
+          <th>언어</th>
+          <th>가입일</th>
+          <th>구분</th>
+        </tr>
+      </thead>
+      <tbody id="admMembersList">
+        <tr>
+          <td colspan="5" style="text-align:center;color:#94a3b8;">
+            회원 목록을 불러오려면 회원 관리 탭을 선택하세요.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+    <span id="admMemberCount" style="color:#94a3b8;font-size:0.85rem;">
+      회원 0명
+    </span>
+    <button class="btn" onclick="admLoadMembers()">🔄 회원 목록 새로고침</button>
+  </div>
 </div>
 
   <script>
@@ -631,11 +697,8 @@ function admOpenPost(id) {
 
   window.open(url.toString(), '_blank');
 }
-
-
-
     
-    function admDetectLang(text) {
+function admDetectLang(text) {
   if (/[가-힣]/.test(text)) return 'ko';
   if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
   if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
@@ -660,13 +723,136 @@ function admOpenPost(id) {
       await loadAdminData();
     }
 
-    function openAdmTab(name, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + name).classList.add('active');
-    }
-    
+function openAdmTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+
+  if (name === 'members') {
+    admLoadMembers();
+  }
+}
+
+// 회원 관리 데이터
+let admMembersData = [];
+
+// 회원 목록 불러오기
+async function admLoadMembers() {
+  const tbody = document.getElementById('admMembersList');
+  const totalEl = document.getElementById('admMemberTotal');
+  const adminsEl = document.getElementById('admMemberAdmins');
+
+  if (!tbody) return;
+
+  tbody.innerHTML = `
+    <tr>
+      <td colspan="5" style="text-align:center;">회원 정보를 불러오는 중...</td>
+    </tr>
+  `;
+
+  const { data, error } = await sb
+    .from('profiles')
+    .select('id, nickname, country_code, preferred_lang, is_admin, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('회원 목록 조회 오류:', error);
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:center;color:#ef4444;">
+          회원 정보를 불러오지 못했습니다.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  admMembersData = data || [];
+
+  totalEl.textContent = admMembersData.length.toLocaleString();
+  adminsEl.textContent = admMembersData.filter(m => m.is_admin).length.toLocaleString();
+
+  admBuildMemberCountryOptions();
+  admFilterMembers();
+}
+
+// 국가 필터 목록 생성
+function admBuildMemberCountryOptions() {
+  const select = document.getElementById('admMemberCountry');
+  if (!select) return;
+
+  const currentValue = select.value;
+  const countries = [...new Set(
+    admMembersData.map(m => m.country_code).filter(Boolean)
+  )].sort();
+
+  select.innerHTML = '<option value="">전체 국가</option>';
+
+  countries.forEach(code => {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = code;
+    select.appendChild(option);
+  });
+
+  if (countries.includes(currentValue)) {
+    select.value = currentValue;
+  }
+}
+
+// 회원 검색 및 필터
+function admFilterMembers() {
+  const search = (document.getElementById('admMemberSearch')?.value || '')
+    .trim().toLowerCase();
+
+  const country = document.getElementById('admMemberCountry')?.value || '';
+
+  const filtered = admMembersData.filter(m => {
+    const matchesName = (m.nickname || '').toLowerCase().includes(search);
+    const matchesCountry = !country || m.country_code === country;
+    return matchesName && matchesCountry;
+  });
+
+  const tbody = document.getElementById('admMembersList');
+  const countEl = document.getElementById('admMemberCount');
+
+  if (!tbody) return;
+
+  countEl.textContent = `회원 ${filtered.length.toLocaleString()}명`;
+
+  if (!filtered.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:center;color:#94a3b8;">
+          검색 결과가 없습니다.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(m => `
+    <tr>
+      <td>${admEscapeHtml(m.nickname)}</td>
+      <td>${admEscapeHtml(m.country_code)}</td>
+      <td>${admEscapeHtml(m.preferred_lang)}</td>
+      <td>${m.created_at ? new Date(m.created_at).toLocaleDateString() : '-'}</td>
+      <td>${m.is_admin ? '관리자' : '일반 회원'}</td>
+    </tr>
+  `).join('');
+}
+
+// HTML 삽입 안전 처리
+function admEscapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
 
 // WORLD CHALLENGE 전체 초기화
 async function admResetWorldChallenge() {
