@@ -802,6 +802,7 @@ async function admLoadMembers() {
     </tr>
   `;
 
+  // 전체 회원 조회
   const { data, error } = await sb
     .from('profiles')
     .select('id, nickname, country_code, preferred_lang, is_admin, created_at')
@@ -819,7 +820,31 @@ async function admLoadMembers() {
     return;
   }
 
-  admMembersData = data || [];
+  // 전체 사이트 정지 회원 조회
+  const { data: banData, error: banError } = await sb
+    .from('site_bans')
+    .select('user_id, reason, created_at');
+
+  if (banError) {
+    console.error('정지 회원 조회 오류:', banError);
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5" style="text-align:center;color:#ef4444;">
+          정지 회원 정보를 불러오지 못했습니다.
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  const banMap = new Map(
+    (banData || []).map(b => [b.user_id, b])
+  );
+
+  admMembersData = (data || []).map(m => ({
+    ...m,
+    siteBan: banMap.get(m.id) || null
+  }));
 
   totalEl.textContent = admMembersData.length.toLocaleString();
   adminsEl.textContent = admMembersData.filter(m => m.is_admin).length.toLocaleString();
@@ -884,23 +909,39 @@ function admFilterMembers() {
   }
 
 tbody.innerHTML = filtered.map(m => `
-    <tr>
-      <td>${admEscapeHtml(m.nickname)}</td>
-      <td>${admEscapeHtml(m.country_code)}</td>
-      <td>${admEscapeHtml(m.preferred_lang)}</td>
-      <td>${m.created_at ? new Date(m.created_at).toLocaleDateString() : '-'}</td>
-      <td>
-        ${m.is_admin ? '관리자' : '일반 회원'}
+  <tr>
+    <td>${admEscapeHtml(m.nickname)}</td>
+    <td>${admEscapeHtml(m.country_code)}</td>
+    <td>${admEscapeHtml(m.preferred_lang)}</td>
+    <td>${m.created_at ? new Date(m.created_at).toLocaleDateString() : '-'}</td>
+    <td>
+      ${m.is_admin
+        ? '<span>관리자</span>'
+        : m.siteBan
+          ? '<span style="color:#ef4444;font-weight:600;">전체 정지</span>'
+          : '<span style="color:#22c55e;">정상</span>'
+      }
+
+      <button
+        class="btn"
+        style="margin-left:6px;padding:5px 9px;font-size:12px;"
+        onclick="admShowMemberDetail('${m.id}')"
+      >
+        상세 보기
+      </button>
+
+      ${!m.is_admin ? `
         <button
           class="btn"
-          style="margin-left:6px;padding:5px 9px;font-size:12px;"
-          onclick="admShowMemberDetail('${m.id}')"
+          style="margin-left:4px;padding:5px 9px;font-size:12px;background:${m.siteBan ? '#16a34a' : '#dc2626'};color:white;"
+          onclick="admManageSiteBan('${m.id}', '${m.siteBan ? 'unban' : 'ban'}')"
         >
-          상세 보기
+          ${m.siteBan ? '정지 해제' : '정지'}
         </button>
-      </td>
-    </tr>
-  `).join('');
+      ` : ''}
+    </td>
+  </tr>
+`).join('');
 }
 
 // HTML 삽입 안전 처리
@@ -912,6 +953,65 @@ function admEscapeHtml(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[char]);
+}
+
+// 사이트 전체 회원 정지 및 해제
+async function admManageSiteBan(memberId, action) {
+  const member = admMembersData.find(m => m.id === memberId);
+
+  if (!member) {
+    alert('회원 정보를 찾을 수 없습니다.');
+    return;
+  }
+
+  if (member.is_admin) {
+    alert('관리자 계정은 정지할 수 없습니다.');
+    return;
+  }
+
+  let reason = null;
+
+  if (action === 'ban') {
+    reason = prompt('회원 정지 사유를 입력하세요.');
+
+    if (reason === null) return;
+
+    reason = reason.trim();
+
+    if (!reason) {
+      alert('정지 사유를 입력해야 합니다.');
+      return;
+    }
+
+    if (!confirm(
+      `${member.nickname} 회원을 사이트 전체 정지하시겠습니까?\n\n사유: ${reason}`
+    )) return;
+
+  } else if (action === 'unban') {
+    if (!confirm(
+      `${member.nickname} 회원의 사이트 전체 정지를 해제하시겠습니까?`
+    )) return;
+
+  } else {
+    alert('잘못된 요청입니다.');
+    return;
+  }
+
+  const { data, error } = await sb.rpc('admin_manage_site_ban', {
+    target_user_id: memberId,
+    ban_reason: reason,
+    action: action
+  });
+
+  if (error) {
+    console.error('회원 정지 처리 오류:', error);
+    alert('처리하지 못했습니다.\n' + error.message);
+    return;
+  }
+
+  alert(data?.message || '처리가 완료되었습니다.');
+
+  await admLoadMembers();
 }
 
 // 회원 상세 정보 표시
