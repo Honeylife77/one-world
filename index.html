@@ -352,6 +352,7 @@
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLocalTime">현지 시각</span><strong id="selectedCountryClock" data-i18n="valSelectCountry">국가 선택 시 표시</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLangCode">대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblCountryPosts">해당 국가 게시물</span><strong id="selectedCountryPosts" data-i18n="valReady">탐험 준비 완료</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>가입 회원 수</span><strong id="selectedCountryMembers">집계 중...</strong></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -818,6 +819,8 @@ FONT_LISTS.fr = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.fr[i] })
 FONT_LISTS.vi = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.vi[i] }));
 
 let FONTS = FONT_LISTS[initialLang] || FONT_LISTS.en;
+
+let selectedCountryMemberRequest = 0;
 
 
     const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
@@ -1358,25 +1361,96 @@ function applyUiLanguage(lang) {
       updateSelectedCountryBox(); renderAll(); focusCountryOnGlobe(globalCountryFilter);
     }
 
-    function updateSelectedCountryBox() {
-      const c = COUNTRY_MAP[globalCountryFilter], fBtn = document.getElementById('followCountryBtn'), isKo = currentProfile.preferred_lang === 'ko';
-      if (!c) {
-        document.getElementById('selectedCountryTitle').textContent = ui('globalTitle');
-        document.getElementById('selectedCountryMeta').textContent = ui('selectedGlobalMeta');
-        document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
-        document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.length}`;
-        document.getElementById('selectedCountryClock').textContent = ui('valSelectCountry');
-        fBtn.textContent = `⭐ ${ui('followBtn')} (${dataStore.followedCountries.size})`; fBtn.className = 'btn btn-outline btn-sm';
-      } else {
-        document.getElementById('selectedCountryTitle').textContent = `${c.flag} ${isKo ? c.ko : c.en} (${isKo ? c.en : c.ko})`;
-        document.getElementById('selectedCountryMeta').textContent = `${c.continent} · ${c.native} · ${c.tz}`;
-        document.getElementById('selectedCountryLang').textContent = `${c.lang.toUpperCase()} / ${c.code}`;
-        document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.filter(p => p.target_country_code === c.code).length}`;
-        try { document.getElementById('selectedCountryClock').textContent = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c.tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).format(new Date()); } catch {}
-        const isF = dataStore.followedCountries.has(c.code);
-        fBtn.textContent = isF ? `✓ ${c.flag} ${isKo?c.ko:c.en}` : `⭐ ${c.flag} ${isKo?c.ko:c.en}`; fBtn.className = isF ? 'btn btn-soft btn-sm' : 'btn btn-outline btn-sm';
-      }
-    }
+async function refreshSelectedCountryMemberCount(countryCode, requestId) {
+  const el = document.getElementById('selectedCountryMembers');
+  if (!el) return;
+
+  el.textContent = '집계 중...';
+
+  if (!sb) {
+    el.textContent = '확인 불가';
+    return;
+  }
+
+  let query = sb
+    .from('profiles')
+    .select('id', { count: 'exact', head: true });
+
+  if (countryCode) {
+    query = query.eq('country_code', countryCode);
+  }
+
+  const { count, error } = await query;
+
+  // 다른 국가를 선택했다면 이전 조회 결과는 무시
+  if (requestId !== selectedCountryMemberRequest) return;
+
+  if (error) {
+    console.error('국가별 회원 수 조회 오류:', error);
+    el.textContent = '확인 불가';
+    return;
+  }
+
+  el.textContent = (count ?? 0).toLocaleString(
+    currentProfile.preferred_lang || 'ko'
+  ) + '명';
+}
+
+function updateSelectedCountryBox() {
+  const c = COUNTRY_MAP[globalCountryFilter];
+  const fBtn = document.getElementById('followCountryBtn');
+  const isKo = currentProfile.preferred_lang === 'ko';
+
+  const requestId = ++selectedCountryMemberRequest;
+
+  // 선택 국가가 없으면 전체 회원 수, 있으면 해당 국가 회원 수
+  refreshSelectedCountryMemberCount(c ? c.code : null, requestId);
+
+  if (!c) {
+    document.getElementById('selectedCountryTitle').textContent = ui('globalTitle');
+    document.getElementById('selectedCountryMeta').textContent = ui('selectedGlobalMeta');
+    document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
+    document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.length}`;
+    document.getElementById('selectedCountryClock').textContent = ui('valSelectCountry');
+
+    fBtn.textContent = `⭐ ${ui('followBtn')} (${dataStore.followedCountries.size})`;
+    fBtn.className = 'btn btn-outline btn-sm';
+
+  } else {
+    document.getElementById('selectedCountryTitle').textContent =
+      `${c.flag} ${isKo ? c.ko : c.en} (${isKo ? c.en : c.ko})`;
+
+    document.getElementById('selectedCountryMeta').textContent =
+      `${c.continent} · ${c.native} · ${c.tz}`;
+
+    document.getElementById('selectedCountryLang').textContent =
+      `${c.lang.toUpperCase()} / ${c.code}`;
+
+    document.getElementById('selectedCountryPosts').textContent =
+      `${dataStore.posts.filter(p => p.target_country_code === c.code).length}`;
+
+    try {
+      document.getElementById('selectedCountryClock').textContent =
+        new Intl.DateTimeFormat(currentProfile.preferred_lang, {
+          timeZone: c.tz,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(new Date());
+    } catch {}
+
+    const isF = dataStore.followedCountries.has(c.code);
+
+    fBtn.textContent = isF
+      ? `✓ ${c.flag} ${isKo ? c.ko : c.en}`
+      : `⭐ ${c.flag} ${isKo ? c.ko : c.en}`;
+
+    fBtn.className = isF
+      ? 'btn btn-soft btn-sm'
+      : 'btn btn-outline btn-sm';
+  }
+}
 
     function toggleFollowCurrentCountry() {
       if (globalCountryFilter === 'ALL') return toast(ui('valSelectCountry'));
