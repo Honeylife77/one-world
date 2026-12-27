@@ -411,11 +411,79 @@
       </div>
     </div>
 
-    <button class="btn btn-primary"
-            style="width:100%;margin-top:24px;"
-            onclick="admCloseMemberDetail()">
-      닫기
-    </button>
+    <div style="display:flex;gap:8px;margin-top:24px;">
+      <button class="btn btn-primary"
+          style="flex:1;"
+          onclick="admEditMember()">
+    회원 정보 수정
+  </button>
+
+  <button class="btn"
+          style="flex:1;"
+          onclick="admCloseMemberDetail()">
+    닫기
+  </button>
+</div>
+  </div>
+</div>
+
+<!-- 회원 정보 수정 모달 -->
+<div id="admMemberEditModal"
+     style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:10000;align-items:center;justify-content:center;padding:20px;">
+
+  <div style="background:#1e293b;color:#fff;width:100%;max-width:450px;padding:24px;border-radius:14px;border:1px solid #475569;">
+
+    <h3 style="margin-bottom:20px;">✏️ 회원 정보 수정</h3>
+
+    <div style="display:grid;gap:14px;">
+
+      <div>
+        <label>닉네임</label>
+        <input id="admEditNickname"
+               type="text"
+               maxlength="30"
+               style="width:100%;padding:10px;margin-top:6px;border-radius:8px;">
+      </div>
+
+      <div>
+        <label>국가 코드</label>
+        <input id="admEditCountry"
+               type="text"
+               maxlength="2"
+               placeholder="KR"
+               style="width:100%;padding:10px;margin-top:6px;border-radius:8px;text-transform:uppercase;">
+      </div>
+
+      <div>
+        <label>선호 언어</label>
+        <select id="admEditLanguage"
+                style="width:100%;padding:10px;margin-top:6px;border-radius:8px;">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="zh">中文</option>
+          <option value="es">Español</option>
+          <option value="vi">Tiếng Việt</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:24px;">
+      <button class="btn btn-primary"
+              style="flex:1;"
+              onclick="admSaveMemberEdit()">
+        저장
+      </button>
+
+      <button class="btn"
+              style="flex:1;"
+              onclick="document.getElementById('admMemberEditModal').style.display='none'">
+        취소
+      </button>
+    </div>
+
   </div>
 </div>
 
@@ -1037,6 +1105,70 @@ function admShowMemberDetail(memberId) {
     member.is_admin ? '관리자' : '일반 회원';
 
   document.getElementById('admMemberDetailModal').style.display = 'flex';
+}
+
+function admEditMember() {
+  const memberId = document.getElementById('admDetailId').textContent;
+  const member = admMembersData.find(m => m.id === memberId);
+
+  if (!member) {
+    alert('회원 정보를 찾을 수 없습니다.');
+    return;
+  }
+
+  if (member.is_admin) {
+    alert('관리자 계정의 정보는 이 기능으로 수정할 수 없습니다.');
+    return;
+  }
+
+  document.getElementById('admEditNickname').value =
+    member.nickname || '';
+
+  document.getElementById('admEditCountry').value =
+    member.country_code || 'KR';
+
+  document.getElementById('admEditLanguage').value =
+    member.preferred_lang || 'ko';
+
+  document.getElementById('admMemberEditModal').style.display = 'flex';
+}
+
+async function admSaveMemberEdit() {
+  const memberId = document.getElementById('admDetailId').textContent;
+
+  const nickname = document.getElementById('admEditNickname').value.trim();
+  const country_code = document.getElementById('admEditCountry').value.trim().toUpperCase();
+  const preferred_lang = document.getElementById('admEditLanguage').value;
+
+  if (!nickname || nickname.length > 30) {
+    alert('닉네임은 1~30자로 입력해 주세요.');
+    return;
+  }
+
+  if (!/^[A-Z]{2}$/.test(country_code)) {
+    alert('국가 코드는 영문 대문자 2자리로 입력해 주세요.');
+    return;
+  }
+
+  const { data, error } = await sb.rpc('admin_update_member_profile', {
+    target_user_id: memberId,
+    new_nickname: nickname,
+    new_country_code: country_code,
+    new_preferred_lang: preferred_lang
+  });
+
+  if (error) {
+    console.error('회원 정보 수정 오류:', error);
+    alert('회원 정보 수정에 실패했습니다.\n' + error.message);
+    return;
+  }
+
+  alert(data?.message || '회원 정보가 수정되었습니다.');
+
+  document.getElementById('admMemberEditModal').style.display = 'none';
+  document.getElementById('admMemberDetailModal').style.display = 'none';
+
+  await admLoadMembers();
 }
 
 // 회원 상세 정보 창 닫기
