@@ -411,8 +411,8 @@
       </div>
     </div>
 
-    <div style="display:flex;gap:8px;margin-top:24px;">
-      <button class="btn btn-primary"
+<div style="display:flex;gap:8px;margin-top:24px;">
+  <button class="btn btn-primary"
           style="flex:1;"
           onclick="admEditMember()">
     회원 정보 수정
@@ -422,6 +422,16 @@
           style="flex:1;"
           onclick="admCloseMemberDetail()">
     닫기
+  </button>
+</div>
+
+<div style="margin-top:12px;">
+  <button class="btn"
+          style="width:100%;background:#dc2626;color:#fff;border:none;"
+          onclick="admDeleteMember(
+            document.getElementById('admDetailId').textContent
+          )">
+    🗑️ 회원 완전 삭제
   </button>
 </div>
   </div>
@@ -1131,6 +1141,63 @@ function admEditMember() {
     member.preferred_lang || 'ko';
 
   document.getElementById('admMemberEditModal').style.display = 'flex';
+}
+
+
+async function admDeleteMember(memberId) {
+  const member = admMembersData.find(m => m.id === memberId);
+
+  if (!member) {
+    alert('회원 정보를 찾을 수 없습니다.');
+    return;
+  }
+
+  if (member.is_admin) {
+    alert('관리자 계정은 삭제할 수 없습니다.');
+    return;
+  }
+
+  const confirmed = confirm(
+    `정말 ${member.nickname || '이 회원'}의 계정과 모든 관련 데이터를 완전히 삭제하시겠습니까?\n\n게시글, 댓글, 질문, 답변, 투표, 채팅 기록 등이 삭제되며 복구할 수 없습니다.`
+  );
+
+  if (!confirmed) return;
+
+  const { data: { session }, error: sessionError } =
+    await sb.auth.getSession();
+
+  if (sessionError || !session) {
+    alert('로그인이 필요합니다.');
+    return;
+  }
+
+  try {
+    const { data, error } = await sb.functions.invoke('delete-member', {
+      body: { target_user_id: memberId }
+    });
+
+    if (error) {
+      console.error('회원 삭제 요청 오류:', error);
+      alert('회원 삭제 요청에 실패했습니다. 개발자 콘솔을 확인해 주세요.');
+      return;
+    }
+
+    if (!data?.success) {
+      console.error('회원 삭제 실패:', data);
+      alert(data?.message || '회원 삭제에 실패했습니다.');
+      return;
+    }
+
+    alert(data.message || '회원이 완전히 삭제되었습니다.');
+
+    document.getElementById('admMemberDetailModal').style.display = 'none';
+
+    await admLoadMembers();
+
+  } catch (error) {
+    console.error('회원 삭제 예외:', error);
+    alert('회원 삭제 중 오류가 발생했습니다.');
+  }
 }
 
 async function admSaveMemberEdit() {
