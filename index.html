@@ -689,42 +689,168 @@
       { id:'peach', name:'🍑 피치블러쉬', dot:'#fb7185', dark:false, bg:'linear-gradient(155deg,#fff1f2,#ffe4e6)', hero:'linear-gradient(135deg,#be123c,#fb7185)', htxt:'#fff', surf:'rgba(255,255,255,0.92)', solid:'#ffffff', s2:'#ffe4e6', txt:'#4c0519', mut:'#9f1239', bdr:'rgba(251,113,133,0.25)', p:'#f43f5e', p2:'#fb923c', ps:'rgba(244,63,94,0.12)', oc:'#fecdd3', ld:'#fda4af', la:'#e11d48' }
     ];
 
-    const FONTS = [
-      { id:'Noto Sans KR', label:'본고딕 (기본)', gf:'Noto+Sans+KR:wght@400;600;800' },
-      { id:'Noto Serif KR', label:'본명조 (클래식)', gf:'Noto+Serif+KR:wght@400;600;700' },
-      { id:'Nanum Gothic', label:'나눔고딕', gf:'Nanum+Gothic:wght@400;700;800' },
-      { id:'Nanum Myeongjo', label:'나눔명조', gf:'Nanum+Myeongjo:wght@400;700;800' },
-      { id:'Gowun Dodum', label:'고운돋움', gf:'Gowun+Dodum' },
-      { id:'Gowun Batang', label:'고운바탕', gf:'Gowun+Batang:wght@400;700' },
-      { id:'Jua', label:'배민 주아체', gf:'Jua' },
-      { id:'Do Hyeon', label:'배민 도현체', gf:'Do+Hyeon' },
-      { id:'Black Han Sans', label:'검은고딕 (굵게)', gf:'Black+Han+Sans' },
-      { id:'Stylish', label:'스타일리시체', gf:'Stylish' },
-      { id:'Sunflower', label:'해바라기체', gf:'Sunflower:wght@300;500;700' },
-      { id:'Nanum Pen Script', label:'나눔손글씨 펜', gf:'Nanum+Pen+Script' },
-      { id:'Nanum Brush Script', label:'나눔손글씨 붓', gf:'Nanum+Brush+Script' },
-      { id:'Gaegu', label:'개구쟁이 손글씨', gf:'Gaegu:wght@400;700' },
-      { id:'Gamja Flower', label:'감자꽃 손글씨', gf:'Gamja+Flower' },
-      { id:'Hi Melody', label:'하이멜로디', gf:'Hi+Melody' },
-      { id:'Poor Story', label:'푸어스토리', gf:'Poor+Story' },
-      { id:'Single Day', label:'싱글데이', gf:'Single+Day' },
-      { id:'Cute Font', label:'귀여운 폰트', gf:'Cute+Font' },
-      { id:'East Sea Dokdo', label:'동해독도체 (캘리)', gf:'East+Sea+Dokdo' }
-    ];
+
+const FONT_LISTS = {
+  ko: [
+    { id:'Noto Sans KR', label:'본고딕 (기본)', gf:'Noto+Sans+KR:wght@400;600;800' },
+    { id:'Noto Serif KR', label:'본명조 (클래식)', gf:'Noto+Serif+KR:wght@400;600;700' },
+    { id:'Nanum Gothic', label:'나눔고딕', gf:'Nanum+Gothic:wght@400;700;800' },
+    { id:'Nanum Myeongjo', label:'나눔명조', gf:'Nanum+Myeongjo:wght@400;700;800' },
+    { id:'Gowun Dodum', label:'고운돋움', gf:'Gowun+Dodum' },
+    { id:'Gowun Batang', label:'고운바탕', gf:'Gowun+Batang:wght@400;700' },
+    { id:'Jua', label:'배민 주아체', gf:'Jua' },
+    { id:'Do Hyeon', label:'배민 도현체', gf:'Do+Hyeon' },
+    { id:'Black Han Sans', label:'검은고딕 (굵게)', gf:'Black+Han+Sans' },
+    { id:'Stylish', label:'스타일리시체', gf:'Stylish' },
+    { id:'Sunflower', label:'해바라기체', gf:'Sunflower:wght@300;500;700' },
+    { id:'Nanum Pen Script', label:'나눔손글씨 펜', gf:'Nanum+Pen+Script' },
+    { id:'Nanum Brush Script', label:'나눔손글씨 붓', gf:'Nanum+Brush+Script' },
+    { id:'Gaegu', label:'개구쟁이 손글씨', gf:'Gaegu:wght@400;700' },
+    { id:'Gamja Flower', label:'감자꽃 손글씨', gf:'Gamja+Flower' },
+    { id:'Hi Melody', label:'하이멜로디', gf:'Hi+Melody' },
+    { id:'Poor Story', label:'푸어스토리', gf:'Poor+Story' },
+    { id:'Single Day', label:'싱글데이', gf:'Single+Day' },
+    { id:'Cute Font', label:'귀여운 폰트', gf:'Cute+Font' },
+    { id:'East Sea Dokdo', label:'동해독도체 (캘리)', gf:'East+Sea+Dokdo' }
+  ],
+
+  en: [
+    { id:'Inter', label:'Inter (Modern)', gf:'Inter:wght@400;500;600;700;800' },
+    { id:'Roboto', label:'Roboto (Classic)', gf:'Roboto:wght@400;500;700' },
+    { id:'Open Sans', label:'Open Sans', gf:'Open+Sans:wght@400;600;700' },
+    { id:'Lato', label:'Lato', gf:'Lato:wght@400;700;900' },
+    { id:'Montserrat', label:'Montserrat', gf:'Montserrat:wght@400;600;700' },
+    { id:'Poppins', label:'Poppins', gf:'Poppins:wght@400;500;700' },
+    { id:'Nunito', label:'Nunito', gf:'Nunito:wght@400;600;700' },
+    { id:'Quicksand', label:'Quicksand', gf:'Quicksand:wght@400;600;700' },
+    { id:'Playfair Display', label:'Playfair Display (Serif)', gf:'Playfair+Display:wght@400;600;700' },
+    { id:'Merriweather', label:'Merriweather (Classic Serif)', gf:'Merriweather:wght@400;700' },
+    { id:'Lora', label:'Lora', gf:'Lora:wght@400;600;700' },
+    { id:'PT Serif', label:'PT Serif', gf:'PT+Serif:wght@400;700' },
+    { id:'Oswald', label:'Oswald (Bold)', gf:'Oswald:wght@400;500;700' },
+    { id:'Raleway', label:'Raleway', gf:'Raleway:wght@400;600;700' },
+    { id:'Space Grotesk', label:'Space Grotesk', gf:'Space+Grotesk:wght@400;500;700' },
+    { id:'Josefin Sans', label:'Josefin Sans', gf:'Josefin+Sans:wght@400;600;700' },
+    { id:'Caveat', label:'Caveat (Handwriting)', gf:'Caveat:wght@400;600;700' },
+    { id:'Dancing Script', label:'Dancing Script', gf:'Dancing+Script:wght@400;600;700' },
+    { id:'Pacifico', label:'Pacifico', gf:'Pacifico' },
+    { id:'Be Vietnam Pro', label:'Be Vietnam Pro', gf:'Be+Vietnam+Pro:wght@400;500;600;700' }
+  ],
+
+  es: [],
+  fr: [],
+  vi: [],
+
+  ja: [
+    { id:'Noto Sans JP', label:'Noto Sans JP (ゴシック)', gf:'Noto+Sans+JP:wght@400;500;700' },
+    { id:'Noto Serif JP', label:'Noto Serif JP (明朝)', gf:'Noto+Serif+JP:wght@400;600;700' },
+    { id:'M PLUS 1p', label:'M PLUS 1p', gf:'M+PLUS+1p:wght@400;500;700' },
+    { id:'M PLUS Rounded 1c', label:'M PLUS Rounded 1c', gf:'M+PLUS+Rounded+1c:wght@400;500;700' },
+    { id:'Zen Maru Gothic', label:'Zen Maru Gothic', gf:'Zen+Maru+Gothic:wght@400;500;700' },
+    { id:'Zen Kaku Gothic New', label:'Zen Kaku Gothic New', gf:'Zen+Kaku+Gothic+New:wght@400;500;700' },
+    { id:'Sawarabi Gothic', label:'Sawarabi Gothic', gf:'Sawarabi+Gothic' },
+    { id:'Sawarabi Mincho', label:'Sawarabi Mincho', gf:'Sawarabi+Mincho' },
+    { id:'Kosugi', label:'Kosugi', gf:'Kosugi' },
+    { id:'Kosugi Maru', label:'Kosugi Maru', gf:'Kosugi+Maru' },
+    { id:'Klee One', label:'Klee One (手書き)', gf:'Klee+One:wght@400;600' },
+    { id:'Yomogi', label:'Yomogi (手書き)', gf:'Yomogi' },
+    { id:'Kaisei Decol', label:'Kaisei Decol', gf:'Kaisei+Decol:wght@400;700' },
+    { id:'Kaisei Opti', label:'Kaisei Opti', gf:'Kaisei+Opti:wght@400;700' },
+    { id:'Shippori Mincho', label:'Shippori Mincho', gf:'Shippori+Mincho:wght@400;600;700' },
+    { id:'BIZ UDPGothic', label:'BIZ UDPGothic', gf:'BIZ+UDPGothic:wght@400;700' },
+    { id:'DotGothic16', label:'DotGothic16', gf:'DotGothic16' },
+    { id:'Reggae One', label:'Reggae One', gf:'Reggae+One' },
+    { id:'RocknRoll One', label:'RocknRoll One', gf:'RocknRoll+One' },
+    { id:'Rampart One', label:'Rampart One', gf:'Rampart+One' }
+  ],
+
+zh: [
+  { id:'Noto Sans SC', label:'思源黑体（现代黑体）', gf:'Noto+Sans+SC:wght@400;500;700' },
+  { id:'Noto Serif SC', label:'思源宋体（经典宋体）', gf:'Noto+Serif+SC:wght@400;600;700' },
+  { id:'Ma Shan Zheng', label:'马善政书法体', gf:'Ma+Shan+Zheng' },
+  { id:'ZCOOL KuaiLe', label:'站酷快乐体', gf:'ZCOOL+KuaiLe' },
+  { id:'ZCOOL XiaoWei', label:'站酷小薇体', gf:'ZCOOL+XiaoWei' },
+  { id:'ZCOOL QingKe HuangYou', label:'站酷庆科黄油体', gf:'ZCOOL+QingKe+HuangYou' },
+  { id:'Long Cang', label:'龙藏手写体', gf:'Long+Cang' },
+  { id:'Liu Jian Mao Cao', label:'刘建毛草书', gf:'Liu+Jian+Mao+Cao' },
+  { id:'Zhi Mang Xing', label:'志莽行书', gf:'Zhi+Mang+Xing' },
+  { id:'LXGW WenKai', label:'霞鹜文楷', gf:'LXGW+WenKai:wght@400;700' }
+],
+};
+
+const FONT_LABELS = {
+  es: [
+    'Inter (Moderna)', 'Roboto (Clásica)', 'Open Sans', 'Lato',
+    'Montserrat', 'Poppins', 'Nunito', 'Quicksand',
+    'Playfair Display (Serif)', 'Merriweather (Serif clásica)',
+    'Lora', 'PT Serif', 'Oswald (Negrita)', 'Raleway',
+    'Space Grotesk', 'Josefin Sans', 'Caveat (Manuscrita)',
+    'Dancing Script', 'Pacifico', 'Be Vietnam Pro'
+  ],
+  fr: [
+    'Inter (Moderne)', 'Roboto (Classique)', 'Open Sans', 'Lato',
+    'Montserrat', 'Poppins', 'Nunito', 'Quicksand',
+    'Playfair Display (Sérif)', 'Merriweather (Sérif classique)',
+    'Lora', 'PT Serif', 'Oswald (Gras)', 'Raleway',
+    'Space Grotesk', 'Josefin Sans', 'Caveat (Manuscrite)',
+    'Dancing Script', 'Pacifico', 'Be Vietnam Pro'
+  ],
+  vi: [
+    'Inter (Hiện đại)', 'Roboto (Cổ điển)', 'Open Sans', 'Lato',
+    'Montserrat', 'Poppins', 'Nunito', 'Quicksand',
+    'Playfair Display (Serif)', 'Merriweather (Serif cổ điển)',
+    'Lora', 'PT Serif', 'Oswald (Đậm)', 'Raleway',
+    'Space Grotesk', 'Josefin Sans', 'Caveat (Chữ viết tay)',
+    'Dancing Script', 'Pacifico', 'Be Vietnam Pro'
+  ]
+};
+
+FONT_LISTS.es = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.es[i] }));
+FONT_LISTS.fr = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.fr[i] }));
+FONT_LISTS.vi = FONT_LISTS.en.map((f, i) => ({ ...f, label: FONT_LABELS.vi[i] }));
+
+let FONTS = FONT_LISTS[initialLang] || FONT_LISTS.en;
+
 
     const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
     let animFrame = null;
 
-    function buildThemeAndFontMenus() {
-      document.getElementById('themeMenu').innerHTML = THEMES.map(t =>
-        `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')"><span>${t.name}</span><span class="theme-dot" style="background:${t.dot};"></span></button>`
-      ).join('');
-      document.getElementById('fontMenu').innerHTML = FONTS.map(f =>
-        `<button type="button" class="pop-opt" data-f="${f.id}" onclick="setFont('${f.id}')"><span>${f.label}</span><span style="font-size:0.7rem;color:var(--muted);">가A</span></button>`
-      ).join('');
-      document.getElementById('btnThemeToggle').addEventListener('click', e => togglePopMenu('themeMenu', e));
-      document.getElementById('btnFontToggle').addEventListener('click', e => togglePopMenu('fontMenu', e));
-    }
+
+function refreshFontMenu(lang = currentProfile.preferred_lang || initialLang) {
+  FONTS = FONT_LISTS[lang] || FONT_LISTS.en;
+
+  document.getElementById('fontMenu').innerHTML = FONTS.map(f =>
+    `<button type="button" class="pop-opt" data-f="${f.id}" onclick="setFont('${f.id}')">
+      <span>${f.label}</span>
+      <span style="font-size:0.7rem;color:var(--muted);">Aa 가 あ</span>
+    </button>`
+  ).join('');
+
+  const savedFont = localStorage.getItem('ow_font_' + lang);
+  const legacyFont = lang === 'ko' ? localStorage.getItem('ow_font_name') : null;
+  const selectedFont = savedFont || legacyFont;
+
+  const selected = FONTS.find(f => f.id === selectedFont);
+  if (selected) {
+    setFont(selected.id, true);
+  } else {
+    setFont(FONTS[0].id, true);
+  }
+}
+
+function buildThemeAndFontMenus() {
+  document.getElementById('themeMenu').innerHTML = THEMES.map(t =>
+    `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')">
+      <span>${t.name}</span>
+      <span class="theme-dot" style="background:${t.dot};"></span>
+    </button>`
+  ).join('');
+
+  refreshFontMenu();
+
+  document.getElementById('btnThemeToggle').addEventListener('click', e => togglePopMenu('themeMenu', e));
+  document.getElementById('btnFontToggle').addEventListener('click', e => togglePopMenu('fontMenu', e));
+}
 
     function setTheme(id) {
       const t = THEMES.find(x => x.id === id) || THEMES[0];
@@ -741,21 +867,42 @@
       if (globeState.ready) drawGlobe();
     }
 
-    function setFont(fontId, silent = false) {
-      const f = FONTS.find(x => x.id === fontId) || FONTS[0];
-      const linkId = 'gf-' + f.id.replace(/\s+/g, '-');
-      if (!document.getElementById(linkId)) {
-        const lk = document.createElement('link');
-        lk.id = linkId; lk.rel = 'stylesheet';
-        lk.href = `https://fonts.googleapis.com/css2?family=${f.gf}&display=swap`;
-        document.head.appendChild(lk);
-      }
-      document.documentElement.style.setProperty('--font-main', `'${f.id}', 'Noto Sans KR', sans-serif`);
-      localStorage.setItem('ow_font_name', f.id);
-      document.querySelectorAll('#fontMenu .pop-opt').forEach(b => b.classList.toggle('active', b.dataset.f === f.id));
-      document.getElementById('fontMenu').classList.remove('open');
-      if (!silent) toast(`🔤 ${f.label}`);
-    }
+
+function setFont(fontId, silent = false) {
+  const lang = currentProfile.preferred_lang || initialLang;
+  const f = FONTS.find(x => x.id === fontId) || FONTS[0];
+
+  const linkId = 'gf-' + f.id.replace(/[^a-zA-Z0-9-]/g, '-');
+
+  if (!document.getElementById(linkId)) {
+    const lk = document.createElement('link');
+    lk.id = linkId;
+    lk.rel = 'stylesheet';
+    lk.href = `https://fonts.googleapis.com/css2?family=${f.gf}&display=swap`;
+    document.head.appendChild(lk);
+  }
+
+  document.documentElement.style.setProperty(
+    '--font-main',
+    `'${f.id}', 'Noto Sans KR', sans-serif`
+  );
+
+  // 현재 언어별 글꼴 저장
+  localStorage.setItem('ow_font_' + lang, f.id);
+
+  // 기존 한국어 글꼴 저장값도 호환
+  if (lang === 'ko') {
+    localStorage.setItem('ow_font_name', f.id);
+  }
+
+  document.querySelectorAll('#fontMenu .pop-opt').forEach(b => {
+    b.classList.toggle('active', b.dataset.f === f.id);
+  });
+
+  document.getElementById('fontMenu').classList.remove('open');
+
+  if (!silent) toast(`🔤 ${f.label}`);
+}
 
     function togglePopMenu(menuId, e) {
       e.stopPropagation();
@@ -924,19 +1071,33 @@
       return UI_I18N[lang]?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
-    function applyUiLanguage(lang) {
-      document.documentElement.lang = lang;
-      document.getElementById('uiLangSelect').value = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const val = UI_I18N[lang]?.[el.dataset.i18n] || UI_I18N.en[el.dataset.i18n] || UI_I18N.ko[el.dataset.i18n];
-        if (val) el.textContent = val;
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const val = UI_I18N[lang]?.[el.dataset.i18nPh] || UI_I18N.en[el.dataset.i18nPh] || UI_I18N.ko[el.dataset.i18nPh];
-        if (val) el.placeholder = val;
-      });
-      Object.values(pickers).forEach(p => p.refresh?.());
-    }
+function applyUiLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.getElementById('uiLangSelect').value = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const val = UI_I18N[lang]?.[el.dataset.i18n] ||
+                UI_I18N.en[el.dataset.i18n] ||
+                UI_I18N.ko[el.dataset.i18n];
+
+    if (val) el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const val = UI_I18N[lang]?.[el.dataset.i18nPh] ||
+                UI_I18N.en[el.dataset.i18nPh] ||
+                UI_I18N.ko[el.dataset.i18nPh];
+
+    if (val) el.placeholder = val;
+  });
+
+  // 언어 변경 시 해당 언어의 글꼴 메뉴 및 저장된 글꼴 적용
+  if (typeof refreshFontMenu === 'function') {
+    refreshFontMenu(lang);
+  }
+
+  Object.values(pickers).forEach(p => p.refresh?.());
+}
 
     function toggleMobileControls() { document.getElementById('headerControls').classList.toggle('mobile-open'); }
     function cycleFontSize() {
@@ -2838,7 +2999,6 @@ async function openAdminPostLink() {
 
     try { buildThemeAndFontMenus(); } catch (e) { console.error(e); }
     try { setTheme(localStorage.getItem('ow_theme_name') || 'ocean'); } catch (e) { console.error(e); }
-    try { setFont(localStorage.getItem('ow_font_name') || 'Noto Sans KR', true); } catch (e) { console.error(e); }
     document.documentElement.style.fontSize = `${16 * fontScale}px`;
     try { initPickers(); } catch (e) { console.error(e); }
     try { applyUiLanguage(initialLang); } catch (e) { console.error(e); }
