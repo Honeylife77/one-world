@@ -819,6 +819,13 @@ let FONTS = FONT_LISTS[initialLang] || FONT_LISTS.en;
 function refreshFontMenu(lang = currentProfile.preferred_lang || initialLang) {
   FONTS = FONT_LISTS[lang] || FONT_LISTS.en;
 
+console.log(
+  '[FONT DEBUG]',
+  'lang:', lang,
+  'count:', FONTS.length,
+  'first font:', FONTS[0]?.id
+);
+
   document.getElementById('fontMenu').innerHTML = FONTS.map(f =>
     `<button type="button" class="pop-opt" data-f="${f.id}" onclick="setFont('${f.id}')">
       <span>${f.label}</span>
