@@ -2192,6 +2192,17 @@ const UI_VI_HOME_STATS_I18N = {
 };
 Object.assign(UI_EXTRA_I18N.vi, UI_VI_HOME_STATS_I18N);
 
+const UI_VI_CORE_SERVICES_I18N = {
+  coreSectionTitle: '✨ Bắt đầu tại đây — 3 dịch vụ chính',
+  coreTalkDesc: 'Chia sẻ thoải mái về cuộc sống hằng ngày, du lịch và sở thích bằng ngôn ngữ của bạn.',
+  coreTalkCta: 'Tham gia World Talk →',
+  coreCountryDesc: 'Khám phá ẩm thực địa phương, địa điểm ít người biết, chi phí sinh hoạt và văn hóa do chính người dân địa phương chia sẻ.',
+  coreCountryCta: 'Khám phá các quốc gia →',
+  coreAskDesc: 'Đặt câu hỏi với mọi người trên thế giới hoặc một quốc gia cụ thể và nhận câu trả lời từ người dân địa phương.',
+  coreAskCta: 'Hỏi thế giới →'
+};
+Object.assign(UI_EXTRA_I18N.vi, UI_VI_CORE_SERVICES_I18N);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
