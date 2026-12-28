@@ -2284,6 +2284,19 @@ function updateComposerPhotoLabel(input) {
   label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
 }
 
+const UI_FR_CORE_AND_FOLLOW_I18N = {
+  coreSectionTitle: '✨ Commencez ici — 3 services essentiels',
+  coreTalkDesc: 'Partagez librement votre quotidien, vos voyages et vos loisirs dans votre propre langue.',
+  coreTalkCta: 'Rejoindre World Talk →',
+  coreCountryDesc: 'Découvrez les spécialités culinaires, les lieux secrets, le coût de la vie et la culture, présentés directement par les habitants.',
+  coreCountryCta: 'Explorer les pays →',
+  coreAskDesc: 'Posez des questions au monde entier ou à un pays en particulier et obtenez des réponses des habitants.',
+  coreAskCta: 'Poser une question au monde →',
+  followBtn: '+ Suivre',
+  followingBtn: '✓ Abonné'
+};
+Object.assign(UI_EXTRA_I18N.fr, UI_FR_CORE_AND_FOLLOW_I18N);
+
 const UI_ZH_COUNTRY_FOLLOW_I18N = {
   followBtn: '+ 关注',
   followingBtn: '✓ 已关注',
