@@ -3718,7 +3718,7 @@ function renderCommentsTree(postId, comments) {
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
-          \${(p.hashtags || []).length ? \`<div>\${p.hashtags.map((h, i) => { const th = getT(p.id + '_h' + i, h, p.origin_lang); return \`<span class="hashtag" onclick="searchHashtag('\${escapeHtml(h)}')">\${escapeHtml(th.text)}</span>\`; }).join('')}</div>\` : ''}
+          ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id + '_h' + i, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
