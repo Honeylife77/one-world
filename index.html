@@ -1882,9 +1882,20 @@ async function setBoardViewMode(boardKey, mode) {
        }
     };
 
+
+    const UI_EXTRA_I18N = {
+      ko:{btnEdit:'수정',btnDel:'삭제',commentEditPrompt:'댓글 내용을 수정하세요.',commentDeleteConfirm:'댓글을 삭제하시겠습니까?',commentPermission:'수정할 권한이 없습니다.',commentEmpty:'댓글 내용을 입력해 주세요.',commentUpdated:'댓글이 수정되었습니다.',commentDeleted:'댓글이 삭제되었습니다.',commentUpdateFailed:'댓글 수정에 실패했습니다.',commentDeleteFailed:'댓글 삭제에 실패했습니다.',commentNoUpdate:'댓글을 수정하지 못했습니다. 권한을 확인해 주세요.',commentNoDelete:'댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.',answerEditPrompt:'답변을 수정하세요.',answerDeleteConfirm:'이 답변을 삭제하시겠습니까?',answerPermissionEdit:'본인의 답변만 수정할 수 있습니다.',answerPermissionDelete:'본인의 답변만 삭제할 수 있습니다.',answerEmpty:'답변을 입력해 주세요.',answerUpdated:'답변이 수정되었습니다.',answerDeleted:'답변이 삭제되었습니다.',answerUpdateFailed:'답변 수정에 실패했습니다.',answerDeleteFailed:'답변 삭제에 실패했습니다.',answerNoUpdate:'답변을 수정하지 못했습니다. 권한을 확인해 주세요.',answerNoDelete:'답변을 삭제하지 못했습니다. 권한을 확인해 주세요.',questionEditTitle:'질문 수정',questionContent:'질문 내용',saveChanges:'수정 저장',cancel:'취소',questionNotFound:'질문을 찾을 수 없습니다.',questionPermission:'질문 작성자 또는 관리자만 수정할 수 있습니다.',questionEmpty:'질문을 입력해 주세요.',questionDeleteConfirm:'이 질문을 삭제하시겠습니까?',questionSaved:'질문이 수정되었습니다.',questionDeleted:'질문이 삭제되었습니다.',questionSaveFailed:'질문 수정에 실패했습니다.',questionDeleteFailed:'질문 삭제에 실패했습니다.',photoLimit:'사진은 최대 4장까지 첨부할 수 있습니다.',photoUploadFailed:'사진 업로드에 실패했습니다.',questionCreateFailed:'질문 등록에 실패했습니다.',questionCreateSuccess:'질문이 등록되었습니다.',photoCleanupFailed:'게시물은 저장됐지만 일부 사진 파일 정리에 실패했습니다.',voteEdit:'수정',voteDelete:'삭제',voteDeleteConfirm:'이 투표를 삭제하시겠습니까?',voteDeleted:'투표가 삭제되었습니다.',voteDeleteFailed:'투표 삭제에 실패했습니다.',postDeleteConfirm:'정말 이 게시물을 삭제하시겠습니까?',postDeleted:'게시물이 삭제되었습니다.',postDeleteFailed:'게시물 삭제에 실패했습니다.',profileSaveFailed:'프로필 수정에 실패했습니다. 다시 시도해 주세요.',databaseUnavailable:'데이터베이스에 연결할 수 없습니다.'},
+      en:{btnEdit:'Edit',btnDel:'Delete',commentEditPrompt:'Edit your comment:',commentDeleteConfirm:'Delete this comment?',commentPermission:'You do not have permission to edit this comment.',commentEmpty:'Please enter a comment.',commentUpdated:'Comment updated.',commentDeleted:'Comment deleted.',commentUpdateFailed:'Failed to update comment.',commentDeleteFailed:'Failed to delete comment.',commentNoUpdate:'Could not update the comment. Check your permissions.',commentNoDelete:'Could not delete the comment. Check your permissions.',answerEditPrompt:'Edit your answer:',answerDeleteConfirm:'Delete this answer?',answerPermissionEdit:'You can only edit your own answers.',answerPermissionDelete:'You can only delete your own answers.',answerEmpty:'Please enter an answer.',answerUpdated:'Answer updated.',answerDeleted:'Answer deleted.',answerUpdateFailed:'Failed to update answer.',answerDeleteFailed:'Failed to delete answer.',answerNoUpdate:'Could not update the answer. Check your permissions.',answerNoDelete:'Could not delete the answer. Check your permissions.',questionEditTitle:'Edit Question',questionContent:'Question',saveChanges:'Save Changes',cancel:'Cancel',questionNotFound:'Question not found.',questionPermission:'Only the question author or an administrator can edit it.',questionEmpty:'Please enter a question.',questionDeleteConfirm:'Delete this question?',questionSaved:'Question updated.',questionDeleted:'Question deleted.',questionSaveFailed:'Failed to update question.',questionDeleteFailed:'Failed to delete question.',photoLimit:'You can attach up to 4 photos.',photoUploadFailed:'Photo upload failed.',questionCreateFailed:'Failed to publish question.',questionCreateSuccess:'Question published.',photoCleanupFailed:'The post was saved, but some photo files could not be cleaned up.',voteEdit:'Edit',voteDelete:'Delete',voteDeleteConfirm:'Delete this poll?',voteDeleted:'Poll deleted.',voteDeleteFailed:'Failed to delete poll.',postDeleteConfirm:'Delete this post?',postDeleted:'Post deleted.',postDeleteFailed:'Failed to delete post.',profileSaveFailed:'Profile update failed. Please try again.',databaseUnavailable:'Unable to connect to the database.'},
+      ja:{btnEdit:'編集',btnDel:'削除',commentEditPrompt:'コメントを編集してください：',commentDeleteConfirm:'このコメントを削除しますか？',commentPermission:'このコメントを編集する権限がありません。',commentEmpty:'コメントを入力してください。',commentUpdated:'コメントを更新しました。',commentDeleted:'コメントを削除しました。',commentUpdateFailed:'コメントの更新に失敗しました。',commentDeleteFailed:'コメントの削除に失敗しました。',commentNoUpdate:'コメントを更新できませんでした。権限を確認してください。',commentNoDelete:'コメントを削除できませんでした。権限を確認してください。',answerEditPrompt:'回答を編集してください：',answerDeleteConfirm:'この回答を削除しますか？',answerPermissionEdit:'自分の回答のみ編集できます。',answerPermissionDelete:'自分の回答のみ削除できます。',answerEmpty:'回答を入力してください。',answerUpdated:'回答を更新しました。',answerDeleted:'回答を削除しました。',answerUpdateFailed:'回答の更新に失敗しました。',answerDeleteFailed:'回答の削除に失敗しました。',answerNoUpdate:'回答を更新できませんでした。権限を確認してください。',answerNoDelete:'回答を削除できませんでした。権限を確認してください。',questionEditTitle:'質問を編集',questionContent:'質問内容',saveChanges:'変更を保存',cancel:'キャンセル',questionNotFound:'質問が見つかりません。',questionPermission:'質問者または管理者のみ編集できます。',questionEmpty:'質問を入力してください。',questionDeleteConfirm:'この質問を削除しますか？',questionSaved:'質問を更新しました。',questionDeleted:'質問を削除しました。',questionSaveFailed:'質問の更新に失敗しました。',questionDeleteFailed:'質問の削除に失敗しました。',photoLimit:'写真は最大4枚まで添付できます。',photoUploadFailed:'写真のアップロードに失敗しました。',questionCreateFailed:'質問の投稿に失敗しました。',questionCreateSuccess:'質問を投稿しました。',photoCleanupFailed:'投稿は保存されましたが、一部の写真ファイルを削除できませんでした。',voteEdit:'編集',voteDelete:'削除',voteDeleteConfirm:'この投票を削除しますか？',voteDeleted:'投票を削除しました。',voteDeleteFailed:'投票の削除に失敗しました。',postDeleteConfirm:'この投稿を削除しますか？',postDeleted:'投稿を削除しました。',postDeleteFailed:'投稿の削除に失敗しました。',profileSaveFailed:'プロフィールの更新に失敗しました。もう一度お試しください。',databaseUnavailable:'データベースに接続できません。'},
+      zh:{btnEdit:'编辑',btnDel:'删除',commentEditPrompt:'请编辑评论：',commentDeleteConfirm:'确定删除这条评论吗？',commentPermission:'您没有权限编辑此评论。',commentEmpty:'请输入评论内容。',commentUpdated:'评论已更新。',commentDeleted:'评论已删除。',commentUpdateFailed:'评论更新失败。',commentDeleteFailed:'评论删除失败。',commentNoUpdate:'无法更新评论，请检查权限。',commentNoDelete:'无法删除评论，请检查权限。',answerEditPrompt:'请编辑回答：',answerDeleteConfirm:'确定删除此回答吗？',answerPermissionEdit:'您只能编辑自己的回答。',answerPermissionDelete:'您只能删除自己的回答。',answerEmpty:'请输入回答。',answerUpdated:'回答已更新。',answerDeleted:'回答已删除。',answerUpdateFailed:'回答更新失败。',answerDeleteFailed:'回答删除失败。',answerNoUpdate:'无法更新回答，请检查权限。',answerNoDelete:'无法删除回答，请检查权限。',questionEditTitle:'编辑问题',questionContent:'问题内容',saveChanges:'保存修改',cancel:'取消',questionNotFound:'未找到问题。',questionPermission:'只有提问者或管理员可以编辑。',questionEmpty:'请输入问题。',questionDeleteConfirm:'确定删除这个问题吗？',questionSaved:'问题已更新。',questionDeleted:'问题已删除。',questionSaveFailed:'问题更新失败。',questionDeleteFailed:'问题删除失败。',photoLimit:'最多可添加4张照片。',photoUploadFailed:'照片上传失败。',questionCreateFailed:'问题发布失败。',questionCreateSuccess:'问题已发布。',photoCleanupFailed:'内容已保存，但部分照片文件未能清理。',voteEdit:'编辑',voteDelete:'删除',voteDeleteConfirm:'确定删除此投票吗？',voteDeleted:'投票已删除。',voteDeleteFailed:'投票删除失败。',postDeleteConfirm:'确定删除这篇帖子吗？',postDeleted:'帖子已删除。',postDeleteFailed:'帖子删除失败。',profileSaveFailed:'个人资料更新失败，请重试。',databaseUnavailable:'无法连接数据库。'},
+      es:{btnEdit:'Editar',btnDel:'Eliminar',commentEditPrompt:'Edita tu comentario:',commentDeleteConfirm:'¿Eliminar este comentario?',commentPermission:'No tienes permiso para editar este comentario.',commentEmpty:'Escribe un comentario.',commentUpdated:'Comentario actualizado.',commentDeleted:'Comentario eliminado.',commentUpdateFailed:'No se pudo actualizar el comentario.',commentDeleteFailed:'No se pudo eliminar el comentario.',commentNoUpdate:'No se pudo actualizar el comentario. Comprueba tus permisos.',commentNoDelete:'No se pudo eliminar el comentario. Comprueba tus permisos.',answerEditPrompt:'Edita tu respuesta:',answerDeleteConfirm:'¿Eliminar esta respuesta?',answerPermissionEdit:'Solo puedes editar tus propias respuestas.',answerPermissionDelete:'Solo puedes eliminar tus propias respuestas.',answerEmpty:'Escribe una respuesta.',answerUpdated:'Respuesta actualizada.',answerDeleted:'Respuesta eliminada.',answerUpdateFailed:'No se pudo actualizar la respuesta.',answerDeleteFailed:'No se pudo eliminar la respuesta.',answerNoUpdate:'No se pudo actualizar la respuesta. Comprueba tus permisos.',answerNoDelete:'No se pudo eliminar la respuesta. Comprueba tus permisos.',questionEditTitle:'Editar pregunta',questionContent:'Pregunta',saveChanges:'Guardar cambios',cancel:'Cancelar',questionNotFound:'No se encontró la pregunta.',questionPermission:'Solo el autor de la pregunta o un administrador puede editarla.',questionEmpty:'Escribe una pregunta.',questionDeleteConfirm:'¿Eliminar esta pregunta?',questionSaved:'Pregunta actualizada.',questionDeleted:'Pregunta eliminada.',questionSaveFailed:'No se pudo actualizar la pregunta.',questionDeleteFailed:'No se pudo eliminar la pregunta.',photoLimit:'Puedes adjuntar hasta 4 fotos.',photoUploadFailed:'Error al subir la foto.',questionCreateFailed:'No se pudo publicar la pregunta.',questionCreateSuccess:'Pregunta publicada.',photoCleanupFailed:'La publicación se guardó, pero no se pudieron limpiar algunos archivos de fotos.',voteEdit:'Editar',voteDelete:'Eliminar',voteDeleteConfirm:'¿Eliminar esta encuesta?',voteDeleted:'Encuesta eliminada.',voteDeleteFailed:'No se pudo eliminar la encuesta.',postDeleteConfirm:'¿Eliminar esta publicación?',postDeleted:'Publicación eliminada.',postDeleteFailed:'No se pudo eliminar la publicación.',profileSaveFailed:'No se pudo actualizar el perfil. Inténtalo de nuevo.',databaseUnavailable:'No se pudo conectar con la base de datos.'},
+      vi:{btnEdit:'Sửa',btnDel:'Xóa',commentEditPrompt:'Chỉnh sửa bình luận:',commentDeleteConfirm:'Bạn có muốn xóa bình luận này không?',commentPermission:'Bạn không có quyền sửa bình luận này.',commentEmpty:'Vui lòng nhập bình luận.',commentUpdated:'Đã cập nhật bình luận.',commentDeleted:'Đã xóa bình luận.',commentUpdateFailed:'Không thể cập nhật bình luận.',commentDeleteFailed:'Không thể xóa bình luận.',commentNoUpdate:'Không thể cập nhật bình luận. Vui lòng kiểm tra quyền.',commentNoDelete:'Không thể xóa bình luận. Vui lòng kiểm tra quyền.',answerEditPrompt:'Chỉnh sửa câu trả lời:',answerDeleteConfirm:'Bạn có muốn xóa câu trả lời này không?',answerPermissionEdit:'Bạn chỉ có thể sửa câu trả lời của mình.',answerPermissionDelete:'Bạn chỉ có thể xóa câu trả lời của mình.',answerEmpty:'Vui lòng nhập câu trả lời.',answerUpdated:'Đã cập nhật câu trả lời.',answerDeleted:'Đã xóa câu trả lời.',answerUpdateFailed:'Không thể cập nhật câu trả lời.',answerDeleteFailed:'Không thể xóa câu trả lời.',answerNoUpdate:'Không thể cập nhật câu trả lời. Vui lòng kiểm tra quyền.',answerNoDelete:'Không thể xóa câu trả lời. Vui lòng kiểm tra quyền.',questionEditTitle:'Chỉnh sửa câu hỏi',questionContent:'Nội dung câu hỏi',saveChanges:'Lưu thay đổi',cancel:'Hủy',questionNotFound:'Không tìm thấy câu hỏi.',questionPermission:'Chỉ người đặt câu hỏi hoặc quản trị viên mới có thể sửa.',questionEmpty:'Vui lòng nhập câu hỏi.',questionDeleteConfirm:'Bạn có muốn xóa câu hỏi này không?',questionSaved:'Đã cập nhật câu hỏi.',questionDeleted:'Đã xóa câu hỏi.',questionSaveFailed:'Không thể cập nhật câu hỏi.',questionDeleteFailed:'Không thể xóa câu hỏi.',photoLimit:'Bạn có thể đính kèm tối đa 4 ảnh.',photoUploadFailed:'Tải ảnh lên thất bại.',questionCreateFailed:'Đăng câu hỏi thất bại.',questionCreateSuccess:'Đã đăng câu hỏi.',photoCleanupFailed:'Bài đăng đã lưu nhưng không thể dọn dẹp một số tệp ảnh.',voteEdit:'Sửa',voteDelete:'Xóa',voteDeleteConfirm:'Bạn có muốn xóa cuộc bình chọn này không?',voteDeleted:'Đã xóa cuộc bình chọn.',voteDeleteFailed:'Không thể xóa cuộc bình chọn.',postDeleteConfirm:'Bạn có muốn xóa bài đăng này không?',postDeleted:'Đã xóa bài đăng.',postDeleteFailed:'Không thể xóa bài đăng.',profileSaveFailed:'Cập nhật hồ sơ thất bại. Vui lòng thử lại.',databaseUnavailable:'Không thể kết nối cơ sở dữ liệu.'},
+      fr:{btnEdit:'Modifier',btnDel:'Supprimer',commentEditPrompt:'Modifier votre commentaire :',commentDeleteConfirm:'Supprimer ce commentaire ?',commentPermission:'Vous ne pouvez pas modifier ce commentaire.',commentEmpty:'Veuillez saisir un commentaire.',commentUpdated:'Commentaire modifié.',commentDeleted:'Commentaire supprimé.',commentUpdateFailed:'Échec de la modification du commentaire.',commentDeleteFailed:'Échec de la suppression du commentaire.',commentNoUpdate:'Impossible de modifier le commentaire. Vérifiez vos autorisations.',commentNoDelete:'Impossible de supprimer le commentaire. Vérifiez vos autorisations.',answerEditPrompt:'Modifier votre réponse :',answerDeleteConfirm:'Supprimer cette réponse ?',answerPermissionEdit:'Vous pouvez uniquement modifier vos propres réponses.',answerPermissionDelete:'Vous pouvez uniquement supprimer vos propres réponses.',answerEmpty:'Veuillez saisir une réponse.',answerUpdated:'Réponse modifiée.',answerDeleted:'Réponse supprimée.',answerUpdateFailed:'Échec de la modification de la réponse.',answerDeleteFailed:'Échec de la suppression de la réponse.',answerNoUpdate:'Impossible de modifier la réponse. Vérifiez vos autorisations.',answerNoDelete:'Impossible de supprimer la réponse. Vérifiez vos autorisations.',questionEditTitle:'Modifier la question',questionContent:'Question',saveChanges:'Enregistrer les modifications',cancel:'Annuler',questionNotFound:'Question introuvable.',questionPermission:'Seul l’auteur de la question ou un administrateur peut la modifier.',questionEmpty:'Veuillez saisir une question.',questionDeleteConfirm:'Supprimer cette question ?',questionSaved:'Question modifiée.',questionDeleted:'Question supprimée.',questionSaveFailed:'Échec de la modification de la question.',questionDeleteFailed:'Échec de la suppression de la question.',photoLimit:'Vous pouvez joindre jusqu’à 4 photos.',photoUploadFailed:'Échec du téléversement de la photo.',questionCreateFailed:'Échec de la publication de la question.',questionCreateSuccess:'Question publiée.',photoCleanupFailed:'La publication a été enregistrée, mais certains fichiers photo n’ont pas pu être nettoyés.',voteEdit:'Modifier',voteDelete:'Supprimer',voteDeleteConfirm:'Supprimer ce sondage ?',voteDeleted:'Sondage supprimé.',voteDeleteFailed:'Échec de la suppression du sondage.',postDeleteConfirm:'Supprimer cette publication ?',postDeleted:'Publication supprimée.',postDeleteFailed:'Échec de la suppression de la publication.',profileSaveFailed:'Échec de la mise à jour du profil. Veuillez réessayer.',databaseUnavailable:'Impossible de se connecter à la base de données.'}
+    };
+
     function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
-      return UI_I18N[lang]?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
+      return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
 function applyUiLanguage(lang) {
@@ -3261,7 +3272,7 @@ async function editComment(cid) {
     return toast('수정할 권한이 없습니다.');
   }
 
-  const body = prompt('댓글 내용을 수정하세요.', comment.body);
+  const body = prompt(ui('commentEditPrompt'), comment.body);
   if (body === null) return;
 
   const newBody = body.trim();
@@ -3283,7 +3294,7 @@ async function editComment(cid) {
     return toast('댓글 수정 실패: ' + error.message);
   }
 
-  if (!data) return toast('댓글을 수정하지 못했습니다. 권한을 확인해 주세요.');
+  if (!data) return toast(ui('commentNoUpdate'));
 
   await loadAllFromSupabase();
   toast('댓글이 수정되었습니다.');
@@ -3293,7 +3304,7 @@ async function editComment(cid) {
 async function deleteComment(cid) {
   if (!currentUser) return openAuthModal();
 
-  if (!confirm('댓글을 삭제하시겠습니까?')) return;
+  if (!confirm(ui('commentDeleteConfirm'))) return;
 
   const { data, error } = await sb
     .from('comments')
@@ -3308,7 +3319,7 @@ async function deleteComment(cid) {
     return toast('댓글 삭제 실패: ' + error.message);
   }
 
-  if (!data) return toast('댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+  if (!data) return toast(ui('commentNoDelete'));
 
   await loadAllFromSupabase();
   toast('댓글이 삭제되었습니다.');
@@ -3352,12 +3363,12 @@ function renderCommentsTree(postId, comments) {
               <button type="button"
                 class="btn btn-outline btn-sm"
                 style="padding:1px 7px;font-size:0.7rem;"
-                onclick="editComment('${c.id}')">수정</button>
+                onclick="editComment('${c.id}')">${ui('btnEdit')}</button>
 
               <button type="button"
                 class="btn btn-danger btn-sm"
                 style="padding:1px 7px;font-size:0.7rem;"
-                onclick="deleteComment('${c.id}')">삭제</button>
+                onclick="deleteComment('${c.id}')">${ui('btnDel')}</button>
             ` : ''}
           </div>
         </div>
@@ -4075,14 +4086,14 @@ async function editAnswer(aid) {
 
   const isKo = currentProfile.preferred_lang === 'ko';
   const body = prompt(
-    isKo ? '답변을 수정하세요:' : 'Edit your answer:',
+    ui('answerEditPrompt'),
     answer.body
   );
 
   if (body === null) return;
 
   const newBody = body.trim();
-  if (!newBody) return toast(isKo ? '답변을 입력해 주세요.' : 'Please enter an answer.');
+  if (!newBody) return toast(ui('answerEmpty'));
   if (newBody === answer.body) return;
 
   const { data, error } = await sb
@@ -4101,10 +4112,10 @@ async function editAnswer(aid) {
     return toast('답변 수정 실패: ' + error.message);
   }
 
-  if (!data) return toast('답변을 수정하지 못했습니다. 권한을 확인해 주세요.');
+  if (!data) return toast(ui('answerNoUpdate'));
 
   await loadAllFromSupabase();
-  toast(isKo ? '답변이 수정되었습니다.' : 'Answer updated.');
+  toast(ui('answerUpdated'));
 }
 
 
@@ -4394,7 +4405,7 @@ async function deleteAnswer(aid) {
   const isKo = currentProfile.preferred_lang === 'ko';
 
   if (!confirm(
-    isKo ? '이 답변을 삭제하시겠습니까?' : 'Delete this answer?'
+    ui('answerDeleteConfirm')
   )) return;
 
   const { data, error } = await sb
@@ -4410,10 +4421,10 @@ async function deleteAnswer(aid) {
     return toast('답변 삭제 실패: ' + error.message);
   }
 
-  if (!data) return toast('답변을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+  if (!data) return toast(ui('answerNoDelete'));
 
   await loadAllFromSupabase();
-  toast(isKo ? '답변이 삭제되었습니다.' : 'Answer deleted.');
+  toast(ui('answerDeleted'));
 }
     
     async function acceptAnswer(qid, aid) { await sb.rpc('accept_answer', { p_question_id: qid, p_answer_id: aid }); await loadAllFromSupabase(); }
@@ -4937,7 +4948,24 @@ function updateBoardViewButtons() {
 }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function toast(msg) { const w = document.getElementById('toastWrap'), d = document.createElement('div'); d.className='toast'; d.textContent=msg; w.appendChild(d); setTimeout(()=>d.remove(), 2800); }
+    function localizeRuntimeMessage(message) {
+      const raw = String(message ?? '');
+      const exact = {
+        '수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
+        '댓글을 수정하지 못했습니다. 권한을 확인해 주세요.':'commentNoUpdate','댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.':'commentNoDelete',
+        '본인의 답변만 수정할 수 없습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 없습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
+        '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
+        '질문 작성자 또는 관리자만 수정할 수 있습니다.':'questionPermission','질문을 입력해 주세요.':'questionEmpty','질문이 수정되었습니다.':'questionSaved',
+        '질문이 삭제되었습니다.':'questionDeleted','사진은 최대 4장까지 첨부할 수 있습니다.':'photoLimit','사진 업로드에 실패했습니다.':'photoUploadFailed',
+        '질문 등록에 실패했습니다.':'questionCreateFailed','질문이 등록되었습니다.':'questionCreateSuccess','데이터베이스에 연결할 수 없습니다.':'databaseUnavailable',
+        '프로필 수정에 실패했습니다. 다시 시도해 주세요.':'profileSaveFailed'
+      };
+      if (exact[raw]) return ui(exact[raw]);
+      const prefixes = [['댓글 수정 실패: ','commentUpdateFailed'],['댓글 삭제 실패: ','commentDeleteFailed'],['답변 수정 실패: ','answerUpdateFailed'],['답변 삭제 실패: ','answerDeleteFailed'],['질문 수정에 실패했습니다.','questionSaveFailed'],['질문 삭제 실패: ','questionDeleteFailed'],['게시물 삭제 실패: ','postDeleteFailed']];
+      for (const [prefix,key] of prefixes) if (raw.startsWith(prefix)) return ui(key) + (raw.length > prefix.length ? ' (' + raw.slice(prefix.length) + ')' : '');
+      return raw;
+    }
+    function toast(msg) { const w = document.getElementById('toastWrap'), d = document.createElement('div'); d.className='toast'; d.textContent=localizeRuntimeMessage(msg); w.appendChild(d); setTimeout(()=>d.remove(), 2800); }
 
     function initPickers() {
       createCountryPicker({ id:'globalCountryPicker', allowAll:true, initialCode:'ALL', onChange: (_, code) => selectGlobalCountry(code) });
@@ -4988,7 +5016,7 @@ function updateBoardViewButtons() {
 <div class="modal-bg" id="editQuestionModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>✏️ 질문 수정</h3>
+      <h3>✏️ ${ui('questionEditTitle')}</h3>
       <button class="btn btn-sm" type="button"
         onclick="closeModal('editQuestionModal')">✕</button>
     </div>
@@ -4996,7 +5024,7 @@ function updateBoardViewButtons() {
     <form onsubmit="submitEditQuestion(event)" style="display:grid;gap:12px;">
       <input type="hidden" id="editQuestionId">
 
-      <label style="font-size:0.85rem;font-weight:600;">질문 내용</label>
+      <label style="font-size:0.85rem;font-weight:600;">${ui('questionContent')}</label>
       <textarea
         id="editQuestionTitle"
         class="input"
@@ -5024,8 +5052,8 @@ function updateBoardViewButtons() {
 
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" class="btn btn-outline"
-          onclick="closeModal('editQuestionModal')">취소</button>
-        <button type="submit" class="btn btn-primary">수정 저장</button>
+          onclick="closeModal('editQuestionModal')">${ui('cancel')}</button>
+        <button type="submit" class="btn btn-primary">${ui('saveChanges')}</button>
       </div>
     </form>
   </div>
