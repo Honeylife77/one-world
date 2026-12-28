@@ -1366,6 +1366,33 @@
       { id:'peach', name:'🍑 피치블러쉬', dot:'#fb7185', dark:false, bg:'linear-gradient(155deg,#fff1f2,#ffe4e6)', hero:'linear-gradient(135deg,#be123c,#fb7185)', htxt:'#fff', surf:'rgba(255,255,255,0.92)', solid:'#ffffff', s2:'#ffe4e6', txt:'#4c0519', mut:'#9f1239', bdr:'rgba(251,113,133,0.25)', p:'#f43f5e', p2:'#fb923c', ps:'rgba(244,63,94,0.12)', oc:'#fecdd3', ld:'#fda4af', la:'#e11d48' }
     ];
 
+
+    const THEME_LABELS = {
+      ko: { ocean:'🌊 오션 블루', midnight:'🌙 미드나잇', emerald:'🌿 에메랄드', sunset:'🌅 선셋 코랄', lavender:'🪻 라벤더', paper:'☀️ 웜 페이퍼', cherry:'🌸 체리블라썸', cyber:'⚡ 사이버네온', forest:'🌲 딥포레스트', coffee:'☕ 에스프레소', nordic:'❄️ 노르딕스노우', amber:'🍯 허니 앰버', ruby:'💎 루비 벨벳', sky:'☁️ 스카이브리즈', matcha:'🍵 말차 라떼', aurora:'🌌 오로라나이트', sand:'🏜️ 사하라샌드', indigo:'🔮 로열인디고', obsidian:'🖤 옵시디언모노', peach:'🍑 피치블러쉬' },
+      en: { ocean:'🌊 Ocean Blue', midnight:'🌙 Midnight', emerald:'🌿 Emerald', sunset:'🌅 Sunset Coral', lavender:'🪻 Lavender', paper:'☀️ Warm Paper', cherry:'🌸 Cherry Blossom', cyber:'⚡ Cyber Neon', forest:'🌲 Deep Forest', coffee:'☕ Espresso', nordic:'❄️ Nordic Snow', amber:'🍯 Honey Amber', ruby:'💎 Ruby Velvet', sky:'☁️ Sky Breeze', matcha:'🍵 Matcha Latte', aurora:'🌌 Aurora Night', sand:'🏜️ Sahara Sand', indigo:'🔮 Royal Indigo', obsidian:'🖤 Obsidian Mono', peach:'🍑 Peach Blush' },
+      ja: { ocean:'🌊 オーシャンブルー', midnight:'🌙 ミッドナイト', emerald:'🌿 エメラルド', sunset:'🌅 サンセットコーラル', lavender:'🪻 ラベンダー', paper:'☀️ ウォームペーパー', cherry:'🌸 チェリーブロッサム', cyber:'⚡ サイバーネオン', forest:'🌲 ディープフォレスト', coffee:'☕ エスプレッソ', nordic:'❄️ ノルディックスノー', amber:'🍯 ハニーアンバー', ruby:'💎 ルビーベルベット', sky:'☁️ スカイブリーズ', matcha:'🍵 抹茶ラテ', aurora:'🌌 オーロラナイト', sand:'🏜️ サハラサンド', indigo:'🔮 ロイヤルインディゴ', obsidian:'🖤 オブシディアンモノ', peach:'🍑 ピーチブロッサム' },
+      zh: { ocean:'🌊 海洋蓝', midnight:'🌙 午夜', emerald:'🌿 翡翠绿', sunset:'🌅 日落珊瑚', lavender:'🪻 薰衣草', paper:'☀️ 暖纸色', cherry:'🌸 樱花粉', cyber:'⚡ 赛博霓虹', forest:'🌲 深林绿', coffee:'☕ 浓缩咖啡', nordic:'❄️ 北欧雪境', amber:'🍯 蜂蜜琥珀', ruby:'💎 红宝石天鹅绒', sky:'☁️ 天空微风', matcha:'🍵 抹茶拿铁', aurora:'🌌 极光之夜', sand:'🏜️ 撒哈拉沙漠', indigo:'🔮 皇家靛蓝', obsidian:'🖤 黑曜石极简', peach:'🍑 蜜桃柔粉' },
+      es: { ocean:'🌊 Azul océano', midnight:'🌙 Medianoche', emerald:'🌿 Esmeralda', sunset:'🌅 Coral atardecer', lavender:'🪻 Lavanda', paper:'☀️ Papel cálido', cherry:'🌸 Flor de cerezo', cyber:'⚡ Neón cibernético', forest:'🌲 Bosque profundo', coffee:'☕ Espresso', nordic:'❄️ Nieve nórdica', amber:'🍯 Ámbar miel', ruby:'💎 Terciopelo rubí', sky:'☁️ Brisa celeste', matcha:'🍵 Té matcha latte', aurora:'🌌 Noche aurora', sand:'🏜️ Arena del Sáhara', indigo:'🔮 Índigo real', obsidian:'🖤 Obsidiana minimalista', peach:'🍑 Melocotón suave' },
+      vi: { ocean:'🌊 Xanh đại dương', midnight:'🌙 Nửa đêm', emerald:'🌿 Ngọc lục bảo', sunset:'🌅 San hô hoàng hôn', lavender:'🪻 Oải hương', paper:'☀️ Giấy ấm', cherry:'🌸 Hoa anh đào', cyber:'⚡ Neon công nghệ', forest:'🌲 Rừng sâu', coffee:'☕ Espresso', nordic:'❄️ Tuyết Bắc Âu', amber:'🍯 Hổ phách mật ong', ruby:'💎 Nhung hồng ngọc', sky:'☁️ Gió trời', matcha:'🍵 Matcha latte', aurora:'🌌 Đêm cực quang', sand:'🏜️ Cát Sahara', indigo:'🔮 Chàm hoàng gia', obsidian:'🖤 Obsidian tối giản', peach:'🍑 Đào phớt' },
+      fr: { ocean:'🌊 Bleu océan', midnight:'🌙 Minuit', emerald:'🌿 Émeraude', sunset:'🌅 Corail du coucher de soleil', lavender:'🪻 Lavande', paper:'☀️ Papier chaleureux', cherry:'🌸 Fleur de cerisier', cyber:'⚡ Néon cyber', forest:'🌲 Forêt profonde', coffee:'☕ Espresso', nordic:'❄️ Neige nordique', amber:'🍯 Ambre miel', ruby:'💎 Velours rubis', sky:'☁️ Brise céleste', matcha:'🍵 Latte matcha', aurora:'🌌 Nuit boréale', sand:'🏜️ Sable du Sahara', indigo:'🔮 Indigo royal', obsidian:'🖤 Obsidienne minimaliste', peach:'🍑 Pêche poudrée' }
+    };
+
+    function getThemeLabel(themeId, lang) {
+      return THEME_LABELS[lang]?.[themeId] || THEME_LABELS.en[themeId] ||
+             THEMES.find(t => t.id === themeId)?.name || themeId;
+    }
+
+    function renderThemeMenu(lang = currentProfile?.preferred_lang || 'ko') {
+      const menu = document.getElementById('themeMenu');
+      if (!menu) return;
+      menu.innerHTML = THEMES.map(t =>
+        `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')">
+          <span>${getThemeLabel(t.id, lang)}</span>
+          <span class="theme-dot" style="background:${t.dot};"></span>
+        </button>`
+      ).join('');
+    }
+
     const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
     function detectBrowserLang() {
       const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
@@ -1545,13 +1572,8 @@ function buildThemeAndFontMenus() {
     e => togglePopMenu('fontMenu', e)
   );
 
-  // 테마 메뉴 생성
-  document.getElementById('themeMenu').innerHTML = THEMES.map(t =>
-    `<button type="button" class="pop-opt" data-t="${t.id}" onclick="setTheme('${t.id}')">
-      <span>${t.name}</span>
-      <span class="theme-dot" style="background:${t.dot};"></span>
-    </button>`
-  ).join('');
+  // 현재 언어에 맞는 테마 메뉴 생성
+  renderThemeMenu();
 
   // 언어별 글꼴 메뉴 생성
   refreshFontMenu();
@@ -1835,24 +1857,24 @@ async function setBoardViewMode(boardKey, mode) {
         myBoardSettings:'🖥️ 掲示板の表示設定', myBoardSettingsDesc:'各掲示板で使用する表示形式を選択できます。', viewCard:'カード形式', viewList:'リスト形式', viewCompact:'コンパクト形式', viewGallery:'ギャラリー形式', myActivity:'📚 自分の活動',
         myActivityDesc:'自分が投稿した記事、質問、投票を確認できます。', myActivityEmpty:'まだ投稿、質問、投票はありません。'
       },
-      zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnFont:'🔤 字体', btnLogin:'👤 登录', visTitle:'访客统计', visToday:'今日', visWeek:'7天', visMonth:'30天', visTotal:'总计', unitPerson:'人',
+      zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnFont:'🔤 字体', btnLogin:'👤 登录', badgeCommunity:'🌍 全球社区', welcomeMsg:'欢迎来到 ONE WORLD！', btnRetry:'🔄 重新连接', btnRandom:'🎲 随机探索国家', btnOpenChat:'🗨️ 实时世界聊天', btnJoinChatNow:'🗨️ 加入实时聊天', visTitle:'访客统计', visToday:'今日', visWeek:'7天', visMonth:'30天', visTotal:'总计', unitPerson:'人',
       allCountries:'全部国家', originBtn:'📄 原文', transBtn:'🌐 译文', liveConn:'🟢 已连接', boardTalk:'💬 世界交流', boardMyCountry:'🏯 我的国家', boardAsk:'❓ 向世界提问', boardVote:'📊 世界投票', boardSameTime:'🕒 世界时间', boardGoodThing:'💖 今日美好',
       boardPost:'帖子', myPage:'👤 我的页面', myPageTitle:'👤 我的页面', myProfile:'👤 我的个人资料', myNickname:'昵称', myCountry:'国家', myEmail:'电子邮箱', myBoardSettings:'🖥️ 版面显示设置', myBoardSettingsDesc:'选择每个版面使用的默认显示方式。',
       viewCard:'卡片模式', viewList:'列表模式', viewCompact:'紧凑模式', viewGallery:'图库模式', myActivity:'📚 我的活动', myActivityDesc:'查看我发布的帖子、问题和投票。', myActivityEmpty:'您还没有发布帖子、问题或投票。'
       },
-      es: { slogan:'Un planeta, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnFont:'🔤 Fuente', btnLogin:'👤 Acceder', visTitle:'Visitantes', visToday:'Hoy', visWeek:'7 Días', visMonth:'30 Días', visTotal:'Total',
+      es: { slogan:'Un planeta, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnFont:'🔤 Fuente', btnLogin:'👤 Acceder', badgeCommunity:'🌍 Comunidad global', welcomeMsg:'¡Te damos la bienvenida a ONE WORLD!', btnRetry:'🔄 Reintentar conexión', btnRandom:'🎲 País aleatorio', btnOpenChat:'🗨️ Chat mundial en vivo', btnJoinChatNow:'🗨️ Unirse al chat en vivo', visTitle:'Visitantes', visToday:'Hoy', visWeek:'7 Días', visMonth:'30 Días', visTotal:'Total',
       unitPerson:'', allCountries:'Todos', originBtn:'📄 Original', transBtn:'🌐 Traducción', boardTalk:'💬 Conversación mundial', boardMyCountry:'🏯 Mi país', boardAsk:'❓ Pregunta al mundo', boardVote:'📊 Votación mundial', 
       boardSameTime:'🕒 Hora mundial', boardGoodThing:'💖 Algo bueno de hoy', boardPost:'Publicación', myPage:'👤 Mi página', myPageTitle:'👤 Mi página', myProfile:'👤 Mi perfil', myNickname:'Apodo', myCountry:'País', myEmail:'Correo electrónico',
       myBoardSettings:'🖥️ Configuración de visualización', myBoardSettingsDesc:'Elige el modo de visualización que prefieras para cada sección.', viewCard:'Tarjetas', viewList:'Lista', viewCompact:'Compacto', viewGallery:'Galería',
       myActivity:'📚 Mi actividad', myActivityDesc:'Consulta tus publicaciones, preguntas y votaciones.', myActivityEmpty:'Todavía no has creado publicaciones, preguntas ni votaciones.'
        },
-      vi: { slogan:'Một hành tinh, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnFont:'🔤 Phông chữ', btnLogin:'👤 Đăng nhập', visTitle:'Lượt truy cập', visToday:'Hôm nay', visWeek:'7 Ngày',
+      vi: { slogan:'Một hành tinh, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnFont:'🔤 Phông chữ', btnLogin:'👤 Đăng nhập', badgeCommunity:'🌍 Cộng đồng toàn cầu', welcomeMsg:'Chào mừng đến với ONE WORLD!', btnRetry:'🔄 Kết nối lại', btnRandom:'🎲 Khám phá quốc gia ngẫu nhiên', btnOpenChat:'🗨️ Trò chuyện thế giới trực tiếp', btnJoinChatNow:'🗨️ Tham gia trò chuyện trực tiếp', visTitle:'Lượt truy cập', visToday:'Hôm nay', visWeek:'7 Ngày',
       visMonth:'30 Ngày', visTotal:'Tổng cộng', unitPerson:'', allCountries:'Tất cả', originBtn:'📄 Bản gốc', transBtn:'🌐 Bản dịch', boardTalk:'💬 Trò chuyện thế giới', boardMyCountry:'🏯 Đất nước của tôi', boardAsk:'❓ Hỏi thế giới',
       boardVote:'📊 Bình chọn thế giới', boardSameTime:'🕒 Giờ thế giới', boardGoodThing:'💖 Điều tốt đẹp hôm nay', boardPost:'Bài đăng', myPage:'👤 Trang của tôi', myPageTitle:'👤 Trang của tôi', myProfile:'👤 Hồ sơ của tôi', 
       myNickname:'Biệt danh', myCountry:'Quốc gia', myEmail:'Email', myBoardSettings:'🖥️ Cài đặt hiển thị bảng', myBoardSettingsDesc:'Chọn chế độ hiển thị mặc định cho từng bảng.', viewCard:'Dạng thẻ', viewList:'Dạng danh sách',
       viewCompact:'Dạng thu gọn', viewGallery:'Dạng thư viện', myActivity:'📚 Hoạt động của tôi', myActivityDesc:'Xem bài đăng, câu hỏi và cuộc bình chọn của bạn.', myActivityEmpty:'Bạn chưa có bài đăng, câu hỏi hoặc cuộc bình chọn nào.'
        },
-      fr: { slogan:'Une planète, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnFont:'🔤 Police', btnLogin:'👤 Connexion', visTitle:'Visiteurs', visToday:'Aujourd’hui', visWeek:'7 Jours', visMonth:'30 Jours',
+      fr: { slogan:'Une planète, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnFont:'🔤 Police', btnLogin:'👤 Connexion', badgeCommunity:'🌍 Communauté mondiale', welcomeMsg:'Bienvenue sur ONE WORLD !', btnRetry:'🔄 Réessayer la connexion', btnRandom:'🎲 Pays au hasard', btnOpenChat:'🗨️ Discussion mondiale en direct', btnJoinChatNow:'🗨️ Rejoindre le chat en direct', visTitle:'Visiteurs', visToday:'Aujourd’hui', visWeek:'7 Jours', visMonth:'30 Jours',
       visTotal:'Total', unitPerson:'', allCountries:'Tous', originBtn:'📄 Original', transBtn:'🌐 Traduit', boardTalk:'💬 Discussion mondiale', boardMyCountry:'🏯 Mon pays', boardAsk:'❓ Demander au monde', boardVote:'📊 Vote mondial',
       boardSameTime:'🕒 Heure mondiale', boardGoodThing:'💖 Un moment positif', boardPost:'Publication', myPage:'👤 Ma page', myPageTitle:'👤 Ma page', myProfile:'👤 Mon profil', myNickname:'Pseudonyme', myCountry:'Pays', myEmail:'E-mail',
       myBoardSettings:'🖥️ Paramètres d’affichage des rubriques', myBoardSettingsDesc:'Choisissez le mode d’affichage souhaité pour chaque rubrique.', viewCard:'Cartes', viewList:'Liste', viewCompact:'Compact', viewGallery:'Galerie',
@@ -1889,6 +1911,9 @@ function applyUiLanguage(lang) {
   if (typeof refreshFontMenu === 'function') {
     refreshFontMenu(lang);
   }
+
+  // 언어 변경 시 테마 이름도 해당 언어로 다시 표시
+  if (typeof renderThemeMenu === 'function') renderThemeMenu(lang);
 
   Object.values(pickers).forEach(p => p.refresh?.());
 }
