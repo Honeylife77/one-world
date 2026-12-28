@@ -4781,13 +4781,30 @@ function renderMyPageActivity() {
     createdAt: vote.created_at
   }));
 
-  const activities = [
-    ...postItems,
-    ...questionItems,
-    ...voteItems
-  ].sort((a, b) =>
-    new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-  );
+const boardOrder = [
+  'talk',
+  'my_country',
+  'ask',
+  'vote',
+  'same_time',
+  'good_thing'
+];
+
+const activities = [
+  ...postItems,
+  ...questionItems,
+  ...voteItems
+].sort((a, b) => {
+  const orderA = boardOrder.indexOf(a.board);
+  const orderB = boardOrder.indexOf(b.board);
+
+  if (orderA !== orderB) {
+    return orderA - orderB;
+  }
+
+  return new Date(b.createdAt || 0) -
+         new Date(a.createdAt || 0);
+});
 
   if (activities.length === 0) {
     container.innerHTML = `
