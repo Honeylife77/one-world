@@ -2098,6 +2098,17 @@ async function setBoardViewMode(boardKey, mode) {
     };
     for (const [language, values] of Object.entries(UI_COMPOSER_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    const UI_FILTER_LABEL_I18N = {
+      ko:{btnClose:'마감',btnAddCountry:'+ 우리나라 소개하기',chkLocalOnly:'현지인 인증 게시글만 보기',lblBookmark:'북마크',lblFollowShort:'팔로잉',phSearchTag:'검색 / #해시태그...'},
+      en:{btnClose:'Close Poll',btnAddCountry:'+ Introduce Country',chkLocalOnly:'Verified Locals Only',lblBookmark:'Bookmarks',lblFollowShort:'Following',phSearchTag:'Search / #hashtag...'},
+      ja:{btnClose:'投票を締め切る',btnAddCountry:'+ 自国を紹介',chkLocalOnly:'現地認証済みの投稿のみ',lblBookmark:'ブックマーク',lblFollowShort:'フォロー中',phSearchTag:'検索 / #ハッシュタグ...'},
+      zh:{btnClose:'结束投票',btnAddCountry:'+ 介绍我的国家',chkLocalOnly:'仅显示已认证当地用户的帖子',lblBookmark:'书签',lblFollowShort:'关注中',phSearchTag:'搜索 / #话题标签...'},
+      es:{btnClose:'Cerrar votación',btnAddCountry:'+ Presentar mi país',chkLocalOnly:'Solo publicaciones de residentes verificados',lblBookmark:'Marcadores',lblFollowShort:'Siguiendo',phSearchTag:'Buscar / #hashtag...'},
+      vi:{btnClose:'Đóng bình chọn',btnAddCountry:'+ Giới thiệu quốc gia',chkLocalOnly:'Chỉ bài viết từ người dân địa phương đã xác minh',lblBookmark:'Đã lưu',lblFollowShort:'Đang theo dõi',phSearchTag:'Tìm kiếm / #hashtag...'},
+      fr:{btnClose:'Clôturer le vote',btnAddCountry:'+ Présenter mon pays',chkLocalOnly:'Publications des habitants vérifiés uniquement',lblBookmark:'Favoris',lblFollowShort:'Abonnements',phSearchTag:'Rechercher / #hashtag...'}
+    };
+    for (const [language, values] of Object.entries(UI_FILTER_LABEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
