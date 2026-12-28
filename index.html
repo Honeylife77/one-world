@@ -2284,6 +2284,11 @@ function updateComposerPhotoLabel(input) {
   label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
 }
 
+const UI_FR_FOLLOW_ONLY_I18N = {
+  followOnly: '⭐ Publications des comptes suivis uniquement'
+};
+Object.assign(UI_EXTRA_I18N.fr, UI_FR_FOLLOW_ONLY_I18N);
+
 const UI_FR_HOME_STATS_I18N = {
   statCountriesVal: '195 pays',
   statCountriesLbl: 'Pays pris en charge',
