@@ -307,6 +307,33 @@
   }
 }
 
+/* ASK THE WORLD 질문 관리 버튼 */
+.question-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.question-actions .btn {
+  min-width: 0;
+  white-space: normal;
+  flex-shrink: 1;
+}
+
+/* 갤러리형에서는 버튼을 더 유연하게 배치 */
+#askGrid.board-view-gallery .question-actions {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+#askGrid.board-view-gallery .question-actions .btn {
+  padding: 4px 7px;
+  font-size: 0.72rem;
+}
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; color: var(--text); min-width: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
     .card-mood-warm { background: linear-gradient(145deg, var(--surface-solid), rgba(244,63,94,0.12)); border-color: rgba(244,63,94,0.3); }
@@ -2992,7 +3019,7 @@ const questionDate = q.created_at
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
         </div>
 
-        <div style="display:flex;gap:4px;">
+        <div class="question-actions">
           <button class="btn btn-outline btn-sm"
             style="padding:2px 8px;"
             onclick="toggleOrigin('${q.id}')">
