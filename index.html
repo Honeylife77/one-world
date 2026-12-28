@@ -1654,6 +1654,18 @@ function setFont(fontId, silent = false) {
     const COUNTRIES = (window.ONEWORLD_COUNTRIES && window.ONEWORLD_COUNTRIES.length) ? window.ONEWORLD_COUNTRIES : FALLBACK_COUNTRIES;
     const COUNTRY_MAP = (window.ONEWORLD_COUNTRY_MAP && Object.keys(window.ONEWORLD_COUNTRY_MAP).length) ? window.ONEWORLD_COUNTRY_MAP : Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
+    // 현재 선택한 언어로 국가 이름 표시 (영어/한국어 병기 방지)
+    function getLocalizedCountryName(countryOrCode) {
+      const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
+      if (!c) return typeof countryOrCode === 'string' ? countryOrCode : '';
+      const lang = currentProfile?.preferred_lang || 'ko';
+      try {
+        const localized = new Intl.DisplayNames([lang], { type: 'region' }).of(String(c.code || '').toUpperCase());
+        if (localized && localized !== c.code) return localized;
+      } catch (e) {}
+      return lang === 'ko' ? (c.ko || c.en || c.code) : (c.en || c.ko || c.code);
+    }
+
     const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
     const getChosung = s => [...s].map(ch => { const c = ch.charCodeAt(0) - 44032; return (c >= 0 && c <= 11171) ? CHOSUNG[Math.floor(c / 588)] : ch; }).join('');
     const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -1901,6 +1913,17 @@ async function setBoardViewMode(boardKey, mode) {
     Object.assign(UI_EXTRA_I18N.vi, {voteDeleteWarning:'Cuộc bình chọn sẽ bị xóa bất kể trạng thái, cùng tất cả lựa chọn và phiếu bầu. Không thể khôi phục sau khi xóa.', voteNotFound:'Không tìm thấy cuộc bình chọn.', votePermission:'Chỉ người tạo cuộc bình chọn hoặc quản trị viên mới có thể xóa.', voteNoDelete:'Không thể xóa. Vui lòng kiểm tra quyền hoặc trạng thái bình chọn.'});
     Object.assign(UI_EXTRA_I18N.fr, {voteDeleteWarning:'Le sondage sera supprimé quel que soit son état, avec toutes les options et tous les votes. Cette suppression est irréversible.', voteNotFound:'Sondage introuvable.', votePermission:'Seul l’auteur du sondage ou un administrateur peut le supprimer.', voteNoDelete:'Impossible de supprimer le sondage. Vérifiez les autorisations ou son état.'});
 
+
+    const UI_GLOBE_I18N = {
+      ko:{selectedBadge:'📍 선택 국가 실시간 정보'},
+      en:{selectedBadge:'📍 Selected Country Live Info'},
+      ja:{selectedBadge:'📍 選択した国のリアルタイム情報'},
+      zh:{selectedBadge:'📍 所选国家实时信息'},
+      es:{selectedBadge:'📍 Información en directo del país'},
+      vi:{selectedBadge:'📍 Thông tin trực tiếp về quốc gia'},
+      fr:{selectedBadge:'📍 Infos en direct sur le pays'}
+    };
+    Object.keys(UI_GLOBE_I18N).forEach(lang => Object.assign(UI_EXTRA_I18N[lang], UI_GLOBE_I18N[lang]));
 
     const UI_COMMON_I18N = {
       ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
@@ -2204,7 +2227,7 @@ function applyUiLanguage(lang) {
         .on('mousemove', (event, d) => {
           const c = resolveCountryFromFeature(d), rect = document.getElementById('mapStage').getBoundingClientRect();
           tooltip.style.display = 'block'; tooltip.style.left = `${event.clientX - rect.left + 12}px`; tooltip.style.top = `${event.clientY - rect.top - 28}px`;
-          if (c) { const act = dataStore.countryActivity[c.code]; const cname = currentProfile.preferred_lang === 'ko' ? `${c.ko} (${c.en})` : `${c.en} (${c.ko})`; tooltip.textContent = act ? `${c.flag} ${cname} · ${act.posts + act.questions}` : `${c.flag} ${cname}`; }
+          if (c) { const act = dataStore.countryActivity[c.code]; const cname = getLocalizedCountryName(c); tooltip.textContent = act ? `${c.flag} ${cname} · ${act.posts + act.questions}` : `${c.flag} ${cname}`; }
           else tooltip.textContent = d.properties?.name || '';
         })
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
@@ -2222,7 +2245,7 @@ function applyUiLanguage(lang) {
             gPin.append('circle').attr('r', 5.5).attr('fill', '#f43f5e').attr('stroke', '#fff').attr('stroke-width', 2);
             gPin.append('text').attr('y', -13).attr('text-anchor', 'middle').attr('fill', 'var(--text)').attr('font-size', '12px').attr('font-weight', '800')
               .style('paint-order', 'stroke').style('stroke', 'var(--surface-solid)').style('stroke-width', '3px')
-              .text(`${cInfo?.flag || ''} ${currentProfile.preferred_lang === 'ko' ? (cInfo?.ko || '') : (cInfo?.en || '')}`);
+              .text(`${cInfo?.flag || ''} ${getLocalizedCountryName(cInfo)}`);
           }
         }
       }
@@ -2310,7 +2333,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
 
   } else {
     document.getElementById('selectedCountryTitle').textContent =
-      `${c.flag} ${isKo ? c.ko : c.en} (${isKo ? c.en : c.ko})`;
+      `${c.flag} ${getLocalizedCountryName(c)}`;
 
     document.getElementById('selectedCountryMeta').textContent =
       `${c.continent} · ${c.native} · ${c.tz}`;
@@ -2499,7 +2522,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const mine = currentUser && m.author_id === currentUser.id;
         const author = m.profiles?.nickname || '회원';
         const c = COUNTRY_MAP[m.author_country_code] || COUNTRIES[0];
-        const cname = isKo ? c.ko : c.en;
+        const cname = getLocalizedCountryName(c);
         const t = getT('chat_' + m.id, m.body, m.origin_lang);
         const timeStr = new Date(m.created_at).toLocaleTimeString(targetLang, { hour: '2-digit', minute: '2-digit' });
         const showOrig = dataStore.showOriginSet.has('chat_' + m.id);
@@ -2687,13 +2710,13 @@ async function deleteChatMessage(id) {
         searchIn.placeholder = ui('searchCountryPh');
         const isKo = currentProfile.preferred_lang === 'ko';
         if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>${escapeHtml(ui('allCountries'))}</span>`;
-        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span>${c?.flag||''} ${escapeHtml(isKo ? `${c?.ko||''} (${c?.en||''})` : `${c?.en||''} (${c?.ko||''})`)}</span>`; }
+        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span>${c?.flag||''} ${escapeHtml(getLocalizedCountryName(c))}</span>`; }
       }
       function renderQuick() {
         const isKo = currentProfile.preferred_lang === 'ko', chips = [];
         if (allowAll) chips.push(`<button type="button" class="cp-chip" data-code="ALL">🌍 ${escapeHtml(ui('optAll'))}</button>`);
-        [...favCountries].forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">★ ${c.flag} ${escapeHtml(isKo?c.ko:c.en)}</button>`); });
-        recentCountries.filter(code => !favCountries.has(code)).slice(0, 3).forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">🕒 ${c.flag} ${escapeHtml(isKo?c.ko:c.en)}</button>`); });
+        [...favCountries].forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">★ ${c.flag} ${escapeHtml(getLocalizedCountryName(c))}</button>`); });
+        recentCountries.filter(code => !favCountries.has(code)).slice(0, 3).forEach(code => { const c = COUNTRY_MAP[code]; if (c) chips.push(`<button type="button" class="cp-chip" data-code="${code}">🕒 ${c.flag} ${escapeHtml(getLocalizedCountryName(c))}</button>`); });
         quickEl.innerHTML = chips.join('');
         quickEl.querySelectorAll('.cp-chip').forEach(b => b.onclick = e => { e.stopPropagation(); select(b.dataset.code); });
       }
@@ -2713,7 +2736,7 @@ async function deleteChatMessage(id) {
       }
       function renderList() {
         const items = getItems(), isKo = currentProfile.preferred_lang === 'ko';
-        listEl.innerHTML = items.map((c, idx) => `<div class="cp-item ${c.code===st.value?'selected':''} ${idx===st.hi?'highlighted':''}" data-code="${c.code}"><div style="display:flex;align-items:center;gap:8px;">${c.flagImg ? `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/>` : `<span>${c.flag}</span>`}<div><div><strong>${escapeHtml(isKo?c.ko:c.en)}</strong> (${escapeHtml(isKo?c.en:c.ko)})</div><div class="cp-item-sub">${escapeHtml(c.continent)} · ${c.code} · ${escapeHtml(c.native)}</div></div></div>${c.code !== 'ALL' ? `<button type="button" class="cp-fav" data-fav="${c.code}">${favCountries.has(c.code)?'★':'☆'}</button>` : ''}</div>`).join('') || `<div style="padding:14px;text-align:center;color:var(--muted);">${escapeHtml(ui('noResults'))}</div>`;
+        listEl.innerHTML = items.map((c, idx) => `<div class="cp-item ${c.code===st.value?'selected':''} ${idx===st.hi?'highlighted':''}" data-code="${c.code}"><div style="display:flex;align-items:center;gap:8px;">${c.flagImg ? `<img class="flag-img" src="${c.flagImg}" alt="" onerror="this.style.display='none'"/>` : `<span>${c.flag}</span>`}<div><div><strong>${escapeHtml(getLocalizedCountryName(c))}</strong> (${escapeHtml(isKo?c.en:c.ko)})</div><div class="cp-item-sub">${c.code}</div></div></div>${c.code !== 'ALL' ? `<button type="button" class="cp-fav" data-fav="${c.code}">${favCountries.has(c.code)?'★':'☆'}</button>` : ''}</div>`).join('') || `<div style="padding:14px;text-align:center;color:var(--muted);">${escapeHtml(ui('noResults'))}</div>`;
         listEl.querySelectorAll('.cp-item').forEach(row => {
           row.onclick = e => {
             if (e.target.dataset.fav) { e.stopPropagation(); const fc = e.target.dataset.fav; favCountries.has(fc) ? favCountries.delete(fc) : favCountries.add(fc); localStorage.setItem('ow_fav_c', JSON.stringify([...favCountries])); renderQuick(); renderList(); return; }
