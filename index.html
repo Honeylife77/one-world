@@ -1263,7 +1263,14 @@
         <div id="compPreviewBox" class="card" style="display:none;min-height:110px;"></div>
         <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);"><span id="compDraftStatus" data-i18n="draftReady">💾 임시저장 대기</span><span id="compCharCount">0 / 2,000</span></div>
         <input id="compHashtags" class="input" data-i18n-ph="phHashtags" placeholder="#여행 #맛집 #문화" />
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="compPhotos" type="file" accept="image/*" multiple class="input" /><input id="compVideoUrl" class="input" data-i18n-ph="phVideoUrl" placeholder="동영상 URL (YouTube / MP4)" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <input id="compPhotos" type="file" accept="image/*" multiple style="display:none;" onchange="updateComposerPhotoLabel(this)" />
+            <label for="compPhotos" class="btn btn-outline btn-sm" style="white-space:nowrap;cursor:pointer;" data-i18n="fileChoose">파일 선택</label>
+            <span id="compPhotosFileName" data-i18n="fileNoneSelected" style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">선택된 파일 없음</span>
+          </div>
+          <input id="compVideoUrl" class="input" data-i18n-ph="phVideoUrl" placeholder="동영상 URL (YouTube / MP4)" />
+        </div>
         <!-- 기존 사진 관리 영역 -->
 <div id="compExistingImages" style="display:none;">
   <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px;">
@@ -2207,6 +2214,26 @@ const UI_VI_NEW_POST_BUTTON_I18N = {
   btnWritePost: '✏️ Bài viết mới'
 };
 Object.assign(UI_EXTRA_I18N.vi, UI_VI_NEW_POST_BUTTON_I18N);
+
+const UI_FILE_INPUT_I18N = {
+  ko: { fileChoose: '파일 선택', fileNoneSelected: '선택된 파일 없음', fileCountSelected: '개 파일 선택됨' },
+  en: { fileChoose: 'Choose files', fileNoneSelected: 'No files selected', fileCountSelected: 'file(s) selected' },
+  ja: { fileChoose: 'ファイルを選択', fileNoneSelected: 'ファイルが選択されていません', fileCountSelected: '個のファイルを選択' },
+  zh: { fileChoose: '选择文件', fileNoneSelected: '未选择文件', fileCountSelected: '个文件已选择' },
+  es: { fileChoose: 'Elegir archivos', fileNoneSelected: 'Ningún archivo seleccionado', fileCountSelected: 'archivo(s) seleccionado(s)' },
+  vi: { fileChoose: 'Chọn tệp', fileNoneSelected: 'Chưa chọn tệp nào', fileCountSelected: 'tệp đã được chọn' },
+  fr: { fileChoose: 'Choisir des fichiers', fileNoneSelected: 'Aucun fichier sélectionné', fileCountSelected: 'fichier(s) sélectionné(s)' }
+};
+for (const [language, values] of Object.entries(UI_FILE_INPUT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+function updateComposerPhotoLabel(input) {
+  const label = document.getElementById('compPhotosFileName');
+  if (!label) return;
+  const lang = currentProfile?.preferred_lang || 'ko';
+  const messages = UI_FILE_INPUT_I18N[lang] || UI_FILE_INPUT_I18N.en;
+  const count = input.files?.length || 0;
+  label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
+}
 
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
