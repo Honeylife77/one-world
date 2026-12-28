@@ -753,7 +753,7 @@
         <div>
           <span class="badge" style="background:rgba(255,255,255,0.16);color:inherit;border:none;margin-bottom:10px;" data-i18n="heroBadge">🌍 ONE WORLD · 글로벌 통합 소통 플랫폼</span>
           <h1 data-i18n="heroTitle">세상은 하나, 우리는 모두 연결되어 있습니다.</h1>
-          <div class="welcome-tagline">Share your country. Discover the world. Connect with people.</div>
+          <div class="welcome-tagline" data-i18n="heroTagline">Share your country. Discover the world. Connect with people.</div>
           <p class="welcome-desc" data-i18n="heroSub">한국어로 작성해도 해외 친구에게는 그 나라의 언어로 자동 번역되어 전달됩니다. 지구본에서 나라를 선택하고, 실시간 채팅과 이야기로 세계인과 연결되세요.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;min-width:210px;">
@@ -1951,6 +1951,17 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{memberCountLoading:'Chargement...',memberCountUnavailable:'Indisponible',memberCountUnit:' membres'}
     };
     for (const [language, values] of Object.entries(UI_GLOBE_COUNT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+    const UI_HERO_I18N = {
+      ko:{heroBadge:'🌍 ONE WORLD · 글로벌 통합 소통 플랫폼',heroTitle:'하나의 지구, 다양한 사람들, 하나의 세상.',heroTagline:'우리나라를 소개하고, 세계를 발견하고, 사람들과 연결하세요.',heroSub:'모국어로 글을 작성하고 자동 번역으로 전 세계 사람들과 소통하세요. 지구본에서 원하는 나라를 선택해 실시간으로 대화할 수 있습니다.',btnWriteFirst:'✏️ 첫 이야기 작성하기'},
+      en:{heroBadge:'🌍 ONE WORLD · Global Integrated Platform',heroTitle:'One Planet. Many People. One World.',heroTagline:'Share your country. Discover the world. Connect with people.',heroSub:'Write in your native language and connect worldwide with automatic translation. Pick any country on the globe and chat live with the world.',btnWriteFirst:'✏️ Write First Story'},
+      ja:{heroBadge:'🌍 ONE WORLD · グローバル交流プラットフォーム',heroTitle:'ひとつの地球。多くの人々。ひとつの世界。',heroTagline:'あなたの国を紹介し、世界を発見し、人々とつながりましょう。',heroSub:'母語で投稿すると自動翻訳で世界中の人々と交流できます。地球儀から好きな国を選んでリアルタイムでチャットしましょう。',btnWriteFirst:'✏️ 最初のストーリーを書く'},
+      zh:{heroBadge:'🌍 ONE WORLD · 全球交流平台',heroTitle:'同一个地球，万千人们，同一个世界。',heroTagline:'分享你的国家，探索世界，与世界各地的人们建立联系。',heroSub:'使用母语发布内容，通过自动翻译与世界各地的人交流。在地球仪上选择任意国家，即可与世界实时聊天。',btnWriteFirst:'✏️ 发布第一篇故事'},
+      es:{heroBadge:'🌍 ONE WORLD · Plataforma global de conexión',heroTitle:'Un planeta. Muchas personas. Un solo mundo.',heroTagline:'Comparte tu país. Descubre el mundo. Conecta con personas.',heroSub:'Escribe en tu idioma nativo y conecta con personas de todo el mundo gracias a la traducción automática. Elige cualquier país del globo y conversa en directo.',btnWriteFirst:'✏️ Escribir la primera historia'},
+      vi:{heroBadge:'🌍 ONE WORLD · Nền tảng kết nối toàn cầu',heroTitle:'Một hành tinh. Muôn người. Một thế giới.',heroTagline:'Chia sẻ đất nước của bạn. Khám phá thế giới. Kết nối mọi người.',heroSub:'Viết bằng ngôn ngữ mẹ đẻ và kết nối với mọi người trên toàn thế giới nhờ tính năng dịch tự động. Chọn bất kỳ quốc gia nào trên địa cầu để trò chuyện trực tiếp.',btnWriteFirst:'✏️ Viết câu chuyện đầu tiên'},
+      fr:{heroBadge:'🌍 ONE WORLD · Plateforme mondiale de rencontre',heroTitle:'Une planète. Des peuples. Un seul monde.',heroTagline:'Partagez votre pays. Découvrez le monde. Rencontrez des gens.',heroSub:'Écrivez dans votre langue maternelle et échangez avec le monde entier grâce à la traduction automatique. Choisissez un pays sur le globe et discutez en direct.',btnWriteFirst:'✏️ Écrire la première histoire'}
+    };
+    for (const [language, values] of Object.entries(UI_HERO_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_COMMON_I18N = {
       ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
