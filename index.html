@@ -2161,6 +2161,21 @@ for (const [language, values] of Object.entries(UI_ANSWER_PLACEHOLDER_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_ZH_HOME_STATS_I18N = {
+  statCountriesVal: '195个国家',
+  statCountriesLbl: '支持的国家',
+  statTransVal: '7种语言',
+  statTransLbl: '自动翻译',
+  loadingCnt: '统计中...',
+  unitPosts: '篇帖子',
+  unitVotes: '个投票',
+  unitMissions: '次参与',
+  statPostsLbl: '世界故事',
+  statVotesLbl: '进行中的投票',
+  statMissionLbl: '任务参与次数'
+};
+Object.assign(UI_EXTRA_I18N.zh, UI_ZH_HOME_STATS_I18N);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
