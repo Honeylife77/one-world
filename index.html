@@ -2122,6 +2122,19 @@ for (const [language, values] of Object.entries(UI_SAME_TIME_BUTTON_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_MORE_BUTTON_I18N = {
+  ko: { moreBtn: '더보기 →' },
+  en: { moreBtn: 'See All →' },
+  ja: { moreBtn: 'すべて見る →' },
+  zh: { moreBtn: '查看全部 →' },
+  es: { moreBtn: 'Ver todo →' },
+  vi: { moreBtn: 'Xem tất cả →' },
+  fr: { moreBtn: 'Tout voir →' }
+};
+for (const [language, values] of Object.entries(UI_MORE_BUTTON_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
