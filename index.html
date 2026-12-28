@@ -3701,6 +3701,59 @@ async function editAnswer(aid) {
 }
 
 
+// ASK THE WORLD 질문 수정용 사진 상태
+let editQuestionImages = [];
+let originalEditQuestionImages = [];
+
+// 질문 수정창의 사진 표시
+function renderEditQuestionPhotos() {
+  const preview = document.getElementById('editQuestionPhotosPreview');
+
+  preview.innerHTML = editQuestionImages.map((img, index) => `
+    <div style="position:relative;width:110px;height:90px;">
+      <img
+        src="${escapeHtml(img.url)}"
+        alt="질문 사진"
+        style="width:100%;height:100%;object-fit:cover;border-radius:8px;"
+      >
+      <button
+        type="button"
+        onclick="removeEditQuestionPhoto(${index})"
+        style="position:absolute;top:3px;right:3px;background:#dc2626;color:white;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;"
+      >✕</button>
+    </div>
+  `).join('');
+}
+
+// 기존 사진 삭제
+function removeEditQuestionPhoto(index) {
+  editQuestionImages.splice(index, 1);
+  renderEditQuestionPhotos();
+}
+
+// 새 사진 선택
+document.getElementById('editQuestionPhotos').addEventListener('change', function () {
+  const files = [...this.files];
+
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+
+    if (editQuestionImages.length >= 4) {
+      toast('사진은 최대 4장까지 첨부할 수 있습니다.');
+      break;
+    }
+
+    editQuestionImages.push({
+      type: 'new',
+      file
+    });
+  }
+
+  this.value = '';
+  renderEditQuestionPhotos();
+});
+
+
 // ASK THE WORLD 질문 수정
 
 async function editQuestion(qid) {
@@ -3716,44 +3769,27 @@ async function editQuestion(qid) {
     return toast('질문 작성자 또는 관리자만 수정할 수 있습니다.');
   }
 
-  const isKo = currentProfile?.preferred_lang === 'ko';
+  // 수정할 질문 정보 입력
+  document.getElementById('editQuestionId').value = qid;
+  document.getElementById('editQuestionTitle').value = question.title || '';
 
-  const title = prompt(
-    isKo ? '질문을 수정하세요:' : 'Edit your question:',
-    question.title
-  );
+  // 기존 사진 불러오기
+  editQuestionImages = (question.media_urls || [])
+    .filter(m => m.type === 'image')
+    .map(img => ({ ...img }));
 
-  if (title === null) return;
+  // 수정 전 원본 사진 별도 보관
+  originalEditQuestionImages = [...editQuestionImages];
 
-  const newTitle = title.trim();
+  // 새 사진 입력 초기화
+  document.getElementById('editQuestionPhotos').value = '';
 
-  if (!newTitle) {
-    return toast(isKo ? '질문을 입력해 주세요.' : 'Please enter a question.');
-  }
+  // 기존 사진 표시
+  renderEditQuestionPhotos();
 
-  const { data, error } = await sb
-    .from('questions')
-    .update({
-      title: newTitle,
-      origin_lang: detectLang(newTitle)
-    })
-    .eq('id', qid)
-    .select('id')
-    .maybeSingle();
-
-  if (error) {
-    console.error('질문 수정 오류:', error);
-    return toast('질문 수정 실패: ' + error.message);
-  }
-
-  if (!data) {
-    return toast('질문을 수정하지 못했습니다. 권한을 확인해 주세요.');
-  }
-
-  await loadAllFromSupabase();
-  toast(isKo ? '질문이 수정되었습니다.' : 'Question updated.');
+  // 수정창 열기
+  openModal('editQuestionModal');
 }
-
 
 
 // ASK THE WORLD 질문 삭제
@@ -4173,5 +4209,53 @@ function updateBoardViewButtons() {
   }
 }, 1000);
   </script>
+  
+<!-- ASK THE WORLD 질문 수정 모달 -->
+<div class="modal-bg" id="editQuestionModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>✏️ 질문 수정</h3>
+      <button class="btn btn-sm" type="button"
+        onclick="closeModal('editQuestionModal')">✕</button>
+    </div>
+
+    <form onsubmit="submitEditQuestion(event)" style="display:grid;gap:12px;">
+      <input type="hidden" id="editQuestionId">
+
+      <label style="font-size:0.85rem;font-weight:600;">질문 내용</label>
+      <textarea
+        id="editQuestionTitle"
+        class="input"
+        rows="3"
+        required
+        maxlength="500"
+      ></textarea>
+
+      <div>
+        <label for="editQuestionPhotos" class="btn btn-outline btn-sm"
+          style="display:inline-flex;cursor:pointer;">
+          📷 사진 추가
+        </label>
+        <input
+          type="file"
+          id="editQuestionPhotos"
+          accept="image/*"
+          multiple
+          style="display:none;"
+        >
+      </div>
+
+      <div id="editQuestionPhotosPreview"
+        style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline"
+          onclick="closeModal('editQuestionModal')">취소</button>
+        <button type="submit" class="btn btn-primary">수정 저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 </body>
 </html>
