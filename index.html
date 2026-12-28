@@ -307,6 +307,54 @@
   }
 }
 
+/* WORLD VOTE 게시판 보기 방식 */
+
+/* 카드형 */
+#voteGrid.board-view-card {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 목록형 */
+#voteGrid.board-view-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+#voteGrid.board-view-list > * {
+  padding: 18px;
+}
+
+/* 간편형 */
+#voteGrid.board-view-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+#voteGrid.board-view-compact > * {
+  padding: 12px;
+  gap: 7px;
+}
+
+/* 갤러리형 */
+#voteGrid.board-view-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+#voteGrid.board-view-gallery > * {
+  padding: 12px;
+  gap: 8px;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  #voteGrid.board-view-card,
+  #voteGrid.board-view-compact,
+  #voteGrid.board-view-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ASK THE WORLD 질문 관리 버튼 */
 .question-actions {
   display: flex;
@@ -808,7 +856,26 @@
     </section>
 
     <section id="view-vote" class="view">
-      <div class="section-head"><h3>📊 WORLD VOTE</h3><button class="btn btn-primary btn-sm" onclick="openModal('createVoteModal')" data-i18n="btnMakeVote">+ 새 투표 만들기</button></div>
+      <div class="section-head">
+  <h3>📊 WORLD VOTE</h3>
+
+  <div class="board-view-controls">
+    <button type="button" class="board-view-btn" data-board="vote" data-mode="card" onclick="setBoardViewMode('vote','card')" title="카드형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="vote" data-mode="list" onclick="setBoardViewMode('vote','list')" title="목록형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="vote" data-mode="compact" onclick="setBoardViewMode('vote','compact')" title="간편형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9h18M3 13h18M3 17h18M3 21h18"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="vote" data-mode="gallery" onclick="setBoardViewMode('vote','gallery')" title="갤러리형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+    </button>
+  </div>
+
+  <button class="btn btn-primary btn-sm" onclick="openModal('createVoteModal')" data-i18n="btnMakeVote">+ 새 투표 만들기</button>
+</div>
       <div class="grid-2" id="voteGrid"></div>
     </section>
 
@@ -2965,7 +3032,15 @@ function renderCommentsTree(postId, comments) {
       const opts = v.vote_options || [], total = opts.reduce((s, o) => s + (o.votes_count || 0), 0), myOpt = dataStore.myVoteRecords[v.id], expired = v.ends_at && new Date(v.ends_at) < new Date();
       return `<div class="card"><div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);"><span class="badge ${expired?'badge-rose':'badge-blue'}">${expired?'🔒':'🗳️'}</span><div style="display:flex;gap:8px;align-items:center;"><span>${total}</span><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id)?ui('transBtn'):ui('originBtn')}</button></div></div><h4 style="font-size:1.02rem;font-weight:700;">${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}</h4><div>${opts.map(o => { const pct = total ? Math.round(((o.votes_count||0)/total)*100) : 0; return `<div class="vote-opt ${myOpt===o.id?'voted':''}" onclick="castVote('${v.id}','${o.id}',${expired})"><div class="vote-fill" style="width:${pct}%"></div><div class="vote-row"><span>${myOpt===o.id?'✓ ':''}${escapeHtml(o.label)}</span><span>${pct}% (${o.votes_count||0})</span></div></div>`; }).join('')}</div></div>`;
     }
-    function renderVotes() { document.getElementById('voteGrid').innerHTML = dataStore.votes.map(renderVoteCard).join('') || `<div class="card">${escapeHtml(ui('emptyV'))}</div>`; }
+function renderVotes() {
+  document.getElementById('voteGrid').innerHTML =
+    dataStore.votes
+      .map(renderVoteCard)
+      .join('') ||
+    `<div class="card">${escapeHtml(ui('emptyV'))}</div>`;
+
+  applyBoardViewMode('vote', 'voteGrid');
+}
     async function castVote(vid, oid, expired) { if (expired) return; if (!currentUser) return openAuthModal(); if (dataStore.myVoteRecords[vid]) return toast(ui('toastDupVote')); const { error } = await sb.from('vote_records').insert({ vote_id: vid, option_id: oid, user_id: currentUser.id, country_code: currentProfile.country_code }); if (error) return toast(error.message); await loadAllFromSupabase(); toast(ui('toastVoted')); }
     async function submitNewVote(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const q = document.getElementById('voteQ').value.trim(), days = parseInt(document.getElementById('voteDays').value, 10), ends_at = new Date(Date.now()+days*86400000).toISOString(); const labels = ['voteO1','voteO2','voteO3'].map(id => document.getElementById(id).value.trim()).filter(Boolean); const { data: vData, error } = await sb.from('votes').insert({ author_id: currentUser.id, question: q, origin_lang: detectLang(q), ends_at }).select().single(); if (error) return toast(error.message); await sb.from('vote_options').insert(labels.map(label => ({ vote_id: vData.id, label }))); e.target.reset(); closeModal('createVoteModal'); await loadAllFromSupabase(); }
 function renderGuides() {
