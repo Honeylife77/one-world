@@ -355,6 +355,62 @@
   }
 }
 
+/* SAME TIME 게시판 보기 방식 */
+
+/* 카드형: 기존 3열 유지 */
+#sameTimeGrid.board-view-card {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 목록형 */
+#sameTimeGrid.board-view-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* 간편형 */
+#sameTimeGrid.board-view-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+#sameTimeGrid.board-view-compact .post-card {
+  padding: 12px;
+  gap: 7px;
+}
+
+/* 갤러리형 */
+#sameTimeGrid.board-view-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+#sameTimeGrid.board-view-gallery .post-card {
+  padding: 12px;
+  gap: 8px;
+}
+
+#sameTimeGrid.board-view-gallery .post-card .media-grid {
+  order: -1;
+  grid-template-columns: 1fr;
+}
+
+#sameTimeGrid.board-view-gallery .post-card .media-grid img,
+#sameTimeGrid.board-view-gallery .post-card .media-grid video {
+  aspect-ratio: 4 / 3;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  #sameTimeGrid.board-view-card,
+  #sameTimeGrid.board-view-compact,
+  #sameTimeGrid.board-view-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ASK THE WORLD 질문 관리 버튼 */
 .question-actions {
   display: flex;
@@ -934,7 +990,26 @@
     </section>
 
     <section id="view-sametime" class="view">
-      <div class="section-head"><h3>🕒 SAME TIME</h3><button class="btn btn-primary btn-sm" onclick="openComposer('same_time')" data-i18n="btnAddSameTime">+ 지금 내 일상 공유</button></div>
+      <div class="section-head">
+  <h3>🕒 SAME TIME</h3>
+
+  <div class="board-view-controls">
+    <button type="button" class="board-view-btn" data-board="same_time" data-mode="card" onclick="setBoardViewMode('same_time','card')" title="카드형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="same_time" data-mode="list" onclick="setBoardViewMode('same_time','list')" title="목록형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="same_time" data-mode="compact" onclick="setBoardViewMode('same_time','compact')" title="간편형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9h18M3 13h18M3 17h18M3 21h18"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="same_time" data-mode="gallery" onclick="setBoardViewMode('same_time','gallery')" title="갤러리형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+    </button>
+  </div>
+
+  <button class="btn btn-primary btn-sm" onclick="openComposer('same_time')" data-i18n="btnAddSameTime">+ 지금 내 일상 공유</button>
+</div>
       <div class="grid-3" id="sameTimeGrid"></div>
     </section>
 
@@ -3437,7 +3512,7 @@ async function markHelpful(type, id) {
   }
 }
     async function toggleCloseQuestion(qid, closed) { await sb.from('questions').update({ is_closed: closed }).eq('id', qid).eq('author_id', currentUser.id); await loadAllFromSupabase(); }
-    function renderSameTime() {
+function renderSameTime() {
   const isKo = currentProfile.preferred_lang === 'ko';
 
   document.getElementById('sameTimeGrid').innerHTML =
@@ -3447,7 +3522,7 @@ async function markHelpful(type, id) {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
 
         return `
-          <div style="display:grid;gap:6px;">
+          <div class="same-time-item" style="display:grid;gap:6px;">
             <div class="badge badge-green" style="justify-content:space-between;">
               <span>🕒 ${c.flag} ${isKo ? c.ko : c.en}</span>
               <strong
@@ -3461,6 +3536,7 @@ async function markHelpful(type, id) {
       })
       .join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
 
+  applyBoardViewMode('same_time', 'sameTimeGrid');
   updateSameTimeClocks();
 }
 
