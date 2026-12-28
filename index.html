@@ -3797,6 +3797,134 @@ async function editQuestion(qid) {
 }
 
 
+async function submitEditQuestion(e) {
+  e.preventDefault();
+
+  if (!currentUser) return openAuthModal();
+
+  const qid = document.getElementById('editQuestionId').value;
+  const question = dataStore.questions.find(q => q.id === qid);
+
+  if (!question) return toast('질문을 찾을 수 없습니다.');
+
+  const isAuthor = question.author_id === currentUser.id;
+  const isAdmin = currentProfile?.is_admin === true;
+
+  if (!isAuthor && !isAdmin) {
+    return toast('질문 작성자 또는 관리자만 수정할 수 있습니다.');
+  }
+
+  const title = document.getElementById('editQuestionTitle').value.trim();
+
+  if (!title) return toast('질문을 입력해 주세요.');
+
+  const media_urls = [];
+  const uploadedPaths = [];
+
+  // 기존 사진과 새 사진을 구분하여 처리
+  for (const img of editQuestionImages) {
+    if (img.type === 'new') {
+      const blob = await optimizeImage(img.file);
+      const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+
+      const { error: uploadError } = await sb.storage
+        .from('oneworld-media')
+        .upload(path, blob, { contentType: 'image/jpeg' });
+
+      if (uploadError) {
+        console.error('질문 사진 업로드 실패:', uploadError);
+
+        if (uploadedPaths.length) {
+          await sb.storage.from('oneworld-media').remove(uploadedPaths);
+        }
+
+        return toast('사진 업로드에 실패했습니다.');
+      }
+
+      uploadedPaths.push(path);
+
+      media_urls.push({
+        type: 'image',
+        url: sb.storage
+          .from('oneworld-media')
+          .getPublicUrl(path).data.publicUrl
+      });
+    } else {
+      media_urls.push({
+        type: 'image',
+        url: img.url
+      });
+    }
+  }
+
+  // 질문 내용과 사진 저장
+  const { data, error } = await sb
+    .from('questions')
+    .update({
+      title,
+      origin_lang: detectLang(title),
+      media_urls
+    })
+    .eq('id', qid)
+    .select('id')
+    .maybeSingle();
+
+  if (error || !data) {
+    console.error('질문 수정 실패:', error);
+
+    if (uploadedPaths.length) {
+      await sb.storage.from('oneworld-media').remove(uploadedPaths);
+    }
+
+    return toast('질문 수정에 실패했습니다.');
+  }
+
+  // 수정 전에는 있었지만 현재는 제거된 사진 파일 정리
+  const remainingUrls = new Set(
+    editQuestionImages
+      .filter(img => img.type !== 'new')
+      .map(img => img.url)
+  );
+
+  const removedPaths = originalEditQuestionImages
+    .filter(img => !remainingUrls.has(img.url))
+    .map(img => {
+      try {
+        const url = new URL(img.url);
+        const marker = '/storage/v1/object/public/oneworld-media/';
+        const index = url.pathname.indexOf(marker);
+
+        return index >= 0
+          ? decodeURIComponent(url.pathname.slice(index + marker.length))
+          : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+
+  if (removedPaths.length) {
+    const { error: removeError } = await sb.storage
+      .from('oneworld-media')
+      .remove(removedPaths);
+
+    if (removeError) {
+      console.error('기존 질문 사진 삭제 실패:', removeError);
+      toast('질문은 수정됐지만 일부 사진 파일 정리에 실패했습니다.');
+    }
+  }
+
+  // 상태 초기화
+  editQuestionImages = [];
+  originalEditQuestionImages = [];
+
+  closeModal('editQuestionModal');
+
+  await loadAllFromSupabase();
+
+  toast('질문이 수정되었습니다.');
+}
+
 // ASK THE WORLD 질문 삭제
 async function deleteQuestion(qid) {
   if (!currentUser) return openAuthModal();
