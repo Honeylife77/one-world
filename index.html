@@ -1669,10 +1669,6 @@ function setFont(fontId, silent = false) {
       vi: { btnJoinChallenge:'🧩 Tham gia nhiệm vụ chung (+1)', challengeJoinedToday:'✅ Đã tham gia hôm nay', challengeNoRecords:'Chưa có bản ghi tham gia nào.', chalRankTitle:'🏆 Bảng xếp hạng quốc gia', chalMyTitle:'🙋 Đóng góp của tôi' },
       fr: { btnJoinChallenge:'🧩 Rejoindre la mission (+1)', challengeJoinedToday:'✅ Participation effectuée aujourd’hui', challengeNoRecords:'Aucune participation pour le moment.', chalRankTitle:'🏆 Classement des pays', chalMyTitle:'🙋 Mes contributions' }
     };
-    for (const [language, values] of Object.entries(UI_CHALLENGE_I18N)) {
-      Object.assign(UI_EXTRA_I18N[language], values);
-    }
-
 function getLocalizedCountryName(countryOrCode) {
       const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
       if (!c) return typeof countryOrCode === 'string' ? countryOrCode : '';
