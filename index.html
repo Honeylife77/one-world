@@ -1660,7 +1660,20 @@ function setFont(fontId, silent = false) {
     }
 
     // 현재 선택한 언어로 국가 이름 표시 (영어/한국어 병기 방지)
-    function getLocalizedCountryName(countryOrCode) {
+    const UI_CHALLENGE_I18N = {
+  ko: { btnJoinChallenge:'🧩 공동 미션 참여 (+1)', challengeJoinedToday:'✅ 오늘 참여 완료', challengeNoRecords:'아직 참여 기록이 없습니다.' },
+  en: { btnJoinChallenge:'🧩 Join Mission (+1)', challengeJoinedToday:'✅ Joined Today', challengeNoRecords:'No participation records yet.' },
+  ja: { btnJoinChallenge:'🧩 共同ミッションに参加 (+1)', challengeJoinedToday:'✅ 本日の参加完了', challengeNoRecords:'まだ参加記録はありません。' },
+  zh: { btnJoinChallenge:'🧩 参加共同任务 (+1)', challengeJoinedToday:'✅ 今日已参与', challengeNoRecords:'暂无参与记录。' },
+  es: { btnJoinChallenge:'🧩 Unirse a la misión (+1)', challengeJoinedToday:'✅ Participación completada hoy', challengeNoRecords:'Aún no hay registros de participación.' },
+  vi: { btnJoinChallenge:'🧩 Tham gia nhiệm vụ chung (+1)', challengeJoinedToday:'✅ Đã tham gia hôm nay', challengeNoRecords:'Chưa có 기록 tham gia nào.' },
+  fr: { btnJoinChallenge:'🧩 Rejoindre la mission (+1)', challengeJoinedToday:'✅ Participation effectuée aujourd’hui', challengeNoRecords:'Aucune participation pour le moment.' }
+};
+for (const [language, values] of Object.entries(UI_CHALLENGE_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
+function getLocalizedCountryName(countryOrCode) {
       const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
       if (!c) return typeof countryOrCode === 'string' ? countryOrCode : '';
       const lang = currentProfile?.preferred_lang || 'ko';
@@ -4723,10 +4736,10 @@ function renderGood() {
   applyBoardViewMode('good_thing', 'goodGrid');
 }
     function renderChallenge() {
-      const byC = {}, isKo = currentProfile.preferred_lang === 'ko';
+      const byC = {};
       dataStore.challengeLogs.forEach(l => { byC[l.country_code] = (byC[l.country_code]||0) + l.points; });
       const sorted = Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,10);
-      document.getElementById('challengeCountryRank').innerHTML = sorted.length ? sorted.map(([code,pts],i) => `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;background:var(--surface-2);"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${isKo?(COUNTRY_MAP[code]?.ko||code):(COUNTRY_MAP[code]?.en||code)}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">-</div>';
+      document.getElementById('challengeCountryRank').innerHTML = sorted.length ? sorted.map(([code,pts],i) => `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;background:var(--surface-2);"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${getLocalizedCountryName(code)}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">' + escapeHtml(ui('challengeNoRecords')) + '</div>';
       const my = currentUser ? dataStore.challengeLogs.filter(l => l.user_id === currentUser.id) : [];
       document.getElementById('challengeMyLogs').innerHTML = my.slice(0,10).map(l => `<div style="font-size:0.84rem;padding:6px 0;border-bottom:1px solid var(--border);">${COUNTRY_MAP[l.country_code]?.flag||''} +${l.points} pt</div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">-</div>';
     }
@@ -4738,7 +4751,7 @@ async function updateChallengeButton() {
 
   if (!currentUser) {
     btn.disabled = false;
-    btn.textContent = '🧩 공동 미션 참여 (+1)';
+    btn.textContent = ui('btnJoinChallenge');
     btn.setAttribute('data-i18n', 'btnJoinChallenge');
     return;
   }
@@ -4754,7 +4767,7 @@ async function updateChallengeButton() {
 
   if (data === true) {
     btn.disabled = true;
-    btn.textContent = '✅ 오늘 참여 완료';
+    btn.textContent = ui('challengeJoinedToday');
     btn.removeAttribute('data-i18n');
     btn.style.opacity = '0.6';
     btn.style.cursor = 'not-allowed';
