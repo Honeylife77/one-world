@@ -3269,14 +3269,14 @@ async function editComment(cid) {
     .find(c => c.id === cid);
 
   if (!comment || comment.author_id !== currentUser.id) {
-    return toast('수정할 권한이 없습니다.');
+    return toast(ui('commentPermission'));
   }
 
   const body = prompt(ui('commentEditPrompt'), comment.body);
   if (body === null) return;
 
   const newBody = body.trim();
-  if (!newBody) return toast('댓글 내용을 입력해 주세요.');
+  if (!newBody) return toast(ui('commentEmpty'));
 
   const { data, error } = await sb
     .from('comments')
@@ -3297,7 +3297,7 @@ async function editComment(cid) {
   if (!data) return toast(ui('commentNoUpdate'));
 
   await loadAllFromSupabase();
-  toast('댓글이 수정되었습니다.');
+  toast(ui('commentUpdated'));
 }
 
 // 본인 댓글 및 답글 삭제
@@ -3322,7 +3322,7 @@ async function deleteComment(cid) {
   if (!data) return toast(ui('commentNoDelete'));
 
   await loadAllFromSupabase();
-  toast('댓글이 삭제되었습니다.');
+  toast(ui('commentDeleted'));
 }
 
 // 댓글 및 답글 표시
@@ -3748,7 +3748,7 @@ async function deleteVote(voteId) {
 
   await loadAllFromSupabase();
 
-  toast('투표가 삭제되었습니다.');
+  toast(ui('voteDeleted'));
 }
 
 
@@ -4026,7 +4026,7 @@ async function submitQuestion(e) {
         await sb.storage.from('oneworld-media').remove(uploadedPaths);
       }
 
-      return toast('사진 업로드에 실패했습니다.');
+      return toast(ui('photoUploadFailed'));
     }
 
     uploadedPaths.push(path);
@@ -4057,7 +4057,7 @@ async function submitQuestion(e) {
       await sb.storage.from('oneworld-media').remove(uploadedPaths);
     }
 
-    return toast('질문 등록에 실패했습니다.');
+    return toast(ui('questionCreateFailed'));
   }
 
   askSelectedPhotos = [];
@@ -4067,7 +4067,7 @@ async function submitQuestion(e) {
 
   await loadAllFromSupabase();
 
-  toast('질문이 등록되었습니다.');
+  toast(ui('questionCreateSuccess'));
 }
 
     async function submitAnswer(e, qid) { e.preventDefault(); if (!currentUser) return openAuthModal(); const body = e.target.querySelector('input').value.trim(); await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) }); await loadAllFromSupabase(); }
@@ -4081,7 +4081,7 @@ async function editAnswer(aid) {
     .find(a => a.id === aid);
 
   if (!answer || answer.author_id !== currentUser.id) {
-    return toast('본인의 답변만 수정할 수 있습니다.');
+    return toast(ui('answerPermissionEdit'));
   }
 
   const isKo = currentProfile.preferred_lang === 'ko';
@@ -4188,13 +4188,13 @@ async function editQuestion(qid) {
   if (!currentUser) return openAuthModal();
 
   const question = dataStore.questions.find(q => q.id === qid);
-  if (!question) return toast('질문을 찾을 수 없습니다.');
+  if (!question) return toast(ui('questionNotFound'));
 
   const isAuthor = question.author_id === currentUser.id;
   const isAdmin = currentProfile?.is_admin === true;
 
   if (!isAuthor && !isAdmin) {
-    return toast('질문 작성자 또는 관리자만 수정할 수 있습니다.');
+    return toast(ui('questionPermission'));
   }
 
   // 수정할 질문 정보 입력
@@ -4239,7 +4239,7 @@ async function submitEditQuestion(e) {
 
   const title = document.getElementById('editQuestionTitle').value.trim();
 
-  if (!title) return toast('질문을 입력해 주세요.');
+  if (!title) return toast(ui('questionEmpty'));
 
   const media_urls = [];
   const uploadedPaths = [];
@@ -4345,7 +4345,7 @@ async function submitEditQuestion(e) {
 
   await loadAllFromSupabase();
 
-  toast('질문이 수정되었습니다.');
+  toast(ui('questionSaved'));
 }
 
 // ASK THE WORLD 질문 삭제
@@ -4399,7 +4399,7 @@ async function deleteAnswer(aid) {
     .find(a => a.id === aid);
 
   if (!answer || answer.author_id !== currentUser.id) {
-    return toast('본인의 답변만 삭제할 수 있습니다.');
+    return toast(ui('answerPermissionDelete'));
   }
 
   const isKo = currentProfile.preferred_lang === 'ko';
@@ -4953,7 +4953,7 @@ function updateBoardViewButtons() {
       const exact = {
         '수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
         '댓글을 수정하지 못했습니다. 권한을 확인해 주세요.':'commentNoUpdate','댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.':'commentNoDelete',
-        '본인의 답변만 수정할 수 없습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 없습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
+        '본인의 답변만 수정할 수 있습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 있습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
         '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
         '질문 작성자 또는 관리자만 수정할 수 있습니다.':'questionPermission','질문을 입력해 주세요.':'questionEmpty','질문이 수정되었습니다.':'questionSaved',
         '질문이 삭제되었습니다.':'questionDeleted','사진은 최대 4장까지 첨부할 수 있습니다.':'photoLimit','사진 업로드에 실패했습니다.':'photoUploadFailed',
