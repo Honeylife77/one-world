@@ -2284,6 +2284,13 @@ function updateComposerPhotoLabel(input) {
   label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
 }
 
+const UI_ZH_COUNTRY_FOLLOW_I18N = {
+  followBtn: '+ 关注',
+  followingBtn: '✓ 已关注',
+  memberCountUnit: '人'
+};
+Object.assign(UI_EXTRA_I18N.zh, UI_ZH_COUNTRY_FOLLOW_I18N);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
