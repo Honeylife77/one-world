@@ -2176,6 +2176,22 @@ const UI_ZH_HOME_STATS_I18N = {
 };
 Object.assign(UI_EXTRA_I18N.zh, UI_ZH_HOME_STATS_I18N);
 
+const UI_VI_HOME_STATS_I18N = {
+  statCountriesVal: '195 quốc gia',
+  statCountriesLbl: 'Quốc gia được hỗ trợ',
+  statTransVal: '7 ngôn ngữ',
+  statTransLbl: 'Tự động dịch',
+  loadingCnt: 'Đang thống kê...',
+  unitPosts: ' bài viết',
+  unitVotes: ' cuộc bình chọn',
+  unitMissions: ' lượt tham gia',
+  unitPerson: ' người',
+  statPostsLbl: 'Câu chuyện thế giới',
+  statVotesLbl: 'Các cuộc bình chọn đang diễn ra',
+  statMissionLbl: 'Lượt tham gia nhiệm vụ'
+};
+Object.assign(UI_EXTRA_I18N.vi, UI_VI_HOME_STATS_I18N);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
