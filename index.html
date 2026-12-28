@@ -1941,6 +1941,17 @@ async function setBoardViewMode(boardKey, mode) {
     };
     for (const [language, values] of Object.entries(UI_GLOBE_PANEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    const UI_GLOBE_COUNT_I18N = {
+      ko:{memberCountLoading:'집계 중...',memberCountUnavailable:'확인 불가',memberCountUnit:'명'},
+      en:{memberCountLoading:'Loading...',memberCountUnavailable:'Unavailable',memberCountUnit:' members'},
+      ja:{memberCountLoading:'集計中...',memberCountUnavailable:'確認できません',memberCountUnit:'人'},
+      zh:{memberCountLoading:'统计中...',memberCountUnavailable:'无法获取',memberCountUnit:'人'},
+      es:{memberCountLoading:'Cargando...',memberCountUnavailable:'No disponible',memberCountUnit:' miembros'},
+      vi:{memberCountLoading:'Đang tải...',memberCountUnavailable:'Không khả dụng',memberCountUnit:' thành viên'},
+      fr:{memberCountLoading:'Chargement...',memberCountUnavailable:'Indisponible',memberCountUnit:' membres'}
+    };
+    for (const [language, values] of Object.entries(UI_GLOBE_COUNT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     const UI_COMMON_I18N = {
       ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
       en:{genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
@@ -2290,10 +2301,10 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
   const el = document.getElementById('selectedCountryMembers');
   if (!el) return;
 
-  el.textContent = '집계 중...';
+  el.textContent = ui('memberCountLoading');
 
   if (!sb) {
-    el.textContent = '확인 불가';
+    el.textContent = ui('memberCountUnavailable');
     return;
   }
 
@@ -2318,7 +2329,7 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
 
   el.textContent = (count ?? 0).toLocaleString(
     currentProfile.preferred_lang || 'ko'
-  ) + '명';
+  ) + ui('memberCountUnit');
 }
 
 function updateSelectedCountryBox() {
@@ -2719,7 +2730,7 @@ async function deleteChatMessage(id) {
       const el = document.getElementById(id); if (!el) return null;
       const st = { value: initialCode, open: false, query: '', continent: 'ALL', hi: 0 };
       el.className = 'cp-wrap';
-      el.innerHTML = `<button type="button" class="cp-trigger"><span class="cp-trigger-main"></span><span>▼</span></button><div class="cp-dropdown"><div class="cp-search-box"><input class="input cp-search" /></div><div class="cp-continents">${['ALL','Asia','Europe','Americas','Africa','Oceania'].map(ct => `<button type="button" class="cp-cont-btn ${ct==='ALL'?'active':''}" data-cont="${ct}">${ct}</button>`).join('')}</div><div class="cp-quick"></div><div class="cp-list"></div></div>`;
+      el.innerHTML = `<button type="button" class="cp-trigger"><span class="cp-trigger-main"></span><span>▼</span></button><div class="cp-dropdown"><div class="cp-search-box"><input class="input cp-search" /></div><div class="cp-continents">${['ALL','Asia','Europe','Americas','Africa','Oceania'].map(ct => `<button type="button" class="cp-cont-btn ${ct==='ALL'?'active':''}" data-cont="${ct}">${ct==='ALL'?ui('allCountries'):getLocalizedContinentName(ct)}</button>`).join('')}</div><div class="cp-quick"></div><div class="cp-list"></div></div>`;
       const trigMain = el.querySelector('.cp-trigger-main'), searchIn = el.querySelector('.cp-search'), quickEl = el.querySelector('.cp-quick'), listEl = el.querySelector('.cp-list');
 
       function renderTrigger() {
@@ -5089,7 +5100,7 @@ function updateBoardViewButtons() {
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
       if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); if (globeState.ready) drawGlobe(); renderAll();
+      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll();
     };
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
