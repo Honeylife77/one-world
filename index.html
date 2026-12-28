@@ -3528,11 +3528,14 @@ function renderAsk() {
 }
 
 
+
 // ASK THE WORLD 사진 선택 및 미리보기
 let askSelectedPhotos = [];
 
-document.getElementById('askPhotosInput').addEventListener('change', function () {
-  const files = [...this.files];
+document.addEventListener('change', function (event) {
+  if (event.target.id !== 'askPhotosInput') return;
+
+  const files = [...event.target.files];
 
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
@@ -3545,7 +3548,7 @@ document.getElementById('askPhotosInput').addEventListener('change', function ()
     askSelectedPhotos.push(file);
   }
 
-  this.value = '';
+  event.target.value = '';
   renderAskPhotoPreview();
 });
 
