@@ -1985,6 +1985,17 @@ async function setBoardViewMode(boardKey, mode) {
     };
     for (const [language, values] of Object.entries(UI_CHAT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    const UI_CHAT_ROOM_I18N = {
+      ko:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:'방',chatRoomCountryDesc:'{country} 문화·일상·여행 실시간 대화방',chatRoomGlobalDesc:'전 세계 누구나 참여하는 공용 실시간 대화방',chatRoomLangDesc:'외국어 학습과 언어 교류를 위한 실시간 채팅방',chatRoomRules:'서로 존중하며 욕설, 스팸, 혐오 표현을 금지합니다.',chatRoomCountryRules:'서로 존중하며 즐겁게 대화해 주세요.',chatDbError:'채팅방 데이터베이스 설정을 확인해 주세요.',chatDbSetup:'Supabase에서 WORLD CHAT SQL을 먼저 실행해 주세요.',chatNoMessages:'아직 대화가 없습니다. 첫 인사를 건네보세요! 👋',chatOrigin:'원문',chatAutoTranslation:'자동 번역',chatShowTranslation:'번역 보기',chatShowOriginal:'원문 보기',chatReply:'답장',chatCopy:'복사',chatReplyTo:'님에게 답장'},
+      en:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:' Chat',chatRoomCountryDesc:'Live chat about {country} culture, daily life, and travel',chatRoomGlobalDesc:'A public live chat room open to everyone worldwide',chatRoomLangDesc:'Live chat for language learning and cultural exchange',chatRoomRules:'Respect everyone. Profanity, spam, and hate speech are prohibited.',chatRoomCountryRules:'Please respect one another and enjoy the conversation.',chatDbError:'Please check the chat database configuration.',chatDbSetup:'Please run the WORLD CHAT SQL in Supabase first.',chatNoMessages:'No messages yet. Say hello first! 👋',chatOrigin:'Original',chatAutoTranslation:'Auto-translated',chatShowTranslation:'Show translation',chatShowOriginal:'Show original',chatReply:'Reply',chatCopy:'Copy',chatReplyTo:' · reply to'},
+      ja:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:'チャット',chatRoomCountryDesc:'{country}の文化・日常・旅行についてのリアルタイムチャット',chatRoomGlobalDesc:'世界中の誰もが参加できる公開リアルタイムチャット',chatRoomLangDesc:'語学学習と言語交流のためのリアルタイムチャット',chatRoomRules:'お互いを尊重し、暴言・スパム・ヘイト表現は禁止です。',chatRoomCountryRules:'お互いを尊重して楽しく会話しましょう。',chatDbError:'チャットデータベースの設定を確認してください。',chatDbSetup:'先にSupabaseでWORLD CHAT SQLを実行してください。',chatNoMessages:'まだメッセージはありません。最初の挨拶を送りましょう！ 👋',chatOrigin:'原文',chatAutoTranslation:'自動翻訳',chatShowTranslation:'翻訳を見る',chatShowOriginal:'原文を見る',chatReply:'返信',chatCopy:'コピー',chatReplyTo:'さんに返信'},
+      zh:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:'聊天室',chatRoomCountryDesc:'实时交流{country}的文化、日常生活和旅行',chatRoomGlobalDesc:'面向全球所有用户开放的公共实时聊天室',chatRoomLangDesc:'用于外语学习和语言交流的实时聊天室',chatRoomRules:'请互相尊重，禁止辱骂、垃圾信息和仇恨言论。',chatRoomCountryRules:'请互相尊重，愉快交流。',chatDbError:'请检查聊天室数据库配置。',chatDbSetup:'请先在 Supabase 中执行 WORLD CHAT SQL。',chatNoMessages:'暂时还没有聊天内容。来打个招呼吧！👋',chatOrigin:'原文',chatAutoTranslation:'自动翻译',chatShowTranslation:'查看译文',chatShowOriginal:'查看原文',chatReply:'回复',chatCopy:'复制',chatReplyTo:' 回复'},
+      es:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:' Chat',chatRoomCountryDesc:'Chat en directo sobre la cultura, la vida diaria y los viajes en {country}',chatRoomGlobalDesc:'Sala pública de chat en directo abierta a todo el mundo',chatRoomLangDesc:'Chat en directo para aprender idiomas e intercambiar lenguas',chatRoomRules:'Respeta a los demás. Se prohíben los insultos, el spam y los discursos de odio.',chatRoomCountryRules:'Respeta a los demás y disfruta de la conversación.',chatDbError:'Comprueba la configuración de la base de datos del chat.',chatDbSetup:'Ejecuta primero el SQL de WORLD CHAT en Supabase.',chatNoMessages:'Todavía no hay mensajes. ¡Saluda primero! 👋',chatOrigin:'Original',chatAutoTranslation:'Traducción automática',chatShowTranslation:'Ver traducción',chatShowOriginal:'Ver original',chatReply:'Responder',chatCopy:'Copiar',chatReplyTo:' · responder a'},
+      vi:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:' Chat',chatRoomCountryDesc:'Trò chuyện trực tiếp về văn hóa, đời sống và du lịch tại {country}',chatRoomGlobalDesc:'Phòng trò chuyện trực tiếp công khai dành cho mọi người trên thế giới',chatRoomLangDesc:'Phòng chat trực tiếp để học ngoại ngữ và trao đổi ngôn ngữ',chatRoomRules:'Hãy tôn trọng lẫn nhau. Nghiêm cấm chửi tục, spam và ngôn từ thù ghét.',chatRoomCountryRules:'Hãy tôn trọng nhau và trò chuyện vui vẻ.',chatDbError:'Vui lòng kiểm tra cấu hình cơ sở dữ liệu trò chuyện.',chatDbSetup:'Vui lòng chạy WORLD CHAT SQL trong Supabase trước.',chatNoMessages:'Chưa có tin nhắn nào. Hãy gửi lời chào đầu tiên! 👋',chatOrigin:'Bản gốc',chatAutoTranslation:'Tự động dịch',chatShowTranslation:'Xem bản dịch',chatShowOriginal:'Xem bản gốc',chatReply:'Trả lời',chatCopy:'Sao chép',chatReplyTo:' · trả lời'},
+      fr:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:' Chat',chatRoomCountryDesc:'Discussion en direct sur la culture, le quotidien et les voyages en {country}',chatRoomGlobalDesc:'Salon public de discussion en direct ouvert au monde entier',chatRoomLangDesc:'Discussion en direct pour apprendre et échanger des langues',chatRoomRules:'Respectez les autres. Les insultes, le spam et les discours haineux sont interdits.',chatRoomCountryRules:'Respectez-vous et profitez de la conversation.',chatDbError:'Veuillez vérifier la configuration de la base de données du chat.',chatDbSetup:'Veuillez d’abord exécuter le SQL WORLD CHAT dans Supabase.',chatNoMessages:'Aucun message pour le moment. Soyez le premier à saluer ! 👋',chatOrigin:'Original',chatAutoTranslation:'Traduction automatique',chatShowTranslation:'Voir la traduction',chatShowOriginal:'Voir l’original',chatReply:'Répondre',chatCopy:'Copier',chatReplyTo:' · répondre à'}
+    };
+    for (const [language, values] of Object.entries(UI_CHAT_ROOM_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     const UI_COMMON_I18N = {
       ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
       en:{genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
@@ -2463,6 +2474,25 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       return BAD_WORDS.some(w => low.includes(w));
     }
 
+    function getChatRoomText(room, field) {
+      const lang = currentProfile?.preferred_lang || 'ko';
+      const code = room?.country_code || (room?.id?.startsWith('country_') ? room.id.slice(8) : '');
+      if (room?.id === 'global_lounge') return field === 'title' ? ui('chatRoomGlobalTitle') : ui('chatRoomGlobalDesc');
+      if (room?.id === 'lang_exchange') return field === 'title' ? ui('chatRoomLangTitle') : ui('chatRoomLangDesc');
+      if (code) {
+        const country = getLocalizedCountryName(code);
+        if (field === 'title') return `${COUNTRY_MAP[code]?.flag || '🌍'} ${country}${ui('chatRoomCountrySuffix')}`;
+        if (field === 'description') return ui('chatRoomCountryDesc').replace('{country}', country);
+      }
+      return room?.[field] || '';
+    }
+
+    function getChatRoomRules(room) {
+      return room?.room_type === 'country' || room?.id?.startsWith('country_')
+        ? ui('chatRoomCountryRules')
+        : ui('chatRoomRules');
+    }
+
     async function loadChatRooms() {
       if (!sb) { renderChatRooms(); return; }
       try {
@@ -2481,8 +2511,8 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       document.getElementById('chatRoomList').innerHTML = sorted.map(r => `
         <button type="button" class="chat-room-item ${r.id === chatState.currentRoomId ? 'active' : ''}" onclick="joinChatRoom('${escapeHtml(r.id)}')">
           <div style="min-width:0;">
-            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.title)}</div>
-            <div style="font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.description || '')}</div>
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(getChatRoomText(r, 'title'))}</div>
+            <div style="font-size:0.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(getChatRoomText(r, 'description'))}</div>
           </div>
           <span>${chatState.favRooms.has(r.id) ? '★' : ''}</span>
         </button>
@@ -2497,15 +2527,15 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       document.getElementById('chatUnreadBadge').style.display = 'none';
 
       const room = chatState.rooms.find(r => r.id === roomId) || chatState.rooms[0];
-      document.getElementById('chatCurrentTitle').textContent = room.title;
-      document.getElementById('chatCurrentDesc').textContent = room.description || '';
-      document.getElementById('chatRulesBanner').textContent = `📢 운영 규칙: ${room.rules || '상호 존중하며 대화해 주세요.'}`;
+      document.getElementById('chatCurrentTitle').textContent = getChatRoomText(room, 'title');
+      document.getElementById('chatCurrentDesc').textContent = getChatRoomText(room, 'description');
+      document.getElementById('chatRulesBanner').textContent = `${ui('chatRulesLabel')} ${getChatRoomRules(room)}`;
       const favBtn = document.getElementById('chatFavBtn');
-      favBtn.textContent = chatState.favRooms.has(roomId) ? '★ 즐겨찾기 중' : '☆ 즐겨찾기';
+      favBtn.textContent = chatState.favRooms.has(roomId) ? ui('chatFavOn') : ui('chatFav');
       renderChatRooms();
 
       const msgBox = document.getElementById('chatMessages');
-      if (!sb) { msgBox.innerHTML = '<div style="margin:auto;color:var(--muted);">DB 연결 후 실시간 채팅이 동작합니다.</div>'; return; }
+      if (!sb) { msgBox.innerHTML = `<div style="margin:auto;color:var(--muted);">${escapeHtml(ui('chatNoRoom'))}</div>`; return; }
 
       try {
         const { data, error } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code)').eq('room_id', roomId).order('created_at', { ascending: true }).limit(80);
@@ -2574,7 +2604,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const visible = chatState.messages.filter(m => !dataStore.blockedUsers.has(m.profiles?.nickname));
 
       if (!visible.length) {
-        box.innerHTML = `<div style="margin:auto;color:var(--muted);font-size:0.86rem;">아직 대화가 없습니다. 첫 인사를 건네보세요! 👋</div>`;
+        box.innerHTML = `<div style="margin:auto;color:var(--muted);font-size:0.86rem;">${escapeHtml(ui('chatEmpty'))}</div>`;
         return;
       }
 
@@ -2700,7 +2730,7 @@ async function deleteChatMessage(id) {
       const id = chatState.currentRoomId;
       if (chatState.favRooms.has(id)) chatState.favRooms.delete(id); else chatState.favRooms.add(id);
       localStorage.setItem('ow_chat_favs', JSON.stringify([...chatState.favRooms]));
-      document.getElementById('chatFavBtn').textContent = chatState.favRooms.has(id) ? '★ 즐겨찾기 중' : '☆ 즐겨찾기';
+      document.getElementById('chatFavBtn').textContent = chatState.favRooms.has(id) ? ui('chatFavOn') : ui('chatFav');
       renderChatRooms();
     }
 
