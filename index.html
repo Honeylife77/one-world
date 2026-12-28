@@ -3739,7 +3739,7 @@ function renderCommentsTree(postId, comments) {
               ${!isGuide && p.author_country_code === p.target_country_code ? `<span class="badge badge-green">${escapeHtml(ui('localBadge'))}</span>` : ''}
             </div>
           </div>
-          ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(p.weather_info)}</div>` : ''}
+          ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text)}</div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
