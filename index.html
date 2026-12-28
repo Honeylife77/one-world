@@ -1893,6 +1893,24 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{btnEdit:'Modifier',btnDel:'Supprimer',commentEditPrompt:'Modifier votre commentaire :',commentDeleteConfirm:'Supprimer ce commentaire ?',commentPermission:'Vous ne pouvez pas modifier ce commentaire.',commentEmpty:'Veuillez saisir un commentaire.',commentUpdated:'Commentaire modifié.',commentDeleted:'Commentaire supprimé.',commentUpdateFailed:'Échec de la modification du commentaire.',commentDeleteFailed:'Échec de la suppression du commentaire.',commentNoUpdate:'Impossible de modifier le commentaire. Vérifiez vos autorisations.',commentNoDelete:'Impossible de supprimer le commentaire. Vérifiez vos autorisations.',answerEditPrompt:'Modifier votre réponse :',answerDeleteConfirm:'Supprimer cette réponse ?',answerPermissionEdit:'Vous pouvez uniquement modifier vos propres réponses.',answerPermissionDelete:'Vous pouvez uniquement supprimer vos propres réponses.',answerEmpty:'Veuillez saisir une réponse.',answerUpdated:'Réponse modifiée.',answerDeleted:'Réponse supprimée.',answerUpdateFailed:'Échec de la modification de la réponse.',answerDeleteFailed:'Échec de la suppression de la réponse.',answerNoUpdate:'Impossible de modifier la réponse. Vérifiez vos autorisations.',answerNoDelete:'Impossible de supprimer la réponse. Vérifiez vos autorisations.',questionEditTitle:'Modifier la question',questionContent:'Question',saveChanges:'Enregistrer les modifications',cancel:'Annuler',questionNotFound:'Question introuvable.',questionPermission:'Seul l’auteur de la question ou un administrateur peut la modifier.',questionEmpty:'Veuillez saisir une question.',questionDeleteConfirm:'Supprimer cette question ?',questionSaved:'Question modifiée.',questionDeleted:'Question supprimée.',questionSaveFailed:'Échec de la modification de la question.',questionDeleteFailed:'Échec de la suppression de la question.',photoLimit:'Vous pouvez joindre jusqu’à 4 photos.',photoUploadFailed:'Échec du téléversement de la photo.',questionCreateFailed:'Échec de la publication de la question.',questionCreateSuccess:'Question publiée.',photoCleanupFailed:'La publication a été enregistrée, mais certains fichiers photo n’ont pas pu être nettoyés.',voteEdit:'Modifier',voteDelete:'Supprimer',voteDeleteConfirm:'Supprimer ce sondage ?',voteDeleted:'Sondage supprimé.',voteDeleteFailed:'Échec de la suppression du sondage.',postDeleteConfirm:'Supprimer cette publication ?',postDeleted:'Publication supprimée.',postDeleteFailed:'Échec de la suppression de la publication.',profileSaveFailed:'Échec de la mise à jour du profil. Veuillez réessayer.',databaseUnavailable:'Impossible de se connecter à la base de données.'}
     };
 
+
+    Object.assign(UI_EXTRA_I18N.ko, {voteDeleteWarning:'투표 진행 여부와 관계없이 삭제되며, 모든 선택지와 투표 기록도 함께 삭제됩니다. 삭제 후에는 복구할 수 없습니다.', voteNotFound:'투표를 찾을 수 없습니다.', votePermission:'투표 작성자 또는 관리자만 삭제할 수 있습니다.', voteNoDelete:'삭제되지 않았습니다. 권한이나 투표 상태를 확인해 주세요.'});
+    Object.assign(UI_EXTRA_I18N.en, {voteDeleteWarning:'This poll will be deleted regardless of its status. All options and voting records will also be permanently deleted.', voteNotFound:'Poll not found.', votePermission:'Only the poll author or an administrator can delete it.', voteNoDelete:'The poll could not be deleted. Check your permissions or the poll status.'});
+    Object.assign(UI_EXTRA_I18N.ja, {voteDeleteWarning:'投票の状態に関係なく削除され、すべての選択肢と投票記録も削除されます。削除後は復元できません。', voteNotFound:'投票が見つかりません。', votePermission:'投票の作成者または管理者のみ削除できます。', voteNoDelete:'削除できませんでした。権限または投票状態を確認してください。'});
+    Object.assign(UI_EXTRA_I18N.zh, {voteDeleteWarning:'无论投票是否进行中，都会删除投票、所有选项及投票记录。删除后无法恢复。', voteNotFound:'未找到投票。', votePermission:'只有投票创建者或管理员可以删除。', voteNoDelete:'无法删除，请检查权限或投票状态。'});
+    Object.assign(UI_EXTRA_I18N.es, {voteDeleteWarning:'La encuesta se eliminará independientemente de su estado, junto con todas las opciones y los votos. No se podrá recuperar.', voteNotFound:'No se encontró la encuesta.', votePermission:'Solo el autor de la encuesta o un administrador puede eliminarla.', voteNoDelete:'No se pudo eliminar. Comprueba los permisos o el estado de la encuesta.'});
+    Object.assign(UI_EXTRA_I18N.vi, {voteDeleteWarning:'Cuộc bình chọn sẽ bị xóa bất kể trạng thái, cùng tất cả lựa chọn và phiếu bầu. Không thể khôi phục sau khi xóa.', voteNotFound:'Không tìm thấy cuộc bình chọn.', votePermission:'Chỉ người tạo cuộc bình chọn hoặc quản trị viên mới có thể xóa.', voteNoDelete:'Không thể xóa. Vui lòng kiểm tra quyền hoặc trạng thái bình chọn.'});
+    Object.assign(UI_EXTRA_I18N.fr, {voteDeleteWarning:'Le sondage sera supprimé quel que soit son état, avec toutes les options et tous les votes. Cette suppression est irréversible.', voteNotFound:'Sondage introuvable.', votePermission:'Seul l’auteur du sondage ou un administrateur peut le supprimer.', voteNoDelete:'Impossible de supprimer le sondage. Vérifiez les autorisations ou son état.'});
+
+    const UI_AUTH_I18N = {
+      ja:{authTitle:'👤 ONE WORLD アカウント',tabLogin:'ログイン',tabSignup:'新規登録',tabReset:'パスワード再設定',lblEmail:'メールアドレス',lblPassword:'パスワード（6文字以上）',lblPasswordConfirm:'パスワード確認',lblNickname:'ニックネーム',lblCountry:'国',phPassword:'パスワードを入力',phPasswordConfirm:'パスワードを再入力',phNickname:'表示名',lblLoggedAccount:'ログイン中のアカウント',btnSaveProfile:'プロフィールを保存',btnLogout:'ログアウト',recTitle:'🔑 新しいパスワードを設定',phNewPw:'新しいパスワード（6文字以上）',btnUpdatePw:'パスワードを変更',pwMatchOk:'✓ パスワードが一致しています',pwMatchErr:'✗ パスワードが一致しません'},
+      zh:{authTitle:'👤 ONE WORLD 账户',tabLogin:'登录',tabSignup:'注册',tabReset:'重置密码',lblEmail:'电子邮箱',lblPassword:'密码（至少6位）',lblPasswordConfirm:'确认密码',lblNickname:'昵称',lblCountry:'国家',phPassword:'请输入密码',phPasswordConfirm:'请再次输入密码',phNickname:'显示昵称',lblLoggedAccount:'当前登录账户',btnSaveProfile:'保存资料',btnLogout:'退出登录',recTitle:'🔑 设置新密码',phNewPw:'新密码（至少6位）',btnUpdatePw:'更新密码',pwMatchOk:'✓ 两次密码一致',pwMatchErr:'✗ 两次密码不一致'},
+      es:{authTitle:'👤 Cuenta de ONE WORLD',tabLogin:'Iniciar sesión',tabSignup:'Registrarse',tabReset:'Restablecer contraseña',lblEmail:'Correo electrónico',lblPassword:'Contraseña (mín. 6 caracteres)',lblPasswordConfirm:'Confirmar contraseña',lblNickname:'Apodo',lblCountry:'País',phPassword:'Introduce tu contraseña',phPasswordConfirm:'Repite la contraseña',phNickname:'Nombre visible',lblLoggedAccount:'Cuenta conectada',btnSaveProfile:'Guardar perfil',btnLogout:'Cerrar sesión',recTitle:'🔑 Crear nueva contraseña',phNewPw:'Nueva contraseña (mín. 6 caracteres)',btnUpdatePw:'Actualizar contraseña',pwMatchOk:'✓ Las contraseñas coinciden',pwMatchErr:'✗ Las contraseñas no coinciden'},
+      vi:{authTitle:'👤 Tài khoản ONE WORLD',tabLogin:'Đăng nhập',tabSignup:'Đăng ký',tabReset:'Đặt lại mật khẩu',lblEmail:'Email',lblPassword:'Mật khẩu (ít nhất 6 ký tự)',lblPasswordConfirm:'Xác nhận mật khẩu',lblNickname:'Biệt danh',lblCountry:'Quốc gia',phPassword:'Nhập mật khẩu',phPasswordConfirm:'Nhập lại mật khẩu',phNickname:'Tên hiển thị',lblLoggedAccount:'Tài khoản đang đăng nhập',btnSaveProfile:'Lưu hồ sơ',btnLogout:'Đăng xuất',recTitle:'🔑 Đặt mật khẩu mới',phNewPw:'Mật khẩu mới (ít nhất 6 ký tự)',btnUpdatePw:'Cập nhật mật khẩu',pwMatchOk:'✓ Mật khẩu khớp',pwMatchErr:'✗ Mật khẩu không khớp'},
+      fr:{authTitle:'👤 Compte ONE WORLD',tabLogin:'Connexion',tabSignup:'Créer un compte',tabReset:'Réinitialiser le mot de passe',lblEmail:'Adresse e-mail',lblPassword:'Mot de passe (6 caractères min.)',lblPasswordConfirm:'Confirmer le mot de passe',lblNickname:'Pseudonyme',lblCountry:'Pays',phPassword:'Saisissez votre mot de passe',phPasswordConfirm:'Saisissez à nouveau le mot de passe',phNickname:'Nom affiché',lblLoggedAccount:'Compte connecté',btnSaveProfile:'Enregistrer le profil',btnLogout:'Déconnexion',recTitle:'🔑 Définir un nouveau mot de passe',phNewPw:'Nouveau mot de passe (6 caractères min.)',btnUpdatePw:'Mettre à jour le mot de passe',pwMatchOk:'✓ Les mots de passe correspondent',pwMatchErr:'✗ Les mots de passe ne correspondent pas'}
+    };
+    for (const [language, values] of Object.entries(UI_AUTH_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
@@ -1903,17 +1921,13 @@ function applyUiLanguage(lang) {
   document.getElementById('uiLangSelect').value = lang;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const val = UI_I18N[lang]?.[el.dataset.i18n] ||
-                UI_I18N.en[el.dataset.i18n] ||
-                UI_I18N.ko[el.dataset.i18n];
+    const val = ui(el.dataset.i18n);
 
     if (val) el.textContent = val;
   });
 
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-    const val = UI_I18N[lang]?.[el.dataset.i18nPh] ||
-                UI_I18N.en[el.dataset.i18nPh] ||
-                UI_I18N.ko[el.dataset.i18nPh];
+    const val = ui(el.dataset.i18nPh);
 
     if (val) el.placeholder = val;
   });
@@ -3565,7 +3579,7 @@ async function editVote(voteId) {
   if (!currentUser) return openAuthModal();
 
   const vote = dataStore.votes.find(v => v.id === voteId);
-  if (!vote) return toast('투표를 찾을 수 없습니다.');
+  if (!vote) return toast(ui('voteNotFound'));
 
   const isAuthor = vote.author_id === currentUser.id;
   const isAdmin = currentProfile?.is_admin === true;
@@ -3718,7 +3732,7 @@ async function deleteVote(voteId) {
   const isAdmin = currentProfile?.is_admin === true;
 
   if (!isAuthor && !isAdmin) {
-    return toast('투표 작성자 또는 관리자만 삭제할 수 있습니다.');
+    return toast(ui('votePermission'));
   }
 
   const confirmed = confirm(
@@ -3743,7 +3757,7 @@ async function deleteVote(voteId) {
   }
 
   if (!data) {
-    return toast('삭제되지 않았습니다. 권한이나 투표 상태를 확인해 주세요.');
+    return toast(ui('voteNoDelete'));
   }
 
   await loadAllFromSupabase();
