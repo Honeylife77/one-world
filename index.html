@@ -1198,6 +1198,15 @@
         <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);"><span id="compDraftStatus" data-i18n="draftReady">💾 임시저장 대기</span><span id="compCharCount">0 / 2,000</span></div>
         <input id="compHashtags" class="input" data-i18n-ph="phHashtags" placeholder="#여행 #맛집 #문화" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><input id="compPhotos" type="file" accept="image/*" multiple class="input" /><input id="compVideoUrl" class="input" data-i18n-ph="phVideoUrl" placeholder="동영상 URL (YouTube / MP4)" /></div>
+        <!-- 기존 사진 관리 영역 -->
+<div id="compExistingImages" style="display:none;">
+  <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px;">
+    기존 사진
+  </div>
+  <div id="compExistingImagesList"
+       style="display:flex;flex-wrap:wrap;gap:10px;">
+  </div>
+</div>
         <label style="font-size:0.84rem;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="compAllowComments" checked /> <span data-i18n="chkAllowComments">댓글 및 답글 허용</span></label>
         <button type="submit" class="btn btn-primary" data-i18n="btnPublish">게시물 등록하기</button>
       </form>
@@ -1541,6 +1550,10 @@ function setFont(fontId, silent = false) {
     
     // 사용자별 게시판 보기 설정
     let boardViewPreferences = {};
+    // 게시글 수정 시 기존 사진 관리
+let composerExistingImages = [];
+// 수정 전 원본 사진 목록 (실제 삭제 대상 비교용)
+let composerOriginalImages = [];
 // 게시판 보기 방식 가져오기
 function getBoardViewMode(boardKey) {
   const allowedModes = ['card', 'list', 'compact', 'gallery'];
@@ -2843,6 +2856,65 @@ async function updateProfile(e) {
     function matchesFollowFilter(p) { return dataStore.followedCountries.has(p.target_country_code) || dataStore.followedUsers.has(p.profiles?.nickname || ''); }
 
     function editPostById(id) { const p = dataStore.posts.find(x => x.id === id); if (p) openComposer(p.service_type, p); }
+    // 기존 사진 목록 표시
+    // 게시글에서 제거된 사진의 Storage 파일 경로 추출
+function getComposerRemovedImagePaths() {
+  const remainingUrls = new Set(
+    composerExistingImages.map(img => img.url)
+  );
+
+  return composerOriginalImages
+    .filter(img => !remainingUrls.has(img.url))
+    .map(img => {
+      try {
+        const url = new URL(img.url);
+        const marker = '/storage/v1/object/public/oneworld-media/';
+        const index = url.pathname.indexOf(marker);
+
+        return index >= 0
+          ? decodeURIComponent(url.pathname.slice(index + marker.length))
+          : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}
+    
+function renderComposerExistingImages() {
+  const box = document.getElementById('compExistingImages');
+  const list = document.getElementById('compExistingImagesList');
+
+  if (!composerExistingImages.length) {
+    box.style.display = 'none';
+    list.innerHTML = '';
+    return;
+  }
+
+  box.style.display = 'block';
+
+  list.innerHTML = composerExistingImages.map((img, index) => `
+    <div style="position:relative;width:110px;">
+      <img
+        src="${escapeHtml(img.url)}"
+        alt="기존 사진"
+        style="width:110px;height:90px;object-fit:cover;border-radius:8px;"
+      >
+      <button
+        type="button"
+        onclick="removeComposerImage(${index})"
+        style="position:absolute;top:4px;right:4px;background:#dc2626;color:white;border:0;border-radius:50%;width:25px;height:25px;cursor:pointer;"
+        title="사진 삭제"
+      >✕</button>
+    </div>
+  `).join('');
+}
+
+// 기존 사진 삭제
+function removeComposerImage(index) {
+  composerExistingImages.splice(index, 1);
+  renderComposerExistingImages();
+}
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
@@ -2859,7 +2931,21 @@ async function updateProfile(e) {
       document.getElementById('compMood').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'mood')?.mood || 'default') : 'default';
       document.getElementById('compVideoUrl').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'video')?.url || '') : '';
       document.getElementById('compAllowComments').checked = editPost ? editPost.allow_comments : true;
-      document.getElementById('compPhotos').value = ''; document.getElementById('compPreviewBox').style.display = 'none'; document.getElementById('compBody').style.display = 'block';
+// 사진 입력 및 기존 사진 초기화
+document.getElementById('compPhotos').value = '';
+
+// 수정 중인 게시글의 기존 사진 불러오기
+composerExistingImages = editPost
+  ? (editPost.media_urls || []).filter(m => m.type === 'image')
+  : [];
+  // 수정 전 원본 사진도 별도로 보관
+composerOriginalImages = [...composerExistingImages];
+
+// 기존 사진 화면에 표시
+renderComposerExistingImages();
+
+document.getElementById('compPreviewBox').style.display = 'none';
+document.getElementById('compBody').style.display = 'block';
       pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile.country_code), true);
       onComposerInput(); openModal('composerModal');
     }
@@ -2890,21 +2976,53 @@ async function updateProfile(e) {
       const allow_comments = document.getElementById('compAllowComments').checked, hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
       const videoUrl = document.getElementById('compVideoUrl').value.trim(), files = [...document.getElementById('compPhotos').files];
 
-      const media_urls = mood !== 'default' ? [{ type: 'mood', mood }] : [];
-      if (files.length > 0) {
-        for (const f of files.slice(0, 4)) {
-          const blob = await optimizeImage(f), path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
-          const { error: upErr } = await sb.storage.from('oneworld-media').upload(path, blob, { contentType: 'image/jpeg' });
-          if (!upErr) media_urls.push({ type: 'image', url: sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl });
-        }
-      } else if (editId) {
-        (dataStore.posts.find(x => x.id === editId)?.media_urls || []).filter(m => m.type === 'image').forEach(img => media_urls.push(img));
-      }
+const media_urls = mood !== 'default' ? [{ type: 'mood', mood }] : [];
+
+// 삭제하지 않고 남겨둔 기존 사진 유지
+composerExistingImages.forEach(img => {
+  media_urls.push(img);
+});
+
+// 새로 선택한 사진 추가
+for (const f of files.slice(0, Math.max(0, 4 - composerExistingImages.length))) {
+  const blob = await optimizeImage(f);
+  const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+
+  const { error: upErr } = await sb.storage
+    .from('oneworld-media')
+    .upload(path, blob, { contentType: 'image/jpeg' });
+
+  if (!upErr) {
+    media_urls.push({
+      type: 'image',
+      url: sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl
+    });
+  }
+}
       if (videoUrl) media_urls.push({ type: 'video', url: videoUrl });
 
       const payload = { service_type, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, media_urls };
       const { error } = editId ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id) : await sb.from('posts').insert(payload);
       if (error) return toast(error.message);
+      // 게시글 저장 성공 후 삭제 대상으로 지정한 기존 사진 파일 정리
+if (editId) {
+  const removedPaths = getComposerRemovedImagePaths();
+
+  if (removedPaths.length > 0) {
+    const { error: removeError } = await sb.storage
+      .from('oneworld-media')
+      .remove(removedPaths);
+
+    if (removeError) {
+      console.error('기존 사진 파일 삭제 실패:', removeError);
+      toast('게시글은 저장됐지만 일부 사진 파일 정리에 실패했습니다.');
+    }
+  }
+}
+
+// 사진 관리 상태 초기화
+composerExistingImages = [];
+composerOriginalImages = [];
       localStorage.removeItem('ow_post_draft'); closeModal('composerModal'); e.target.reset(); await loadAllFromSupabase(); toast(ui('toastPublished'));
     }
 
