@@ -3775,7 +3775,7 @@ ${canManageVote ? `
               <div class="vote-fill" style="width:${pct}%"></div>
 
               <div class="vote-row">
-                <span>${myOpt === o.id ? '✓ ' : ''}${escapeHtml(o.label)}</span>
+                <span>${myOpt === o.id ? '✓ ' : ''}${escapeHtml(getT(v.id, o.label, v.origin_lang).text)}</span>
                 <span>${pct}% (${o.votes_count || 0})</span>
               </div>
             </div>
