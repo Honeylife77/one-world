@@ -2203,6 +2203,11 @@ const UI_VI_CORE_SERVICES_I18N = {
 };
 Object.assign(UI_EXTRA_I18N.vi, UI_VI_CORE_SERVICES_I18N);
 
+const UI_VI_NEW_POST_BUTTON_I18N = {
+  btnWritePost: '✏️ Bài viết mới'
+};
+Object.assign(UI_EXTRA_I18N.vi, UI_VI_NEW_POST_BUTTON_I18N);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
