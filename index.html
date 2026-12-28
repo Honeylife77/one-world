@@ -1902,6 +1902,27 @@ async function setBoardViewMode(boardKey, mode) {
     Object.assign(UI_EXTRA_I18N.vi, {voteDeleteWarning:'Cuộc bình chọn sẽ bị xóa bất kể trạng thái, cùng tất cả lựa chọn và phiếu bầu. Không thể khôi phục sau khi xóa.', voteNotFound:'Không tìm thấy cuộc bình chọn.', votePermission:'Chỉ người tạo cuộc bình chọn hoặc quản trị viên mới có thể xóa.', voteNoDelete:'Không thể xóa. Vui lòng kiểm tra quyền hoặc trạng thái bình chọn.'});
     Object.assign(UI_EXTRA_I18N.fr, {voteDeleteWarning:'Le sondage sera supprimé quel que soit son état, avec toutes les options et tous les votes. Cette suppression est irréversible.', voteNotFound:'Sondage introuvable.', votePermission:'Seul l’auteur du sondage ou un administrateur peut le supprimer.', voteNoDelete:'Impossible de supprimer le sondage. Vérifiez les autorisations ou son état.'});
 
+
+    const UI_COMMON_I18N = {
+      ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
+      en:{genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
+      ja:{genericError:'リクエストを処理できませんでした。もう一度お試しください。',authInvalid:'メールアドレスまたはパスワードが正しくありません。',authExists:'このメールアドレスは既に登録されています。',authWeak:'パスワードは6文字以上で入力してください。',authRate:'リクエストが多すぎます。しばらくしてからお試しください。',nicknameRequired:'ニックネームを入力してください。',chatDeleteConfirm:'このメッセージを削除しますか？',chatDeleted:'メッセージを削除しました。',chatDeleteFailed:'メッセージの削除に失敗しました。',chatNoDelete:'メッセージを削除できませんでした。権限を確認してください。',questionDeleteWarning:'関連する回答もすべて削除されます。',questionNoDelete:'質問を削除できませんでした。権限を確認してください。'},
+      zh:{genericError:'无法完成请求，请稍后重试。',authInvalid:'电子邮箱或密码不正确。',authExists:'此电子邮箱已注册。',authWeak:'密码至少需要6个字符。',authRate:'请求过于频繁，请稍后重试。',nicknameRequired:'请输入昵称。',chatDeleteConfirm:'确定删除这条消息吗？',chatDeleted:'消息已删除。',chatDeleteFailed:'消息删除失败。',chatNoDelete:'无法删除消息，请检查权限。',questionDeleteWarning:'相关回答也会一并删除。',questionNoDelete:'无法删除问题，请检查权限。'},
+      es:{genericError:'No se pudo completar la solicitud. Inténtalo de nuevo.',authInvalid:'El correo electrónico o la contraseña no son correctos.',authExists:'Este correo electrónico ya está registrado.',authWeak:'La contraseña debe tener al menos 6 caracteres.',authRate:'Demasiadas solicitudes. Inténtalo más tarde.',nicknameRequired:'Introduce un apodo.',chatDeleteConfirm:'¿Eliminar este mensaje?',chatDeleted:'Mensaje eliminado.',chatDeleteFailed:'No se pudo eliminar el mensaje.',chatNoDelete:'No se pudo eliminar el mensaje. Comprueba tus permisos.',questionDeleteWarning:'También se eliminarán todas las respuestas relacionadas.',questionNoDelete:'No se pudo eliminar la pregunta. Comprueba tus permisos.'},
+      vi:{genericError:'Không thể hoàn tất yêu cầu. Vui lòng thử lại.',authInvalid:'Email hoặc mật khẩu không chính xác.',authExists:'Email này đã được đăng ký.',authWeak:'Mật khẩu phải có ít nhất 6 ký tự.',authRate:'Quá nhiều yêu cầu. Vui lòng thử lại sau.',nicknameRequired:'Vui lòng nhập biệt danh.',chatDeleteConfirm:'Bạn có muốn xóa tin nhắn này không?',chatDeleted:'Đã xóa tin nhắn.',chatDeleteFailed:'Xóa tin nhắn thất bại.',chatNoDelete:'Không thể xóa tin nhắn. Vui lòng kiểm tra quyền.',questionDeleteWarning:'Tất cả câu trả lời liên quan cũng sẽ bị xóa.',questionNoDelete:'Không thể xóa câu hỏi. Vui lòng kiểm tra quyền.'},
+      fr:{genericError:'La demande n’a pas pu aboutir. Veuillez réessayer.',authInvalid:'L’adresse e-mail ou le mot de passe est incorrect.',authExists:'Cette adresse e-mail est déjà enregistrée.',authWeak:'Le mot de passe doit contenir au moins 6 caractères.',authRate:'Trop de demandes. Veuillez réessayer plus tard.',nicknameRequired:'Veuillez saisir un pseudonyme.',chatDeleteConfirm:'Supprimer ce message ?',chatDeleted:'Message supprimé.',chatDeleteFailed:'Échec de la suppression du message.',chatNoDelete:'Impossible de supprimer le message. Vérifiez vos autorisations.',questionDeleteWarning:'Toutes les réponses associées seront également supprimées.',questionNoDelete:'Impossible de supprimer la question. Vérifiez vos autorisations.'}
+    };
+    for (const [language, values] of Object.entries(UI_COMMON_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+    function localizeBackendError(error) {
+      const message = String(error?.message || '').toLowerCase();
+      const code = String(error?.code || '').toLowerCase();
+      if (code === 'invalid_credentials' || message.includes('invalid login credentials') || message.includes('invalid email or password')) return ui('authInvalid');
+      if (code === 'user_already_exists' || message.includes('user already registered') || message.includes('already been registered')) return ui('authExists');
+      if (code === 'weak_password' || message.includes('password should be at least')) return ui('authWeak');
+      if (code === 'over_request_rate_limit' || message.includes('rate limit') || message.includes('too many requests')) return ui('authRate');
+      return ui('genericError');
+    }
+
     const UI_AUTH_I18N = {
       ja:{authTitle:'👤 ONE WORLD アカウント',tabLogin:'ログイン',tabSignup:'新規登録',tabReset:'パスワード再設定',lblEmail:'メールアドレス',lblPassword:'パスワード（6文字以上）',lblPasswordConfirm:'パスワード確認',lblNickname:'ニックネーム',lblCountry:'国',phPassword:'パスワードを入力',phPasswordConfirm:'パスワードを再入力',phNickname:'表示名',lblLoggedAccount:'ログイン中のアカウント',btnSaveProfile:'プロフィールを保存',btnLogout:'ログアウト',recTitle:'🔑 新しいパスワードを設定',phNewPw:'新しいパスワード（6文字以上）',btnUpdatePw:'パスワードを変更',pwMatchOk:'✓ パスワードが一致しています',pwMatchErr:'✗ パスワードが一致しません'},
       zh:{authTitle:'👤 ONE WORLD 账户',tabLogin:'登录',tabSignup:'注册',tabReset:'重置密码',lblEmail:'电子邮箱',lblPassword:'密码（至少6位）',lblPasswordConfirm:'确认密码',lblNickname:'昵称',lblCountry:'国家',phPassword:'请输入密码',phPasswordConfirm:'请再次输入密码',phNickname:'显示昵称',lblLoggedAccount:'当前登录账户',btnSaveProfile:'保存资料',btnLogout:'退出登录',recTitle:'🔑 设置新密码',phNewPw:'新密码（至少6位）',btnUpdatePw:'更新密码',pwMatchOk:'✓ 两次密码一致',pwMatchErr:'✗ 两次密码不一致'},
@@ -2525,7 +2546,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
 async function deleteChatMessage(id) {
   if (!currentUser) return openAuthModal();
 
-  if (!confirm('메시지를 삭제하시겠습니까?')) return;
+  if (!confirm(ui('chatDeleteConfirm'))) return;
 
   const { data, error } = await sb
     .from('chat_messages')
@@ -2535,11 +2556,11 @@ async function deleteChatMessage(id) {
 
   if (error) {
     console.error('채팅 메시지 삭제 오류:', error);
-    return toast('메시지 삭제 실패: ' + error.message);
+    return toast(ui('chatDeleteFailed'));
   }
 
   if (!data || data.length === 0) {
-    return toast('메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.');
+    return toast(ui('chatNoDelete'));
   }
 
   // 현재 메모리의 메시지 목록에서 삭제
@@ -2548,7 +2569,7 @@ async function deleteChatMessage(id) {
   // 화면 즉시 갱신
   renderChatMessages(false);
 
-  toast('메시지가 삭제되었습니다.');
+  toast(ui('chatDeleted'));
 }
 
 
@@ -2925,7 +2946,7 @@ await openAdminPostLink();
       const email = document.getElementById('authEmail').value.trim();
       if (authMode === 'reset') {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE_URL });
-        if (error) return toast(error.message);
+        if (error) return toast(localizeBackendError(error));
         closeModal('authModal'); return toast(ui('toastResetSent'));
       }
       const password = document.getElementById('authPassword').value;
@@ -2934,11 +2955,11 @@ await openAdminPostLink();
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: SITE_URL } });
-        if (error) return toast(error.message);
+        if (error) return toast(localizeBackendError(error));
         toast(data.session ? ui('toastSignedIn') : ui('toastSignedUp'));
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return toast(error.message);
+        if (error) return toast(localizeBackendError(error));
         toast(ui('toastSignedIn'));
       }
       document.getElementById('authPassword').value = ''; document.getElementById('authPasswordConfirm').value = '';
@@ -2973,7 +2994,7 @@ if (sb?.auth) {
       const p1 = document.getElementById('newRecoveryPw').value, p2 = document.getElementById('newRecoveryPw2').value;
       if (p1 !== p2) return toast(ui('pwMatchErr'));
       const { error } = await sb.auth.updateUser({ password: p1 });
-      if (error) return toast(error.message);
+      if (error) return toast(localizeBackendError(error));
       closeModal('recoveryModal'); toast(ui('toastPwUpdated'));
     }
 
@@ -2986,7 +3007,7 @@ async function updateProfile(e) {
   const country_code = pickers.editCountryPicker.getValue();
 
   if (!nickname) {
-    toast('닉네임을 입력해 주세요.');
+    toast(ui('nicknameRequired'));
     return;
   }
 
@@ -3193,7 +3214,7 @@ for (const f of files.slice(0, Math.max(0, 4 - composerExistingImages.length))) 
 
       const payload = { service_type, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, media_urls };
       const { error } = editId ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id) : await sb.from('posts').insert(payload);
-      if (error) return toast(error.message);
+      if (error) return toast(localizeBackendError(error));
       // 게시글 저장 성공 후 삭제 대상으로 지정한 기존 사진 파일 정리
 if (editId) {
   const removedPaths = getComposerRemovedImagePaths();
@@ -4401,7 +4422,7 @@ async function deleteQuestion(qid) {
   }
 
   await loadAllFromSupabase();
-  toast(isKo ? '질문이 삭제되었습니다.' : 'Question deleted.');
+  toast(ui('questionDeleted'));
 }
 
 // ASK THE WORLD 답변 삭제
