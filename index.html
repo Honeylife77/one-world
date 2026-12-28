@@ -699,6 +699,14 @@
 
           <button type="button" class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기">가±</button>
           <button type="button" id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()" data-i18n="btnLogin">👤 로그인</button>
+          <button
+  type="button"
+  id="myPageBtn"
+  class="btn btn-outline btn-sm"
+  onclick="openMyPage()"
+  data-i18n="myPage"
+  style="display:none;"
+>👤 마이페이지</button>
         </div>
       </div>
     </div>
@@ -1131,6 +1139,26 @@
       <div class="grid-2"><div class="card"><h4 data-i18n="chalRankTitle">🏆 국가별 참여 기록</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div><div class="card"><h4 data-i18n="chalMyTitle">🙋 나의 개인 참여 기록</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div></div>
     </section>
   </main>
+  
+  <!-- MY PAGE -->
+<section id="view-mypage" class="view">
+  <div class="section-head">
+    <h3>👤 MY PAGE</h3>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h4>👤 내 프로필</h4>
+    <div id="myPageProfile"></div>
+  </div>
+
+  <div class="card">
+    <h4>🖥️ 게시판 보기 설정</h4>
+    <p style="color:var(--muted);font-size:0.85rem;">
+      각 게시판에서 사용할 기본 화면 모양을 선택할 수 있습니다.
+    </p>
+    <div id="myPageViewSettings"></div>
+  </div>
+</section>
 
   <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -1708,7 +1736,7 @@ async function setBoardViewMode(boardKey, mode) {
         btnWritePost:'✏️ 새 글 작성', btnAskQ:'질문하기', btnMakeVote:'+ 새 투표 만들기', btnAddCountry:'+ 우리나라 소개하기', btnAddSameTime:'+ 지금 내 일상 공유', btnAddGood:'+ 따뜻한 소식 쓰기', btnJoinChallenge:'🧩 공동 미션 참여 (+1)',
         optAll:'전체', catDaily:'일상 이야기', catTravel:'여행 · 문화', catHobby:'취미 · 관심사', catLocal:'현지 생활정보', catFree:'자유게시판',
         lblBookmark:'북마크', lblFollowShort:'팔로우', chkLocalOnly:'실제 현지인 글만', phSearchTag:'검색 / #해시태그...', phAskTitle:'전 세계 또는 특정 국가에 궁금한 점을 질문하세요...',
-        chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔',
+        chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔', myPage:'👤 마이페이지',
         authTitle:'👤 ONE WORLD 계정', tabLogin:'로그인', tabSignup:'회원가입', tabReset:'비밀번호 찾기', lblEmail:'이메일', lblPassword:'비밀번호 (6자 이상)', lblPasswordConfirm:'비밀번호 확인', lblNickname:'닉네임', lblCountry:'실제 거주/설정 국가',
         phPassword:'비밀번호 입력', phPasswordConfirm:'비밀번호를 한 번 더 입력하세요', phNickname:'표시될 닉네임', lblLoggedAccount:'로그인 계정', btnSaveProfile:'프로필 저장', btnLogout:'로그아웃',
         recTitle:'🔑 새 비밀번호 설정', phNewPw:'새 비밀번호 (6자 이상)', btnUpdatePw:'비밀번호 변경',
@@ -2760,12 +2788,14 @@ await openAdminPostLink();
         document.getElementById('editNickname').value = currentProfile.nickname;
         pickers.editCountryPicker?.setValue(currentProfile.country_code, true);
         adminWrap.style.display = currentProfile.is_admin ? 'inline' : 'none';
+        document.getElementById('myPageBtn').style.display = 'inline-flex';
         renderFollowSummary(); renderBlockedList();
       } else {
         btn.textContent = ui('btnLogin');
         document.getElementById('authLoggedOutBox').style.display = 'grid';
         document.getElementById('authLoggedInBox').style.display = 'none';
         adminWrap.style.display = 'none';
+        document.getElementById('myPageBtn').style.display = 'none';
       }
     }
 
@@ -4584,7 +4614,113 @@ async function openAdminPostLink() {
       if (tab === 'chat') { loadChatRooms(); joinChatRoom(chatState.currentRoomId); }
       renderActiveView();
     }
-    function renderActiveView() { ({ home:renderHome, chat:() => renderChatMessages(false), talk:renderTalk, vote:renderVotes, country:renderGuides, ask:renderAsk, sametime:renderSameTime, good:renderGood, challenge:renderChallenge })[activeTab]?.(); }
+    
+    // MY PAGE 열기
+function openMyPage() {
+  if (!currentUser) {
+    return openAuthModal();
+  }
+
+  switchTab('mypage');
+}
+
+// MY PAGE 화면 표시
+function renderMyPage() {
+  if (!currentUser) return openAuthModal();
+
+  // 내 프로필 표시
+  const country = COUNTRY_MAP[currentProfile?.country_code];
+
+  document.getElementById('myPageProfile').innerHTML = `
+    <div style="display:grid;gap:8px;">
+      <div>
+        <span style="color:var(--muted);">닉네임</span>
+        <strong style="margin-left:8px;">
+          ${escapeHtml(currentProfile?.nickname || '')}
+        </strong>
+      </div>
+      <div>
+        <span style="color:var(--muted);">국가</span>
+        <strong style="margin-left:8px;">
+          ${country?.flag || '🌍'}
+          ${escapeHtml(currentProfile?.country_code || '')}
+        </strong>
+      </div>
+      <div>
+        <span style="color:var(--muted);">이메일</span>
+        <span style="margin-left:8px;">
+          ${escapeHtml(currentUser.email || '')}
+        </span>
+      </div>
+    </div>
+  `;
+
+  // 게시판별 보기 설정
+  const boards = [
+    { key: 'talk', name: '🌍 WORLD TALK' },
+    { key: 'my_country', name: '🏯 MY COUNTRY' },
+    { key: 'ask', name: '❓ ASK THE WORLD' },
+    { key: 'vote', name: '📊 WORLD VOTE' },
+    { key: 'same_time', name: '🕒 SAME TIME' },
+    { key: 'good_thing', name: '💚 ONE GOOD THING' }
+  ];
+
+  const modes = [
+    { key: 'card', name: '카드형' },
+    { key: 'list', name: '목록형' },
+    { key: 'compact', name: '간편형' },
+    { key: 'gallery', name: '갤러리형' }
+  ];
+
+  const icons = {
+    card: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>',
+    compact: '<svg viewBox="0 0 24 24"><path d="M3 5h18M3 9h18M3 13h18M3 17h18M3 21h18"/></svg>',
+    gallery: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>'
+  };
+
+  document.getElementById('myPageViewSettings').innerHTML =
+    boards.map(board => `
+      <div style="padding:14px 0;border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;margin-bottom:10px;">
+          ${board.name}
+        </div>
+
+        <div class="board-view-controls">
+          ${modes.map(mode => `
+            <button
+              type="button"
+              class="board-view-btn"
+              data-board="${board.key}"
+              data-mode="${mode.key}"
+              onclick="setBoardViewMode('${board.key}','${mode.key}')"
+              title="${mode.name}"
+              aria-label="${mode.name}"
+            >
+              ${icons[mode.key]}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+  updateBoardViewButtons();
+}
+
+function renderActiveView() {
+  ({
+    home: renderHome,
+    chat: () => renderChatMessages(false),
+    talk: renderTalk,
+    vote: renderVotes,
+    country: renderGuides,
+    ask: renderAsk,
+    sametime: renderSameTime,
+    good: renderGood,
+    challenge: renderChallenge,
+    mypage: renderMyPage
+  })[activeTab]?.();
+}
 function renderAll() {
   renderHome();
   renderActiveView();
