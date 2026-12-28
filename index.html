@@ -1166,7 +1166,16 @@
     </p>
     <div id="myPageViewSettings"></div>
   </div>
-</section>
+<!-- MY PAGE 내 활동 -->
+<div class="card" style="margin-top:18px;">
+  <h4>📚 내 활동</h4>
+  <p style="color:var(--muted);font-size:0.85rem;">
+    내가 작성한 게시글, 질문, 투표를 확인할 수 있습니다.
+  </p>
+
+  <div id="myPageActivity"></div>
+</div>  
+  </section>
 
   <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -4712,7 +4721,136 @@ function renderMyPage() {
       </div>
     `).join('');
 
+  // 게시판 보기 버튼 상태 갱신
   updateBoardViewButtons();
+
+  // MY PAGE 내 활동 표시
+  renderMyPageActivity();
+}
+
+// MY PAGE 내 활동 목록 표시
+function renderMyPageActivity() {
+  if (!currentUser) return;
+
+  const container = document.getElementById('myPageActivity');
+  if (!container) return;
+
+  const myPosts = dataStore.posts.filter(
+    p => p.author_id === currentUser.id
+  );
+
+  const myQuestions = dataStore.questions.filter(
+    q => q.author_id === currentUser.id
+  );
+
+  const myVotes = dataStore.votes.filter(
+    v => v.author_id === currentUser.id
+  );
+
+  const boardNames = {
+    talk: '🌍 WORLD TALK',
+    my_country: '🏯 MY COUNTRY',
+    same_time: '🕒 SAME TIME',
+    good_thing: '💚 ONE GOOD THING'
+  };
+
+  const postItems = myPosts.map(post => ({
+    type: 'post',
+    board: post.service_type,
+    boardName: boardNames[post.service_type] || '게시글',
+    title: post.title || post.body || '(제목 없음)',
+    id: post.id,
+    createdAt: post.created_at
+  }));
+
+  const questionItems = myQuestions.map(question => ({
+    type: 'question',
+    board: 'ask',
+    boardName: '❓ ASK THE WORLD',
+    title: question.title,
+    id: question.id,
+    createdAt: question.created_at
+  }));
+
+  const voteItems = myVotes.map(vote => ({
+    type: 'vote',
+    board: 'vote',
+    boardName: '📊 WORLD VOTE',
+    title: vote.question,
+    id: vote.id,
+    createdAt: vote.created_at
+  }));
+
+  const activities = [
+    ...postItems,
+    ...questionItems,
+    ...voteItems
+  ].sort((a, b) =>
+    new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+  );
+
+  if (activities.length === 0) {
+    container.innerHTML = `
+      <p style="color:var(--muted);font-size:0.9rem;">
+        아직 작성한 게시글, 질문 또는 투표가 없습니다.
+      </p>
+    `;
+    return;
+  }
+
+  container.innerHTML = activities.map(item => `
+    <button
+      type="button"
+      class="btn btn-outline"
+      onclick="openMyActivity('${item.type}','${item.id}')"
+      style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;text-align:left;"
+    >
+      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        <span style="font-size:0.75rem;color:var(--muted);">
+          ${item.boardName}
+        </span>
+        <br>
+        <strong>${escapeHtml(item.title)}</strong>
+      </span>
+      <span>›</span>
+    </button>
+  `).join('');
+}
+
+// MY PAGE 내 활동 클릭 시 해당 게시판으로 이동
+function openMyActivity(type, id) {
+  const item = type === 'post'
+    ? dataStore.posts.find(p => p.id === id)
+    : type === 'question'
+      ? dataStore.questions.find(q => q.id === id)
+      : dataStore.votes.find(v => v.id === id);
+
+  if (!item) {
+    return toast('해당 활동을 찾을 수 없습니다.');
+  }
+
+  let tab = '';
+
+  if (type === 'post') {
+    const tabMap = {
+      talk: 'talk',
+      my_country: 'country',
+      same_time: 'sametime',
+      good_thing: 'good'
+    };
+
+    tab = tabMap[item.service_type];
+  } else if (type === 'question') {
+    tab = 'ask';
+  } else if (type === 'vote') {
+    tab = 'vote';
+  }
+
+  if (!tab) {
+    return toast('게시판 정보를 확인할 수 없습니다.');
+  }
+
+  switchTab(tab);
 }
 
 function renderActiveView() {
