@@ -3583,13 +3583,13 @@ ${canManageVote ? `
   <button class="btn btn-outline btn-sm"
     style="padding:2px 6px;font-size:0.72rem;white-space:nowrap;"
     onclick="editVote('${v.id}')">
-    ✏️ 수정
+    ✏️ ${ui('voteEdit')}
   </button>
 
   <button class="btn btn-danger btn-sm"
     style="padding:2px 6px;font-size:0.72rem;white-space:nowrap;"
     onclick="deleteVote('${v.id}')">
-    🗑️ 삭제
+    🗑️ ${ui('voteDelete')}
   </button>
 ` : ''}
 
