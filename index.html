@@ -1241,6 +1241,46 @@
       <form onsubmit="submitNewVote(event)" style="display:grid;gap:10px;"><input id="voteQ" class="input" data-i18n-ph="phVoteQ" placeholder="투표 질문" required /><input id="voteO1" class="input" data-i18n-ph="phVoteO1" placeholder="선택지 1" required /><input id="voteO2" class="input" data-i18n-ph="phVoteO2" placeholder="선택지 2" required /><input id="voteO3" class="input" data-i18n-ph="phVoteO3" placeholder="선택지 3 (선택)" /><select id="voteDays" class="select"><option value="3" data-i18n="days3">3일간</option><option value="7" selected data-i18n="days7">7일간</option><option value="30" data-i18n="days30">30일간</option></select><button type="submit" class="btn btn-primary" data-i18n="btnCreateVote">투표 등록하기</button></form>
     </div>
   </div>
+  
+<!-- WORLD VOTE 투표 수정 모달 -->
+<div class="modal-bg" id="editVoteModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>✏️ 투표 수정</h3>
+      <button class="btn btn-sm" type="button"
+        onclick="closeModal('editVoteModal')">✕</button>
+    </div>
+
+    <form onsubmit="submitEditVote(event)" style="display:grid;gap:10px;">
+      <input type="hidden" id="editVoteId">
+
+      <input id="editVoteQ" class="input"
+        placeholder="투표 질문" required maxlength="300">
+
+      <div id="editVoteOptions"
+        style="display:grid;gap:10px;"></div>
+
+      <button type="button" class="btn btn-outline"
+        onclick="addEditVoteOption()">
+        ＋ 선택지 추가
+      </button>
+
+      <p style="font-size:0.8rem;color:var(--muted);margin:0;">
+        이미 투표 기록이 있는 선택지는 수정하거나 삭제할 수 없습니다.
+      </p>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline"
+          onclick="closeModal('editVoteModal')">
+          취소
+        </button>
+        <button type="submit" class="btn btn-primary">
+          수정 저장
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
 
   <div class="modal-bg" id="disqusModal">
     <div class="modal-box" style="max-width:760px;"><div class="modal-head"><h3 id="disqusModalTitle">💬 Disqus</h3><button class="btn btn-sm" onclick="closeModal('disqusModal')">✕</button></div><div id="disqus_thread"></div></div>
@@ -1572,6 +1612,8 @@ function setFont(fontId, silent = false) {
     
     // 사용자별 게시판 보기 설정
     let boardViewPreferences = {};
+    // WORLD VOTE 수정 상태
+let editVoteOptions = [];
     // 게시글 수정 시 기존 사진 관리
 let composerExistingImages = [];
 // 수정 전 원본 사진 목록 (실제 삭제 대상 비교용)
@@ -3322,10 +3364,71 @@ function renderCommentsTree(postId, comments) {
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
     }
-    function renderVoteCard(v) {
-      const opts = v.vote_options || [], total = opts.reduce((s, o) => s + (o.votes_count || 0), 0), myOpt = dataStore.myVoteRecords[v.id], expired = v.ends_at && new Date(v.ends_at) < new Date();
-      return `<div class="card"><div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);"><span class="badge ${expired?'badge-rose':'badge-blue'}">${expired?'🔒':'🗳️'}</span><div style="display:flex;gap:8px;align-items:center;"><span>${total}</span><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id)?ui('transBtn'):ui('originBtn')}</button></div></div><h4 style="font-size:1.02rem;font-weight:700;">${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}</h4><div>${opts.map(o => { const pct = total ? Math.round(((o.votes_count||0)/total)*100) : 0; return `<div class="vote-opt ${myOpt===o.id?'voted':''}" onclick="castVote('${v.id}','${o.id}',${expired})"><div class="vote-fill" style="width:${pct}%"></div><div class="vote-row"><span>${myOpt===o.id?'✓ ':''}${escapeHtml(o.label)}</span><span>${pct}% (${o.votes_count||0})</span></div></div>`; }).join('')}</div></div>`;
-    }
+
+function renderVoteCard(v) {
+  const opts = v.vote_options || [];
+  const total = opts.reduce((s, o) => s + (o.votes_count || 0), 0);
+  const myOpt = dataStore.myVoteRecords[v.id];
+  const expired = v.ends_at && new Date(v.ends_at) < new Date();
+
+  const canManageVote =
+    currentUser &&
+    (v.author_id === currentUser.id || currentProfile?.is_admin === true);
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);">
+        <span class="badge ${expired ? 'badge-rose' : 'badge-blue'}">
+          ${expired ? '🔒' : '🗳️'}
+        </span>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span>${total}</span>
+
+          <button class="btn btn-outline btn-sm"
+            style="padding:2px 8px;"
+            onclick="toggleOrigin('${v.id}')">
+            ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
+          </button>
+
+          ${canManageVote ? `
+            <button class="btn btn-outline btn-sm"
+              style="padding:2px 8px;"
+              onclick="editVote('${v.id}')">
+              ✏️ 수정
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <h4 style="font-size:1.02rem;font-weight:700;">
+        ${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}
+      </h4>
+
+      <div>
+        ${opts.map(o => {
+          const pct = total
+            ? Math.round(((o.votes_count || 0) / total) * 100)
+            : 0;
+
+          return `
+            <div class="vote-opt ${myOpt === o.id ? 'voted' : ''}"
+              onclick="castVote('${v.id}','${o.id}',${expired})">
+
+              <div class="vote-fill" style="width:${pct}%"></div>
+
+              <div class="vote-row">
+                <span>${myOpt === o.id ? '✓ ' : ''}${escapeHtml(o.label)}</span>
+                <span>${pct}% (${o.votes_count || 0})</span>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
 function renderVotes() {
   document.getElementById('voteGrid').innerHTML =
     dataStore.votes
@@ -3337,6 +3440,154 @@ function renderVotes() {
 }
     async function castVote(vid, oid, expired) { if (expired) return; if (!currentUser) return openAuthModal(); if (dataStore.myVoteRecords[vid]) return toast(ui('toastDupVote')); const { error } = await sb.from('vote_records').insert({ vote_id: vid, option_id: oid, user_id: currentUser.id, country_code: currentProfile.country_code }); if (error) return toast(error.message); await loadAllFromSupabase(); toast(ui('toastVoted')); }
     async function submitNewVote(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const q = document.getElementById('voteQ').value.trim(), days = parseInt(document.getElementById('voteDays').value, 10), ends_at = new Date(Date.now()+days*86400000).toISOString(); const labels = ['voteO1','voteO2','voteO3'].map(id => document.getElementById(id).value.trim()).filter(Boolean); const { data: vData, error } = await sb.from('votes').insert({ author_id: currentUser.id, question: q, origin_lang: detectLang(q), ends_at }).select().single(); if (error) return toast(error.message); await sb.from('vote_options').insert(labels.map(label => ({ vote_id: vData.id, label }))); e.target.reset(); closeModal('createVoteModal'); await loadAllFromSupabase(); }
+
+// WORLD VOTE 수정 화면 열기
+async function editVote(voteId) {
+  if (!currentUser) return openAuthModal();
+
+  const vote = dataStore.votes.find(v => v.id === voteId);
+  if (!vote) return toast('투표를 찾을 수 없습니다.');
+
+  const isAuthor = vote.author_id === currentUser.id;
+  const isAdmin = currentProfile?.is_admin === true;
+
+  if (!isAuthor && !isAdmin) {
+    return toast('투표 작성자 또는 관리자만 수정할 수 있습니다.');
+  }
+
+  // 기존 선택지와 득표수 불러오기
+  editVoteOptions = (vote.vote_options || []).map(option => ({
+    id: option.id,
+    label: option.label,
+    votes_count: option.votes_count || 0,
+    isNew: false
+  }));
+
+  document.getElementById('editVoteId').value = voteId;
+  document.getElementById('editVoteQ').value = vote.question || '';
+
+  renderEditVoteOptions();
+  openModal('editVoteModal');
+}
+
+// 수정 모달의 선택지 표시
+function renderEditVoteOptions() {
+  const container = document.getElementById('editVoteOptions');
+
+  container.innerHTML = editVoteOptions.map((option, index) => {
+    const locked = !option.isNew && option.votes_count > 0;
+
+    return `
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input
+          class="input"
+          value="${escapeHtml(option.label)}"
+          placeholder="선택지 ${index + 1}"
+          maxlength="200"
+          ${locked ? 'disabled' : ''}
+          oninput="editVoteOptions[${index}].label=this.value"
+          style="flex:1;min-width:0;"
+        >
+
+        ${locked
+          ? `<span title="이미 투표한 사람이 있습니다."
+              style="font-size:0.8rem;color:var(--muted);">🔒 ${option.votes_count}표</span>`
+          : `<button type="button"
+              class="btn btn-danger btn-sm"
+              onclick="removeEditVoteOption(${index})">✕</button>`
+        }
+      </div>
+    `;
+  }).join('');
+}
+
+// 선택지 추가
+function addEditVoteOption() {
+  if (editVoteOptions.length >= 10) {
+    return toast('선택지는 최대 10개까지 가능합니다.');
+  }
+
+  editVoteOptions.push({
+    id: null,
+    label: '',
+    votes_count: 0,
+    isNew: true
+  });
+
+  renderEditVoteOptions();
+}
+
+// 선택지 삭제
+function removeEditVoteOption(index) {
+  const option = editVoteOptions[index];
+
+  if (!option) return;
+  if (!option.isNew && option.votes_count > 0) {
+    return toast('이미 투표 기록이 있는 선택지는 삭제할 수 없습니다.');
+  }
+
+  editVoteOptions.splice(index, 1);
+  renderEditVoteOptions();
+}
+
+
+// WORLD VOTE 수정 저장
+async function submitEditVote(e) {
+  e.preventDefault();
+
+  if (!currentUser) return openAuthModal();
+
+  const voteId = document.getElementById('editVoteId').value;
+  const question = document.getElementById('editVoteQ').value.trim();
+
+  const vote = dataStore.votes.find(v => v.id === voteId);
+  if (!vote) return toast('투표를 찾을 수 없습니다.');
+
+  const isAuthor = vote.author_id === currentUser.id;
+  const isAdmin = currentProfile?.is_admin === true;
+
+  if (!isAuthor && !isAdmin) {
+    return toast('투표 수정 권한이 없습니다.');
+  }
+
+  const options = editVoteOptions
+    .map(option => ({
+      id: option.id,
+      label: option.label.trim()
+    }));
+
+  if (!question) return toast('투표 질문을 입력해 주세요.');
+
+  if (options.length < 2 || options.length > 10) {
+    return toast('선택지는 2개 이상 10개 이하로 입력해 주세요.');
+  }
+
+  if (options.some(option => !option.label)) {
+    return toast('비어 있는 선택지가 있습니다.');
+  }
+
+  const { error } = await sb.rpc('update_world_vote', {
+    p_vote_id: voteId,
+    p_question: question,
+    p_origin_lang: detectLang(question),
+    p_options: options
+  });
+
+  if (error) {
+    console.error('투표 수정 실패:', error);
+    return toast(error.message);
+  }
+
+  editVoteOptions = [];
+
+  closeModal('editVoteModal');
+
+  await loadAllFromSupabase();
+
+  toast('투표가 수정되었습니다.');
+}
+
+
 function renderGuides() {
   const c = pickers.guideCountryPicker?.getValue() || 'ALL';
   const localOnly = document.getElementById('localVerifiedOnly').checked;
