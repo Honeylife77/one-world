@@ -1718,7 +1718,7 @@ async function setBoardViewMode(boardKey, mode) {
 
   // 로그인하지 않은 경우
   if (!currentUser) {
-    alert('게시판 보기 설정은 로그인 후 이용할 수 있습니다.');
+    alert(ui('boardSettingsLogin'));
     return;
   }
 
@@ -1739,7 +1739,7 @@ async function setBoardViewMode(boardKey, mode) {
 
   if (error) {
     console.error('게시판 보기 설정 저장 실패:', error);
-    alert('보기 설정 저장에 실패했습니다. 다시 시도해 주세요.');
+    alert(ui('boardSettingsSaveFailed'));
     return;
   }
 
@@ -1923,6 +1923,18 @@ async function setBoardViewMode(boardKey, mode) {
       return ui('genericError');
     }
 
+
+
+    const UI_BOARD_I18N = {
+      ko:{boardSettingsLogin:'게시판 보기 설정은 로그인 후 이용할 수 있습니다.',boardSettingsSaveFailed:'보기 설정 저장에 실패했습니다. 다시 시도해 주세요.',photoCleanupFailed:'게시물은 저장됐지만 일부 사진 파일 정리에 실패했습니다.',questionPhotoCleanupFailed:'질문은 수정됐지만 일부 사진 파일 정리에 실패했습니다.',helpfulError:'추천 처리 중 오류가 발생했습니다.',challengeError:'참여 처리 중 오류가 발생했습니다.',challengeAlready:'오늘은 이미 참여하셨습니다. 내일 다시 참여해 주세요.',challengeFailed:'참여에 실패했습니다.',postNotFound:'해당 게시물을 찾을 수 없습니다.',serviceNotFound:'이 게시물의 서비스 메뉴를 찾을 수 없습니다.',activityNotFound:'해당 활동을 찾을 수 없습니다.',boardInfoMissing:'게시판 정보를 확인할 수 없습니다.',voteEditPermission:'투표 수정 권한이 없습니다.'},
+      en:{boardSettingsLogin:'Please sign in to use board display settings.',boardSettingsSaveFailed:'Could not save your display settings. Please try again.',photoCleanupFailed:'The post was saved, but some photo files could not be cleaned up.',questionPhotoCleanupFailed:'The question was updated, but some photo files could not be cleaned up.',helpfulError:'An error occurred while submitting your feedback.',challengeError:'An error occurred while joining the challenge.',challengeAlready:'You have already participated today. Please try again tomorrow.',challengeFailed:'Participation failed.',postNotFound:'Post not found.',serviceNotFound:'The service menu for this post could not be found.',activityNotFound:'Activity not found.',boardInfoMissing:'Board information could not be verified.',voteEditPermission:'You do not have permission to edit this poll.'},
+      ja:{boardSettingsLogin:'掲示板の表示設定を利用するにはログインしてください。',boardSettingsSaveFailed:'表示設定を保存できませんでした。もう一度お試しください。',photoCleanupFailed:'投稿は保存されましたが、一部の写真ファイルを整理できませんでした。',questionPhotoCleanupFailed:'質問は更新されましたが、一部の写真ファイルを整理できませんでした。',helpfulError:'評価の送信中にエラーが発生しました。',challengeError:'チャレンジ参加中にエラーが発生しました。',challengeAlready:'今日はすでに参加済みです。明日またお試しください。',challengeFailed:'参加に失敗しました。',postNotFound:'投稿が見つかりません。',serviceNotFound:'この投稿のサービスメニューが見つかりません。',activityNotFound:'アクティビティが見つかりません。',boardInfoMissing:'掲示板情報を確認できません。',voteEditPermission:'この投票を編集する権限がありません。'},
+      zh:{boardSettingsLogin:'登录后即可使用版面显示设置。',boardSettingsSaveFailed:'无法保存显示设置，请重试。',photoCleanupFailed:'帖子已保存，但部分照片文件未能清理。',questionPhotoCleanupFailed:'问题已更新，但部分照片文件未能清理。',helpfulError:'提交反馈时发生错误。',challengeError:'参与挑战时发生错误。',challengeAlready:'您今天已经参与过了，请明天再来。',challengeFailed:'参与失败。',postNotFound:'未找到帖子。',serviceNotFound:'未找到此帖子的服务菜单。',activityNotFound:'未找到相关活动。',boardInfoMissing:'无法确认版面信息。',voteEditPermission:'您没有权限编辑此投票。'},
+      es:{boardSettingsLogin:'Inicia sesión para usar la configuración de visualización.',boardSettingsSaveFailed:'No se pudo guardar la configuración. Inténtalo de nuevo.',photoCleanupFailed:'La publicación se guardó, pero no se pudieron limpiar algunos archivos de fotos.',questionPhotoCleanupFailed:'La pregunta se actualizó, pero no se pudieron limpiar algunos archivos de fotos.',helpfulError:'Se produjo un error al enviar tu valoración.',challengeError:'Se produjo un error al participar en el reto.',challengeAlready:'Ya has participado hoy. Vuelve mañana.',challengeFailed:'No se pudo completar la participación.',postNotFound:'No se encontró la publicación.',serviceNotFound:'No se encontró el menú de servicio de esta publicación.',activityNotFound:'No se encontró la actividad.',boardInfoMissing:'No se pudo verificar la información de la sección.',voteEditPermission:'No tienes permiso para editar esta encuesta.'},
+      vi:{boardSettingsLogin:'Vui lòng đăng nhập để sử dụng cài đặt hiển thị bảng.',boardSettingsSaveFailed:'Không thể lưu cài đặt hiển thị. Vui lòng thử lại.',photoCleanupFailed:'Bài đăng đã lưu nhưng không thể dọn dẹp một số tệp ảnh.',questionPhotoCleanupFailed:'Câu hỏi đã cập nhật nhưng không thể dọn dẹp một số tệp ảnh.',helpfulError:'Đã xảy ra lỗi khi gửi đánh giá.',challengeError:'Đã xảy ra lỗi khi tham gia thử thách.',challengeAlready:'Hôm nay bạn đã tham gia. Vui lòng quay lại vào ngày mai.',challengeFailed:'Tham gia thất bại.',postNotFound:'Không tìm thấy bài đăng.',serviceNotFound:'Không tìm thấy menu dịch vụ của bài đăng này.',activityNotFound:'Không tìm thấy hoạt động.',boardInfoMissing:'Không thể xác minh thông tin bảng.',voteEditPermission:'Bạn không có quyền sửa cuộc bình chọn này.'},
+      fr:{boardSettingsLogin:'Connectez-vous pour utiliser les paramètres d’affichage des rubriques.',boardSettingsSaveFailed:'Impossible d’enregistrer les paramètres. Veuillez réessayer.',photoCleanupFailed:'La publication a été enregistrée, mais certains fichiers photo n’ont pas pu être nettoyés.',questionPhotoCleanupFailed:'La question a été modifiée, mais certains fichiers photo n’ont pas pu être nettoyés.',helpfulError:'Une erreur est survenue lors de l’envoi de votre avis.',challengeError:'Une erreur est survenue lors de votre participation au défi.',challengeAlready:'Vous avez déjà participé aujourd’hui. Revenez demain.',challengeFailed:'La participation a échoué.',postNotFound:'Publication introuvable.',serviceNotFound:'Le menu de service de cette publication est introuvable.',activityNotFound:'Activité introuvable.',boardInfoMissing:'Impossible de vérifier les informations de la rubrique.',voteEditPermission:'Vous ne pouvez pas modifier ce sondage.'}
+    };
+    for (const [language, values] of Object.entries(UI_BOARD_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_ACTION_I18N = {
       ko:{commentPosted:'댓글이 등록되었습니다.',commentPostFailed:'댓글 작성에 실패했습니다.',voteNotFound:'투표를 찾을 수 없습니다.',voteEditPermission:'투표 작성자 또는 관리자만 수정할 수 있습니다.',voteEditQuestionRequired:'투표 질문을 입력해 주세요.',voteOptionsRange:'선택지는 2개 이상 10개 이하로 입력해 주세요.',voteEmptyOption:'비어 있는 선택지가 있습니다.',voteOptionLimit:'선택지는 최대 10개까지 가능합니다.',voteOptionProtected:'이미 투표 기록이 있는 선택지는 삭제할 수 없습니다.',voteUpdated:'투표가 수정되었습니다.',questionDeleteConfirm:'질문을 삭제하시겠습니까?',questionDeletePermission:'질문 작성자 또는 관리자만 삭제할 수 있습니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.',chatLeft:'채팅방에서 나왔습니다.',rateLimit:'도배 방지를 위해 잠시 후 다시 보내주세요.',profanity:'부적절한 단어가 포함되어 전송할 수 없습니다.'},
