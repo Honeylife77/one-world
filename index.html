@@ -2627,13 +2627,13 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
             <div style="font-size:0.92rem;">${escapeHtml(t.text)}</div>
             ${m.origin_lang !== targetLang ? `
               <div class="chat-trans-tag">
-                <span>${showOrig ? `📄 원문 (${m.origin_lang.toUpperCase()})` : `🌐 ${targetLang.toUpperCase()} · 자동 번역`}</span>
-                <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.68rem;" onclick="toggleOrigin('chat_${m.id}')">${showOrig ? '번역 보기' : '원문 보기'}</button>
+                <span>${showOrig ? `📄 ${ui('chatOrigin')} (${m.origin_lang.toUpperCase()})` : `🌐 ${targetLang.toUpperCase()} · ${ui('chatAutoTranslation')}`}</span>
+                <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.68rem;" onclick="toggleOrigin('chat_${m.id}')">${showOrig ? ui('chatShowTranslation') : ui('chatShowOriginal')}</button>
               </div>
             ` : ''}
             <div class="chat-actions">
-              <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="setChatReply('${m.id}','${escapeHtml(author)}','${escapeHtml((m.body||'').slice(0,35).replace(/'/g,''))}')">↩️ 답장</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="copyChatText('${escapeHtml((t.text||'').replace(/'/g,''))}')">📋 복사</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="setChatReply('${m.id}','${escapeHtml(author)}','${escapeHtml((m.body||'').slice(0,35).replace(/'/g,''))}')">${'↩️ ' + ui('chatReply')}</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="copyChatText('${escapeHtml((t.text||'').replace(/'/g,''))}')">${'📋 ' + ui('chatCopy')}</button>
               ${mine || currentProfile.is_admin
                 ? `<button type="button" class="btn btn-danger btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="deleteChatMessage('${m.id}')">🗑️</button>`
                 : `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="reportTarget('chat','${m.id}')">🚨</button>
@@ -2646,9 +2646,21 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       if (scrollBottom) box.scrollTop = box.scrollHeight;
     }
 
+    function refreshChatLanguage() {
+      renderChatRooms();
+      const room = chatState.rooms.find(r => r.id === chatState.currentRoomId);
+      if (room) {
+        document.getElementById('chatCurrentTitle').textContent = getChatRoomText(room, 'title');
+        document.getElementById('chatCurrentDesc').textContent = getChatRoomText(room, 'description');
+        document.getElementById('chatRulesBanner').textContent = `${ui('chatRulesLabel')} ${getChatRoomRules(room)}`;
+        document.getElementById('chatFavBtn').textContent = chatState.favRooms.has(room.id) ? ui('chatFavOn') : ui('chatFav');
+      }
+      renderChatMessages(false);
+    }
+
     function setChatReply(id, author, preview) {
       chatState.replyTo = { id, preview: `${author}: ${preview}` };
-      document.getElementById('chatReplyText').textContent = `↩️ ${author}님에게 답장: "${preview}"`;
+      document.getElementById('chatReplyText').textContent = `↩️ ${author}${ui('chatReplyTo')}: "${preview}"`;
       document.getElementById('chatReplyBanner').style.display = 'flex';
       document.getElementById('chatInput').focus();
     }
@@ -5163,7 +5175,7 @@ function updateBoardViewButtons() {
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
       if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll();
+      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage();
     };
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
