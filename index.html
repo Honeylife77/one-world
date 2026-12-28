@@ -3520,6 +3520,7 @@ function renderSameTime() {
       .filter(p => p.service_type === 'same_time')
       .map(p => {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
+        console.log('SAME TIME 국가 데이터:', c);
 
         return `
           <div class="same-time-item" style="display:grid;gap:6px;">
