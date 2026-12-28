@@ -794,7 +794,7 @@
             </div>
           </div>
           <div class="map-stage" id="mapStage">
-            <div class="map-loading" id="mapLoadingMsg">🌐 지구본 불러오는 중...</div>
+            <div class="map-loading" id="mapLoadingMsg" data-i18n="globeLoading">🌐 지구본 불러오는 중...</div>
             <div class="map-tooltip" id="mapTooltip"></div>
             <div class="map-zoom-controls">
               <button class="btn btn-outline btn-sm" onclick="zoomMap(1.35)">＋</button>
@@ -814,7 +814,7 @@
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLocalTime">현지 시각</span><strong id="selectedCountryClock" data-i18n="valSelectCountry">국가 선택 시 표시</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLangCode">대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblCountryPosts">해당 국가 게시물</span><strong id="selectedCountryPosts" data-i18n="valReady">탐험 준비 완료</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span>가입 회원 수</span><strong id="selectedCountryMembers">집계 중...</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblMembers">가입 회원 수</span><strong id="selectedCountryMembers">집계 중...</strong></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1654,6 +1654,11 @@ function setFont(fontId, silent = false) {
     const COUNTRIES = (window.ONEWORLD_COUNTRIES && window.ONEWORLD_COUNTRIES.length) ? window.ONEWORLD_COUNTRIES : FALLBACK_COUNTRIES;
     const COUNTRY_MAP = (window.ONEWORLD_COUNTRY_MAP && Object.keys(window.ONEWORLD_COUNTRY_MAP).length) ? window.ONEWORLD_COUNTRY_MAP : Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
+    function getLocalizedContinentName(continent) {
+      const key = ({Asia:'continentAsia',Europe:'continentEurope',Americas:'continentAmericas',Africa:'continentAfrica',Oceania:'continentOceania'})[continent];
+      return key ? ui(key) : (continent || '');
+    }
+
     // 현재 선택한 언어로 국가 이름 표시 (영어/한국어 병기 방지)
     function getLocalizedCountryName(countryOrCode) {
       const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
@@ -1924,6 +1929,17 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{selectedBadge:'📍 Infos en direct sur le pays'}
     };
     Object.keys(UI_GLOBE_I18N).forEach(lang => Object.assign(UI_EXTRA_I18N[lang], UI_GLOBE_I18N[lang]));
+
+    const UI_GLOBE_PANEL_I18N = {
+      ko:{globeTitle:'🌐 인터랙티브 3D 지구본 & 활동 지도',globeSub:'강조 표시된 국가는 새로운 이야기가 올라온 곳입니다. 국가를 클릭해 탐험하세요.',btnGlobe:'🌐 3D 지구본',btnFlat:'🗺️ 세계지도',globalTitle:'🌍 전 세계',selectedGlobalMeta:'지구본에서 국가를 선택하면 현지 시각과 정보를 확인할 수 있습니다.',lblLocalTime:'현지 시각',lblLangCode:'언어 / 국가 코드',lblCountryPosts:'국가 게시물',lblMembers:'가입 회원 수',valSelectCountry:'국가 선택 시 표시',valReady:'탐험 준비 완료',btnWriteCountry:'✏️ 여기서 글쓰기',btnAskCountry:'❓ 이 나라에 질문',btnViewCountry:'🏯 현지 가이드',btnShareView:'🔗 현재 화면 공유',globeLoading:'🌐 지구본 불러오는 중...',continentAsia:'아시아',continentEurope:'유럽',continentAmericas:'아메리카',continentAfrica:'아프리카',continentOceania:'오세아니아'},
+      en:{globeTitle:'🌐 Interactive 3D Globe & Activity Map',globeSub:'Highlighted countries have new stories. Click any country to explore.',btnGlobe:'🌐 3D Globe',btnFlat:'🗺️ World Map',globalTitle:'🌍 Global',selectedGlobalMeta:'Select a country on the globe to view its local time and details.',lblLocalTime:'Local Time',lblLangCode:'Language / Code',lblCountryPosts:'Country Posts',lblMembers:'Registered Members',valSelectCountry:'Select a country',valReady:'Ready to explore',btnWriteCountry:'✏️ Write Here',btnAskCountry:'❓ Ask This Country',btnViewCountry:'🏯 Local Guides',btnShareView:'🔗 Share View',globeLoading:'🌐 Loading globe...',continentAsia:'Asia',continentEurope:'Europe',continentAmericas:'Americas',continentAfrica:'Africa',continentOceania:'Oceania'},
+      ja:{globeTitle:'🌐 インタラクティブ3D地球儀・活動マップ',globeSub:'ハイライトされた国には新しい投稿があります。国をクリックして探索しましょう。',btnGlobe:'🌐 3D地球儀',btnFlat:'🗺️ 世界地図',globalTitle:'🌍 世界',selectedGlobalMeta:'地球儀で国を選択すると、現地時刻や詳細を確認できます。',lblLocalTime:'現地時刻',lblLangCode:'言語 / 国コード',lblCountryPosts:'国別投稿数',lblMembers:'登録メンバー数',valSelectCountry:'国を選択してください',valReady:'探索の準備完了',btnWriteCountry:'✏️ ここに投稿',btnAskCountry:'❓ この国に質問',btnViewCountry:'🏯 現地ガイド',btnShareView:'🔗 表示を共有',globeLoading:'🌐 地球儀を読み込み中...',continentAsia:'アジア',continentEurope:'ヨーロッパ',continentAmericas:'南北アメリカ',continentAfrica:'アフリカ',continentOceania:'オセアニア'},
+      zh:{globeTitle:'🌐 互动式3D地球仪与活动地图',globeSub:'高亮国家表示有新动态。点击任意国家即可探索。',btnGlobe:'🌐 3D地球仪',btnFlat:'🗺️ 世界地图',globalTitle:'🌍 全球',selectedGlobalMeta:'在地球仪上选择一个国家，即可查看当地时间和详细信息。',lblLocalTime:'当地时间',lblLangCode:'语言 / 国家代码',lblCountryPosts:'该国帖子',lblMembers:'注册会员数',valSelectCountry:'请选择国家',valReady:'准备开始探索',btnWriteCountry:'✏️ 在这里发布',btnAskCountry:'❓ 向该国提问',btnViewCountry:'🏯 当地指南',btnShareView:'🔗 分享当前视图',globeLoading:'🌐 正在加载地球仪...',continentAsia:'亚洲',continentEurope:'欧洲',continentAmericas:'美洲',continentAfrica:'非洲',continentOceania:'大洋洲'},
+      es:{globeTitle:'🌐 Globo terráqueo 3D interactivo y mapa de actividad',globeSub:'Los países resaltados tienen nuevas historias. Haz clic en un país para explorar.',btnGlobe:'🌐 Globo 3D',btnFlat:'🗺️ Mapa mundial',globalTitle:'🌍 Global',selectedGlobalMeta:'Selecciona un país en el globo para ver su hora local y sus detalles.',lblLocalTime:'Hora local',lblLangCode:'Idioma / Código',lblCountryPosts:'Publicaciones del país',lblMembers:'Miembros registrados',valSelectCountry:'Selecciona un país',valReady:'Listo para explorar',btnWriteCountry:'✏️ Escribir aquí',btnAskCountry:'❓ Preguntar a este país',btnViewCountry:'🏯 Guías locales',btnShareView:'🔗 Compartir vista',globeLoading:'🌐 Cargando el globo...',continentAsia:'Asia',continentEurope:'Europa',continentAmericas:'América',continentAfrica:'África',continentOceania:'Oceanía'},
+      vi:{globeTitle:'🌐 Địa cầu 3D tương tác & bản đồ hoạt động',globeSub:'Các quốc gia được tô sáng có câu chuyện mới. Nhấp vào quốc gia để khám phá.',btnGlobe:'🌐 Địa cầu 3D',btnFlat:'🗺️ Bản đồ thế giới',globalTitle:'🌍 Toàn cầu',selectedGlobalMeta:'Chọn một quốc gia trên địa cầu để xem giờ địa phương và thông tin chi tiết.',lblLocalTime:'Giờ địa phương',lblLangCode:'Ngôn ngữ / Mã quốc gia',lblCountryPosts:'Bài đăng của quốc gia',lblMembers:'Thành viên đã đăng ký',valSelectCountry:'Chọn một quốc gia',valReady:'Sẵn sàng khám phá',btnWriteCountry:'✏️ Viết tại đây',btnAskCountry:'❓ Hỏi quốc gia này',btnViewCountry:'🏯 Hướng dẫn địa phương',btnShareView:'🔗 Chia sẻ chế độ xem',globeLoading:'🌐 Đang tải địa cầu...',continentAsia:'Châu Á',continentEurope:'Châu Âu',continentAmericas:'Châu Mỹ',continentAfrica:'Châu Phi',continentOceania:'Châu Đại Dương'},
+      fr:{globeTitle:'🌐 Globe 3D interactif et carte des activités',globeSub:'Les pays en surbrillance ont de nouvelles histoires. Cliquez sur un pays pour explorer.',btnGlobe:'🌐 Globe 3D',btnFlat:'🗺️ Carte du monde',globalTitle:'🌍 Monde',selectedGlobalMeta:'Sélectionnez un pays sur le globe pour voir son heure locale et ses informations.',lblLocalTime:'Heure locale',lblLangCode:'Langue / Code',lblCountryPosts:'Publications du pays',lblMembers:'Membres inscrits',valSelectCountry:'Sélectionnez un pays',valReady:'Prêt à explorer',btnWriteCountry:'✏️ Écrire ici',btnAskCountry:'❓ Poser une question à ce pays',btnViewCountry:'🏯 Guides locaux',btnShareView:'🔗 Partager la vue',globeLoading:'🌐 Chargement du globe...',continentAsia:'Asie',continentEurope:'Europe',continentAmericas:'Amériques',continentAfrica:'Afrique',continentOceania:'Océanie'}
+    };
+    for (const [language, values] of Object.entries(UI_GLOBE_PANEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_COMMON_I18N = {
       ko:{genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
@@ -2336,7 +2352,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       `${c.flag} ${getLocalizedCountryName(c)}`;
 
     document.getElementById('selectedCountryMeta').textContent =
-      `${c.continent} · ${c.native} · ${c.tz}`;
+      `${getLocalizedContinentName(c.continent)} · ${getLocalizedCountryName(c)} · ${c.tz}`;
 
     document.getElementById('selectedCountryLang').textContent =
       `${c.lang.toUpperCase()} / ${c.code}`;
