@@ -2135,6 +2135,19 @@ for (const [language, values] of Object.entries(UI_MORE_BUTTON_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_COMMENT_ACTION_I18N = {
+  ko: { phComment: '댓글 남기기 (자동 번역)...', btnSubmit: '등록' },
+  en: { phComment: 'Write a comment...', btnSubmit: 'Post' },
+  ja: { phComment: 'コメントを書く...', btnSubmit: '投稿' },
+  zh: { phComment: '写下评论...', btnSubmit: '发布' },
+  es: { phComment: 'Escribe un comentario...', btnSubmit: 'Publicar' },
+  vi: { phComment: 'Viết bình luận...', btnSubmit: 'Đăng' },
+  fr: { phComment: 'Écrire un commentaire...', btnSubmit: 'Publier' }
+};
+for (const [language, values] of Object.entries(UI_COMMENT_ACTION_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
