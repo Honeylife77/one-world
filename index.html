@@ -3709,24 +3709,32 @@ let editQuestionImages = [];
 let originalEditQuestionImages = [];
 
 // 질문 수정창의 사진 표시
+
 function renderEditQuestionPhotos() {
   const preview = document.getElementById('editQuestionPhotosPreview');
 
-  preview.innerHTML = editQuestionImages.map((img, index) => `
-    <div style="position:relative;width:110px;height:90px;">
-      <img
-        src="${escapeHtml(img.url)}"
-        alt="질문 사진"
-        style="width:100%;height:100%;object-fit:cover;border-radius:8px;"
-      >
-      <button
-        type="button"
-        onclick="removeEditQuestionPhoto(${index})"
-        style="position:absolute;top:3px;right:3px;background:#dc2626;color:white;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;"
-      >✕</button>
-    </div>
-  `).join('');
+  preview.innerHTML = editQuestionImages.map((img, index) => {
+    const imageUrl = img.type === 'new'
+      ? URL.createObjectURL(img.file)
+      : img.url;
+
+    return `
+      <div style="position:relative;width:110px;height:90px;">
+        <img
+          src="${escapeHtml(imageUrl)}"
+          alt="질문 사진"
+          style="width:100%;height:100%;object-fit:cover;border-radius:8px;"
+        >
+        <button
+          type="button"
+          onclick="removeEditQuestionPhoto(${index})"
+          style="position:absolute;top:3px;right:3px;background:#dc2626;color:white;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;"
+        >✕</button>
+      </div>
+    `;
+  }).join('');
 }
+
 
 // 기존 사진 삭제
 function removeEditQuestionPhoto(index) {
