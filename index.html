@@ -1181,7 +1181,9 @@
   <footer>
     <div class="container">
       <strong style="color:var(--text);">ONE WORLD</strong> · <span data-i18n="footerSlogan">One Planet. Many People. One World.</span><br />
-      <span data-i18n="footerCopy">세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다</span> <span id="adminFooterWrap" style="display:none;">· <a href="./admin.html" style="color:var(--primary);text-decoration:underline;">🛡️ <span data-i18n="adminLink">관리자 콘솔</span></a></span>
+      <span data-i18n="footerCopy">세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다</span><br />
+      <a href="mailto:honeylife77@gmail.com" data-i18n="footerContactAdmin" style="display:inline-block;margin-top:10px;color:var(--primary);text-decoration:underline;">✉️ 관리자에게 메일 보내기</a>
+      <span id="adminFooterWrap" style="display:none;">· <a href="./admin.html" style="color:var(--primary);text-decoration:underline;">🛡️ <span data-i18n="adminLink">관리자 콘솔</span></a></span>
     </div>
   </footer>
 
@@ -2354,6 +2356,19 @@ const UI_ZH_COUNTRY_FOLLOW_I18N = {
   memberCountUnit: '人'
 };
 Object.assign(UI_EXTRA_I18N.zh, UI_ZH_COUNTRY_FOLLOW_I18N);
+
+const UI_FOOTER_CONTACT_I18N = {
+  ko: { footerContactAdmin: '✉️ 관리자에게 메일 보내기' },
+  en: { footerContactAdmin: '✉️ Email the Administrator' },
+  ja: { footerContactAdmin: '✉️ 管理者にメールを送る' },
+  zh: { footerContactAdmin: '✉️ 给管理员发送邮件' },
+  es: { footerContactAdmin: '✉️ Enviar un correo al administrador' },
+  vi: { footerContactAdmin: '✉️ Gửi email cho quản trị viên' },
+  fr: { footerContactAdmin: '✉️ Envoyer un e-mail à l’administrateur' }
+};
+for (const [language, values] of Object.entries(UI_FOOTER_CONTACT_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
 
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
