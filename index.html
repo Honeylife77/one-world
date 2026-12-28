@@ -2148,6 +2148,19 @@ for (const [language, values] of Object.entries(UI_COMMENT_ACTION_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_ANSWER_PLACEHOLDER_I18N = {
+  ko: { phAnswer: '답변 작성...' },
+  en: { phAnswer: 'Answer...' },
+  ja: { phAnswer: '回答を入力...' },
+  zh: { phAnswer: '填写回答...' },
+  es: { phAnswer: 'Escribe tu respuesta...' },
+  vi: { phAnswer: 'Nhập câu trả lời...' },
+  fr: { phAnswer: 'Écrivez votre réponse...' }
+};
+for (const [language, values] of Object.entries(UI_ANSWER_PLACEHOLDER_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
