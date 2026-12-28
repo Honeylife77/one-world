@@ -3419,6 +3419,22 @@ ${canManageQuestion ? `
       <h4 style="font-size:1.02rem;font-weight:700;">
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
       </h4>
+      
+${(q.media_urls || []).filter(m => m.type === 'image').length ? `
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0;">
+    ${(q.media_urls || [])
+      .filter(m => m.type === 'image')
+      .map(img => `
+        <img
+          src="${escapeHtml(img.url)}"
+          alt="질문 첨부 사진"
+          onclick="window.open(this.src, '_blank')"
+          style="width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;"
+        >
+      `).join('')}
+  </div>
+` : ''}
+
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.78rem;color:var(--muted);padding:5px 2px;">
         <strong style="color:var(--text);">
           ${authorCountry?.flag || '🌍'}
