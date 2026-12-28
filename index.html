@@ -1291,7 +1291,7 @@
 <div class="modal-bg" id="editVoteModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>✏️ 투표 수정</h3>
+      <h3 data-i18n="voteEditTitle">✏️ 투표 수정</h3>
       <button class="btn btn-sm" type="button"
         onclick="closeModal('editVoteModal')">✕</button>
     </div>
@@ -1300,7 +1300,7 @@
       <input type="hidden" id="editVoteId">
 
       <input id="editVoteQ" class="input"
-        placeholder="투표 질문" required maxlength="300">
+        data-i18n-ph="phVoteQ" placeholder="투표 질문" required maxlength="300">
 
       <div id="editVoteOptions"
         style="display:grid;gap:10px;"></div>
@@ -1311,7 +1311,7 @@
       </button>
 
       <p style="font-size:0.8rem;color:var(--muted);margin:0;">
-        이미 투표 기록이 있는 선택지는 수정하거나 삭제할 수 없습니다.
+        <span data-i18n="voteEditRestriction">이미 투표 기록이 있는 선택지는 수정하거나 삭제할 수 없습니다.</span>
       </p>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -1955,6 +1955,18 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{authTitle:'👤 Compte ONE WORLD',tabLogin:'Connexion',tabSignup:'Créer un compte',tabReset:'Réinitialiser le mot de passe',lblEmail:'Adresse e-mail',lblPassword:'Mot de passe (6 caractères min.)',lblPasswordConfirm:'Confirmer le mot de passe',lblNickname:'Pseudonyme',lblCountry:'Pays',phPassword:'Saisissez votre mot de passe',phPasswordConfirm:'Saisissez à nouveau le mot de passe',phNickname:'Nom affiché',lblLoggedAccount:'Compte connecté',btnSaveProfile:'Enregistrer le profil',btnLogout:'Déconnexion',recTitle:'🔑 Définir un nouveau mot de passe',phNewPw:'Nouveau mot de passe (6 caractères min.)',btnUpdatePw:'Mettre à jour le mot de passe',pwMatchOk:'✓ Les mots de passe correspondent',pwMatchErr:'✗ Les mots de passe ne correspondent pas'}
     };
     for (const [language, values] of Object.entries(UI_AUTH_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+
+    const UI_EDIT_MODAL_I18N = {
+      ko:{voteEditTitle:'✏️ 투표 수정',voteQuestionLabel:'투표 질문',voteAddOption:'＋ 선택지 추가',voteEditRestriction:'이미 투표 기록이 있는 선택지는 수정하거나 삭제할 수 없습니다.',photoAdd:'📷 사진 추가'},
+      en:{voteEditTitle:'✏️ Edit Poll',voteQuestionLabel:'Poll question',voteAddOption:'＋ Add option',voteEditRestriction:'Options that already have votes cannot be edited or deleted.',photoAdd:'📷 Add photo'},
+      ja:{voteEditTitle:'✏️ 投票を編集',voteQuestionLabel:'投票の質問',voteAddOption:'＋ 選択肢を追加',voteEditRestriction:'すでに投票記録がある選択肢は編集・削除できません。',photoAdd:'📷 写真を追加'},
+      zh:{voteEditTitle:'✏️ 编辑投票',voteQuestionLabel:'投票问题',voteAddOption:'＋ 添加选项',voteEditRestriction:'已有投票记录的选项无法修改或删除。',photoAdd:'📷 添加照片'},
+      es:{voteEditTitle:'✏️ Editar encuesta',voteQuestionLabel:'Pregunta de la encuesta',voteAddOption:'＋ Añadir opción',voteEditRestriction:'Las opciones que ya tienen votos no se pueden editar ni eliminar.',photoAdd:'📷 Añadir foto'},
+      vi:{voteEditTitle:'✏️ Sửa cuộc bình chọn',voteQuestionLabel:'Câu hỏi bình chọn',voteAddOption:'＋ Thêm lựa chọn',voteEditRestriction:'Không thể sửa hoặc xóa lựa chọn đã có phiếu bầu.',photoAdd:'📷 Thêm ảnh'},
+      fr:{voteEditTitle:'✏️ Modifier le sondage',voteQuestionLabel:'Question du sondage',voteAddOption:'＋ Ajouter une option',voteEditRestriction:'Les options ayant déjà reçu des votes ne peuvent être ni modifiées ni supprimées.',photoAdd:'📷 Ajouter une photo'}
+    };
+    for (const [language, values] of Object.entries(UI_EDIT_MODAL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
@@ -5012,7 +5024,7 @@ function updateBoardViewButtons() {
         '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
         '질문 작성자 또는 관리자만 수정할 수 있습니다.':'questionPermission','질문을 입력해 주세요.':'questionEmpty','질문이 수정되었습니다.':'questionSaved',
         '질문이 삭제되었습니다.':'questionDeleted','사진은 최대 4장까지 첨부할 수 있습니다.':'photoLimit','사진 업로드에 실패했습니다.':'photoUploadFailed',
-        '질문 등록에 실패했습니다.':'questionCreateFailed','질문이 등록되었습니다.':'questionCreateSuccess','데이터베이스에 연결할 수 없습니다.':'databaseUnavailable',
+        '질문 등록에 실패했습니다.':'questionCreateFailed','투표를 찾을 수 없습니다.':'voteNotFound','투표 수정 권한이 없습니다.':'voteEditPermission','질문 작성자 또는 관리자만 삭제할 수 있습니다.':'questionDeletePermission','게시글은 저장됐지만 일부 사진 파일 정리에 실패했습니다.':'photoCleanupFailed','질문은 수정됐지만 일부 사진 파일 정리에 실패했습니다.':'questionPhotoCleanupFailed','추천 처리 중 오류가 발생했습니다.':'helpfulError','오늘은 이미 참여하셨습니다. 내일 다시 참여해 주세요.':'challengeAlready','참여 처리 중 오류가 발생했습니다.':'challengeError','해당 게시물을 찾을 수 없습니다.':'postNotFound','이 게시물의 서비스 메뉴를 찾을 수 없습니다.':'serviceNotFound','해당 활동을 찾을 수 없습니다.':'activityNotFound','게시판 정보를 확인할 수 없습니다.':'boardInfoMissing','질문이 등록되었습니다.':'questionCreateSuccess','데이터베이스에 연결할 수 없습니다.':'databaseUnavailable',
         '프로필 수정에 실패했습니다. 다시 시도해 주세요.':'profileSaveFailed'
       };
       if (exact[raw]) return ui(exact[raw]);
@@ -5071,7 +5083,7 @@ function updateBoardViewButtons() {
 <div class="modal-bg" id="editQuestionModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>✏️ ${ui('questionEditTitle')}</h3>
+      <h3 data-i18n="questionEditTitle">✏️ 질문 수정</h3>
       <button class="btn btn-sm" type="button"
         onclick="closeModal('editQuestionModal')">✕</button>
     </div>
@@ -5079,7 +5091,7 @@ function updateBoardViewButtons() {
     <form onsubmit="submitEditQuestion(event)" style="display:grid;gap:12px;">
       <input type="hidden" id="editQuestionId">
 
-      <label style="font-size:0.85rem;font-weight:600;">${ui('questionContent')}</label>
+      <label style="font-size:0.85rem;font-weight:600;" data-i18n="questionContent">질문 내용</label>
       <textarea
         id="editQuestionTitle"
         class="input"
@@ -5107,8 +5119,8 @@ function updateBoardViewButtons() {
 
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button type="button" class="btn btn-outline"
-          onclick="closeModal('editQuestionModal')">${ui('cancel')}</button>
-        <button type="submit" class="btn btn-primary">${ui('saveChanges')}</button>
+          onclick="closeModal('editQuestionModal')" data-i18n="cancel">취소</button>
+        <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
       </div>
     </form>
   </div>
