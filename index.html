@@ -3732,8 +3732,11 @@ function removeEditQuestionPhoto(index) {
 }
 
 // 새 사진 선택
-document.getElementById('editQuestionPhotos').addEventListener('change', function () {
-  const files = [...this.files];
+
+document.addEventListener('change', function (event) {
+  if (event.target.id !== 'editQuestionPhotos') return;
+
+  const files = [...event.target.files];
 
   for (const file of files) {
     if (!file.type.startsWith('image/')) continue;
@@ -3749,10 +3752,9 @@ document.getElementById('editQuestionPhotos').addEventListener('change', functio
     });
   }
 
-  this.value = '';
+  event.target.value = '';
   renderEditQuestionPhotos();
 });
-
 
 // ASK THE WORLD 질문 수정
 
