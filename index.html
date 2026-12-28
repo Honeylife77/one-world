@@ -2109,7 +2109,20 @@ async function setBoardViewMode(boardKey, mode) {
     };
     for (const [language, values] of Object.entries(UI_FILTER_LABEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
-    function ui(key) {
+    const UI_SAME_TIME_BUTTON_I18N = {
+  ko: { btnAddSameTime: '+ 지금 내 일상 공유' },
+  en: { btnAddSameTime: '+ Share Now' },
+  ja: { btnAddSameTime: '+ 今すぐシェア' },
+  zh: { btnAddSameTime: '+ 立即分享' },
+  es: { btnAddSameTime: '+ Compartir ahora' },
+  vi: { btnAddSameTime: '+ Chia sẻ ngay' },
+  fr: { btnAddSameTime: '+ Partager maintenant' }
+};
+for (const [language, values] of Object.entries(UI_SAME_TIME_BUTTON_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
+function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
