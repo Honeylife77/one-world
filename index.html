@@ -1149,33 +1149,33 @@
   </main>
   
   <!-- MY PAGE -->
+
 <section id="view-mypage" class="view">
   <div class="section-head">
     <h3>👤 MY PAGE</h3>
   </div>
 
   <div class="card" style="margin-bottom:18px;">
-    <h4>👤 내 프로필</h4>
+    <h4 data-i18n="myProfile">👤 내 프로필</h4>
     <div id="myPageProfile"></div>
   </div>
 
   <div class="card">
-    <h4>🖥️ 게시판 보기 설정</h4>
-    <p style="color:var(--muted);font-size:0.85rem;">
+    <h4 data-i18n="myBoardSettings">🖥️ 게시판 보기 설정</h4>
+    <p data-i18n="myBoardSettingsDesc">
       각 게시판에서 사용할 기본 화면 모양을 선택할 수 있습니다.
     </p>
     <div id="myPageViewSettings"></div>
   </div>
-<!-- MY PAGE 내 활동 -->
-<div class="card" style="margin-top:18px;">
-  <h4>📚 내 활동</h4>
-  <p style="color:var(--muted);font-size:0.85rem;">
-    내가 작성한 게시글, 질문, 투표를 확인할 수 있습니다.
-  </p>
 
-  <div id="myPageActivity"></div>
-</div>  
-  </section>
+  <div class="card" style="margin-top:18px;">
+    <h4 data-i18n="myActivity">📚 내 활동</h4>
+    <p data-i18n="myActivityDesc">
+      내가 작성한 게시글, 질문, 투표를 확인할 수 있습니다.
+    </p>
+    <div id="myPageActivity"></div>
+  </div>
+</section>
 
   <button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
@@ -1753,7 +1753,10 @@ async function setBoardViewMode(boardKey, mode) {
         btnWritePost:'✏️ 새 글 작성', btnAskQ:'질문하기', btnMakeVote:'+ 새 투표 만들기', btnAddCountry:'+ 우리나라 소개하기', btnAddSameTime:'+ 지금 내 일상 공유', btnAddGood:'+ 따뜻한 소식 쓰기', btnJoinChallenge:'🧩 공동 미션 참여 (+1)',
         optAll:'전체', catDaily:'일상 이야기', catTravel:'여행 · 문화', catHobby:'취미 · 관심사', catLocal:'현지 생활정보', catFree:'자유게시판',
         lblBookmark:'북마크', lblFollowShort:'팔로우', chkLocalOnly:'실제 현지인 글만', phSearchTag:'검색 / #해시태그...', phAskTitle:'전 세계 또는 특정 국가에 궁금한 점을 질문하세요...',
-        chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔', myPage:'👤 마이페이지',
+        chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔', myPage:'👤 마이페이지', myPageTitle:'👤 마이페이지',
+        myProfile:'내 프로필', myNickname:'닉네임', myCountry:'국가', myEmail:'이메일', myBoardSettings:'🖥️ 게시판 보기 설정', myBoardSettingsDesc:'각 게시판에서 사용할 기본 화면 모양을 선택할 수 있습니다.', viewCard:'카드형', viewList:'목록형',
+        viewCompact:'간편형', viewGallery:'갤러리형', myActivity:'📚 내 활동', myActivityDesc:'내가 작성한 게시글, 질문, 투표를 확인할 수 있습니다.', myActivityEmpty:'아직 작성한 게시글, 질문 또는 투표가 없습니다.', boardTalk:'💬 WORLD TALK', 
+        boardMyCountry:'🏯 MY COUNTRY', boardAsk:'❓ ASK THE WORLD', boardVote:'📊 WORLD VOTE', boardSameTime:'🕒 SAME TIME', boardGoodThing:'💖 ONE GOOD THING', boardPost:'게시글',
         authTitle:'👤 ONE WORLD 계정', tabLogin:'로그인', tabSignup:'회원가입', tabReset:'비밀번호 찾기', lblEmail:'이메일', lblPassword:'비밀번호 (6자 이상)', lblPasswordConfirm:'비밀번호 확인', lblNickname:'닉네임', lblCountry:'실제 거주/설정 국가',
         phPassword:'비밀번호 입력', phPasswordConfirm:'비밀번호를 한 번 더 입력하세요', phNickname:'표시될 닉네임', lblLoggedAccount:'로그인 계정', btnSaveProfile:'프로필 저장', btnLogout:'로그아웃',
         recTitle:'🔑 새 비밀번호 설정', phNewPw:'새 비밀번호 (6자 이상)', btnUpdatePw:'비밀번호 변경',
@@ -1767,7 +1770,8 @@ async function setBoardViewMode(boardKey, mode) {
         btnEdit:'수정', btnDel:'삭제', phComment:'댓글 남기기 (자동 번역)...', btnSubmit:'등록', phReply:'답글 입력...', phAnswer:'답변 작성...', btnOpen:'열기', btnClose:'마감',
         guideBadge:'📌 운영자 가이드', localBadge:'✓ 현지인', retryTrans:'🔄 번역 재시도',
         pwMatchOk:'✓ 비밀번호가 서로 일치합니다.', pwMatchErr:'✗ 비밀번호가 서로 일치하지 않습니다.',
-        toastPublished:'게시물이 등록되었습니다!', toastSignedIn:'로그인되었습니다!', toastSignedUp:'가입 완료! 이메일 인증 후 로그인해 주세요.', toastVoted:'투표가 반영되었습니다!', toastDupVote:'이미 참여하신 투표입니다.', toastChallenge:'+1점 기여했습니다! 🧩', toastCopied:'복사되었습니다!',
+        toastPublished:'게시물이 등록되었습니다!', toastSignedIn:'로그인되었습니다!', toastSignedUp:'가입 완료! 이메일 인증 후 로그인해 주세요.', toastVoted:'투표가 반영되었습니다!', toastDupVote:'이미 참여하신 투표입니다.', 
+        toastChallenge:'+1점 기여했습니다! 🧩', toastCopied:'복사되었습니다!',
         toastResetSent:'비밀번호 재설정 링크를 이메일로 보냈습니다.', toastPwUpdated:'비밀번호가 성공적으로 변경되었습니다.', toastProfileSaved:'프로필이 저장되었습니다.', toastReported:'신고가 접수되었습니다.',
         confirmDelete:'정말 이 게시물을 삭제하시겠습니까?', confirmBlock:'{name}님을 차단하시겠습니까? 차단하면 글과 댓글이 숨겨집니다.', promptReport:'신고 사유를 입력해 주세요 (욕설, 스팸, 허위정보 등):'
       },
@@ -1815,7 +1819,10 @@ async function setBoardViewMode(boardKey, mode) {
         pwMatchOk:'✓ Passwords match', pwMatchErr:'✗ Passwords do not match',
         toastPublished:'Published!', toastSignedIn:'Signed in!', toastSignedUp:'Please check your email to confirm.', toastVoted:'Voted!', toastDupVote:'Already voted.', toastChallenge:'+1 pt! 🧩', toastCopied:'Copied!',
         toastResetSent:'Password reset link sent.', toastPwUpdated:'Password updated!', toastProfileSaved:'Profile saved!', toastReported:'Report submitted.',
-        confirmDelete:'Delete this post?', confirmBlock:'Block {name}?', promptReport:'Please enter a reason:'
+        confirmDelete:'Delete this post?', confirmBlock:'Block {name}?', promptReport:'Please enter a reason:', boardTalk:'💬 WORLD TALK', boardMyCountry:'🏯 MY COUNTRY', boardAsk:'❓ ASK THE WORLD', boardVote:'📊 WORLD VOTE', 
+        boardSameTime:'🕒 SAME TIME', boardGoodThing:'💖 ONE GOOD THING', boardPost:'Post', myPage:'👤 My Page', myPageTitle:'👤 My Page', myProfile:'👤 My Profile', myNickname:'Nickname', myCountry:'Country', myEmail:'Email',
+        myBoardSettings:'🖥️ Board Display Settings', myBoardSettingsDesc:'Choose your preferred display mode for each board.', viewCard:'Card', viewList:'List', viewCompact:'Compact', viewGallery:'Gallery', myActivity:'📚 My Activity',
+        myActivityDesc:'View your posts, questions, and polls.', myActivityEmpty:'You have not created any posts, questions, or polls yet.'
       },
       ja: {
         slogan:'世界はひとつ、私たちはつながっています', navHome:'ホーム', mobileMenu:'☰ メニュー', btnTheme:'🎨 テーマ', btnFont:'🔤 フォント', btnLogin:'👤 ログイン',
@@ -1823,12 +1830,34 @@ async function setBoardViewMode(boardKey, mode) {
         visTitle:'訪問者カウンター', visToday:'本日', visWeek:'7日間', visMonth:'30日間', visTotal:'累計', unitPerson:'人',
         heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'7言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
         allCountries:'すべての国', searchCountryPh:'国を検索...', originBtn:'📄 原文', transBtn:'🌐 翻訳', followBtn:'+ フォロー', followingBtn:'✓ フォロー中', liveConn:'🟢 接続完了',
-        btnEdit:'編集', btnDel:'削除', phComment:'コメント...', btnSubmit:'送信', phReply:'返信...', phAnswer:'回答...'
+        btnEdit:'編集', btnDel:'削除', phComment:'コメント...', btnSubmit:'送信', phReply:'返信...', phAnswer:'回答...', boardTalk:'💬 ワールドトーク', boardMyCountry:'🏯 わが国紹介', boardAsk:'❓ 世界に質問', boardVote:'📊 ワールド投票', 
+        boardSameTime:'🕒 世界の時間', boardGoodThing:'💖 今日のいいこと', boardPost:'投稿', myPage:'👤 マイページ', myPageTitle:'👤 マイページ', myProfile:'👤 マイプロフィール', myNickname:'ニックネーム', myCountry:'国', myEmail:'メールアドレス',
+        myBoardSettings:'🖥️ 掲示板の表示設定', myBoardSettingsDesc:'各掲示板で使用する表示形式を選択できます。', viewCard:'カード形式', viewList:'リスト形式', viewCompact:'コンパクト形式', viewGallery:'ギャラリー形式', myActivity:'📚 自分の活動',
+        myActivityDesc:'自分が投稿した記事、質問、投票を確認できます。', myActivityEmpty:'まだ投稿、質問、投票はありません。'
       },
-      zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnFont:'🔤 字体', btnLogin:'👤 登录', visTitle:'访客统计', visToday:'今日', visWeek:'7天', visMonth:'30天', visTotal:'总计', unitPerson:'人', allCountries:'全部国家', originBtn:'📄 原文', transBtn:'🌐 译文', liveConn:'🟢 已连接' },
-      es: { slogan:'Un planeta, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnFont:'🔤 Fuente', btnLogin:'👤 Acceder', visTitle:'Visitantes', visToday:'Hoy', visWeek:'7 Días', visMonth:'30 Días', visTotal:'Total', unitPerson:'', allCountries:'Todos', originBtn:'📄 Original', transBtn:'🌐 Traducción' },
-      vi: { slogan:'Một hành tinh, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnFont:'🔤 Phông chữ', btnLogin:'👤 Đăng nhập', visTitle:'Lượt truy cập', visToday:'Hôm nay', visWeek:'7 Ngày', visMonth:'30 Ngày', visTotal:'Tổng cộng', unitPerson:'', allCountries:'Tất cả', originBtn:'📄 Bản gốc', transBtn:'🌐 Bản dịch' },
-      fr: { slogan:'Une planète, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnFont:'🔤 Police', btnLogin:'👤 Connexion', visTitle:'Visiteurs', visToday:'Aujourd’hui', visWeek:'7 Jours', visMonth:'30 Jours', visTotal:'Total', unitPerson:'', allCountries:'Tous', originBtn:'📄 Original', transBtn:'🌐 Traduit' }
+      zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnFont:'🔤 字体', btnLogin:'👤 登录', visTitle:'访客统计', visToday:'今日', visWeek:'7天', visMonth:'30天', visTotal:'总计', unitPerson:'人',
+      allCountries:'全部国家', originBtn:'📄 原文', transBtn:'🌐 译文', liveConn:'🟢 已连接', boardTalk:'💬 世界交流', boardMyCountry:'🏯 我的国家', boardAsk:'❓ 向世界提问', boardVote:'📊 世界投票', boardSameTime:'🕒 世界时间', boardGoodThing:'💖 今日美好',
+      boardPost:'帖子', myPage:'👤 我的页面', myPageTitle:'👤 我的页面', myProfile:'👤 我的个人资料', myNickname:'昵称', myCountry:'国家', myEmail:'电子邮箱', myBoardSettings:'🖥️ 版面显示设置', myBoardSettingsDesc:'选择每个版面使用的默认显示方式。',
+      viewCard:'卡片模式', viewList:'列表模式', viewCompact:'紧凑模式', viewGallery:'图库模式', myActivity:'📚 我的活动', myActivityDesc:'查看我发布的帖子、问题和投票。', myActivityEmpty:'您还没有发布帖子、问题或投票。'
+      },
+      es: { slogan:'Un planeta, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnFont:'🔤 Fuente', btnLogin:'👤 Acceder', visTitle:'Visitantes', visToday:'Hoy', visWeek:'7 Días', visMonth:'30 Días', visTotal:'Total',
+      unitPerson:'', allCountries:'Todos', originBtn:'📄 Original', transBtn:'🌐 Traducción', boardTalk:'💬 Conversación mundial', boardMyCountry:'🏯 Mi país', boardAsk:'❓ Pregunta al mundo', boardVote:'📊 Votación mundial', 
+      boardSameTime:'🕒 Hora mundial', boardGoodThing:'💖 Algo bueno de hoy', boardPost:'Publicación', myPage:'👤 Mi página', myPageTitle:'👤 Mi página', myProfile:'👤 Mi perfil', myNickname:'Apodo', myCountry:'País', myEmail:'Correo electrónico',
+      myBoardSettings:'🖥️ Configuración de visualización', myBoardSettingsDesc:'Elige el modo de visualización que prefieras para cada sección.', viewCard:'Tarjetas', viewList:'Lista', viewCompact:'Compacto', viewGallery:'Galería',
+      myActivity:'📚 Mi actividad', myActivityDesc:'Consulta tus publicaciones, preguntas y votaciones.', myActivityEmpty:'Todavía no has creado publicaciones, preguntas ni votaciones.'
+       },
+      vi: { slogan:'Một hành tinh, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnFont:'🔤 Phông chữ', btnLogin:'👤 Đăng nhập', visTitle:'Lượt truy cập', visToday:'Hôm nay', visWeek:'7 Ngày',
+      visMonth:'30 Ngày', visTotal:'Tổng cộng', unitPerson:'', allCountries:'Tất cả', originBtn:'📄 Bản gốc', transBtn:'🌐 Bản dịch', boardTalk:'💬 Trò chuyện thế giới', boardMyCountry:'🏯 Đất nước của tôi', boardAsk:'❓ Hỏi thế giới',
+      boardVote:'📊 Bình chọn thế giới', boardSameTime:'🕒 Giờ thế giới', boardGoodThing:'💖 Điều tốt đẹp hôm nay', boardPost:'Bài đăng', myPage:'👤 Trang của tôi', myPageTitle:'👤 Trang của tôi', myProfile:'👤 Hồ sơ của tôi', 
+      myNickname:'Biệt danh', myCountry:'Quốc gia', myEmail:'Email', myBoardSettings:'🖥️ Cài đặt hiển thị bảng', myBoardSettingsDesc:'Chọn chế độ hiển thị mặc định cho từng bảng.', viewCard:'Dạng thẻ', viewList:'Dạng danh sách',
+      viewCompact:'Dạng thu gọn', viewGallery:'Dạng thư viện', myActivity:'📚 Hoạt động của tôi', myActivityDesc:'Xem bài đăng, câu hỏi và cuộc bình chọn của bạn.', myActivityEmpty:'Bạn chưa có bài đăng, câu hỏi hoặc cuộc bình chọn nào.'
+       },
+      fr: { slogan:'Une planète, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnFont:'🔤 Police', btnLogin:'👤 Connexion', visTitle:'Visiteurs', visToday:'Aujourd’hui', visWeek:'7 Jours', visMonth:'30 Jours',
+      visTotal:'Total', unitPerson:'', allCountries:'Tous', originBtn:'📄 Original', transBtn:'🌐 Traduit', boardTalk:'💬 Discussion mondiale', boardMyCountry:'🏯 Mon pays', boardAsk:'❓ Demander au monde', boardVote:'📊 Vote mondial',
+      boardSameTime:'🕒 Heure mondiale', boardGoodThing:'💖 Un moment positif', boardPost:'Publication', myPage:'👤 Ma page', myPageTitle:'👤 Ma page', myProfile:'👤 Mon profil', myNickname:'Pseudonyme', myCountry:'Pays', myEmail:'E-mail',
+      myBoardSettings:'🖥️ Paramètres d’affichage des rubriques', myBoardSettingsDesc:'Choisissez le mode d’affichage souhaité pour chaque rubrique.', viewCard:'Cartes', viewList:'Liste', viewCompact:'Compact', viewGallery:'Galerie',
+      myActivity:'📚 Mon activité', myActivityDesc:'Consultez vos publications, questions et votes.', myActivityEmpty:'Vous n’avez encore publié aucun article, aucune question ni aucun vote.'
+       }
     };
 
     function ui(key) {
@@ -4651,20 +4680,20 @@ function renderMyPage() {
   document.getElementById('myPageProfile').innerHTML = `
     <div style="display:grid;gap:8px;">
       <div>
-        <span style="color:var(--muted);">닉네임</span>
+        <span style="color:var(--muted);">${escapeHtml(ui('myNickname'))}</span>
         <strong style="margin-left:8px;">
           ${escapeHtml(currentProfile?.nickname || '')}
         </strong>
       </div>
       <div>
-        <span style="color:var(--muted);">국가</span>
+        <span style="color:var(--muted);">${escapeHtml(ui('myCountry'))}</span>
         <strong style="margin-left:8px;">
           ${country?.flag || '🌍'}
           ${escapeHtml(currentProfile?.country_code || '')}
         </strong>
       </div>
       <div>
-        <span style="color:var(--muted);">이메일</span>
+        <span style="color:var(--muted);">${escapeHtml(ui('myEmail'))}</span>
         <span style="margin-left:8px;">
           ${escapeHtml(currentUser.email || '')}
         </span>
@@ -4683,10 +4712,10 @@ function renderMyPage() {
   ];
 
   const modes = [
-    { key: 'card', name: '카드형' },
-    { key: 'list', name: '목록형' },
-    { key: 'compact', name: '간편형' },
-    { key: 'gallery', name: '갤러리형' }
+    { key: 'card', name: ui('viewCard') },
+    { key: 'list', name: ui('viewList') },
+    { key: 'compact', name: ui('viewCompact') },
+    { key: 'gallery', name: ui('viewGallery') }
   ];
 
   const icons = {
@@ -4721,43 +4750,35 @@ function renderMyPage() {
       </div>
     `).join('');
 
-  // 게시판 보기 버튼 상태 갱신
   updateBoardViewButtons();
-
-  // MY PAGE 내 활동 표시
   renderMyPageActivity();
 }
 
-// MY PAGE 내 활동 목록 표시
+
+
 function renderMyPageActivity() {
   if (!currentUser) return;
 
   const container = document.getElementById('myPageActivity');
   if (!container) return;
 
-  const myPosts = dataStore.posts.filter(
-    p => p.author_id === currentUser.id
-  );
-
-  const myQuestions = dataStore.questions.filter(
-    q => q.author_id === currentUser.id
-  );
-
-  const myVotes = dataStore.votes.filter(
-    v => v.author_id === currentUser.id
-  );
+  const myPosts = dataStore.posts.filter(p => p.author_id === currentUser.id);
+  const myQuestions = dataStore.questions.filter(q => q.author_id === currentUser.id);
+  const myVotes = dataStore.votes.filter(v => v.author_id === currentUser.id);
 
   const boardNames = {
-    talk: '💬 WORLD TALK',
-    my_country: '🏯 MY COUNTRY',
-    same_time: '🕒 SAME TIME',
-    good_thing: '💖 ONE GOOD THING'
+    talk: ui('boardTalk'),
+    my_country: ui('boardMyCountry'),
+    ask: ui('boardAsk'),
+    vote: ui('boardVote'),
+    same_time: ui('boardSameTime'),
+    good_thing: ui('boardGoodThing')
   };
 
   const postItems = myPosts.map(post => ({
     type: 'post',
     board: post.service_type,
-    boardName: boardNames[post.service_type] || '게시글',
+    boardName: boardNames[post.service_type] || ui('boardPost'),
     title: post.title || post.body || '(제목 없음)',
     id: post.id,
     createdAt: post.created_at
@@ -4766,7 +4787,7 @@ function renderMyPageActivity() {
   const questionItems = myQuestions.map(question => ({
     type: 'question',
     board: 'ask',
-    boardName: '❓ ASK THE WORLD',
+    boardName: boardNames.ask,
     title: question.title,
     id: question.id,
     createdAt: question.created_at
@@ -4775,64 +4796,49 @@ function renderMyPageActivity() {
   const voteItems = myVotes.map(vote => ({
     type: 'vote',
     board: 'vote',
-    boardName: '📊 WORLD VOTE',
+    boardName: boardNames.vote,
     title: vote.question,
     id: vote.id,
     createdAt: vote.created_at
   }));
 
-const boardOrder = [
-  'talk',
-  'my_country',
-  'ask',
-  'vote',
-  'same_time',
-  'good_thing'
-];
+  const boardOrder = [
+    'talk',
+    'my_country',
+    'ask',
+    'vote',
+    'same_time',
+    'good_thing'
+  ];
 
-const activities = [
-  ...postItems,
-  ...questionItems,
-  ...voteItems
-].sort((a, b) => {
-  const orderA = boardOrder.indexOf(a.board);
-  const orderB = boardOrder.indexOf(b.board);
+  const activities = [...postItems, ...questionItems, ...voteItems].sort((a, b) => {
+    const orderA = boardOrder.indexOf(a.board);
+    const orderB = boardOrder.indexOf(b.board);
 
-  if (orderA !== orderB) {
-    return orderA - orderB;
-  }
+    if (orderA !== orderB) return orderA - orderB;
 
-  return new Date(b.createdAt || 0) -
-         new Date(a.createdAt || 0);
-});
+    return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+  });
 
-  if (activities.length === 0) {
-    container.innerHTML = `
-      <p style="color:var(--muted);font-size:0.9rem;">
-        아직 작성한 게시글, 질문 또는 투표가 없습니다.
-      </p>
-    `;
+  if (!activities.length) {
+    container.innerHTML = `<p>${escapeHtml(ui('myActivityEmpty'))}</p>`;
     return;
   }
 
   container.innerHTML = activities.map(item => `
-    <button
-      type="button"
-      class="btn btn-outline"
+    <button type="button" class="btn btn-outline"
       onclick="openMyActivity('${item.type}','${item.id}')"
-      style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;text-align:left;"
-    >
+      style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;text-align:left;">
       <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-        <span style="font-size:0.75rem;color:var(--muted);">
-          ${item.boardName}
-        </span>
-        <br>
-        <strong>${escapeHtml(item.title)}</strong>
+        <span style="font-size:0.75rem;color:var(--muted);">${escapeHtml(item.boardName)}</span>
+        <br><strong>${escapeHtml(item.title)}</strong>
       </span>
       <span>›</span>
     </button>
   `).join('');
 }
+
+
 
 // MY PAGE 내 활동 클릭 시 해당 게시판으로 이동
 function openMyActivity(type, id) {
