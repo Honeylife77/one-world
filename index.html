@@ -411,6 +411,66 @@
   }
 }
 
+/* ONE GOOD THING 게시판 보기 방식 */
+
+/* 카드형: 기존 3열 */
+#goodGrid.board-view-card {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 목록형 */
+#goodGrid.board-view-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+#goodGrid.board-view-list .post-card {
+  padding: 18px;
+}
+
+/* 간편형 */
+#goodGrid.board-view-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+#goodGrid.board-view-compact .post-card {
+  padding: 12px;
+  gap: 7px;
+}
+
+/* 갤러리형 */
+#goodGrid.board-view-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+#goodGrid.board-view-gallery .post-card {
+  padding: 12px;
+  gap: 8px;
+}
+
+#goodGrid.board-view-gallery .post-card .media-grid {
+  order: -1;
+  grid-template-columns: 1fr;
+}
+
+#goodGrid.board-view-gallery .post-card .media-grid img,
+#goodGrid.board-view-gallery .post-card .media-grid video {
+  aspect-ratio: 4 / 3;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+/* 모바일 대응 */
+@media (max-width: 600px) {
+  #goodGrid.board-view-card,
+  #goodGrid.board-view-compact,
+  #goodGrid.board-view-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ASK THE WORLD 질문 관리 버튼 */
 .question-actions {
   display: flex;
@@ -1014,7 +1074,26 @@
     </section>
 
     <section id="view-good" class="view">
-      <div class="section-head"><h3>💖 ONE GOOD THING</h3><button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')" data-i18n="btnAddGood">+ 따뜻한 소식 쓰기</button></div>
+<div class="section-head">
+  <h3>💖 ONE GOOD THING</h3>
+
+  <div class="board-view-controls">
+    <button type="button" class="board-view-btn" data-board="good_thing" data-mode="card" onclick="setBoardViewMode('good_thing','card')" title="카드형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="good_thing" data-mode="list" onclick="setBoardViewMode('good_thing','list')" title="목록형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="good_thing" data-mode="compact" onclick="setBoardViewMode('good_thing','compact')" title="간편형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9h18M3 13h18M3 17h18M3 21h18"/></svg>
+    </button>
+    <button type="button" class="board-view-btn" data-board="good_thing" data-mode="gallery" onclick="setBoardViewMode('good_thing','gallery')" title="갤러리형">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+    </button>
+  </div>
+
+  <button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')" data-i18n="btnAddGood">+ 따뜻한 소식 쓰기</button>
+</div>
       <div class="grid-3" id="goodGrid"></div>
     </section>
 
@@ -3565,7 +3644,19 @@ function updateSameTimeClocks() {
     }
   });
 }
-    function renderGood() { document.getElementById('goodGrid').innerHTML = [...dataStore.posts.filter(p => p.service_type==='good_thing')].sort((a,b)=>(b.likes_count||0)-(a.likes_count||0)).map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`; }
+function renderGood() {
+  document.getElementById('goodGrid').innerHTML =
+    [...dataStore.posts
+      .filter(p => p.service_type === 'good_thing')]
+      .sort((a, b) =>
+        (b.likes_count || 0) - (a.likes_count || 0)
+      )
+      .map(renderPostCard)
+      .join('') ||
+    `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
+
+  applyBoardViewMode('good_thing', 'goodGrid');
+}
     function renderChallenge() {
       const byC = {}, isKo = currentProfile.preferred_lang === 'ko';
       dataStore.challengeLogs.forEach(l => { byC[l.country_code] = (byC[l.country_code]||0) + l.points; });
