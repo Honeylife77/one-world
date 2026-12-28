@@ -1923,6 +1923,18 @@ async function setBoardViewMode(boardKey, mode) {
       return ui('genericError');
     }
 
+
+    const UI_ACTION_I18N = {
+      ko:{commentPosted:'댓글이 등록되었습니다.',commentPostFailed:'댓글 작성에 실패했습니다.',voteNotFound:'투표를 찾을 수 없습니다.',voteEditPermission:'투표 작성자 또는 관리자만 수정할 수 있습니다.',voteEditQuestionRequired:'투표 질문을 입력해 주세요.',voteOptionsRange:'선택지는 2개 이상 10개 이하로 입력해 주세요.',voteEmptyOption:'비어 있는 선택지가 있습니다.',voteOptionLimit:'선택지는 최대 10개까지 가능합니다.',voteOptionProtected:'이미 투표 기록이 있는 선택지는 삭제할 수 없습니다.',voteUpdated:'투표가 수정되었습니다.',questionDeleteConfirm:'질문을 삭제하시겠습니까?',questionDeletePermission:'질문 작성자 또는 관리자만 삭제할 수 있습니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.',chatLeft:'채팅방에서 나왔습니다.',rateLimit:'도배 방지를 위해 잠시 후 다시 보내주세요.',profanity:'부적절한 단어가 포함되어 전송할 수 없습니다.'},
+      en:{commentPosted:'Comment posted.',commentPostFailed:'Failed to post comment.',voteNotFound:'Poll not found.',voteEditPermission:'Only the poll author or an administrator can edit it.',voteEditQuestionRequired:'Please enter a poll question.',voteOptionsRange:'Enter between 2 and 10 options.',voteEmptyOption:'One or more options are empty.',voteOptionLimit:'You can add up to 10 options.',voteOptionProtected:'An option with existing votes cannot be removed.',voteUpdated:'Poll updated.',questionDeleteConfirm:'Delete this question?',questionDeletePermission:'Only the question author or an administrator can delete it.',questionNoDelete:'Could not delete the question. Check your permissions.',chatLeft:'You left the chat room.',rateLimit:'Please wait before sending another message.',profanity:'Your message contains inappropriate language and cannot be sent.'},
+      ja:{commentPosted:'コメントを投稿しました。',commentPostFailed:'コメントの投稿に失敗しました。',voteNotFound:'投票が見つかりません。',voteEditPermission:'投票の作成者または管理者のみ編集できます。',voteEditQuestionRequired:'投票の質問を入力してください。',voteOptionsRange:'選択肢は2～10個入力してください。',voteEmptyOption:'空の選択肢があります。',voteOptionLimit:'選択肢は最大10個までです。',voteOptionProtected:'投票記録がある選択肢は削除できません。',voteUpdated:'投票を更新しました。',questionDeleteConfirm:'この質問を削除しますか？',questionDeletePermission:'質問者または管理者のみ削除できます。',questionNoDelete:'質問を削除できませんでした。権限を確認してください。',chatLeft:'チャットルームを退出しました。',rateLimit:'続けて送信する前に少しお待ちください。',profanity:'不適切な言葉が含まれているため送信できません。'},
+      zh:{commentPosted:'评论已发布。',commentPostFailed:'评论发布失败。',voteNotFound:'未找到投票。',voteEditPermission:'只有投票创建者或管理员可以编辑。',voteEditQuestionRequired:'请输入投票问题。',voteOptionsRange:'请输入2至10个选项。',voteEmptyOption:'存在空选项。',voteOptionLimit:'最多可添加10个选项。',voteOptionProtected:'已有投票记录的选项无法删除。',voteUpdated:'投票已更新。',questionDeleteConfirm:'确定删除这个问题吗？',questionDeletePermission:'只有提问者或管理员可以删除。',questionNoDelete:'无法删除问题，请检查权限。',chatLeft:'已退出聊天室。',rateLimit:'请稍等片刻再发送消息。',profanity:'消息包含不当词语，无法发送。'},
+      es:{commentPosted:'Comentario publicado.',commentPostFailed:'No se pudo publicar el comentario.',voteNotFound:'No se encontró la encuesta.',voteEditPermission:'Solo el autor de la encuesta o un administrador puede editarla.',voteEditQuestionRequired:'Escribe la pregunta de la encuesta.',voteOptionsRange:'Introduce entre 2 y 10 opciones.',voteEmptyOption:'Hay una opción vacía.',voteOptionLimit:'Puedes añadir hasta 10 opciones.',voteOptionProtected:'No se puede eliminar una opción que ya tiene votos.',voteUpdated:'Encuesta actualizada.',questionDeleteConfirm:'¿Eliminar esta pregunta?',questionDeletePermission:'Solo el autor de la pregunta o un administrador puede eliminarla.',questionNoDelete:'No se pudo eliminar la pregunta. Comprueba tus permisos.',chatLeft:'Has salido de la sala de chat.',rateLimit:'Espera un momento antes de enviar otro mensaje.',profanity:'El mensaje contiene palabras inapropiadas y no se puede enviar.'},
+      vi:{commentPosted:'Đã đăng bình luận.',commentPostFailed:'Đăng bình luận thất bại.',voteNotFound:'Không tìm thấy cuộc bình chọn.',voteEditPermission:'Chỉ người tạo cuộc bình chọn hoặc quản trị viên mới có thể sửa.',voteEditQuestionRequired:'Vui lòng nhập câu hỏi bình chọn.',voteOptionsRange:'Vui lòng nhập từ 2 đến 10 lựa chọn.',voteEmptyOption:'Có lựa chọn đang để trống.',voteOptionLimit:'Bạn có thể thêm tối đa 10 lựa chọn.',voteOptionProtected:'Không thể xóa lựa chọn đã có phiếu bầu.',voteUpdated:'Đã cập nhật cuộc bình chọn.',questionDeleteConfirm:'Bạn có muốn xóa câu hỏi này không?',questionDeletePermission:'Chỉ người đặt câu hỏi hoặc quản trị viên mới có thể xóa.',questionNoDelete:'Không thể xóa câu hỏi. Vui lòng kiểm tra quyền.',chatLeft:'Bạn đã rời phòng trò chuyện.',rateLimit:'Vui lòng đợi một chút trước khi gửi tin nhắn tiếp theo.',profanity:'Tin nhắn chứa từ ngữ không phù hợp nên không thể gửi.'},
+      fr:{commentPosted:'Commentaire publié.',commentPostFailed:'Échec de la publication du commentaire.',voteNotFound:'Sondage introuvable.',voteEditPermission:'Seul l’auteur du sondage ou un administrateur peut le modifier.',voteEditQuestionRequired:'Veuillez saisir la question du sondage.',voteOptionsRange:'Saisissez entre 2 et 10 options.',voteEmptyOption:'Une option est vide.',voteOptionLimit:'Vous pouvez ajouter jusqu’à 10 options.',voteOptionProtected:'Une option ayant déjà reçu des votes ne peut pas être supprimée.',voteUpdated:'Sondage modifié.',questionDeleteConfirm:'Supprimer cette question ?',questionDeletePermission:'Seul l’auteur de la question ou un administrateur peut la supprimer.',questionNoDelete:'Impossible de supprimer la question. Vérifiez vos autorisations.',chatLeft:'Vous avez quitté le salon de discussion.',rateLimit:'Veuillez patienter avant d’envoyer un autre message.',profanity:'Votre message contient des termes inappropriés et ne peut pas être envoyé.'}
+    };
+    for (const [language, values] of Object.entries(UI_ACTION_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     const UI_AUTH_I18N = {
       ja:{authTitle:'👤 ONE WORLD アカウント',tabLogin:'ログイン',tabSignup:'新規登録',tabReset:'パスワード再設定',lblEmail:'メールアドレス',lblPassword:'パスワード（6文字以上）',lblPasswordConfirm:'パスワード確認',lblNickname:'ニックネーム',lblCountry:'国',phPassword:'パスワードを入力',phPasswordConfirm:'パスワードを再入力',phNickname:'表示名',lblLoggedAccount:'ログイン中のアカウント',btnSaveProfile:'プロフィールを保存',btnLogout:'ログアウト',recTitle:'🔑 新しいパスワードを設定',phNewPw:'新しいパスワード（6文字以上）',btnUpdatePw:'パスワードを変更',pwMatchOk:'✓ パスワードが一致しています',pwMatchErr:'✗ パスワードが一致しません'},
       zh:{authTitle:'👤 ONE WORLD 账户',tabLogin:'登录',tabSignup:'注册',tabReset:'重置密码',lblEmail:'电子邮箱',lblPassword:'密码（至少6位）',lblPasswordConfirm:'确认密码',lblNickname:'昵称',lblCountry:'国家',phPassword:'请输入密码',phPasswordConfirm:'请再次输入密码',phNickname:'显示昵称',lblLoggedAccount:'当前登录账户',btnSaveProfile:'保存资料',btnLogout:'退出登录',recTitle:'🔑 设置新密码',phNewPw:'新密码（至少6位）',btnUpdatePw:'更新密码',pwMatchOk:'✓ 两次密码一致',pwMatchErr:'✗ 两次密码不一致'},
@@ -2508,10 +2520,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       if (!currentUser) return openAuthModal();
       if (!sb) return;
       const now = Date.now();
-      if (now - chatState.lastSentAt < 1200) return toast('도배 방지를 위해 잠시 후 다시 보내주세요.');
+      if (now - chatState.lastSentAt < 1200) return toast(ui('rateLimit'));
       const inp = document.getElementById('chatInput'), body = inp.value.trim();
       if (!body) return;
-      if (hasProfanity(body)) return toast('부적절한 단어가 포함되어 전송할 수 없습니다.');
+      if (hasProfanity(body)) return toast(ui('profanity'));
 
       chatState.lastSentAt = now;
       const payload = {
@@ -2584,7 +2596,7 @@ async function deleteChatMessage(id) {
     function leaveChatRoom() {
       if (chatState.channel && sb) { sb.removeChannel(chatState.channel); chatState.channel = null; }
       switchTab('home');
-      toast('채팅방에서 나왔습니다.');
+      toast(ui('chatLeft'));
     }
 
     async function createCountryChatRoom(e) {
@@ -3288,11 +3300,11 @@ async function submitComment(e, postId, parentId = null) {
 
   if (error) {
     console.error('댓글 작성 오류:', error);
-    return toast('댓글 작성 실패: ' + error.message);
+    return toast(ui('commentPostFailed'));
   }
 
   await loadAllFromSupabase();
-  toast('댓글이 등록되었습니다.');
+  toast(ui('commentPosted'));
 }
 
 // 본인 댓글 및 답글 수정
@@ -3606,7 +3618,7 @@ async function editVote(voteId) {
   const isAdmin = currentProfile?.is_admin === true;
 
   if (!isAuthor && !isAdmin) {
-    return toast('투표 작성자 또는 관리자만 수정할 수 있습니다.');
+    return toast(ui('voteEditPermission'));
   }
 
   // 기존 선택지와 득표수 불러오기
@@ -3658,7 +3670,7 @@ function renderEditVoteOptions() {
 // 선택지 추가
 function addEditVoteOption() {
   if (editVoteOptions.length >= 10) {
-    return toast('선택지는 최대 10개까지 가능합니다.');
+    return toast(ui('voteOptionLimit'));
   }
 
   editVoteOptions.push({
@@ -3677,7 +3689,7 @@ function removeEditVoteOption(index) {
 
   if (!option) return;
   if (!option.isNew && option.votes_count > 0) {
-    return toast('이미 투표 기록이 있는 선택지는 삭제할 수 없습니다.');
+    return toast(ui('voteOptionProtected'));
   }
 
   editVoteOptions.splice(index, 1);
@@ -3710,14 +3722,14 @@ async function submitEditVote(e) {
       label: option.label.trim()
     }));
 
-  if (!question) return toast('투표 질문을 입력해 주세요.');
+  if (!question) return toast(ui('voteEditQuestionRequired'));
 
   if (options.length < 2 || options.length > 10) {
-    return toast('선택지는 2개 이상 10개 이하로 입력해 주세요.');
+    return toast(ui('voteOptionsRange'));
   }
 
   if (options.some(option => !option.label)) {
-    return toast('비어 있는 선택지가 있습니다.');
+    return toast(ui('voteEmptyOption'));
   }
 
   const { error } = await sb.rpc('update_world_vote', {
@@ -3738,7 +3750,7 @@ async function submitEditVote(e) {
 
   await loadAllFromSupabase();
 
-  toast('투표가 수정되었습니다.');
+  toast(ui('voteUpdated'));
 }
 
 
@@ -3756,12 +3768,7 @@ async function deleteVote(voteId) {
     return toast(ui('votePermission'));
   }
 
-  const confirmed = confirm(
-    '정말 이 투표를 삭제하시겠습니까?\n\n' +
-    '투표 진행 여부와 관계없이 삭제됩니다.\n' +
-    '모든 선택지와 회원들의 투표 기록도 함께 삭제되며,\n' +
-    '삭제 후에는 복구할 수 없습니다.'
-  );
+  const confirmed = confirm(ui('voteDeleteConfirm') + '\n\n' + ui('voteDeleteWarning'));
 
   if (!confirmed) return;
 
@@ -4394,16 +4401,12 @@ async function deleteQuestion(qid) {
   const isAdmin = currentProfile?.is_admin === true;
 
   if (!isAuthor && !isAdmin) {
-    return toast('질문 작성자 또는 관리자만 삭제할 수 있습니다.');
+    return toast(ui('questionDeletePermission'));
   }
 
   const isKo = currentProfile?.preferred_lang === 'ko';
 
-  if (!confirm(
-    isKo
-      ? '질문을 삭제하시겠습니까?\n연결된 답변도 함께 삭제됩니다.'
-      : 'Delete this question?\nAll associated answers will also be deleted.'
-  )) return;
+  if (!confirm(ui('questionDeleteConfirm') + '\n' + ui('questionDeleteWarning'))) return;
 
   const { data, error } = await sb
     .from('questions')
@@ -4418,7 +4421,7 @@ async function deleteQuestion(qid) {
   }
 
   if (!data) {
-    return toast('질문을 삭제하지 못했습니다. 권한을 확인해 주세요.');
+    return toast(ui('questionNoDelete'));
   }
 
   await loadAllFromSupabase();
