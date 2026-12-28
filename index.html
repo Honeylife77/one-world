@@ -698,16 +698,24 @@
           </div>
 
           <button type="button" class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기">가±</button>
-          <button type="button" id="authBtn" class="btn btn-primary btn-sm" onclick="openAuthModal()" data-i18n="btnLogin">👤 로그인</button>
-          <button
-  type="button"
-  id="myPageBtn"
-  class="btn btn-outline btn-sm"
-  onclick="openMyPage()"
-  data-i18n="myPage"
-  style="display:none;"
->👤 마이페이지</button>
-        </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+  <button
+    type="button"
+    id="authBtn"
+    class="btn btn-primary btn-sm"
+    onclick="openAuthModal()"
+    data-i18n="btnLogin"
+  >👤 로그인</button>
+
+  <button
+    type="button"
+    id="myPageBtn"
+    class="btn btn-outline btn-sm"
+    onclick="openMyPage()"
+    data-i18n="myPage"
+    style="display:none;"
+  >👤 마이페이지</button>
+</div>
       </div>
     </div>
     <div class="nav-bar">
