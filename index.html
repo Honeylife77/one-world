@@ -6154,7 +6154,7 @@ async function submitQuestion(e) {
   toast(ui('questionCreateSuccess'));
 }
 
-    async async function submitAnswer(e, qid) {
+    async function submitAnswer(e, qid) {
   e.preventDefault(); if (!currentUser) return openAuthModal();
   const form=e.currentTarget, body=form.querySelector('[data-comment-input]')?.value.trim();
   if (!body) return toast(ui('answerEmpty'));
