@@ -239,9 +239,21 @@
             <button type="button" class="btn btn-outline" onclick="loadAdminData()">새로고침</button>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:var(--admin-bg,#0f172a);border-radius:10px;">
-            <label for="chatExportDate" style="font-size:.85rem;font-weight:700;">날짜별 다운로드</label>
-            <input type="date" id="chatExportDate" class="input" style="width:auto;max-width:210px;min-width:170px;cursor:pointer;" aria-label="다운로드 날짜 선택">
-            <span style="font-size:.8rem;color:var(--admin-muted,#94a3b8);">달력에서 날짜를 선택한 뒤 ‘선택일 다운로드’를 누르세요.</span>
+            <strong style="font-size:.85rem;">날짜별 다운로드</strong>
+            <input type="hidden" id="chatExportDate" value="">
+            <button type="button" class="btn btn-primary" id="chatCalendarToggle" onclick="toggleChatExportCalendar()" aria-expanded="false">📅 날짜 선택</button>
+            <span id="chatExportDateLabel" style="font-size:.85rem;color:var(--admin-muted,#cbd5e1);">선택된 날짜 없음</span>
+            <div id="chatExportCalendar" style="display:none;flex-basis:100%;max-width:340px;margin-top:8px;padding:14px;background:#0b1220;border:1px solid #475569;border-radius:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+                <button type="button" class="btn btn-outline" onclick="changeChatExportMonth(-1)" aria-label="이전 달">‹</button>
+                <strong id="chatExportCalendarTitle" style="font-size:.95rem;"></strong>
+                <button type="button" class="btn btn-outline" onclick="changeChatExportMonth(1)" aria-label="다음 달">›</button>
+              </div>
+              <div class="chat-export-weekdays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-bottom:5px;color:#94a3b8;font-size:.75rem;">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+              <div id="chatExportCalendarDays" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;"></div>
+            </div>
           </div>
           <table>
             <thead><tr><th>채팅방</th><th>유형</th><th>전체 메시지</th><th>기록 다운로드</th></tr></thead>
@@ -828,14 +840,56 @@ async function admDeleteWorldChallengeArchive() {
       `).join('') || '<tr><td colspan="4">이용 제한된 사용자가 없습니다.</td></tr>';
     }
 
-    function openChatExportCalendar() {
-      const dateInput = document.getElementById('chatExportDate');
-      if (!dateInput) return;
-      if (typeof dateInput.showPicker === 'function') {
-        try { dateInput.showPicker(); return; } catch (error) { /* 브라우저 제한 시 기본 입력으로 진행 */ }
+    let chatExportCalendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+    function toggleChatExportCalendar() {
+      const panel = document.getElementById('chatExportCalendar');
+      const button = document.getElementById('chatCalendarToggle');
+      if (!panel || !button) return;
+      const willOpen = panel.style.display === 'none';
+      panel.style.display = willOpen ? 'block' : 'none';
+      button.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) renderChatExportCalendar();
+    }
+
+    function changeChatExportMonth(delta) {
+      chatExportCalendarMonth = new Date(chatExportCalendarMonth.getFullYear(), chatExportCalendarMonth.getMonth() + delta, 1);
+      renderChatExportCalendar();
+    }
+
+    function renderChatExportCalendar() {
+      const title = document.getElementById('chatExportCalendarTitle');
+      const days = document.getElementById('chatExportCalendarDays');
+      if (!title || !days) return;
+      const year = chatExportCalendarMonth.getFullYear();
+      const month = chatExportCalendarMonth.getMonth();
+      title.textContent = year + '년 ' + (month + 1) + '월';
+      const firstWeekday = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const selected = document.getElementById('chatExportDate')?.value || '';
+      const today = new Date();
+      let html = '';
+      for (let i = 0; i < firstWeekday; i++) html += '<span></span>';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const value = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        const isSelected = value === selected;
+        const isToday = year === today.getFullYear() && month === today.getMonth() && day === today.getDate();
+        html += '<button type="button" onclick="selectChatExportDate(\'' + value + '\')" style="min-width:0;padding:8px 2px;border:1px solid ' + (isSelected ? '#60a5fa' : isToday ? '#64748b' : 'transparent') + ';border-radius:7px;background:' + (isSelected ? '#2563eb' : 'transparent') + ';color:#f8fafc;font-weight:' + (isSelected || isToday ? '800' : '500') + ';cursor:pointer;">' + day + '</button>';
       }
-      dateInput.focus();
-      dateInput.click();
+      days.innerHTML = html;
+    }
+
+    function selectChatExportDate(value) {
+      const input = document.getElementById('chatExportDate');
+      const label = document.getElementById('chatExportDateLabel');
+      const panel = document.getElementById('chatExportCalendar');
+      const button = document.getElementById('chatCalendarToggle');
+      if (!input || !label || !panel || !button) return;
+      input.value = value;
+      label.textContent = value;
+      panel.style.display = 'none';
+      button.setAttribute('aria-expanded', 'false');
+      renderChatExportCalendar();
     }
 
     async function downloadChatRoom(roomId, mode) {
