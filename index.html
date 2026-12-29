@@ -726,8 +726,9 @@
     .chat-trans-tag { font-size: 0.72rem; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chat-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
     .chat-compose { display: grid; gap: 8px; }
-    .chat-emoji-bar { display: flex; gap: 5px; flex-wrap: wrap; }
-    .chat-emoji-bar .btn { display: inline-flex; flex: 0 0 34px; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; align-items: center; justify-content: center; font-size: 1.05rem; line-height: 1; visibility: visible; opacity: 1; }
+    .chat-emoji-bar { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 4px 0; visibility: visible !important; opacity: 1 !important; }
+    .chat-emoji-bar .chat-emoji-btn { appearance: none; -webkit-appearance: none; display: inline-flex !important; flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-solid); color: var(--text); font-family: var(--font-main); font-size: 1.15rem; line-height: 1; cursor: pointer; visibility: visible !important; opacity: 1 !important; }
+    .chat-emoji-bar .chat-emoji-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
     .chat-input-row { display: flex; gap: 6px; align-items: center; width: 100%; }
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
 
@@ -1058,30 +1059,32 @@
 
           <form class="chat-compose" onsubmit="sendChatMessage(event)">
             <div id="chatReplyBanner" style="display:none;align-items:center;justify-content:space-between;padding:6px 10px;border-radius:10px;background:var(--primary-soft);font-size:0.8rem;">
-              <span id="chatReplyText"></            <div class="chat-emoji-bar">
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('👋')">👋</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😊')">😊</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😂')">😂</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🤣')">🤣</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🥰')">🥰</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😍')">😍</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('❤️')">❤️</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('💕')">💕</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😭')">😭</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('👍')">👍</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🙏')">🙏</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('👏')">👏</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🙌')">🙌</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🎉')">🎉</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🔥')">🔥</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('💯')">💯</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😎')">😎</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('😘')">😘</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('💪')">💪</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🤔')">🤔</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🌍')">🌍</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('✈️')">✈️</button>
-            </div>    <button type="button" class="btn btn-outline btn-sm" onclick="insertChatEmoji('🌎')">🌎</button>
+              <span id="chatReplyText"></span>
+              <button type="button" class="btn btn-sm" onclick="cancelChatReply()" aria-label="Close">✕</button>
+            </div>
+            <div class="chat-emoji-bar" aria-label="이모티콘">
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👋')">👋</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😊')">😊</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😂')">😂</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🤣')">🤣</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🥰')">🥰</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😍')">😍</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('❤️')">❤️</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('💕')">💕</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😭')">😭</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👍')">👍</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🙏')">🙏</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('👏')">👏</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🙌')">🙌</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🎉')">🎉</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🔥')">🔥</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('💯')">💯</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😎')">😎</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('😘')">😘</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('💪')">💪</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🤔')">🤔</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🌍')">🌍</button>
+              <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('✈️')">✈️</button>
             </div>
             <div class="chat-input-row">
               <label class="btn btn-outline btn-sm" style="cursor:pointer;" title="이미지 전송" data-i18n-title="chatImageTitle">
