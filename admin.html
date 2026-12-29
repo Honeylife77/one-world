@@ -186,6 +186,8 @@
       </div>
       <div class="admin-header-actions">
         <span id="adminUserBadge" class="admin-user-badge"></span>
+        <label class="theme-picker-label" for="adminLanguageSelect">🌐 언어</label>
+        <select id="adminLanguageSelect" class="select admin-theme-select" onchange="setAdminLanguage(this.value)" aria-label="관리자 화면 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="vi">Tiếng Việt</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="tr">Türkçe</option><option value="th">ไทย</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tl">Filipino</option></select>
         <label class="theme-picker-label" for="adminThemeSelect">🎨 관리자 테마</label>
         <select id="adminThemeSelect" class="select admin-theme-select" onchange="setAdminTheme(this.value)">
           <option value="midnight">Midnight</option>
@@ -2147,5 +2149,76 @@ async function admRestoreWorldChallenge() {
 
     bootAdmin();
   </script>
+
+<script>
+(function(){
+  const adminText={
+    "전체 가입 회원":{en:"Total Members",ja:"登録会員数",zh:"注册会员总数",es:"Miembros registrados",vi:"Tổng thành viên",fr:"Membres inscrits",de:"Registrierte Mitglieder",pt:"Total de membros",hi:"कुल सदस्य",ar:"إجمالي الأعضاء",ru:"Всего участников",id:"Total Anggota",bn:"মোট সদস্য",tr:"Toplam Üye",th:"สมาชิกทั้งหมด",it:"Membri totali",nl:"Totaal leden",pl:"Łączna liczba członków",tl:"Kabuuang Miyembro"},
+    "전체 게시물":{en:"Total Posts",ja:"全投稿",zh:"全部帖子",es:"Publicaciones totales",vi:"Tổng bài đăng",fr:"Publications totales",de:"Beiträge insgesamt",pt:"Total de publicações",hi:"कुल पोस्ट",ar:"إجمالي المنشورات",ru:"Всего публикаций",id:"Total Postingan",bn:"মোট পোস্ট",tr:"Toplam Gönderi",th:"โพสต์ทั้งหมด",it:"Post totali",nl:"Totaal berichten",pl:"Łączna liczba wpisów",tl:"Kabuuang Post"},
+    "미처리 신고":{en:"Pending Reports",ja:"未対応の報告",zh:"待处理举报",es:"Denuncias pendientes",vi:"Báo cáo chưa xử lý",fr:"Signalements en attente",de:"Offene Meldungen",pt:"Denúncias pendentes",hi:"लंबित रिपोर्ट",ar:"البلاغات المعلقة",ru:"Необработанные жалобы",id:"Laporan Tertunda",bn:"অমীমাংসিত রিপোর্ট",tr:"Bekleyen Bildirimler",th:"รายงานที่รอดำเนินการ",it:"Segnalazioni in sospeso",nl:"Openstaande meldingen",pl:"Oczekujące zgłoszenia",tl:"Mga Nakabinbing Ulat"},
+    "채팅 메시지":{en:"Chat Messages",ja:"チャットメッセージ",zh:"聊天消息",es:"Mensajes de chat",vi:"Tin nhắn trò chuyện",fr:"Messages du chat",de:"Chatnachrichten",pt:"Mensagens do chat",hi:"चैट संदेश",ar:"رسائل الدردشة",ru:"Сообщения чата",id:"Pesan Chat",bn:"চ্যাট বার্তা",tr:"Sohbet Mesajları",th:"ข้อความแชต",it:"Messaggi chat",nl:"Chatberichten",pl:"Wiadomości czatu",tl:"Mga Mensahe sa Chat"},
+    "번역 캐시 문장":{en:"Translation Cache Entries",ja:"翻訳キャッシュ",zh:"翻译缓存条目",es:"Entradas de caché de traducción",vi:"Mục bộ nhớ đệm dịch",fr:"Entrées du cache de traduction",de:"Übersetzungscache-Einträge",pt:"Itens do cache de tradução",hi:"अनुवाद कैश प्रविष्टियाँ",ar:"عناصر ذاكرة الترجمة",ru:"Записи кэша переводов",id:"Entri Cache Terjemahan",bn:"অনুবাদ ক্যাশ এন্ট্রি",tr:"Çeviri Önbelleği Kayıtları",th:"รายการแคชคำแปล",it:"Voci cache traduzioni",nl:"Vertaalcache-items",pl:"Wpisy pamięci tłumaczeń",tl:"Mga Entry ng Translation Cache"},
+    "🚨 신고 관리":{en:"🚨 Reports",ja:"🚨 通報管理",zh:"🚨 举报管理",es:"🚨 Denuncias",vi:"🚨 Quản lý báo cáo",fr:"🚨 Signalements",de:"🚨 Meldungen",pt:"🚨 Denúncias",hi:"🚨 रिपोर्ट प्रबंधन",ar:"🚨 إدارة البلاغات",ru:"🚨 Жалобы",id:"🚨 Laporan",bn:"🚨 রিপোর্ট ব্যবস্থাপনা",tr:"🚨 Bildirimler",th:"🚨 รายงาน",it:"🚨 Segnalazioni",nl:"🚨 Meldingen",pl:"🚨 Zgłoszenia",tl:"🚨 Mga Ulat"},
+    "🗨️ WORLD CHAT 관리":{en:"🗨️ WORLD CHAT",ja:"🗨️ WORLD CHAT 管理",zh:"🗨️ WORLD CHAT 管理",es:"🗨️ Gestión de WORLD CHAT",vi:"🗨️ Quản lý WORLD CHAT",fr:"🗨️ Gestion WORLD CHAT",de:"🗨️ WORLD CHAT verwalten",pt:"🗨️ Gerenciar WORLD CHAT",hi:"🗨️ WORLD CHAT प्रबंधन",ar:"🗨️ إدارة WORLD CHAT",ru:"🗨️ Управление WORLD CHAT",id:"🗨️ Kelola WORLD CHAT",bn:"🗨️ WORLD CHAT ব্যবস্থাপনা",tr:"🗨️ WORLD CHAT yönetimi",th:"🗨️ จัดการ WORLD CHAT",it:"🗨️ Gestione WORLD CHAT",nl:"🗨️ WORLD CHAT beheren",pl:"🗨️ Zarządzanie WORLD CHAT",tl:"🗨️ Pamamahala ng WORLD CHAT"},
+    "📝 게시물 관리":{en:"📝 Posts",ja:"📝 投稿管理",zh:"📝 帖子管理",es:"📝 Publicaciones",vi:"📝 Quản lý bài đăng",fr:"📝 Publications",de:"📝 Beiträge",pt:"📝 Publicações",hi:"📝 पोस्ट प्रबंधन",ar:"📝 إدارة المنشورات",ru:"📝 Публикации",id:"📝 Postingan",bn:"📝 পোস্ট ব্যবস্থাপনা",tr:"📝 Gönderiler",th:"📝 จัดการโพสต์",it:"📝 Post",nl:"📝 Berichten",pl:"📝 Wpisy",tl:"📝 Mga Post"},
+    "💬 댓글 관리":{en:"💬 Comments",ja:"💬 コメント管理",zh:"💬 评论管理",es:"💬 Comentarios",vi:"💬 Quản lý bình luận",fr:"💬 Commentaires",de:"💬 Kommentare",pt:"💬 Comentários",hi:"💬 टिप्पणी प्रबंधन",ar:"💬 إدارة التعليقات",ru:"💬 Комментарии",id:"💬 Komentar",bn:"💬 মন্তব্য ব্যবস্থাপনা",tr:"💬 Yorumlar",th:"💬 จัดการความคิดเห็น",it:"💬 Commenti",nl:"💬 Reacties",pl:"💬 Komentarze",tl:"💬 Mga Komento"},
+    "📊 WORLD VOTE 관리":{en:"📊 WORLD VOTE",ja:"📊 WORLD VOTE 管理",zh:"📊 WORLD VOTE 管理",es:"📊 Gestión de WORLD VOTE",vi:"📊 Quản lý WORLD VOTE",fr:"📊 Gestion WORLD VOTE",de:"📊 WORLD VOTE verwalten",pt:"📊 Gerenciar WORLD VOTE",hi:"📊 WORLD VOTE प्रबंधन",ar:"📊 إدارة WORLD VOTE",ru:"📊 Управление WORLD VOTE",id:"📊 Kelola WORLD VOTE",bn:"📊 WORLD VOTE ব্যবস্থাপনা",tr:"📊 WORLD VOTE yönetimi",th:"📊 จัดการ WORLD VOTE",it:"📊 Gestione WORLD VOTE",nl:"📊 WORLD VOTE beheren",pl:"📊 Zarządzanie WORLD VOTE",tl:"📊 Pamamahala ng WORLD VOTE"},
+    "🌐 번역 캐시 관리":{en:"🌐 Translation Cache",ja:"🌐 翻訳キャッシュ管理",zh:"🌐 翻译缓存管理",es:"🌐 Caché de traducción",vi:"🌐 Quản lý bộ nhớ đệm dịch",fr:"🌐 Cache de traduction",de:"🌐 Übersetzungscache",pt:"🌐 Cache de tradução",hi:"🌐 अनुवाद कैश प्रबंधन",ar:"🌐 إدارة ذاكرة الترجمة",ru:"🌐 Кэш переводов",id:"🌐 Cache Terjemahan",bn:"🌐 অনুবাদ ক্যাশ",tr:"🌐 Çeviri önbelleği",th:"🌐 แคชคำแปล",it:"🌐 Cache traduzioni",nl:"🌐 Vertaalcache",pl:"🌐 Pamięć tłumaczeń",tl:"🌐 Translation Cache"},
+    "🧩 WORLD CHALLENGE 관리":{en:"🧩 WORLD CHALLENGE",ja:"🧩 WORLD CHALLENGE 管理",zh:"🧩 WORLD CHALLENGE 管理",es:"🧩 Gestión de WORLD CHALLENGE",vi:"🧩 Quản lý WORLD CHALLENGE",fr:"🧩 Gestion WORLD CHALLENGE",de:"🧩 WORLD CHALLENGE verwalten",pt:"🧩 Gerenciar WORLD CHALLENGE",hi:"🧩 WORLD CHALLENGE प्रबंधन",ar:"🧩 إدارة WORLD CHALLENGE",ru:"🧩 Управление WORLD CHALLENGE",id:"🧩 Kelola WORLD CHALLENGE",bn:"🧩 WORLD CHALLENGE ব্যবস্থাপনা",tr:"🧩 WORLD CHALLENGE yönetimi",th:"🧩 จัดการ WORLD CHALLENGE",it:"🧩 Gestione WORLD CHALLENGE",nl:"🧩 WORLD CHALLENGE beheren",pl:"🧩 Zarządzanie WORLD CHALLENGE",tl:"🧩 Pamamahala ng WORLD CHALLENGE"},
+    "👥 회원 관리":{en:"👥 Members",ja:"👥 会員管理",zh:"👥 会员管理",es:"👥 Miembros",vi:"👥 Quản lý thành viên",fr:"👥 Membres",de:"👥 Mitglieder",pt:"👥 Membros",hi:"👥 सदस्य प्रबंधन",ar:"👥 إدارة الأعضاء",ru:"👥 Участники",id:"👥 Anggota",bn:"👥 সদস্য ব্যবস্থাপনা",tr:"👥 Üyeler",th:"👥 จัดการสมาชิก",it:"👥 Membri",nl:"👥 Leden",pl:"👥 Członkowie",tl:"👥 Mga Miyembro"},
+    "전체 회원":{en:"All Members",ja:"全会員",zh:"全部会员",es:"Todos los miembros",vi:"Tất cả thành viên",fr:"Tous les membres",de:"Alle Mitglieder",pt:"Todos os membros",hi:"सभी सदस्य",ar:"جميع الأعضاء",ru:"Все участники",id:"Semua Anggota",bn:"সকল সদস্য",tr:"Tüm Üyeler",th:"สมาชิกทั้งหมด",it:"Tutti i membri",nl:"Alle leden",pl:"Wszyscy członkowie",tl:"Lahat ng Miyembro"},
+    "관리자":{en:"Administrator",ja:"管理者",zh:"管理员",es:"Administrador",vi:"Quản trị viên",fr:"Administrateur",de:"Administrator",pt:"Administrador",hi:"प्रशासक",ar:"المسؤول",ru:"Администратор",id:"Administrator",bn:"প্রশাসক",tr:"Yönetici",th:"ผู้ดูแลระบบ",it:"Amministratore",nl:"Beheerder",pl:"Administrator",tl:"Admin"},
+    "닉네임":{en:"Nickname",ja:"ニックネーム",zh:"昵称",es:"Apodo",vi:"Biệt danh",fr:"Pseudo",de:"Spitzname",pt:"Apelido",hi:"उपनाम",ar:"الاسم المستعار",ru:"Псевдоним",id:"Nama panggilan",bn:"ডাকনাম",tr:"Takma ad",th:"ชื่อเล่น",it:"Nickname",nl:"Bijnaam",pl:"Pseudonim",tl:"Palayaw"},
+    "국가":{en:"Country",ja:"国",zh:"国家",es:"País",vi:"Quốc gia",fr:"Pays",de:"Land",pt:"País",hi:"देश",ar:"البلد",ru:"Страна",id:"Negara",bn:"দেশ",tr:"Ülke",th:"ประเทศ",it:"Paese",nl:"Land",pl:"Kraj",tl:"Bansa"},
+    "언어":{en:"Language",ja:"言語",zh:"语言",es:"Idioma",vi:"Ngôn ngữ",fr:"Langue",de:"Sprache",pt:"Idioma",hi:"भाषा",ar:"اللغة",ru:"Язык",id:"Bahasa",bn:"ভাষা",tr:"Dil",th:"ภาษา",it:"Lingua",nl:"Taal",pl:"Język",tl:"Wika"},
+    "가입일":{en:"Joined",ja:"登録日",zh:"注册日期",es:"Fecha de registro",vi:"Ngày tham gia",fr:"Date d’inscription",de:"Beitrittsdatum",pt:"Data de inscrição",hi:"जुड़ने की तारीख",ar:"تاريخ الانضمام",ru:"Дата регистрации",id:"Tanggal bergabung",bn:"যোগদানের তারিখ",tr:"Kayıt tarihi",th:"วันที่สมัคร",it:"Data di iscrizione",nl:"Aanmelddatum",pl:"Data dołączenia",tl:"Petsa ng Pagsali"},
+    "최근 접속 IP":{en:"Last Login IP",ja:"最終接続IP",zh:"最近登录 IP",es:"Última IP",vi:"IP truy cập gần nhất",fr:"Dernière IP",de:"Letzte Login-IP",pt:"Último IP de acesso",hi:"अंतिम लॉगिन IP",ar:"آخر عنوان IP",ru:"Последний IP входа",id:"IP Login Terakhir",bn:"সর্বশেষ লগইন IP",tr:"Son Giriş IP'si",th:"IP เข้าสู่ระบบล่าสุด",it:"Ultimo IP di accesso",nl:"Laatste login-IP",pl:"Ostatni adres IP",tl:"Huling Login IP"},
+    "IP 국가":{en:"IP Country",ja:"IP国",zh:"IP 国家",es:"País de IP",vi:"Quốc gia IP",fr:"Pays de l’IP",de:"IP-Land",pt:"País do IP",hi:"IP देश",ar:"بلد IP",ru:"Страна IP",id:"Negara IP",bn:"IP দেশ",tr:"IP Ülkesi",th:"ประเทศของ IP",it:"Paese IP",nl:"IP-land",pl:"Kraj IP",tl:"Bansa ng IP"},
+    "국가 인증":{en:"Country Verification",ja:"国の確認",zh:"国家验证",es:"Verificación del país",vi:"Xác minh quốc gia",fr:"Vérification du pays",de:"Länderprüfung",pt:"Verificação do país",hi:"देश सत्यापन",ar:"التحقق من البلد",ru:"Проверка страны",id:"Verifikasi Negara",bn:"দেশ যাচাই",tr:"Ülke doğrulaması",th:"การยืนยันประเทศ",it:"Verifica del paese",nl:"Landverificatie",pl:"Weryfikacja kraju",tl:"Pag-verify ng Bansa"},
+    "구분":{en:"Role",ja:"区分",zh:"类别",es:"Tipo",vi:"Phân loại",fr:"Rôle",de:"Rolle",pt:"Tipo",hi:"भूमिका",ar:"الدور",ru:"Роль",id:"Peran",bn:"ভূমিকা",tr:"Rol",th:"บทบาท",it:"Ruolo",nl:"Rol",pl:"Rola",tl:"Papel"},
+    "로그아웃":{en:"Sign out",ja:"ログアウト",zh:"退出登录",es:"Cerrar sesión",vi:"Đăng xuất",fr:"Déconnexion",de:"Abmelden",pt:"Sair",hi:"लॉग आउट",ar:"تسجيل الخروج",ru:"Выйти",id:"Keluar",bn:"লগ আউট",tr:"Çıkış yap",th:"ออกจากระบบ",it:"Esci",nl:"Uitloggen",pl:"Wyloguj się",tl:"Mag-log out"},
+    "← 서비스 홈":{en:"← Home",ja:"← サービスホーム",zh:"← 网站首页",es:"← Inicio",vi:"← Trang chủ",fr:"← Accueil",de:"← Startseite",pt:"← Início",hi:"← होम",ar:"← الرئيسية",ru:"← Главная",id:"← Beranda",bn:"← হোম",tr:"← Ana sayfa",th:"← หน้าแรก",it:"← Home",nl:"← Startpagina",pl:"← Strona główna",tl:"← Home"},
+    "관리자 로그인":{en:"Admin Login",ja:"管理者ログイン",zh:"管理员登录",es:"Inicio de sesión de administrador",vi:"Đăng nhập quản trị",fr:"Connexion administrateur",de:"Administrator-Anmeldung",pt:"Login do administrador",hi:"व्यवस्थापक लॉगिन",ar:"تسجيل دخول المسؤول",ru:"Вход администратора",id:"Login Admin",bn:"অ্যাডমিন লগইন",tr:"Yönetici girişi",th:"เข้าสู่ระบบผู้ดูแล",it:"Accesso amministratore",nl:"Beheerder-login",pl:"Logowanie administratora",tl:"Admin Login"},
+    "관리자 이메일":{en:"Admin email",ja:"管理者メール",zh:"管理员邮箱",es:"Correo del administrador",vi:"Email quản trị",fr:"E-mail administrateur",de:"Admin-E-Mail",pt:"E-mail do administrador",hi:"व्यवस्थापक ईमेल",ar:"بريد المسؤول",ru:"Эл. почта администратора",id:"Email Admin",bn:"অ্যাডমিন ইমেইল",tr:"Yönetici e-postası",th:"อีเมลผู้ดูแล",it:"E-mail amministratore",nl:"Beheerders-e-mail",pl:"E-mail administratora",tl:"Admin email"},
+    "비밀번호":{en:"Password",ja:"パスワード",zh:"密码",es:"Contraseña",vi:"Mật khẩu",fr:"Mot de passe",de:"Passwort",pt:"Senha",hi:"पासवर्ड",ar:"كلمة المرور",ru:"Пароль",id:"Kata sandi",bn:"পাসওয়ার্ড",tr:"Şifre",th:"รหัสผ่าน",it:"Password",nl:"Wachtwoord",pl:"Hasło",tl:"Password"},
+    "로그인":{en:"Sign in",ja:"ログイン",zh:"登录",es:"Iniciar sesión",vi:"Đăng nhập",fr:"Connexion",de:"Anmelden",pt:"Entrar",hi:"लॉग इन",ar:"تسجيل الدخول",ru:"Войти",id:"Masuk",bn:"লগ ইন",tr:"Giriş yap",th:"เข้าสู่ระบบ",it:"Accedi",nl:"Inloggen",pl:"Zaloguj się",tl:"Mag-log in"}
+  };
+  const langs=["ko","en","ja","zh","es","vi","fr","de","pt","hi","ar","ru","id","bn","tr","th","it","nl","pl","tl"];
+  const originals=new WeakMap();
+  let active="ko",busy=false;
+  function translate(root=document){
+    if(busy)return; busy=true;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let n;
+    while(n=walker.nextNode()){
+      if(!originals.has(n)) originals.set(n,n.nodeValue);
+      const original=originals.get(n).trim();
+      if(!original)continue;
+      const entry=adminText[original];
+      if(entry) n.nodeValue=originals.get(n).replace(original,active==="ko"?original:(entry[active]||original));
+    }
+    root.querySelectorAll?.("input[placeholder],input[aria-label],button[aria-label]").forEach(el=>{
+      for(const attr of ["placeholder","aria-label"]){
+        const original=el.dataset["adminOriginal"+attr] ?? el.getAttribute(attr);
+        if(original){el.dataset["adminOriginal"+attr]=original;const entry=adminText[original];if(entry)el.setAttribute(attr,active==="ko"?original:(entry[active]||original));}
+      }
+    });
+    busy=false;
+  }
+  window.setAdminLanguage=function(lang){active=langs.includes(lang)?lang:"ko";localStorage.setItem("oneWorldAdminLang",active);translate();};
+  document.addEventListener("DOMContentLoaded",()=>{
+    const select=document.getElementById("adminLanguageSelect");
+    active=langs.includes(localStorage.getItem("oneWorldAdminLang"))?localStorage.getItem("oneWorldAdminLang"):"ko";
+    if(select)select.value=active;
+    translate();
+    const observer=new MutationObserver(records=>records.forEach(rec=>{
+      if(rec.type==="childList")rec.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE){if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node).trim(),entry=adminText[original];if(entry)node.nodeValue=originals.get(node).replace(original,active==="ko"?original:(entry[active]||original));}else if(node.nodeType===Node.ELEMENT_NODE)translate(node);});
+      else if(rec.type==="characterData"){const node=rec.target;if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node).trim(),entry=adminText[original];if(entry)node.nodeValue=originals.get(node).replace(original,active==="ko"?original:(entry[active]||original));}
+    }));
+    observer.observe(document.getElementById("adminDashboard")||document.body,{subtree:true,childList:true,characterData:true});
+  });
+})();
+</script>
+
 </body>
 </html>
