@@ -3220,6 +3220,32 @@ for (const [language, values] of Object.entries(UI_ALL_FILTER_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_ALL_COUNTRIES_20_I18N = {
+  ko:{allCountries:'전체 국가',optAll:'전체'},
+  en:{allCountries:'All Countries',optAll:'All'},
+  ja:{allCountries:'すべての国',optAll:'すべて'},
+  zh:{allCountries:'所有国家',optAll:'全部'},
+  es:{allCountries:'Todos los países',optAll:'Todos'},
+  vi:{allCountries:'Tất cả quốc gia',optAll:'Tất cả'},
+  fr:{allCountries:'Tous les pays',optAll:'Tous'},
+  de:{allCountries:'Alle Länder',optAll:'Alle'},
+  pt:{allCountries:'Todos os países',optAll:'Todos'},
+  hi:{allCountries:'सभी देश',optAll:'सभी'},
+  ar:{allCountries:'جميع البلدان',optAll:'الكل'},
+  ru:{allCountries:'Все страны',optAll:'Все'},
+  id:{allCountries:'Semua Negara',optAll:'Semua'},
+  bn:{allCountries:'সব দেশ',optAll:'সব'},
+  tr:{allCountries:'Tüm Ülkeler',optAll:'Tümü'},
+  th:{allCountries:'ทุกประเทศ',optAll:'ทั้งหมด'},
+  it:{allCountries:'Tutti i paesi',optAll:'Tutti'},
+  nl:{allCountries:'Alle landen',optAll:'Alle'},
+  pl:{allCountries:'Wszystkie kraje',optAll:'Wszystkie'},
+  tl:{allCountries:'Lahat ng Bansa',optAll:'Lahat'}
+};
+for (const [language, values] of Object.entries(UI_ALL_COUNTRIES_20_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
 const UI_FR_CORE_AND_FOLLOW_I18N = {
   coreSectionTitle: '✨ Commencez ici — 3 services essentiels',
   coreTalkDesc: 'Partagez librement votre quotidien, vos voyages et vos loisirs dans votre propre langue.',
