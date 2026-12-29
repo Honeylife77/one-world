@@ -67,22 +67,6 @@
     .nav-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
 
     .cp-wrap { position: relative; width: 100%; min-width: 0; }
-    /* SAME TIME 글쓰기: 국가 선택 영역이 날씨 입력란 표시로 세로 확장되지 않도록 제한 */
-    #composerModal.same-time-composer #compCountryField {
-      align-self: start;
-      min-height: 0;
-      height: fit-content;
-    }
-    #composerModal.same-time-composer #compCountryPicker {
-      align-self: start;
-      min-height: 0;
-      height: fit-content;
-    }
-    #composerModal.same-time-composer #compCountryPicker .cp-dropdown {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-    }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--text); }
     .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
@@ -421,6 +405,12 @@
 }
 
 /* SAME TIME 게시판 보기 방식 */
+
+/* SAME TIME 카드 내부의 국가·시각 행이 카드 높이에 맞춰 늘어나지 않도록 고정 */
+#sameTimeGrid .same-time-item {
+  align-content: start;
+  grid-template-rows: max-content max-content;
+}
 
 /* 카드형: 기존 3열 유지 */
 #sameTimeGrid.board-view-card {
@@ -3994,7 +3984,6 @@ function removeComposerImage(index) {
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
-      document.getElementById('composerModal').classList.toggle('same-time-composer', serviceType === 'same_time');
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
       document.getElementById('composerTitle').textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
       document.getElementById('compWeather').style.display = serviceType === 'same_time' ? 'block' : 'none';
