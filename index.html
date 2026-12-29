@@ -763,6 +763,8 @@
     .chat-emoji-bar .chat-emoji-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
     .chat-input-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
+    .board-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; position: relative; border-radius: 12px !important; cursor: pointer; }
+    .board-photo-btn > .chat-photo-camera-icon { display: block !important; width: 25px !important; height: 25px !important; margin: 0 !important; padding: 0 !important; pointer-events: none; }
     .chat-input-row .chat-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 48px; width: 48px; min-width: 48px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; text-align: center; border-radius: 12px !important; font-size: 1.65rem !important; line-height: 1; }
     .chat-input-row .chat-photo-btn > span { display: flex !important; width: 100%; height: 100%; margin: 0; padding: 0; align-items: center !important; justify-content: center !important; line-height: 1; }
     .chat-input-row .chat-photo-btn { position: relative !important; }
@@ -1245,8 +1247,8 @@
   </div>
 
   <div style="margin-top:10px;">
-    <label for="askPhotosInput" class="btn btn-outline btn-sm" style="display:inline-flex;cursor:pointer;" data-i18n="photoAdd">
-      📷 사진 첨부
+    <label for="askPhotosInput" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
+      <svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
     </label>
     <input
       type="file"
@@ -1464,7 +1466,7 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
             <input id="compPhotos" type="file" accept="image/*" multiple style="display:none;" onchange="updateComposerPhotoLabel(this)" />
-            <label for="compPhotos" class="btn btn-outline btn-sm" style="white-space:nowrap;cursor:pointer;" data-i18n="fileChoose">파일 선택</label>
+            <label for="compPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label>
             <span id="compPhotosFileName" data-i18n="fileNoneSelected" style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">선택된 파일 없음</span>
           </div>
           <input id="compVideoUrl" class="input" data-i18n-ph="phVideoUrl" placeholder="동영상 URL (YouTube / MP4)" />
@@ -6741,9 +6743,8 @@ function updateBoardViewButtons() {
       ></textarea>
 
       <div>
-        <label for="editQuestionPhotos" class="btn btn-outline btn-sm"
-          style="display:inline-flex;cursor:pointer;">
-          📷 사진 추가
+        <label for="editQuestionPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
+          <svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </label>
         <input
           type="file"
