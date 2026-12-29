@@ -4925,14 +4925,27 @@ document.addEventListener('focusin', event => {
 function showReplyInput(button, cid) {
   const commentItem = button.closest('.comment-item');
   const el = commentItem?.querySelector('form[id^="reply-form-"]');
+  const commentsBox = button.closest('.comments-box');
+  const mainForm = commentsBox?.querySelector(':scope > .comment-compose-form');
   if (!el) return;
   window.openReplyInputs = window.openReplyInputs || new Set();
   if (window.openReplyInputs.has(cid)) {
     window.openReplyInputs.delete(cid);
     endCommentCompose(el);
     el.style.setProperty('display', 'none', 'important');
+    if (mainForm) mainForm.style.display = '';
   } else {
+    // 한 게시물에서 대댓글을 작성할 때는 일반 댓글 입력창을 잠시 숨깁니다.
+    window.openReplyInputs.forEach(openId => {
+      const openForm = document.getElementById(`reply-form-${openId}`);
+      if (openForm) {
+        openForm.style.setProperty('display', 'none', 'important');
+        endCommentCompose(openForm);
+      }
+    });
+    window.openReplyInputs.clear();
     window.openReplyInputs.add(cid);
+    if (mainForm) mainForm.style.display = 'none';
     el.style.setProperty('display', 'grid', 'important');
     el.querySelector('[data-comment-input]')?.focus();
   }
