@@ -74,8 +74,7 @@ export async function onRequest(context) {
     const response = await fetch(env.SUPABASE_URL +
       "/rest/v1/member_access_private?select=user_id,last_ip,ip_country,last_seen_at", {
       headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY
       }
     });
     if (!response.ok) return json({ error: "회원 접속 정보를 조회하지 못했습니다." }, 502);
