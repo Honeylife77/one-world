@@ -105,7 +105,7 @@
     .btn-primary { background:var(--admin-primary,#2563eb); }
     .stat-num { color:var(--admin-accent,#38bdf8); }
     input, select, textarea { max-width:100%; }
-    #tab-members { display:block; width:100%; min-width:0; max-width:100%; overflow:hidden; contain:inline-size; }
+    #tab-members { display:block; width:100%; min-width:0; max-width:100%; overflow:hidden; }
     #tab-members .grid-stat { grid-template-columns:repeat(2,minmax(0,1fr)); }
     #tab-members .grid-stat > .card { min-width:0; margin-bottom:0; }
     #tab-members .member-table-wrap { width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--admin-border,#334155); border-radius:12px; }
@@ -376,7 +376,6 @@
   </div>
 </div>
 </div>
-</div>
 
 <!-- 6. 회원 관리 -->
 <div id="tab-members" class="panel card">
@@ -441,6 +440,7 @@
     </span>
     <button class="btn" onclick="admLoadMembers()">🔄 회원 목록 새로고침</button>
   </div>
+</div>
 </div>
 
 <!-- 회원 상세 정보 모달 -->
