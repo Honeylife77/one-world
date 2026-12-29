@@ -719,8 +719,9 @@
     @keyframes chatEtiquetteScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
     @media (prefers-reduced-motion: reduce) { .chat-etiquette-track { animation: none; } }
 
-    .chat-bubble { max-width: 85%; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; align-self: flex-start; overflow-wrap: anywhere; }
-    .chat-bubble.mine { align-self: flex-end; background: var(--primary-soft); border-color: var(--primary); }
+    .chat-bubble { max-width: 85%; background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.5); border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; align-self: flex-start; overflow-wrap: anywhere; }
+    .chat-bubble.other { align-self: flex-start; background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.5); }
+    .chat-bubble.mine { align-self: flex-end; background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.58); }
     .chat-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.74rem; color: var(--muted); flex-wrap: wrap; }
     .chat-message-image { display: block; max-width: min(220px, 100%); max-height: 220px; width: auto; height: auto; border-radius: 10px; object-fit: contain; cursor: zoom-in; }
     .chat-image-modal { position: relative; width: min(96vw, 1200px); height: min(94vh, 900px); display: flex; align-items: center; justify-content: center; }
@@ -3533,7 +3534,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const timeStr = new Date(m.created_at).toLocaleTimeString(targetLang, { hour: '2-digit', minute: '2-digit' });
         const showOrig = dataStore.showOriginSet.has('chat_' + m.id);
         return `
-          <div class="chat-bubble ${mine ? 'mine' : ''}">
+          <div class="chat-bubble ${mine ? 'mine' : 'other'}">
             <div class="chat-meta">
               <strong>${c.flag} ${escapeHtml(cname)} · ${escapeHtml(author)}</strong>
               <span>${timeStr}</span>
