@@ -985,7 +985,7 @@
           <div style="min-width: 205px; flex: 1;" id="globalCountryPicker"></div>
           <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="Language">
             <option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option>
-            <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option>
+            <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="ru">🇷🇺 Русский</option>
           </select>
 
           <div class="pop-wrap">
@@ -1804,14 +1804,15 @@
       ).join('');
     }
 
-    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'];
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr', 'de', 'pt', 'hi', 'ar', 'ru'];
     function detectBrowserLang() {
       const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
       for (const l of langs) { const b = String(l).toLowerCase().split('-')[0]; if (SUPPORTED_LANGS.includes(b)) return b; }
       return 'en';
     }
     const urlLangParam = new URLSearchParams(location.search).get('lang');
-    const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam)) ? urlLangParam : (localStorage.getItem('ow_lang') || detectBrowserLang());
+    const savedLang = localStorage.getItem('ow_lang');
+    const initialLang = (urlLangParam && SUPPORTED_LANGS.includes(urlLangParam)) ? urlLangParam : (savedLang && SUPPORTED_LANGS.includes(savedLang) ? savedLang : detectBrowserLang());
 
 const FONT_LISTS = {
   ko: [
@@ -2192,7 +2193,7 @@ async function setBoardViewMode(boardKey, mode) {
         heroBadge:'🌍 ONE WORLD · 글로벌 통합 소통 플랫폼', heroTitle:'세상은 하나, 우리는 모두 연결되어 있습니다.',
         heroSub:'한국어로 작성해도 해외 친구에게는 그 나라의 언어로 자동 번역되어 전달됩니다. 지구본에서 나라를 선택하고, 실시간 채팅과 이야기로 세계인과 연결되세요.',
         btnWriteFirst:'✏️ 첫 이야기 작성하기',
-        statCountriesVal:'195개국', statCountriesLbl:'지원 국가', statTransVal:'7개 언어', statTransLbl:'실시간 자동 번역',
+        statCountriesVal:'195개국', statCountriesLbl:'지원 국가', statTransVal:'12개 언어', statTransLbl:'실시간 자동 번역',
         loadingCnt:'집계 중', unitPosts:'건', unitVotes:'개', unitMissions:'회', unitPerson:'명',
         statPostsLbl:'등록된 이야기', statVotesLbl:'진행 중인 투표', statMissionLbl:'공동 미션 참여',
         visTitle:'ONE WORLD 방문자 현황', visToday:'오늘 방문', visWeek:'일주일(7일)', visMonth:'한달(30일)', visTotal:'총 방문수',
@@ -2242,7 +2243,7 @@ async function setBoardViewMode(boardKey, mode) {
         heroBadge:'🌍 ONE WORLD · Global Integrated Platform', heroTitle:'One Planet. Many People. One World.',
         heroSub:'Write in your native language and connect worldwide with automatic translation. Pick any country on the globe and chat live with the world.',
         btnWriteFirst:'✏️ Write First Story',
-        statCountriesVal:'195 Countries', statCountriesLbl:'Supported Countries', statTransVal:'7 Languages', statTransLbl:'Auto Translation',
+        statCountriesVal:'195 Countries', statCountriesLbl:'Supported Countries', statTransVal:'12 Languages', statTransLbl:'Auto Translation',
         loadingCnt:'Loading...', unitPosts:' posts', unitVotes:' polls', unitMissions:' joins', unitPerson:'',
         statPostsLbl:'World Stories', statVotesLbl:'Active Votes', statMissionLbl:'Mission Joins',
         visTitle:'ONE WORLD Visitors', visToday:'Today', visWeek:'7 Days', visMonth:'30 Days', visTotal:'Total Visits',
@@ -2288,7 +2289,7 @@ async function setBoardViewMode(boardKey, mode) {
         slogan:'世界はひとつ、私たちはつながっています', navHome:'ホーム', mobileMenu:'☰ メニュー', btnTheme:'🎨 テーマ', btnFont:'🔤 フォント', btnLogin:'👤 ログイン',
         badgeCommunity:'🌍 グローバルコミュニティ', welcomeMsg:'ONE WORLDへようこそ！', btnRetry:'🔄 再接続', btnRandom:'🎲 ランダム探検', btnOpenChat:'🗨️ ライブチャット', btnJoinChatNow:'🗨️ チャットに参加',
         visTitle:'訪問者カウンター', visToday:'本日', visWeek:'7日間', visMonth:'30日間', visTotal:'累計', unitPerson:'人',
-        heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'7言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
+        heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'12言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
         allCountries:'すべての国', searchCountryPh:'国を検索...', originBtn:'📄 原文', transBtn:'🌐 翻訳', followBtn:'+ フォロー', followingBtn:'✓ フォロー中', liveConn:'🟢 接続完了',
         btnEdit:'編集', btnDel:'削除', phComment:'コメント...', btnSubmit:'送信', phReply:'返信...', phAnswer:'回答...', boardTalk:'💬 ワールドトーク', boardMyCountry:'🏯 わが国紹介', boardAsk:'❓ 世界に質問', boardVote:'📊 ワールド投票', 
         boardSameTime:'🕒 世界の時間', boardGoodThing:'💖 今日のいいこと', boardPost:'投稿', myPage:'👤 マイページ', myPageTitle:'👤 マイページ', myProfile:'👤 マイプロフィール', myNickname:'ニックネーム', myCountry:'国', myEmail:'メールアドレス',
@@ -2331,7 +2332,11 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{btnEdit:'Modifier',btnDel:'Supprimer',commentEditPrompt:'Modifier votre commentaire :',commentDeleteConfirm:'Supprimer ce commentaire ?',commentPermission:'Vous ne pouvez pas modifier ce commentaire.',commentEmpty:'Veuillez saisir un commentaire.',commentUpdated:'Commentaire modifié.',commentDeleted:'Commentaire supprimé.',commentUpdateFailed:'Échec de la modification du commentaire.',commentDeleteFailed:'Échec de la suppression du commentaire.',commentNoUpdate:'Impossible de modifier le commentaire. Vérifiez vos autorisations.',commentNoDelete:'Impossible de supprimer le commentaire. Vérifiez vos autorisations.',answerEditPrompt:'Modifier votre réponse :',answerDeleteConfirm:'Supprimer cette réponse ?',answerPermissionEdit:'Vous pouvez uniquement modifier vos propres réponses.',answerPermissionDelete:'Vous pouvez uniquement supprimer vos propres réponses.',answerEmpty:'Veuillez saisir une réponse.',answerUpdated:'Réponse modifiée.',answerDeleted:'Réponse supprimée.',answerUpdateFailed:'Échec de la modification de la réponse.',answerDeleteFailed:'Échec de la suppression de la réponse.',answerNoUpdate:'Impossible de modifier la réponse. Vérifiez vos autorisations.',answerNoDelete:'Impossible de supprimer la réponse. Vérifiez vos autorisations.',questionEditTitle:'Modifier la question',questionContent:'Question',saveChanges:'Enregistrer les modifications',cancel:'Annuler',questionNotFound:'Question introuvable.',questionPermission:'Seul l’auteur de la question ou un administrateur peut la modifier.',questionEmpty:'Veuillez saisir une question.',questionDeleteConfirm:'Supprimer cette question ?',questionSaved:'Question modifiée.',questionDeleted:'Question supprimée.',questionSaveFailed:'Échec de la modification de la question.',questionDeleteFailed:'Échec de la suppression de la question.',photoLimit:'Vous pouvez joindre jusqu’à 4 photos.',photoUploadFailed:'Échec du téléversement de la photo.',questionCreateFailed:'Échec de la publication de la question.',questionCreateSuccess:'Question publiée.',photoCleanupFailed:'La publication a été enregistrée, mais certains fichiers photo n’ont pas pu être nettoyés.',voteEdit:'Modifier',voteDelete:'Supprimer',voteDeleteConfirm:'Supprimer ce sondage ?',voteDeleted:'Sondage supprimé.',voteDeleteFailed:'Échec de la suppression du sondage.',postDeleteConfirm:'Supprimer cette publication ?',postDeleted:'Publication supprimée.',postDeleteFailed:'Échec de la suppression de la publication.',profileSaveFailed:'Échec de la mise à jour du profil. Veuillez réessayer.',databaseUnavailable:'Impossible de se connecter à la base de données.',toastProfileSaved:"Profil enregistré !",memberIpPrivacyNote:"Pour vérifier le pays, nous enregistrons votre dernière adresse IP et le pays associé. Seuls les administrateurs peuvent les consulter ; aucun historique des anciennes IP n’est conservé.",}
     };
 
-    const UI_BOARD_LABEL_I18N = {
+    // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
+const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru'];
+NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
+
+const UI_BOARD_LABEL_I18N = {
       ko: { voteModalTitle:'📊 새 세계 투표 만들기', phVoteQ:'투표 질문', phVoteO1:'선택지 1', phVoteO2:'선택지 2', phVoteO3:'선택지 3 (선택)', days3:'3일간', days7:'7일간', days30:'30일간', btnCreateVote:'투표 등록하기', btnMakeVote:'+ 새 투표 만들기', btnAskQ:'질문하기', phAskTitle:'전 세계 또는 특정 국가에 궁금한 점을 질문하세요...', btnAddGood:'+ 따뜻한 소식 쓰기', guideBadge:'📌 운영자 가이드', catDaily:'일상 이야기', catTravel:'여행 · 문화', catHobby:'취미 · 관심사', catLocal:'현지 생활정보', catFree:'자유게시판', phHashtags:'#여행 #맛집 #문화' },
       en: { voteModalTitle:'📊 Create World Vote', phVoteQ:'Question', phVoteO1:'Option 1', phVoteO2:'Option 2', phVoteO3:'Option 3 (optional)', days3:'3 days', days7:'7 days', days30:'30 days', btnCreateVote:'Create Vote', btnMakeVote:'+ Create Vote', btnAskQ:'Ask Question', phAskTitle:'Ask anything to the world or a specific country...', btnAddGood:'+ Share Good News', guideBadge:'📌 Guide', catDaily:'Daily Life', catTravel:'Travel · Culture', catHobby:'Hobbies & Interests', catLocal:'Local Information', catFree:'Open Discussion', phHashtags:'#travel #food #culture' },
       ja: { voteModalTitle:'📊 世界投票を作成', phVoteQ:'質問', phVoteO1:'選択肢 1', phVoteO2:'選択肢 2', phVoteO3:'選択肢 3（任意）', days3:'3日間', days7:'7日間', days30:'30日間', btnCreateVote:'投票を作成', btnMakeVote:'+ 投票を作成', btnAskQ:'質問する', phAskTitle:'世界中の人々、または特定の国に質問してみましょう...', btnAddGood:'+ うれしいニュースを共有', guideBadge:'📌 運営者ガイド', catDaily:'日常の話', catTravel:'旅行・文化', catHobby:'趣味・関心', catLocal:'現地生活情報', catFree:'自由掲示板', phHashtags:'#旅行 #グルメ #文化' },
@@ -2637,7 +2642,7 @@ for (const [language, values] of Object.entries(UI_ANSWER_PLACEHOLDER_I18N)) {
 const UI_ZH_HOME_STATS_I18N = {
   statCountriesVal: '195个国家',
   statCountriesLbl: '支持的国家',
-  statTransVal: '7种语言',
+  statTransVal: '12种语言',
   statTransLbl: '自动翻译',
   loadingCnt: '统计中...',
   unitPosts: '篇帖子',
@@ -2652,7 +2657,7 @@ Object.assign(UI_EXTRA_I18N.zh, UI_ZH_HOME_STATS_I18N);
 const UI_ES_HOME_STATS_I18N = {
   statCountriesVal: '195 países',
   statCountriesLbl: 'Países disponibles',
-  statTransVal: '7 idiomas',
+  statTransVal: '12 idiomas',
   statTransLbl: 'Traducción automática',
   loadingCnt: 'Contando...',
   unitPosts: ' publicaciones',
@@ -2668,7 +2673,7 @@ Object.assign(UI_EXTRA_I18N.es, UI_ES_HOME_STATS_I18N);
 const UI_VI_HOME_STATS_I18N = {
   statCountriesVal: '195 quốc gia',
   statCountriesLbl: 'Quốc gia được hỗ trợ',
-  statTransVal: '7 ngôn ngữ',
+  statTransVal: '12 ngôn ngữ',
   statTransLbl: 'Tự động dịch',
   loadingCnt: 'Đang thống kê...',
   unitPosts: ' bài viết',
@@ -2778,7 +2783,7 @@ Object.assign(UI_EXTRA_I18N.fr, UI_FR_FOLLOW_ONLY_I18N);
 const UI_FR_HOME_STATS_I18N = {
   statCountriesVal: '195 pays',
   statCountriesLbl: 'Pays pris en charge',
-  statTransVal: '7 langues',
+  statTransVal: '12 langues',
   statTransLbl: 'Traduction automatique',
   loadingCnt: 'Chargement...',
   unitPosts: ' publications',
@@ -3023,8 +3028,8 @@ function applyUiLanguage(lang) {
 
     function renderOnlineMemberCount(count) {
       const lang = currentProfile?.preferred_lang || initialLang || 'ko';
-      const labels = { ko:'현재 접속 회원', en:'Members online', ja:'現在オンラインの会員', zh:'当前在线会员', es:'Miembros conectados', vi:'Thành viên trực tuyến', fr:'Membres en ligne' };
-      const units = { ko:'명', en:'', ja:'人', zh:'人', es:'', vi:'', fr:'' };
+      const labels = { ko:'현재 접속 회원', en:'Members online', ja:'現在オンラインの会員', zh:'当前在线会员', es:'Miembros conectados', vi:'Thành viên trực tuyến', fr:'Membres en ligne', de:'Mitglieder online', pt:'Membros online', hi:'ऑनलाइन सदस्य', ar:'الأعضاء المتصلون', ru:'Участники онлайн' };
+      const units = { ko:'명', en:'', ja:'人', zh:'人', es:'', vi:'', fr:'', de:'', pt:'', hi:'', ar:'', ru:'' };
       const label = document.getElementById('visOnlineMembersLabel');
       const value = document.getElementById('visOnlineMembersVal');
       if (label) label.textContent = labels[lang] || labels.en;
@@ -3068,6 +3073,7 @@ function applyUiLanguage(lang) {
         else if (lang === 'vi') unit = ' người';
         else if (lang === 'ja') unit = '人';
         else if (lang === 'zh') unit = '人';
+        else if (['de','pt','hi','ar','ru'].includes(lang)) unit = '';
         return number + unit;
       };
 
@@ -4365,12 +4371,17 @@ async function deleteChatMessage(id) {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
       if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
+      if (/[\u0900-\u097F]/.test(text)) return 'hi';
+      if (/[\u0600-\u06FF]/.test(text)) return 'ar';
+      if (/[\u0400-\u04FF]/.test(text)) return 'ru';
+      if (/[äöüß]/i.test(text)) return 'de';
+      if (/[ãõ]/i.test(text)) return 'pt';
       if (/[ăâđêôơưàáảãạ]/i.test(text)) return 'vi';
       if (/[áéíóúñ¿¡]/i.test(text)) return 'es';
       if (/[àâçéèêëîïôûùüÿœ]/i.test(text)) return 'fr';
       // 라틴 문자만으로는 영어/기타 언어를 구분하기 어려우므로 작성자의 언어 설정을 사용
       const preferred = String(currentProfile?.preferred_lang || 'en').toLowerCase();
-      return ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr'].includes(preferred) ? preferred : 'en';
+      return SUPPORTED_LANGS.includes(preferred) ? preferred : 'en';
     }
 
     const pendingTrans = new Set();
