@@ -707,7 +707,15 @@
     .chat-main { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .chat-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .chat-rules { font-size: 0.78rem; padding: 7px 11px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); }
-    .chat-messages { height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); }
+    .chat-messages { height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); position: relative; }
+    .chat-color-picker { position: sticky; bottom: 8px; align-self: flex-start; z-index: 8; width: min(100%, 330px); margin-top: auto; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-solid); box-shadow: 0 12px 30px rgba(15,23,42,.22); }
+    .chat-color-picker-title { font-size: .82rem; font-weight: 800; margin-bottom: 4px; }
+    .chat-color-picker-note { font-size: .7rem; color: var(--muted); margin-bottom: 9px; }
+    .chat-color-options { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 7px; }
+    .chat-color-option { display:flex;align-items:center;justify-content:center;min-height:34px;border:2px solid transparent;border-radius:9px;cursor:pointer; }
+    .chat-color-option:disabled { opacity:.28; cursor:not-allowed; }
+    .chat-color-option.active { border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-soft); }
+    .chat-color-swatch { width:19px;height:19px;border-radius:50%;border:1px solid rgba(15,23,42,.22); }
     .chat-etiquette { margin: auto; width: min(100%, 560px); min-height: 250px; max-height: 330px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-solid); text-align: center; opacity: 0.6; }
     .chat-etiquette-heading { color: var(--primary); font-weight: 800; font-size: 1rem; }
     .chat-empty-brand { position: relative; isolation: isolate; margin: auto; width: 100%; min-height: 100%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: clamp(2.8rem, 9vw, 6rem); line-height: 1; font-weight: 900; letter-spacing: 0.08em; text-align: center; opacity: 0.2; user-select: none; }
@@ -719,9 +727,9 @@
     @keyframes chatEtiquetteScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
     @media (prefers-reduced-motion: reduce) { .chat-etiquette-track { animation: none; } }
 
-    .chat-bubble { max-width: 85%; background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.5); border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; align-self: flex-start; overflow-wrap: anywhere; }
-    .chat-bubble.other { align-self: flex-start; background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,0.5); }
-    .chat-bubble.mine { align-self: flex-end; background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.58); }
+    .chat-bubble { max-width: 85%; background: var(--chat-bubble-bg,rgba(14,165,233,0.12)); border: 1px solid var(--chat-bubble-border,rgba(14,165,233,0.5)); border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; align-self: flex-start; overflow-wrap: anywhere; }
+    .chat-bubble.other { align-self: flex-start; background: var(--chat-bubble-bg,rgba(14,165,233,0.12)); border-color: var(--chat-bubble-border,rgba(14,165,233,0.5)); }
+    .chat-bubble.mine { align-self: flex-end; background: var(--chat-bubble-bg,rgba(34,197,94,0.14)); border-color: var(--chat-bubble-border,rgba(34,197,94,0.58)); }
     .chat-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.74rem; color: var(--muted); flex-wrap: wrap; }
     .chat-message-image { display: block; max-width: min(220px, 100%); max-height: 220px; width: auto; height: auto; border-radius: 10px; object-fit: contain; cursor: zoom-in; }
     .chat-image-modal { position: relative; width: min(96vw, 1200px); height: min(94vh, 900px); display: flex; align-items: center; justify-content: center; }
@@ -915,6 +923,7 @@
           <div class="v-stat"><span data-i18n="visWeek">일주일(7일)</span><strong id="visWeekVal">-</strong></div>
           <div class="v-stat"><span data-i18n="visMonth">한달(30일)</span><strong id="visMonthVal">-</strong></div>
           <div class="v-stat"><span data-i18n="visTotal">총 방문수</span><strong id="visTotalVal">-</strong></div>
+          <div class="v-stat"><span id="visOnlineMembersLabel">현재 접속 회원</span><strong id="visOnlineMembersVal">0명</strong></div>
         </div>
       </div>
 
@@ -2747,6 +2756,38 @@ function applyUiLanguage(lang) {
 
     let visitorCountData = null;
 
+    function renderOnlineMemberCount(count) {
+      const lang = currentProfile?.preferred_lang || initialLang || 'ko';
+      const labels = { ko:'현재 접속 회원', en:'Members online', ja:'現在オンラインの会員', zh:'当前在线会员', es:'Miembros conectados', vi:'Thành viên trực tuyến', fr:'Membres en ligne' };
+      const units = { ko:'명', en:'', ja:'人', zh:'人', es:'', vi:'', fr:'' };
+      const label = document.getElementById('visOnlineMembersLabel');
+      const value = document.getElementById('visOnlineMembersVal');
+      if (label) label.textContent = labels[lang] || labels.en;
+      if (value) value.textContent = Number(count || 0).toLocaleString(lang) + (units[lang] || '');
+    }
+
+    function startSitePresence() {
+      if (!sb) return;
+      if (sitePresenceChannel) { sb.removeChannel(sitePresenceChannel); sitePresenceChannel = null; }
+      const visitorId = localStorage.getItem('ow_visitor_uuid') || ('guest_' + Math.random().toString(36).slice(2));
+      const presenceKey = currentUser?.id || visitorId;
+      const channel = sb.channel('ow_site_online_members', { config: { presence: { key: presenceKey } } });
+      const updateCount = () => {
+        const members = Object.values(channel.presenceState()).flat().filter(entry => entry.isMember === true);
+        const uniqueIds = new Set(members.map(entry => entry.userId).filter(Boolean));
+        window.owOnlineMemberCount = uniqueIds.size;
+        renderOnlineMemberCount(uniqueIds.size);
+      };
+      channel.on('presence', { event: 'sync' }, updateCount);
+      channel.subscribe(async status => {
+        if (status === 'SUBSCRIBED') {
+          await channel.track({ userId: currentUser?.id || null, isMember: !!currentUser });
+          updateCount();
+        }
+      });
+      sitePresenceChannel = channel;
+    }
+
     function renderVisitorCounts(counts) {
       if (!counts) return;
       const lang = currentProfile?.preferred_lang || initialLang || 'ko';
@@ -2768,6 +2809,7 @@ function applyUiLanguage(lang) {
       document.getElementById('visWeekVal').textContent = formatCount(counts.week);
       document.getElementById('visMonthVal').textContent = formatCount(counts.month);
       document.getElementById('visTotalVal').textContent = formatCount(counts.total);
+      renderOnlineMemberCount(window.owOnlineMemberCount || 0);
     }
 
     async function recordAndRenderVisitors() {
@@ -3283,8 +3325,24 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       roomOnlineCounts: {},
       lastSentAt: 0,
       unreadCount: 0,
-      onlineUsers: []
+      onlineUsers: [],
+      colorPickerOpen: false,
+      usedBubbleColors: new Set()
     };
+
+    const CHAT_BUBBLE_PALETTE = [
+      { color:'#DBEAFE', border:'#60A5FA', name:'하늘색' },
+      { color:'#DCFCE7', border:'#4ADE80', name:'연두색' },
+      { color:'#FCE7F3', border:'#F472B6', name:'분홍색' },
+      { color:'#FEF3C7', border:'#FBBF24', name:'노란색' },
+      { color:'#EDE9FE', border:'#A78BFA', name:'보라색' },
+      { color:'#CFFAFE', border:'#22D3EE', name:'민트색' },
+      { color:'#FFEDD5', border:'#FB923C', name:'살구색' },
+      { color:'#F1F5F9', border:'#94A3B8', name:'회색' },
+      { color:'#FFE4E6', border:'#FB7185', name:'장미색' },
+      { color:'#D1FAE5', border:'#34D399', name:'에메랄드색' }
+    ];
+    let sitePresenceChannel = null;
 
     const BAD_WORDS = ['시발', '씨발', '병신', '개새끼', 'fuck', 'bitch', 'asshole'];
     function hasProfanity(txt) {
@@ -3401,7 +3459,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       if (!sb) { msgBox.innerHTML = `<div style="margin:auto;color:var(--muted);">${escapeHtml(ui('chatNoRoom'))}</div>`; return; }
 
       try {
-        const { data, error } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code)').eq('room_id', roomId).order('created_at', { ascending: true }).limit(80);
+        let { data, error } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code, chat_bubble_color)').eq('room_id', roomId).order('created_at', { ascending: true }).limit(80);
+        if (error && /chat_bubble_color|column/i.test(error.message || '')) {
+          ({ data, error } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code)').eq('room_id', roomId).order('created_at', { ascending: true }).limit(80));
+        }
         if (error) {
           msgBox.innerHTML = `<div style="margin:auto;text-align:center;color:var(--muted);padding:20px;">⚠️ Supabase SQL Editor에서 <strong>WORLD CHAT SQL</strong>을 먼저 실행해 주세요.<br/><small>${escapeHtml(error.message)}</small></div>`;
           return;
@@ -3460,7 +3521,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
 
       ch.on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: `room_id=eq.${roomId}` }, async (payload) => {
         if (chatState.messages.some(m => m.id === payload.new.id)) return;
-        const { data: fullMsg } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code)').eq('id', payload.new.id).maybeSingle();
+        let { data: fullMsg, error: fullMsgError } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code, chat_bubble_color)').eq('id', payload.new.id).maybeSingle();
+        if (fullMsgError && /chat_bubble_color|column/i.test(fullMsgError.message || '')) {
+          ({ data: fullMsg } = await sb.from('chat_messages').select('*, profiles!author_id(nickname, country_code)').eq('id', payload.new.id).maybeSingle());
+        }
         if (fullMsg) {
           chatState.messages.push(fullMsg);
           renderChatMessages(true);
@@ -3471,6 +3535,16 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
             b.style.display = 'inline-flex';
           }
         }
+      });
+
+      ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'profiles' }, (payload) => {
+        const updated = payload.new || {};
+        if (!updated.id) return;
+        if (currentUser && updated.id === currentUser.id) currentProfile.chat_bubble_color = updated.chat_bubble_color || null;
+        chatState.messages.forEach(message => {
+          if (message.author_id === updated.id) message.profiles = { ...(message.profiles || {}), chat_bubble_color: updated.chat_bubble_color || null };
+        });
+        renderChatMessages(false);
       });
 
       ch.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'chat_messages', filter: `room_id=eq.${roomId}` }, (payload) => {
@@ -3519,12 +3593,14 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const visible = chatState.messages.filter(m => !dataStore.blockedUsers.has(m.profiles?.nickname));
 
       if (!visible.length) {
-        box.innerHTML = '<div class="chat-empty-brand" aria-label="ONE WORLD">ONE WORLD</div>';
+        box.innerHTML = '<div class="chat-empty-brand" aria-label="ONE WORLD">ONE WORLD</div>' + renderChatColorPicker();
         return;
       }
 
       box.innerHTML = visible.map(m => {
         const mine = currentUser && m.author_id === currentUser.id;
+        const color = CHAT_BUBBLE_PALETTE.find(item => item.color === m.profiles?.chat_bubble_color);
+        const bubbleStyle = color ? ` style="--chat-bubble-bg:${color.color};--chat-bubble-border:${color.border};"` : '';
         const author = m.profiles?.nickname || '회원';
         const c = COUNTRY_MAP[m.author_country_code] || COUNTRIES[0];
         const cname = getLocalizedCountryName(c);
@@ -3534,7 +3610,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const timeStr = new Date(m.created_at).toLocaleTimeString(targetLang, { hour: '2-digit', minute: '2-digit' });
         const showOrig = dataStore.showOriginSet.has('chat_' + m.id);
         return `
-          <div class="chat-bubble ${mine ? 'mine' : 'other'}">
+          <div class="chat-bubble ${mine ? 'mine' : 'other'}"${bubbleStyle}>
             <div class="chat-meta">
               <strong>${c.flag} ${escapeHtml(cname)} · ${escapeHtml(author)}</strong>
               <span>${timeStr}</span>
@@ -3558,9 +3634,56 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') + renderChatColorPicker();
 
       if (scrollBottom) box.scrollTop = box.scrollHeight;
+    }
+
+    function renderChatColorPicker() {
+      if (!chatState.colorPickerOpen) return '';
+      if (!currentUser) return '<div class="chat-color-picker"><div class="chat-color-picker-title">말풍선 색상 설정</div><div class="chat-color-picker-note">색상을 설정하려면 로그인해 주세요.</div><button class="btn btn-outline btn-sm" type="button" onclick="openAuthModal()">로그인</button></div>';
+      const current = currentProfile.chat_bubble_color || '';
+      return `<div class="chat-color-picker" onclick="event.stopPropagation()">
+        <div class="chat-color-picker-title">내 말풍선 색상</div>
+        <div class="chat-color-picker-note">선택한 색상은 내 기존 메시지와 새 메시지에 적용되며, 다른 회원 화면에도 표시됩니다. 다른 회원이 사용 중인 색상은 선택할 수 없습니다.</div>
+        <div class="chat-color-options">${CHAT_BUBBLE_PALETTE.map(item => {
+          const occupied = chatState.usedBubbleColors.has(item.color) && current !== item.color;
+          return `<button type="button" class="chat-color-option ${current === item.color ? 'active' : ''}" title="${item.name}${occupied ? ' (사용 중)' : ''}" aria-label="${item.name}" ${occupied ? 'disabled' : ''} onclick="selectChatBubbleColor('${item.color}')"><span class="chat-color-swatch" style="background:${item.color};border-color:${item.border};"></span></button>`;
+        }).join('')}</div>
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:9px;" onclick="closeChatColorPicker()">닫기</button>
+      </div>`;
+    }
+
+    async function openChatColorPicker() {
+      if (!currentUser) { toast('말풍선 색상 설정은 로그인 후 이용할 수 있습니다.'); return; }
+      chatState.usedBubbleColors = new Set();
+      const { data, error } = await sb.from('profiles').select('chat_bubble_color').not('chat_bubble_color', 'is', null).neq('id', currentUser.id);
+      if (!error) (data || []).forEach(row => { if (row.chat_bubble_color) chatState.usedBubbleColors.add(row.chat_bubble_color); });
+      chatState.colorPickerOpen = true;
+      renderChatMessages(false);
+    }
+
+    function closeChatColorPicker() {
+      chatState.colorPickerOpen = false;
+      renderChatMessages(false);
+    }
+
+    async function selectChatBubbleColor(color) {
+      if (!currentUser || !CHAT_BUBBLE_PALETTE.some(item => item.color === color)) return;
+      const { error } = await sb.from('profiles').update({ chat_bubble_color: color }).eq('id', currentUser.id);
+      if (error) {
+        if (/duplicate|unique/i.test(error.message || '')) alert('이미 다른 회원이 사용 중인 색상입니다. 다른 색상을 선택해 주세요.');
+        else if (/chat_bubble_color|column/i.test(error.message || '')) alert('말풍선 색상 기능을 사용하려면 Supabase SQL 설정을 먼저 실행해야 합니다.');
+        else alert('말풍선 색상을 저장하지 못했습니다: ' + error.message);
+        return;
+      }
+      currentProfile.chat_bubble_color = color;
+      chatState.messages.forEach(message => {
+        if (message.author_id === currentUser.id) message.profiles = { ...(message.profiles || {}), chat_bubble_color: color };
+      });
+      chatState.colorPickerOpen = false;
+      renderChatMessages(false);
+      toast('내 말풍선 색상이 변경되었습니다.');
     }
 
     function refreshChatLanguage() {
@@ -3973,6 +4096,7 @@ if (currentUser) {
 }
 
 updateAuthUI();
+startSitePresence();
 // 사용자별 게시판 보기 설정 불러오기
 boardViewPreferences = {};
 
@@ -6338,6 +6462,12 @@ function updateBoardViewButtons() {
       if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
       applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage();
     };
+    document.getElementById('chatMessages')?.addEventListener('click', event => {
+      const box = event.currentTarget;
+      if (event.target === box || event.target.classList?.contains('chat-empty-brand')) {
+        if (!chatState.colorPickerOpen) openChatColorPicker();
+      }
+    });
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
       if (!e.target.closest('.pop-wrap')) { document.getElementById('themeMenu').classList.remove('open'); document.getElementById('fontMenu').classList.remove('open'); }
