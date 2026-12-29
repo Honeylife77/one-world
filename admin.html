@@ -594,6 +594,7 @@
 
     let allPosts = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
     let chatTotalCount = null, chatCountError = null, chatRoomCounts = {};
+    let chatTotalCount = null, chatCountError = null, chatRoomCounts = {};
 
     function setAdminTheme(theme) {
       const allowed = ['midnight', 'ocean', 'emerald', 'light', 'violet'];
@@ -659,6 +660,16 @@
       allChatMsgs = cmRes.data || [];
       allBans = bRes.data || [];
       allVotes = vRes.data || [];
+      chatTotalCount = chatTotalRes.error ? null : chatTotalRes.count;
+      chatCountError = chatTotalRes.error || null;
+      chatRoomCounts = {};
+      if (!rmRes.error && Array.isArray(rmRes.data)) {
+        const countResults = await Promise.all(rmRes.data.map(async room => {
+          const result = await sb.from('chat_messages').select('id', { count: 'exact', head: true }).eq('room_id', room.id);
+          return [room.id, result.error ? null : result.count];
+        }));
+        chatRoomCounts = Object.fromEntries(countResults);
+      }
 
       document.getElementById('admUsers').textContent = uCnt.count || 0;
       document.getElementById('admPosts').textContent = allPosts.length;
@@ -742,9 +753,6 @@ async function admDeleteWorldChallengeArchive() {
     }
 
     function renderAdmChat() {
-      const msgCountByRoom = {};
-      allChatMsgs.forEach(m => { msgCountByRoom[m.room_id] = (msgCountByRoom[m.room_id] || 0) + 1; });
-
       document.getElementById('admRoomsTbody').innerHTML = allRooms.map(r => `
         <tr>
           <td><strong>${esc(r.title)}</strong><div style="font-size:0.75rem;color:#94a3b8;">${esc(r.id)}</div></td>
@@ -802,13 +810,16 @@ async function admDeleteWorldChallengeArchive() {
       await loadAdminData();
     }
     async function admBanUser(uid, name) {
-      const reason = prompt(`'${name || uid}' 회원의 채팅 제한 사유:`);
-      if (!reason) return;
-      await sb.from('chat_bans').upsert({ user_id: uid, reason, banned_by: currentAdminId });
+      const reason = prompt(`'${name || uid}' 회원의 채팅 메시지 전송 제한 사유:`);
+      if (!reason || !reason.trim()) return;
+      const { error } = await sb.from('chat_bans').upsert({ user_id: uid, reason: reason.trim(), banned_by: currentAdminId });
+      if (error) return alert('채팅 이용 제한 실패: ' + error.message);
       await loadAdminData();
     }
     async function admUnbanUser(uid) {
-      await sb.from('chat_bans').delete().eq('user_id', uid);
+      if (!confirm('이 회원의 채팅 메시지 전송 제한을 해제하시겠습니까?')) return;
+      const { error } = await sb.from('chat_bans').delete().eq('user_id', uid);
+      if (error) return alert('제한 해제 실패: ' + error.message);
       await loadAdminData();
     }
 
