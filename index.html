@@ -4644,6 +4644,11 @@ await openAdminPostLink();
       }
       applyUiLanguage(currentProfile.preferred_lang || initialLang);
       recordMemberAccess();
+      // 로그인 시 회원 프로필의 국가를 선택 국가 실시간 정보와 국가 필터에 반영합니다.
+      const memberCountryCode=String(currentProfile.country_code||'').toUpperCase();
+      if (COUNTRY_MAP[memberCountryCode]) {
+        selectGlobalCountry(memberCountryCode);
+      }
     }
 
     function updateAuthUI() {
