@@ -785,6 +785,21 @@
       .comment-compose-active .comments-box { padding: 12px; }
     }
 
+    /* ASK THE WORLD: 답변 취소 버튼 및 질문 편집창 강제 확장 */
+    #askGrid .ask-answer-form .comment-compose-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
+    #editQuestionModal .modal-box { width:min(900px, calc(100vw - 28px)) !important; max-width:900px !important; padding:24px !important; }
+    #editQuestionModal .edit-question-form { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:14px !important; width:100% !important; }
+    #editQuestionModal .edit-question-form > label { display:block; }
+    #editQuestionModal .edit-question-form #editQuestionTitle { display:block; box-sizing:border-box; width:100% !important; min-height:260px !important; height:260px; padding:14px !important; resize:vertical; font-size:1rem !important; line-height:1.6; }
+    #editQuestionModal .edit-question-form.comment-compose-active #editQuestionTitle { min-height:260px !important; height:260px; }
+    #editQuestionModal .edit-question-form .comment-compose-tools { display:flex !important; flex-wrap:wrap; gap:5px; margin:0 !important; }
+    #editQuestionModal .edit-question-form .comment-compose-actions { display:flex; justify-content:flex-end; gap:8px; }
+    @media (max-width:600px) {
+      #editQuestionModal { align-items:flex-start; overflow-y:auto; }
+      #editQuestionModal .modal-box { width:100% !important; max-width:100% !important; margin:10px 0; padding:16px !important; }
+      #editQuestionModal .edit-question-form #editQuestionTitle { min-height:220px !important; height:220px; }
+    }
+
     /* WORLD CHAT UI */
     .wm-layout { display:grid; grid-template-columns:minmax(240px,310px) minmax(0,1fr); gap:16px; align-items:stretch; }
     .wm-sidebar,.wm-main { min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:14px; box-shadow:var(--shadow); }
@@ -5039,6 +5054,17 @@ function endCommentCompose(form) {
   delete grid.dataset.commentPreviousView;
 }
 
+function cancelAnswerCompose(button) {
+  const form = button?.closest('.ask-answer-form');
+  if (!form) return;
+  const input = form.querySelector('[data-comment-input]');
+  if (input) {
+    input.value = '';
+    input.blur();
+  }
+  endCommentCompose(form);
+}
+
 function insertCommentEmoji(button, emoji) {
   const form = button?.closest('form');
   const input = form?.querySelector('[data-comment-input]');
@@ -5838,12 +5864,15 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         `).join('')}
 
         ${!q.is_closed ? `
-          <form class="comment-compose-form" onsubmit="submitAnswer(event,'${q.id}')">
+          <form class="comment-compose-form ask-answer-form" onsubmit="submitAnswer(event,'${q.id}')">
             <input class="input comment-compose-input" data-comment-input
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
             ${renderCommentEmojiTools()}
             <div class="comment-compose-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelAnswerCompose(this)">
+                ${escapeHtml(ui('cancel'))}
+              </button>
               <button type="submit" class="btn btn-primary btn-sm">
                 ${escapeHtml(ui('btnSubmit'))}
               </button>
@@ -6142,11 +6171,21 @@ async function editQuestion(qid) {
   // 새 사진 입력 초기화
   document.getElementById('editQuestionPhotos').value = '';
 
-  // 기존 사진 표시
+  // 기존 사진 표시 및 이모티콘 도구를 실제 HTML로 생성합니다.
   renderEditQuestionPhotos();
+  document.getElementById('editQuestionEmojiTools').innerHTML = renderCommentEmojiTools();
+
+  // 질문 수정창은 처음부터 넓은 편집 화면으로 표시합니다.
+  const editForm = document.querySelector('#editQuestionModal .edit-question-form');
+  editForm?.classList.add('comment-compose-active');
 
   // 수정창 열기
   openModal('editQuestionModal');
+  requestAnimationFrame(() => {
+    const editInput = document.getElementById('editQuestionTitle');
+    editInput?.focus();
+    editInput?.setSelectionRange(editInput.value.length, editInput.value.length);
+  });
 }
 
 
@@ -7287,7 +7326,7 @@ function updateBoardViewButtons() {
         required
         maxlength="500"
       ></textarea>
-      ${renderCommentEmojiTools()}
+      <div id="editQuestionEmojiTools"></div>
 
       <div>
         <label for="editQuestionPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
