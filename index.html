@@ -4651,7 +4651,8 @@ document.getElementById('compBody').style.display = 'block';
       const editId = document.getElementById('compEditId').value, service_type = document.getElementById('compServiceType').value;
       const target_country_code = pickers.compCountryPicker.getValue(), mood = document.getElementById('compMood').value;
       const category = document.getElementById('compCategory').value, title = document.getElementById('compTitle').value.trim(), body = document.getElementById('compBody').value.trim();
-      const weather_info = document.getElementById('compWeather').value.trim();
+      let weather_info = document.getElementById('compWeather').value.trim();
+      if (service_type === 'same_time' && weather_info && !/°\s*C\b/i.test(weather_info)) weather_info += '°C';
       const allow_comments = document.getElementById('compAllowComments').checked, hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
       const videoUrl = document.getElementById('compVideoUrl').value.trim(), files = [...document.getElementById('compPhotos').files];
 
@@ -5005,7 +5006,7 @@ function renderCommentsTree(postId, comments) {
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
             </div>
           </div>
-          ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text)}</div>` : ''}
+          ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text.replace(/°\s*C\b/gi, '').trim())}°C</div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
