@@ -816,6 +816,7 @@
           <button class="nav-tab" data-tab="sametime">🕒 SAME TIME</button>
           <button class="nav-tab" data-tab="good">💖 ONE GOOD THING</button>
           <button class="nav-tab" data-tab="challenge">🧩 WORLD CHALLENGE</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="openErrorReportBoard()" data-i18n="btnErrorReport">🐞 오류 보고</button>
         </nav>
       </div>
     </div>
@@ -1223,6 +1224,17 @@
   <button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')" data-i18n="btnAddGood">+ 따뜻한 소식 쓰기</button>
 </div>
       <div class="grid-3" id="goodGrid"></div>
+    </section>
+
+    <section id="view-error" class="view">
+      <div class="section-head">
+        <h3 data-i18n="errorReportTitle">🐞 오류 보고 게시판</h3>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openComposer('error_report')" data-i18n="btnWriteErrorReport">✏️ 오류 보고 작성</button>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <p data-i18n="errorReportIntro">사이트 이용 중 발견한 오류나 불편 사항을 알려주세요. 운영자가 확인하겠습니다.</p>
+      </div>
+      <div class="grid-2" id="errorReportGrid"></div>
     </section>
 
     <section id="view-challenge" class="view">
@@ -2248,6 +2260,19 @@ async function setBoardViewMode(boardKey, mode) {
   fr: { btnAddSameTime: '+ Partager maintenant' }
 };
 for (const [language, values] of Object.entries(UI_SAME_TIME_BUTTON_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
+const UI_ERROR_REPORT_I18N = {
+  ko: { btnErrorReport:'🐞 오류 보고', errorReportTitle:'🐞 오류 보고 게시판', btnWriteErrorReport:'✏️ 오류 보고 작성', errorReportIntro:'사이트 이용 중 발견한 오류나 불편 사항을 알려주세요. 운영자가 확인하겠습니다.', errorReportEmpty:'아직 등록된 오류 보고가 없습니다.' },
+  en: { btnErrorReport:'🐞 Report a Bug', errorReportTitle:'🐞 Bug Reports', btnWriteErrorReport:'✏️ Submit a Report', errorReportIntro:'Found a bug or something inconvenient? Let the site team know.', errorReportEmpty:'There are no bug reports yet.' },
+  ja: { btnErrorReport:'🐞 不具合報告', errorReportTitle:'🐞 不具合報告掲示板', btnWriteErrorReport:'✏️ 不具合を報告', errorReportIntro:'サイト利用中に見つけた不具合や不便な点をお知らせください。運営が確認します。', errorReportEmpty:'不具合報告はまだありません。' },
+  zh: { btnErrorReport:'🐞 错误报告', errorReportTitle:'🐞 错误报告板', btnWriteErrorReport:'✏️ 提交错误报告', errorReportIntro:'如果您发现网站错误或使用不便，请告诉我们。管理员会进行确认。', errorReportEmpty:'目前还没有错误报告。' },
+  es: { btnErrorReport:'🐞 Informar un error', errorReportTitle:'🐞 Informes de errores', btnWriteErrorReport:'✏️ Enviar informe', errorReportIntro:'¿Encontraste un error o algo incómodo? Cuéntaselo al equipo del sitio.', errorReportEmpty:'Todavía no hay informes de errores.' },
+  vi: { btnErrorReport:'🐞 Báo lỗi', errorReportTitle:'🐞 Bảng báo lỗi', btnWriteErrorReport:'✏️ Gửi báo lỗi', errorReportIntro:'Hãy cho chúng tôi biết nếu bạn phát hiện lỗi hoặc điều bất tiện khi sử dụng trang web.', errorReportEmpty:'Chưa có báo cáo lỗi nào.' },
+  fr: { btnErrorReport:'🐞 Signaler un bug', errorReportTitle:'🐞 Signalements de bugs', btnWriteErrorReport:'✏️ Envoyer un signalement', errorReportIntro:'Vous avez trouvé un bug ou un problème d’utilisation ? Faites-le-nous savoir.', errorReportEmpty:'Aucun signalement pour le moment.' }
+};
+for (const [language, values] of Object.entries(UI_ERROR_REPORT_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
@@ -3960,7 +3985,11 @@ function removeComposerImage(index) {
       const draft = !editPost ? safeJson('ow_post_draft', {}) : {};
       document.getElementById('compTitle').value = editPost ? (editPost.title || '') : (draft.title || '');
       document.getElementById('compBody').value = editPost ? (editPost.body || '') : (draft.body || '');
-      document.getElementById('compCategory').value = editPost?.category || (serviceType === 'my_country' ? '현지 생활정보' : '일상 이야기');
+      const categorySelect = document.getElementById('compCategory');
+      if (serviceType === 'error_report' && ![...categorySelect.options].some(option => option.value === '오류 보고')) {
+        categorySelect.add(new Option('오류 보고', '오류 보고'));
+      }
+      document.getElementById('compCategory').value = editPost?.category || (serviceType === 'my_country' ? '현지 생활정보' : serviceType === 'error_report' ? '오류 보고' : '일상 이야기');
       document.getElementById('compHashtags').value = editPost ? (editPost.hashtags || []).join(' ') : '';
       document.getElementById('compWeather').value = editPost ? (editPost.weather_info || '') : '';
       document.getElementById('compMood').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'mood')?.mood || 'default') : 'default';
@@ -3981,7 +4010,7 @@ renderComposerExistingImages();
 
 document.getElementById('compPreviewBox').style.display = 'none';
 document.getElementById('compBody').style.display = 'block';
-      pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile.country_code), true);
+      pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (serviceType === 'error_report' ? 'ALL' : (globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile.country_code)), true);
       onComposerInput(); openModal('composerModal');
     }
 
@@ -4377,6 +4406,19 @@ function renderCommentsTree(postId, comments) {
       const items = dataStore.posts.filter(p => p.service_type==='talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
+    }
+
+    function openErrorReportBoard() {
+      switchTab('error');
+    }
+
+    function renderErrorReports() {
+      const items = dataStore.posts
+        .filter(post => post.service_type === 'error_report')
+        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      document.getElementById('errorReportGrid').innerHTML =
+        items.map(renderPostCard).join('') ||
+        `<div class="card">${escapeHtml(ui('errorReportEmpty'))}</div>`;
     }
 
 function renderVoteCard(v) {
@@ -5571,7 +5613,8 @@ async function openAdminPostLink() {
     talk: 'talk',
     my_country: 'country',
     same_time: 'sametime',
-    good_thing: 'good'
+    good_thing: 'good',
+    error_report: 'error'
   };
 
   const targetTab = tabMap[post.service_type];
@@ -5732,7 +5775,8 @@ function renderMyPageBookmarks() {
     talk: ui('boardTalk'),
     my_country: ui('boardMyCountry'),
     same_time: ui('boardSameTime'),
-    good_thing: ui('boardGoodThing')
+    good_thing: ui('boardGoodThing'),
+    error_report: ui('errorReportTitle')
   };
 
   const savedPosts = dataStore.posts
@@ -5777,7 +5821,8 @@ function renderMyPageActivity() {
     ask: ui('boardAsk'),
     vote: ui('boardVote'),
     same_time: ui('boardSameTime'),
-    good_thing: ui('boardGoodThing')
+    good_thing: ui('boardGoodThing'),
+    error_report: ui('errorReportTitle')
   };
 
   const postItems = myPosts.map(post => ({
@@ -5865,7 +5910,8 @@ function openMyActivity(type, id) {
       talk: 'talk',
       my_country: 'country',
       same_time: 'sametime',
-      good_thing: 'good'
+      good_thing: 'good',
+      error_report: 'error'
     };
 
     tab = tabMap[item.service_type];
@@ -5893,6 +5939,7 @@ function renderActiveView() {
     sametime: renderSameTime,
     good: renderGood,
     challenge: renderChallenge,
+    error: renderErrorReports,
     mypage: renderMyPage
   })[activeTab]?.();
 }
