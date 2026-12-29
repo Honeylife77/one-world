@@ -6910,6 +6910,7 @@ async function openWorldConversation(peerId,nickname,country) {
 async function loadWorldConversation() {
   if(!sb||!currentUser||!worldMessageState.peerId)return;
   const peer=worldMessageState.peer;
+  const pid=worldMessageState.peerId;
   const header=document.getElementById('wmConversationHeader');
   const list=document.getElementById('wmMessageList');
   if(header){
@@ -6917,7 +6918,6 @@ async function loadWorldConversation() {
     header.innerHTML='💬 '+escapeHtml(peer?.nickname||'회원')+' · '+escapeHtml(peer?.country_code||'')+
       ' <button type="button" class="btn btn-soft btn-sm" style="float:right;" onclick="toggleWorldMessageBlock()">'+(myBlock?'차단 해제':'회원 차단')+'</button>';
   }
-  const pid=worldMessageState.peerId;
   const {data,error}=await sb.from('direct_messages').select('*')
     .or('and(sender_id.eq.'+currentUser.id+',recipient_id.eq.'+pid+'),and(sender_id.eq.'+pid+',recipient_id.eq.'+currentUser.id+')')
     .order('created_at',{ascending:true}).limit(300);
