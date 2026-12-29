@@ -67,6 +67,22 @@
     .nav-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
 
     .cp-wrap { position: relative; width: 100%; min-width: 0; }
+    /* SAME TIME 글쓰기: 국가 선택 영역이 날씨 입력란 표시로 세로 확장되지 않도록 제한 */
+    #composerModal.same-time-composer #compCountryField {
+      align-self: start;
+      min-height: 0;
+      height: fit-content;
+    }
+    #composerModal.same-time-composer #compCountryPicker {
+      align-self: start;
+      min-height: 0;
+      height: fit-content;
+    }
+    #composerModal.same-time-composer #compCountryPicker .cp-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+    }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--text); }
     .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
@@ -1361,7 +1377,7 @@
       <form onsubmit="submitComposer(event)" style="display:grid;gap:10px;">
         <input type="hidden" id="compEditId" /><input type="hidden" id="compServiceType" value="talk" />
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div><label style="font-size:0.75rem;font-weight:700;" data-i18n="lblTargetCountry">대상 국가</label><div id="compCountryPicker"></div></div>
+          <div id="compCountryField"><label style="font-size:0.75rem;font-weight:700;" data-i18n="lblTargetCountry">대상 국가</label><div id="compCountryPicker"></div></div>
           <div><label style="font-size:0.75rem;font-weight:700;" data-i18n="lblCategory">카테고리</label><select id="compCategory" class="select"><option value="일상 이야기" data-i18n="catDaily">일상 이야기</option><option value="여행 · 문화" data-i18n="catTravel">여행 · 문화</option><option value="취미 · 관심사" data-i18n="catHobby">취미 · 관심사</option><option value="현지 생활정보" data-i18n="catLocal">현지 생활정보</option><option value="자유게시판" data-i18n="catFree">자유게시판</option></select></div>
         </div>
         <input id="compWeather" class="input" style="display:none;" data-i18n-ph="phWeather" placeholder="날씨·출처 (예: 맑음 12°C · 현지 체감)" />
@@ -3978,6 +3994,7 @@ function removeComposerImage(index) {
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
+      document.getElementById('composerModal').classList.toggle('same-time-composer', serviceType === 'same_time');
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
       document.getElementById('composerTitle').textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
       document.getElementById('compWeather').style.display = serviceType === 'same_time' ? 'block' : 'none';
