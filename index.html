@@ -3393,6 +3393,30 @@ const UI_CANCEL_LABEL_I18N = {
   it:{cancel:'Annulla'}, nl:{cancel:'Annuleren'}, pl:{cancel:'Anuluj'}, tl:{cancel:'Kanselahin'}
 };
 
+const UI_EDIT_DELETE_LABEL_I18N = {
+  ko:{btnEdit:'✏️ 수정',btnDel:'🗑️ 삭제'},
+  en:{btnEdit:'✏️ Edit',btnDel:'🗑️ Delete'},
+  ja:{btnEdit:'✏️ 編集',btnDel:'🗑️ 削除'},
+  zh:{btnEdit:'✏️ 编辑',btnDel:'🗑️ 删除'},
+  es:{btnEdit:'✏️ Editar',btnDel:'🗑️ Eliminar'},
+  vi:{btnEdit:'✏️ Chỉnh sửa',btnDel:'🗑️ Xóa'},
+  fr:{btnEdit:'✏️ Modifier',btnDel:'🗑️ Supprimer'},
+  de:{btnEdit:'✏️ Bearbeiten',btnDel:'🗑️ Löschen'},
+  pt:{btnEdit:'✏️ Editar',btnDel:'🗑️ Excluir'},
+  hi:{btnEdit:'✏️ संपादित करें',btnDel:'🗑️ हटाएं'},
+  ar:{btnEdit:'✏️ تعديل',btnDel:'🗑️ حذف'},
+  ru:{btnEdit:'✏️ Изменить',btnDel:'🗑️ Удалить'},
+  id:{btnEdit:'✏️ Edit',btnDel:'🗑️ Hapus'},
+  bn:{btnEdit:'✏️ সম্পাদনা',btnDel:'🗑️ মুছুন'},
+  tr:{btnEdit:'✏️ Düzenle',btnDel:'🗑️ Sil'},
+  th:{btnEdit:'✏️ แก้ไข',btnDel:'🗑️ ลบ'},
+  it:{btnEdit:'✏️ Modifica',btnDel:'🗑️ Elimina'},
+  nl:{btnEdit:'✏️ Bewerken',btnDel:'🗑️ Verwijderen'},
+  pl:{btnEdit:'✏️ Edytuj',btnDel:'🗑️ Usuń'},
+  tl:{btnEdit:'✏️ I-edit',btnDel:'🗑️ Tanggalin'}
+};
+for (const [language, values] of Object.entries(UI_EDIT_DELETE_LABEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
@@ -5083,14 +5107,13 @@ await openAdminPostLink();
     function localVerifiedLabel() {
       const lang = currentProfile?.preferred_lang || initialLang || 'en';
       return ({
-        ko: '현지인 인증',
-        en: 'Locally verified',
-        ja: '現地認証',
-        zh: '当地认证',
-        es: 'Verificado localmente',
-        vi: 'Đã xác minh địa phương',
-        fr: 'Vérifié localement'
-      })[lang] || 'Locally verified';
+        ko:'✓ 현지인 인증', en:'✓ Locally verified', ja:'✓ 現地認証済み', zh:'✓ 已通过当地认证',
+        es:'✓ Verificado localmente', vi:'✓ Đã xác minh địa phương', fr:'✓ Vérifié localement',
+        de:'✓ Lokal verifiziert', pt:'✓ Verificado localmente', hi:'✓ स्थानीय रूप से सत्यापित',
+        ar:'✓ تم التحقق محليًا', ru:'✓ Подтверждённый местный житель', id:'✓ Terverifikasi sebagai warga lokal',
+        bn:'✓ স্থানীয়ভাবে যাচাইকৃত', tr:'✓ Yerel olarak doğrulandı', th:'✓ ยืนยันตัวตนในพื้นที่แล้ว',
+        it:'✓ Verificato localmente', nl:'✓ Lokaal geverifieerd', pl:'✓ Zweryfikowano lokalnie', tl:'✓ Beripikadong lokal'
+      })[lang] || '✓ Locally verified';
     }
 
     async function loadPublicLocalVerification(extraUserIds = [], append = false) {
