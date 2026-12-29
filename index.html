@@ -7919,10 +7919,10 @@ async function renderWorldMessageOnlineMembers() {
   const el=document.getElementById('wmOnlineMembers');
   if (!el || !sb || !currentUser) return;
   const ids=getWorldMessagePresenceUsers();
-  if (!ids.length) { el.innerHTML='<div class="wm-empty">현재 접속 중인 회원이 없습니다.</div>'; return; }
+  if (!ids.length) { el.innerHTML='<div class="wm-empty">'+ui('wmOnlineEmpty')+'</div>'; return; }
   const {data,error}=await sb.from('profiles').select('id,nickname,country_code').in('id',ids).limit(80);
   if(error){el.innerHTML='<div class="wm-empty">접속 회원을 불러오지 못했습니다.</div>';return;}
-  el.innerHTML=(data||[]).map(p=>worldMessageMemberButton(p,true)).join('') || '<div class="wm-empty">현재 접속 중인 회원이 없습니다.</div>';
+  el.innerHTML=(data||[]).map(p=>worldMessageMemberButton(p,true)).join('') || '<div class="wm-empty">'+ui('wmOnlineEmpty')+'</div>';
 }
 
 function worldMessageMemberButton(p,online=false,unread=0) {
@@ -7958,7 +7958,7 @@ async function loadWorldMessageConversations() {
     if(m.recipient_id===currentUser.id && !m.read_at)unread.set(peer,(unread.get(peer)||0)+1);
   });
   const ids=[...latest.keys()];
-  if(!ids.length){el.innerHTML='<div class="wm-empty">대화 내역이 없습니다.</div>';return;}
+  if(!ids.length){el.innerHTML='<div class="wm-empty">'+ui('wmNoConversations')+'</div>';return;}
   const {data:profiles}=await sb.from('profiles').select('id,nickname,country_code').in('id',ids);
   const map=new Map((profiles||[]).map(p=>[p.id,p]));
   el.innerHTML=ids.map(id=>{
@@ -8107,7 +8107,7 @@ async function loadWorldMessageFolder(folder) {
   const map=new Map((profiles||[]).map(p=>[p.id,p]));
   const list=document.getElementById('wmMessageList');
   const header=document.getElementById('wmConversationHeader');
-  if(header)header.textContent=folder==='inbox'?'📥 받은 쪽지함':'📤 보낸 쪽지함';
+  if(header)header.textContent=folder==='inbox'?'📥 '+ui('wmInbox'):'📤 '+ui('wmSent');
   if(list)list.innerHTML=(data||[]).map(m=>{
     const peerId=folder==='inbox'?m.sender_id:m.recipient_id,p=map.get(peerId)||{nickname:'회원',country_code:''};
     return '<button type="button" class="wm-conversation" onclick="openWorldConversation(\''+peerId+'\',decodeURIComponent(\''+encodeURIComponent(p.nickname||'회원')+'\'),\''+escapeHtml(p.country_code||'')+'\')"><span class="wm-person-meta"><span class="wm-person-name">'+escapeHtml(p.nickname)+'</span><span class="wm-person-country">'+escapeHtml(m.body.slice(0,90))+'</span></span></button>';
