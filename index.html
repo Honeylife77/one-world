@@ -2058,6 +2058,18 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{voteCreated:'Le sondage a été créé !',genericError:'La demande n’a pas pu aboutir. Veuillez réessayer.',authInvalid:'L’adresse e-mail ou le mot de passe est incorrect.',authExists:'Cette adresse e-mail est déjà enregistrée.',authWeak:'Le mot de passe doit contenir au moins 6 caractères.',authRate:'Trop de demandes. Veuillez réessayer plus tard.',nicknameRequired:'Veuillez saisir un pseudonyme.',chatDeleteConfirm:'Supprimer ce message ?',chatDeleted:'Message supprimé.',chatDeleteFailed:'Échec de la suppression du message.',chatNoDelete:'Impossible de supprimer le message. Vérifiez vos autorisations.',questionDeleteWarning:'Toutes les réponses associées seront également supprimées.',questionNoDelete:'Impossible de supprimer la question. Vérifiez vos autorisations.'}
     };
     for (const [language, values] of Object.entries(UI_COMMON_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+    const UI_COPY_I18N = {
+      ko:{toastPublished:'게시물이 등록되었습니다!',toastCopied:'복사되었습니다!',toastCopyFailed:'복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'},
+      en:{toastPublished:'Post published!',toastCopied:'Copied!',toastCopyFailed:'Could not copy. Please check your browser clipboard permissions.'},
+      ja:{toastPublished:'投稿が公開されました！',toastCopied:'コピーしました！',toastCopyFailed:'コピーできませんでした。ブラウザーのクリップボード権限を確認してください。'},
+      zh:{toastPublished:'帖子已发布！',toastCopied:'已复制！',toastCopyFailed:'无法复制，请检查浏览器的剪贴板权限。'},
+      es:{toastPublished:'¡La publicación se ha publicado!',toastCopied:'¡Copiado!',toastCopyFailed:'No se pudo copiar. Comprueba los permisos del portapapeles del navegador.'},
+      vi:{toastPublished:'Đã đăng bài thành công!',toastCopied:'Đã sao chép!',toastCopyFailed:'Không thể sao chép. Vui lòng kiểm tra quyền truy cập khay nhớ tạm của trình duyệt.'},
+      fr:{toastPublished:'Publication publiée !',toastCopied:'Copié !',toastCopyFailed:'Impossible de copier. Vérifiez les autorisations du presse-papiers du navigateur.'}
+    };
+    for (const [language, values] of Object.entries(UI_COPY_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     function localizeBackendError(error) {
       const message = String(error?.message || '').toLowerCase();
       const code = String(error?.code || '').toLowerCase();
@@ -3186,7 +3198,12 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
     }
     function cancelChatReply() { chatState.replyTo = null; document.getElementById('chatReplyBanner').style.display = 'none'; }
     function insertChatEmoji(em) { const inp = document.getElementById('chatInput'); inp.value += em; inp.focus(); }
-    function copyChatText(txt) { navigator.clipboard?.writeText(txt).then(() => toast(ui('toastCopied'))); }
+    function copyChatText(txt) {
+      if (!navigator.clipboard?.writeText) return toast(ui('toastCopyFailed'));
+      navigator.clipboard.writeText(txt)
+        .then(() => toast(ui('toastCopied')))
+        .catch(() => toast(ui('toastCopyFailed')));
+    }
 
     async function sendChatMessage(e) {
       e.preventDefault();
