@@ -1028,7 +1028,7 @@
           <div style="font-size:0.74rem;color:var(--muted);font-weight:700;" data-i18n="chatRoomListTitle">채팅방 목록 (★ 즐겨찾기 / 최근)</div>
           <div class="chat-room-list" id="chatRoomList"></div>
           <div style="border-top:1px solid var(--border);padding-top:10px;">
-            <div style="font-size:0.76rem;font-weight:700;margin-bottom:6px;">🟢 <span data-i18n="chatOnlineTitle">현재 접속자</span> (<span id="chatOnlineCount">0</span><span data-i18n="chatOnlineUnit">명</span>)</div>
+            <div style="font-size:0.76rem;font-weight:700;margin-bottom:6px;">🟢 <span data-i18n="chatOnlineTitle">현재 접속자</span> (<span id="chatOnlineCount">0</span>)</div>
             <div id="chatOnlineList" style="display:flex;flex-wrap:wrap;gap:4px;font-size:0.74rem;"></div>
           </div>
         </aside>
@@ -3304,7 +3304,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         return `
         <button type="button" class="chat-room-item ${r.id === chatState.currentRoomId ? 'active' : ''}" onclick="joinChatRoom('${escapeHtml(r.id)}')">
           <span class="chat-room-name" title="${escapeHtml(roomTitle)}">${escapeHtml(roomTitle)}</span>
-          <span class="chat-room-count">(${online}${escapeHtml(ui('chatOnlineUnit'))})</span>
+          <span class="chat-room-count">(${online})</span>
           ${chatState.favRooms.has(r.id) ? '<span aria-label="favorite">★</span>' : ''}
         </button>`;
       }).join('');
