@@ -722,6 +722,10 @@
     .chat-bubble { max-width: 85%; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; align-self: flex-start; overflow-wrap: anywhere; }
     .chat-bubble.mine { align-self: flex-end; background: var(--primary-soft); border-color: var(--primary); }
     .chat-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.74rem; color: var(--muted); flex-wrap: wrap; }
+    .chat-message-image { display: block; max-width: min(220px, 100%); max-height: 220px; width: auto; height: auto; border-radius: 10px; object-fit: contain; cursor: zoom-in; }
+    .chat-image-modal { position: relative; width: min(96vw, 1200px); height: min(94vh, 900px); display: flex; align-items: center; justify-content: center; }
+    .chat-image-modal img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+    .chat-image-modal-close { position: absolute; top: 8px; right: 8px; z-index: 2; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.65); border-radius: 50%; background: rgba(15,23,42,0.78); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
     .chat-reply-quote { font-size: 0.76rem; padding: 5px 8px; border-left: 3px solid var(--primary); background: var(--surface-2); border-radius: 6px; color: var(--muted); }
     .chat-trans-tag { font-size: 0.72rem; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chat-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
@@ -3491,7 +3495,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
               <span>${timeStr}</span>
             </div>
             ${m.reply_preview ? `<div class="chat-reply-quote">↩️ ${escapeHtml(m.reply_preview)}</div>` : ''}
-            ${m.image_url ? `<img src="${escapeHtml(m.image_url)}" alt="" style="max-width:220px;border-radius:10px;" />` : ''}
+            ${m.image_url ? `<img src="${escapeHtml(m.image_url)}" alt="채팅 사진" class="chat-message-image" onclick="openChatImage(this.src)" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openChatImage(this.src);}" />` : ''}
             <div style="font-size:0.92rem;">${escapeHtml(t.text)}</div>
             ${m.origin_lang !== targetLang ? `
               <div class="chat-trans-tag">
@@ -6167,6 +6171,17 @@ function updateBoardViewButtons() {
 }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openChatImage(src) {
+      const image = document.getElementById('chatImageModalPhoto');
+      if (!image || !src) return;
+      image.src = src;
+      openModal('chatImageModal');
+    }
+    function closeChatImage() {
+      closeModal('chatImageModal');
+      const image = document.getElementById('chatImageModalPhoto');
+      if (image) image.removeAttribute('src');
+    }
     function localizeRuntimeMessage(message) {
       const raw = String(message ?? '');
       const exact = {
@@ -6280,6 +6295,13 @@ function updateBoardViewButtons() {
         <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="chatImageModal" onclick="if(event.target===this)closeChatImage()">
+  <div class="chat-image-modal" role="dialog" aria-modal="true" aria-label="채팅 사진 크게 보기">
+    <button type="button" class="chat-image-modal-close" onclick="closeChatImage()" aria-label="닫기" title="닫기">×</button>
+    <img id="chatImageModalPhoto" alt="채팅 사진 크게 보기" />
   </div>
 </div>
 
