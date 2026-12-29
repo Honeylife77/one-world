@@ -39,12 +39,39 @@ export async function onRequest(context) {
     return json({ error: "서버 환경변수가 설정되지 않았습니다." }, 503);
   }
 
-  const user = await supabaseUser(request, env);
-  if (!user?.id) return json({ error: "로그인이 필요합니다." }, 401);
-
   if (request.method === "POST") {
     let body;
     try { body = await request.json(); } catch { return json({ error: "잘못된 요청입니다." }, 400); }
+
+    // 공개 응답은 인증 여부만 제공하며 IP 주소와 IP 국가는 절대 반환하지 않습니다.
+    if (body?.action === "public-status") {
+      const ids = [...new Set((Array.isArray(body.user_ids) ? body.user_ids : [])
+        .filter(id => typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id)))].slice(0, 100);
+      if (!ids.length) return json({ verified_user_ids: [] });
+
+      const inFilter = encodeURIComponent("in.(" + ids.join(",") + ")");
+      const [profilesResponse, accessResponse] = await Promise.all([
+        fetch(env.SUPABASE_URL + "/rest/v1/profiles?id=" + inFilter + "&select=id,country_code", {
+          headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY }
+        }),
+        fetch(env.SUPABASE_URL + "/rest/v1/member_access_private?user_id=" + inFilter + "&select=user_id,ip_country", {
+          headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY }
+        })
+      ]);
+      if (!profilesResponse.ok || !accessResponse.ok) {
+        return json({ error: "인증 상태를 조회하지 못했습니다." }, 502);
+      }
+      const profiles = await profilesResponse.json();
+      const accessRows = await accessResponse.json();
+      const ipCountries = new Map(accessRows.map(row => [row.user_id, row.ip_country]));
+      const verified_user_ids = profiles
+        .filter(profile => profile.country_code && ipCountries.get(profile.id) === profile.country_code)
+        .map(profile => profile.id);
+      return json({ verified_user_ids });
+    }
+
+    const user = await supabaseUser(request, env);
+    if (!user?.id) return json({ error: "로그인이 필요합니다." }, 401);
     if (body?.action !== "record") return json({ error: "지원하지 않는 요청입니다." }, 400);
 
     const ip = request.headers.get("CF-Connecting-IP");
