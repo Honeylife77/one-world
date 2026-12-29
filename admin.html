@@ -240,9 +240,8 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:var(--admin-bg,#0f172a);border-radius:10px;">
             <label for="chatExportDate" style="font-size:.85rem;font-weight:700;">날짜별 다운로드</label>
-            <input type="date" id="chatExportDate" class="input" style="width:auto;max-width:190px;cursor:pointer;" onclick="openChatExportCalendar()" onfocus="openChatExportCalendar()">
-            <button type="button" class="btn btn-outline" onclick="openChatExportCalendar()" aria-label="달력 열기" title="달력 열기">📅 달력</button>
-            <span style="font-size:.8rem;color:var(--admin-muted,#94a3b8);">선택한 날짜의 대화만 내려받습니다. 요일은 파일명과 기록에 포함됩니다.</span>
+            <input type="date" id="chatExportDate" class="input" style="width:auto;max-width:210px;min-width:170px;cursor:pointer;" aria-label="다운로드 날짜 선택">
+            <span style="font-size:.8rem;color:var(--admin-muted,#94a3b8);">달력에서 날짜를 선택한 뒤 ‘선택일 다운로드’를 누르세요.</span>
           </div>
           <table>
             <thead><tr><th>채팅방</th><th>유형</th><th>전체 메시지</th><th>기록 다운로드</th></tr></thead>
