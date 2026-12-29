@@ -725,6 +725,8 @@
     .chat-reply-quote { font-size: 0.76rem; padding: 5px 8px; border-left: 3px solid var(--primary); background: var(--surface-2); border-radius: 6px; color: var(--muted); }
     .chat-trans-tag { font-size: 0.72rem; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chat-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .chat-delete-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; min-width: 30px; padding: 0 !important; border: 1px solid #dc2626 !important; background: #dc2626 !important; color: #fff !important; border-radius: 7px; }
+    .chat-delete-btn svg { display: block; width: 17px; height: 17px; }
     .chat-compose { display: grid; gap: 8px; }
     .chat-emoji-bar { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 4px 0; visibility: visible !important; opacity: 1 !important; }
     .chat-emoji-bar .chat-emoji-btn { appearance: none; -webkit-appearance: none; display: inline-flex !important; flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-solid); color: var(--text); font-family: var(--font-main); font-size: 1.15rem; line-height: 1; cursor: pointer; visibility: visible !important; opacity: 1 !important; }
@@ -3501,7 +3503,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
               <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="setChatReply('${m.id}','${escapeHtml(author)}','${escapeHtml((m.body||'').slice(0,35).replace(/'/g,''))}')">${'↩️ ' + ui('chatReply')}</button>
               <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="copyChatText('${escapeHtml((t.text||'').replace(/'/g,''))}')">${'📋 ' + ui('chatCopy')}</button>
               ${mine || currentProfile.is_admin
-                ? `<button type="button" class="btn btn-danger btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="deleteChatMessage('${m.id}')">🗑️</button>`
+                ? `<button type="button" class="btn btn-danger btn-sm chat-delete-btn" title="메시지 삭제" aria-label="메시지 삭제" onclick="deleteChatMessage('${m.id}')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
                 : `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="reportTarget('chat','${m.id}')">🚨</button>
                    <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="blockUser('${escapeHtml(author)}')">🚫</button>`}
             </div>
