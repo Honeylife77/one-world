@@ -466,6 +466,22 @@
   }
 }
 
+/* ONE GOOD THING 댓글 영역: 좁은 화면에서도 수정/삭제 버튼이 잘리지 않도록 */
+#goodGrid .comment-item > div:first-child {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+#goodGrid .comment-item > div:first-child > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#goodGrid .comment-item > div:first-child > div {
+  margin-left: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 /* ONE GOOD THING 게시판 보기 방식 */
 
 /* 카드형: 기존 3열 */
