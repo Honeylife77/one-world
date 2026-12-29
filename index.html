@@ -121,6 +121,13 @@
 
     .view { display: none; width: 100%; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    /* MY PAGE: 전체화면에서도 본문이 과도하게 넓어지지 않도록 제한 */
+    #view-mypage {
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     /* 핵심 레이아웃 안정화: 모든 그리드 자식 min-width: 0 + 모바일 100% 폭 자동 맞춤 */
