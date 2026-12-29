@@ -59,7 +59,7 @@ with check (
 drop policy if exists "Users view their own message blocks" on public.user_message_blocks;
 create policy "Users view their own message blocks"
 on public.user_message_blocks for select to authenticated
-using (blocker_id = auth.uid());
+using (blocker_id = auth.uid() or blocked_id = auth.uid());
 
 drop policy if exists "Users create their own message blocks" on public.user_message_blocks;
 create policy "Users create their own message blocks"
