@@ -3948,21 +3948,27 @@ async function deleteChatMessage(id) {
       const country = COUNTRY_MAP[code];
       if (!country || !sb) return;
       const roomId = `country_${code}`;
-      const { error } = await sb.from('chat_rooms').upsert({
-        id: roomId,
-        room_type: 'country',
-        title: `${country.flag} ${country.ko} 방 (${country.en})`,
-        description: `${country.ko} · ${country.en} 실시간 대화방`,
-        country_code: code
-      }, { onConflict: 'id', ignoreDuplicates: true });
-      if (error) {
-        console.error('국가별 채팅방 준비 실패:', error);
-        toast('채팅방을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-        return;
+      // 같은 국가 코드의 기존 방(이전 ID 형식 포함)이 있으면 새 행을 만들지 않고 그대로 사용합니다.
+      let room = chatState.rooms.find(item =>
+        String(item.country_code || (String(item.id || '').startsWith('country_') ? String(item.id).slice(8) : '')).toUpperCase() === code
+      );
+      if (!room) {
+        const { error } = await sb.from('chat_rooms').upsert({
+          id: roomId,
+          room_type: 'country',
+          title: `${country.flag} ${country.ko} 방 (${country.en})`,
+          description: `${country.ko} · ${country.en} 실시간 대화방`,
+          country_code: code
+        }, { onConflict: 'id', ignoreDuplicates: true });
+        if (error) {
+          console.error('국가별 채팅방 준비 실패:', error);
+          toast('채팅방을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+        await loadChatRooms();
+        room = chatState.rooms.find(item => item.id === roomId)
+          || chatState.rooms.find(item => String(item.country_code || '').toUpperCase() === code);
       }
-      await loadChatRooms();
-      const room = chatState.rooms.find(item => item.id === roomId)
-        || chatState.rooms.find(item => String(item.country_code || '').toUpperCase() === code);
       if (!room) return;
       closeModal('addCountryChatModal');
       joinChatRoom(room.id);
