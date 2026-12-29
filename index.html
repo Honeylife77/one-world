@@ -701,6 +701,7 @@
     .chat-messages { height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); }
     .chat-etiquette { margin: auto; width: min(100%, 560px); min-height: 250px; max-height: 330px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-solid); text-align: center; opacity: 0.5; }
     .chat-etiquette-heading { color: var(--primary); font-weight: 800; font-size: 1rem; }
+.chat-etiquette-heading::first-letter { -webkit-text-stroke: 1px #000; text-shadow: 0 0 1px #000, 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000; }
     .chat-etiquette-window { height: 190px; overflow: hidden; position: relative; mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
     .chat-etiquette-track { display: flex; flex-direction: column; gap: 12px; animation: chatEtiquetteScroll 32s linear infinite; }
     .chat-etiquette:hover .chat-etiquette-track { animation-play-state: paused; }
@@ -2582,7 +2583,7 @@ Object.assign(UI_EXTRA_I18N.fr, {
 
 
 Object.assign(UI_EXTRA_I18N.ko, {
-  chatEtiquetteTitle:'🤝 WORLD CHAT 에티켓',
+  chatEtiquetteTitle:'🔴 WORLD CHAT 에티켓',
   chatEtiquette1:'서로의 국적·문화·종교·생각을 존중해 주세요.',
   chatEtiquette2:'상대방에게 예의 있는 표현을 사용해 주세요.',
   chatEtiquette3:'욕설, 혐오 표현, 차별, 괴롭힘은 금지됩니다.',
@@ -2591,7 +2592,7 @@ Object.assign(UI_EXTRA_I18N.ko, {
   chatEtiquette6:'상대방의 동의 없이 사진이나 대화 내용을 공유하지 마세요.'
 });
 Object.assign(UI_EXTRA_I18N.en, {
-  chatEtiquetteTitle:'🤝 WORLD CHAT ETIQUETTE',
+  chatEtiquetteTitle:'🔴 WORLD CHAT ETIQUETTE',
   chatEtiquette1:'Respect everyone’s nationality, culture, religion, and views.',
   chatEtiquette2:'Use polite and considerate language.',
   chatEtiquette3:'Hate speech, discrimination, harassment, and abusive language are prohibited.',
@@ -2600,7 +2601,7 @@ Object.assign(UI_EXTRA_I18N.en, {
   chatEtiquette6:'Do not share someone’s photos or conversations without their consent.'
 });
 Object.assign(UI_EXTRA_I18N.ja, {
-  chatEtiquetteTitle:'🤝 WORLD CHATのエチケット',
+  chatEtiquetteTitle:'🔴 WORLD CHATのエチケット',
   chatEtiquette1:'国籍・文化・宗教・考え方の違いを尊重しましょう。',
   chatEtiquette2:'相手を思いやり、丁寧な言葉を使いましょう。',
   chatEtiquette3:'暴言、ヘイトスピーチ、差別、嫌がらせは禁止です。',
@@ -2609,7 +2610,7 @@ Object.assign(UI_EXTRA_I18N.ja, {
   chatEtiquette6:'本人の同意なく写真や会話内容を共有しないでください。'
 });
 Object.assign(UI_EXTRA_I18N.zh, {
-  chatEtiquetteTitle:'🤝 WORLD CHAT 聊天礼仪',
+  chatEtiquetteTitle:'🔴 WORLD CHAT 聊天礼仪',
   chatEtiquette1:'尊重彼此的国籍、文化、宗教和不同观点。',
   chatEtiquette2:'请使用礼貌、友善的表达方式。',
   chatEtiquette3:'禁止辱骂、仇恨言论、歧视和骚扰。',
@@ -2618,7 +2619,7 @@ Object.assign(UI_EXTRA_I18N.zh, {
   chatEtiquette6:'未经对方同意，请勿分享其照片或聊天内容。'
 });
 Object.assign(UI_EXTRA_I18N.es, {
-  chatEtiquetteTitle:'🤝 NORMAS DE CORTESÍA DEL CHAT',
+  chatEtiquetteTitle:'🔴 NORMAS DE CORTESÍA DEL CHAT',
   chatEtiquette1:'Respeta la nacionalidad, cultura, religión y opiniones de los demás.',
   chatEtiquette2:'Utiliza un lenguaje amable y respetuoso.',
   chatEtiquette3:'Se prohíben los insultos, el discurso de odio, la discriminación y el acoso.',
@@ -2627,7 +2628,7 @@ Object.assign(UI_EXTRA_I18N.es, {
   chatEtiquette6:'No compartas fotos ni conversaciones de otras personas sin su consentimiento.'
 });
 Object.assign(UI_EXTRA_I18N.vi, {
-  chatEtiquetteTitle:'🤝 QUY TẮC ỨNG XỬ TRONG WORLD CHAT',
+  chatEtiquetteTitle:'🔴 QUY TẮC ỨNG XỬ TRONG WORLD CHAT',
   chatEtiquette1:'Tôn trọng quốc tịch, văn hóa, tôn giáo và quan điểm của mọi người.',
   chatEtiquette2:'Sử dụng ngôn từ lịch sự và thân thiện.',
   chatEtiquette3:'Nghiêm cấm xúc phạm, ngôn từ thù ghét, phân biệt đối xử và quấy rối.',
@@ -2636,7 +2637,7 @@ Object.assign(UI_EXTRA_I18N.vi, {
   chatEtiquette6:'Không chia sẻ ảnh hoặc nội dung trò chuyện của người khác khi chưa được đồng ý.'
 });
 Object.assign(UI_EXTRA_I18N.fr, {
-  chatEtiquetteTitle:'🤝 RÈGLES DE BONNE CONDUITE DU CHAT',
+  chatEtiquetteTitle:'🔴 RÈGLES DE BONNE CONDUITE DU CHAT',
   chatEtiquette1:'Respectez la nationalité, la culture, la religion et les opinions de chacun.',
   chatEtiquette2:'Employez un langage poli et bienveillant.',
   chatEtiquette3:'Les insultes, discours haineux, discriminations et harcèlements sont interdits.',
