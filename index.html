@@ -1810,6 +1810,7 @@ let selectedCountryMemberLastCode = '__not_loaded__';
 
 
     const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
+    let lastGlobeFocusedUserId = null;
     let animFrame = null;
 
 
@@ -3099,6 +3100,13 @@ function applyUiLanguage(lang) {
       mapSvg.on('wheel', (event) => { event.preventDefault(); zoomMap(event.deltaY < 0 ? 1.12 : 0.89); });
     }
 
+    function focusMemberCountryOnLogin() {
+      if (!currentUser || !currentProfile?.country_code) return;
+      if (lastGlobeFocusedUserId === currentUser.id) return;
+      lastGlobeFocusedUserId = currentUser.id;
+      focusCountryOnGlobe(String(currentProfile.country_code).toUpperCase());
+    }
+
     function focusCountryOnGlobe(code) {
       if (!code || code === 'ALL') { globeState.spinning = true; document.getElementById('btnSpin').textContent = '⏸'; if (globeState.ready) drawGlobe(); return; }
       if (!globeState.ready) { globeState.pendingFocus = code; return; }
@@ -4315,6 +4323,7 @@ if (currentUser) {
   }
 
   await syncProfile();
+  focusMemberCountryOnLogin();
 }
 
 updateAuthUI();
@@ -4592,6 +4601,7 @@ async function updateProfile(e) {
 
   currentProfile.nickname = nickname;
   currentProfile.country_code = country_code;
+  if (currentUser) { lastGlobeFocusedUserId = currentUser.id; focusCountryOnGlobe(String(country_code).toUpperCase()); }
 
   updateAuthUI();
   closeModal('authModal');
@@ -4600,7 +4610,7 @@ async function updateProfile(e) {
 }
 
     async function logout() {
-      await sb?.auth.signOut(); currentUser = null;
+      await sb?.auth.signOut(); currentUser = null; lastGlobeFocusedUserId = null;
       currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
       updateAuthUI(); closeModal('authModal'); await loadAllFromSupabase();
     }
