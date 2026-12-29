@@ -4600,7 +4600,7 @@ function renderCommentsTree(postId, comments) {
       const moodObj = (p.media_urls || []).find(m => m.type === 'mood');
       const moodClass = moodObj ? `card-mood-${moodObj.mood}` : '';
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
-        if (m.type === 'image') return `<img src="${escapeHtml(m.url)}" alt="" />`;
+        if (m.type === 'image') return `<img class="content-photo" src="${escapeHtml(m.url)}" alt="게시글 첨부 사진" />`;
         if (m.url.includes('youtube.com') || m.url.includes('youtu.be')) { const vid = m.url.split('v=')[1]?.split('&')[0] || m.url.split('/').pop(); return `<iframe style="width:100%;height:200px;border-radius:12px;border:none;" src="https://www.youtube.com/embed/${escapeHtml(vid)}" allowfullscreen></iframe>`; }
         return `<video src="${escapeHtml(m.url)}" controls></video>`;
       }).join('');
@@ -5025,7 +5025,7 @@ const questionDate = q.created_at
   );
 
   return `
-    <article class="card">
+    <article class="card question-card">
       <div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;">
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <span class="badge ${q.is_closed ? 'badge-rose' : 'badge-amber'}">
@@ -5075,7 +5075,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         <img
           src="${escapeHtml(img.url)}"
           alt="질문 첨부 사진"
-          onclick="window.open(this.src, '_blank')"
+          class="content-photo"
           style="width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:pointer;"
         >
       `).join('')}
@@ -6229,6 +6229,14 @@ function updateBoardViewButtons() {
 }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    // 게시판에 표시되는 첨부 사진은 공통 확대 보기로 열기
+    document.addEventListener('click', function(event) {
+      const photo = event.target.closest('img.content-photo');
+      if (!photo || !photo.src) return;
+      event.preventDefault();
+      openChatImage(photo.src);
+    });
+
     function openChatImage(src) {
       const image = document.getElementById('chatImageModalPhoto');
       if (!image || !src) return;
@@ -6357,9 +6365,9 @@ function updateBoardViewButtons() {
 </div>
 
 <div class="modal-bg" id="chatImageModal" onclick="if(event.target===this)closeChatImage()">
-  <div class="chat-image-modal" role="dialog" aria-modal="true" aria-label="채팅 사진 크게 보기">
+  <div class="chat-image-modal" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
     <button type="button" class="chat-image-modal-close" onclick="closeChatImage()" aria-label="닫기" title="닫기">×</button>
-    <img id="chatImageModalPhoto" alt="채팅 사진 크게 보기" />
+    <img id="chatImageModalPhoto" alt="사진 크게 보기" />
   </div>
 </div>
 
