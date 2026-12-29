@@ -2767,6 +2767,7 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
 
 const selectedCountryInfoCache = {};
 let selectedCountryInfoRequest = 0;
+let selectedCountryFactsLastCode = null;
 function formatCountryFactNumber(value) {
   return Number(value || 0).toLocaleString(currentProfile.preferred_lang || 'ko', { maximumFractionDigits: 0 });
 }
@@ -2838,6 +2839,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
     document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
     document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.length}`;
     document.getElementById('selectedCountryClock').textContent = ui('valSelectCountry');
+    selectedCountryFactsLastCode = null;
     ['selectedCountryArea','selectedCountryPopulation','selectedCountryCurrency','selectedCountryExchange'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent='-'; });
 
     fBtn.textContent = `⭐ ${ui('followBtn')} (${dataStore.followedCountries.size})`;
@@ -2867,7 +2869,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         }).format(new Date());
     } catch {}
 
-    loadSelectedCountryFacts(c);
+    if (selectedCountryFactsLastCode !== c.code) {
+      selectedCountryFactsLastCode = c.code;
+      loadSelectedCountryFacts(c);
+    }
     const isF = dataStore.followedCountries.has(c.code);
 
     fBtn.textContent = isF
