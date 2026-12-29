@@ -4308,7 +4308,7 @@ if (currentUser) {
 updateAuthUI();
 startSitePresence();
 if (currentUser) setTimeout(() => initWorldMessage(), 0);
-else { worldMessageState.loaded = false; updateWorldMessageUnread(0); }
+else { if (worldMessageState.realtime) { sb?.removeChannel(worldMessageState.realtime); worldMessageState.realtime = null; } worldMessageState.loaded = false; updateWorldMessageUnread(0); }
 // 사용자별 게시판 보기 설정 불러오기
 boardViewPreferences = {};
 
