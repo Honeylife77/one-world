@@ -719,6 +719,30 @@
     }
 
     /* WORLD CHAT UI */
+    .wm-layout { display:grid; grid-template-columns:minmax(240px,310px) minmax(0,1fr); gap:16px; align-items:stretch; }
+    .wm-sidebar,.wm-main { min-width:0; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:14px; box-shadow:var(--shadow); }
+    .wm-sidebar { display:flex; flex-direction:column; gap:10px; }
+    .wm-subtitle { font-size:.76rem; font-weight:800; color:var(--muted); border-bottom:1px solid var(--border); padding-bottom:6px; margin-top:5px; }
+    .wm-member-list,.wm-conversation-list { display:grid; gap:5px; max-height:190px; overflow:auto; }
+    .wm-member,.wm-conversation { display:flex; align-items:center; gap:8px; width:100%; border:1px solid var(--border); border-radius:11px; padding:8px 10px; background:var(--surface-2); color:var(--text); text-align:left; cursor:pointer; }
+    .wm-member:hover,.wm-conversation:hover { border-color:var(--primary); }
+    .wm-status-dot { width:9px; height:9px; border-radius:50%; background:#9ca3af; flex:0 0 9px; }
+    .wm-status-dot.online { background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.12); }
+    .wm-person-meta { min-width:0; flex:1; }
+    .wm-person-name { display:block; font-size:.84rem; font-weight:750; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .wm-person-country { display:block; color:var(--muted); font-size:.7rem; }
+    .wm-unread { background:#e11d48; color:#fff; border-radius:99px; padding:1px 7px; font-size:.68rem; font-weight:800; }
+    .wm-main { display:flex; flex-direction:column; min-height:560px; }
+    .wm-header { padding:5px 4px 12px; border-bottom:1px solid var(--border); font-weight:800; }
+    .wm-message-list { display:flex; flex-direction:column; gap:9px; padding:14px 4px; flex:1; min-height:350px; max-height:560px; overflow:auto; }
+    .wm-bubble { max-width:min(78%,560px); padding:10px 13px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); align-self:flex-start; overflow-wrap:anywhere; white-space:pre-wrap; font-size:.88rem; }
+    .wm-bubble.mine { align-self:flex-end; background:var(--primary-soft); border-color:var(--primary); }
+    .wm-bubble-meta { display:block; color:var(--muted); font-size:.67rem; margin-top:5px; text-align:right; }
+    .wm-compose { display:flex; align-items:flex-end; gap:8px; border-top:1px solid var(--border); padding-top:12px; }
+    .wm-compose textarea { flex:1; resize:vertical; min-height:48px; }
+    .wm-empty { color:var(--muted); font-size:.8rem; text-align:center; padding:14px 8px; }
+    .wm-folder-links { display:flex; gap:6px; flex-wrap:wrap; }
+    @media(max-width:760px) { .wm-layout { grid-template-columns:1fr; } .wm-sidebar { order:1; } .wm-main { order:2; min-height:480px; } .wm-message-list { min-height:280px; } }
     .chat-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: stretch; }
     .chat-sidebar { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 12px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .chat-room-list { display: grid; gap: 6px; max-height: 430px; overflow-y: auto; padding-right: 3px; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
@@ -899,6 +923,7 @@
         <nav class="nav-tabs" id="navTabs">
           <button class="nav-tab active" data-tab="home">🏠 <span data-i18n="navHome">홈</span></button>
           <button class="nav-tab" data-tab="chat">🗨️ WORLD CHAT <span id="chatUnreadBadge" class="badge badge-rose" style="display:none;padding:1px 6px;">N</span></button>
+          <button class="nav-tab" data-tab="messages">✉️ WORLD MESSAGE <span id="messageUnreadBadge" class="badge badge-rose" style="display:none;padding:1px 6px;">0</span></button>
           <button class="nav-tab" data-tab="talk">💬 WORLD TALK</button>
           <button class="nav-tab" data-tab="country">🏯 MY COUNTRY</button>
           <button class="nav-tab" data-tab="ask">❓ ASK THE WORLD</button>
@@ -1152,6 +1177,38 @@
               <input type="text" id="chatInput" class="input" placeholder="모국어로 메시지를 입력하세요 (자동 번역)..." data-i18n-ph="chatInputPlaceholder" />
               <button type="submit" class="btn btn-primary" data-i18n="chatSend">전송</button>
             </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-messages" class="view">
+      <div class="section-head">
+        <div>
+          <h3>✉️ WORLD MESSAGE</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">회원과 1:1 쪽지를 주고받으세요. 오프라인 회원에게 보낸 쪽지도 다음 접속 때 전달됩니다.</p>
+        </div>
+      </div>
+      <div class="wm-layout">
+        <aside class="wm-sidebar">
+          <input id="wmSearchInput" class="input" placeholder="닉네임 검색..." oninput="searchWorldMessageMembers(this.value)" />
+          <div class="wm-subtitle">회원 검색 결과</div>
+          <div id="wmSearchResults" class="wm-member-list"><div class="wm-empty">닉네임으로 회원을 검색하세요.</div></div>
+          <div class="wm-subtitle"><span class="chat-online-dot"></span> 접속 중인 회원</div>
+          <div id="wmOnlineMembers" class="wm-member-list"><div class="wm-empty">접속 회원을 불러오는 중...</div></div>
+          <div class="wm-subtitle">최근 대화</div>
+          <div id="wmConversationList" class="wm-conversation-list"><div class="wm-empty">대화 내역이 없습니다.</div></div>
+          <div class="wm-folder-links">
+            <button type="button" class="btn btn-soft btn-sm" onclick="loadWorldMessageFolder('inbox')">받은 쪽지함</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="loadWorldMessageFolder('sent')">보낸 쪽지함</button>
+          </div>
+        </aside>
+        <div class="wm-main">
+          <div id="wmConversationHeader" class="wm-header">회원 목록에서 대화할 상대를 선택하세요.</div>
+          <div id="wmMessageList" class="wm-message-list"><div class="wm-empty">닉네임을 검색하거나 접속 회원을 선택해 대화를 시작할 수 있습니다.</div></div>
+          <form class="wm-compose" onsubmit="sendWorldMessage(event)">
+            <textarea id="wmMessageInput" class="input" rows="2" maxlength="5000" placeholder="메시지를 입력하세요..." disabled></textarea>
+            <button id="wmSendButton" type="submit" class="btn btn-primary" disabled>전송</button>
           </form>
         </div>
       </div>
@@ -4249,6 +4306,8 @@ if (currentUser) {
 
 updateAuthUI();
 startSitePresence();
+if (currentUser) setTimeout(() => initWorldMessage(), 0);
+else { worldMessageState.loaded = false; updateWorldMessageUnread(0); }
 // 사용자별 게시판 보기 설정 불러오기
 boardViewPreferences = {};
 
@@ -6450,6 +6509,7 @@ async function openAdminPostLink() {
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
       document.title = tab === 'home' ? `ONE WORLD — ${ui('slogan')}` : `${tab.toUpperCase()} — ONE WORLD`;
+      if (tab === 'messages') { renderWorldMessage(); }
       if (tab === 'chat') {
         loadChatRooms().then(() => {
           if (chatState.currentRoomId) joinChatRoom(chatState.currentRoomId);
@@ -6725,10 +6785,203 @@ function openMyActivity(type, id) {
   switchTab(tab);
 }
 
+
+/* WORLD MESSAGE: private one-to-one messages */
+const worldMessageState = {
+  peerId:null, peer:null, messages:[], realtime:null, unread:0,
+  searchToken:0, folder:'messages', loaded:false, lastSentAt:0
+};
+
+function updateWorldMessageUnread(count) {
+  worldMessageState.unread = Number(count || 0);
+  const badge = document.getElementById('messageUnreadBadge');
+  if (badge) {
+    badge.textContent = worldMessageState.unread > 99 ? '99+' : String(worldMessageState.unread);
+    badge.style.display = worldMessageState.unread ? 'inline-flex' : 'none';
+  }
+}
+
+async function refreshWorldMessageUnread(showNotice=false) {
+  if (!sb || !currentUser) { updateWorldMessageUnread(0); return; }
+  const { count, error } = await sb.from('direct_messages')
+    .select('id', {count:'exact',head:true})
+    .eq('recipient_id',currentUser.id).is('read_at',null).is('recipient_deleted_at',null);
+  if (error) { console.warn('WORLD MESSAGE unread count:',error.message); return; }
+  updateWorldMessageUnread(count || 0);
+  if (showNotice && count > 0) toast('✉️ 읽지 않은 쪽지가 '+count+'개 있습니다.');
+}
+
+async function initWorldMessage() {
+  if (!sb || !currentUser) return;
+  await refreshWorldMessageUnread(true);
+  if (worldMessageState.realtime) { await sb.removeChannel(worldMessageState.realtime); worldMessageState.realtime=null; }
+  worldMessageState.realtime = sb.channel('ow_direct_messages_'+currentUser.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_messages',filter:'recipient_id=eq.'+currentUser.id},async payload=>{
+      await refreshWorldMessageUnread(false);
+      const m=payload.new;
+      if (worldMessageState.peerId===m.sender_id && activeTab==='messages') {
+        await loadWorldConversation();
+      } else {
+        toast('✉️ 새 쪽지가 도착했습니다.');
+      }
+    })
+    .subscribe();
+  worldMessageState.loaded=true;
+}
+
+function getWorldMessagePresenceUsers() {
+  if (!sitePresenceChannel) return [];
+  const entries=Object.values(sitePresenceChannel.presenceState()).flat();
+  return [...new Set(entries.filter(x=>x?.isMember===true && x.userId && x.userId!==currentUser?.id).map(x=>x.userId))];
+}
+
+async function renderWorldMessageOnlineMembers() {
+  const el=document.getElementById('wmOnlineMembers');
+  if (!el || !sb || !currentUser) return;
+  const ids=getWorldMessagePresenceUsers();
+  if (!ids.length) { el.innerHTML='<div class="wm-empty">현재 접속 중인 회원이 없습니다.</div>'; return; }
+  const {data,error}=await sb.from('profiles').select('id,nickname,country_code').in('id',ids).limit(80);
+  if(error){el.innerHTML='<div class="wm-empty">접속 회원을 불러오지 못했습니다.</div>';return;}
+  el.innerHTML=(data||[]).map(p=>worldMessageMemberButton(p,true)).join('') || '<div class="wm-empty">현재 접속 중인 회원이 없습니다.</div>';
+}
+
+function worldMessageMemberButton(p,online=false,unread=0) {
+  const flag=COUNTRY_MAP[p.country_code]?.flag || '🌍';
+  return '<button type="button" class="wm-member" onclick="openWorldConversation(\''+escapeHtml(p.id)+'\',\''+escapeHtml(p.nickname||'회원')+'\',\''+escapeHtml(p.country_code||'')+'\')">'+
+    '<span class="wm-status-dot '+(online?'online':'')+'"></span><span class="wm-person-meta"><span class="wm-person-name">'+flag+' '+escapeHtml(p.nickname||'회원')+'</span><span class="wm-person-country">'+escapeHtml(p.country_code||'')+'</span></span>'+
+    (unread?'<span class="wm-unread">'+unread+'</span>':'')+'</button>';
+}
+
+async function searchWorldMessageMembers(value) {
+  const el=document.getElementById('wmSearchResults');
+  if(!el || !sb || !currentUser) return;
+  const q=String(value||'').trim();
+  const token=++worldMessageState.searchToken;
+  if(q.length<2){el.innerHTML='<div class="wm-empty">닉네임을 두 글자 이상 입력하세요.</div>';return;}
+  const {data,error}=await sb.from('profiles').select('id,nickname,country_code').ilike('nickname','%'+q.replace(/[%_]/g,'')+'%').neq('id',currentUser.id).limit(20);
+  if(token!==worldMessageState.searchToken)return;
+  if(error){el.innerHTML='<div class="wm-empty">회원 검색에 실패했습니다.</div>';return;}
+  el.innerHTML=(data||[]).map(p=>worldMessageMemberButton(p,getWorldMessagePresenceUsers().includes(p.id))).join('') || '<div class="wm-empty">검색 결과가 없습니다.</div>';
+}
+
+async function loadWorldMessageConversations() {
+  const el=document.getElementById('wmConversationList');
+  if(!el || !sb || !currentUser) return;
+  const {data,error}=await sb.from('direct_messages').select('*')
+    .or('sender_id.eq.'+currentUser.id+',recipient_id.eq.'+currentUser.id)
+    .order('created_at',{ascending:false}).limit(500);
+  if(error){el.innerHTML='<div class="wm-empty">대화 목록을 불러오지 못했습니다. SQL 설정을 확인하세요.</div>';return;}
+  const latest=new Map(), unread=new Map();
+  (data||[]).forEach(m=>{
+    const peer=m.sender_id===currentUser.id?m.recipient_id:m.sender_id;
+    if(!latest.has(peer))latest.set(peer,m);
+    if(m.recipient_id===currentUser.id && !m.read_at)unread.set(peer,(unread.get(peer)||0)+1);
+  });
+  const ids=[...latest.keys()];
+  if(!ids.length){el.innerHTML='<div class="wm-empty">대화 내역이 없습니다.</div>';return;}
+  const {data:profiles}=await sb.from('profiles').select('id,nickname,country_code').in('id',ids);
+  const map=new Map((profiles||[]).map(p=>[p.id,p]));
+  el.innerHTML=ids.map(id=>{
+    const p=map.get(id)||{id,nickname:'회원',country_code:''};
+    const n=unread.get(id)||0;
+    return worldMessageMemberButton(p,getWorldMessagePresenceUsers().includes(id),n);
+  }).join('');
+}
+
+async function renderWorldMessage() {
+  if(!currentUser){openAuthModal();return;}
+  await Promise.all([loadWorldMessageConversations(),renderWorldMessageOnlineMembers()]);
+  if(worldMessageState.peerId) await loadWorldConversation();
+  if(!worldMessageState.loaded) await initWorldMessage();
+}
+
+async function openWorldConversation(peerId,nickname,country) {
+  if(!currentUser)return openAuthModal();
+  if(peerId===currentUser.id)return;
+  worldMessageState.peerId=peerId;
+  worldMessageState.peer={id:peerId,nickname,country_code:country};
+  worldMessageState.folder='messages';
+  const input=document.getElementById('wmMessageInput'),send=document.getElementById('wmSendButton');
+  if(input)input.disabled=false;if(send)send.disabled=false;
+  await loadWorldConversation();
+  await loadWorldMessageConversations();
+}
+
+async function loadWorldConversation() {
+  if(!sb||!currentUser||!worldMessageState.peerId)return;
+  const peer=worldMessageState.peer;
+  const header=document.getElementById('wmConversationHeader');
+  const list=document.getElementById('wmMessageList');
+  if(header)header.textContent='💬 '+(peer?.nickname||'회원')+' · '+(peer?.country_code||'');
+  const pid=worldMessageState.peerId;
+  const {data,error}=await sb.from('direct_messages').select('*')
+    .or('and(sender_id.eq.'+currentUser.id+',recipient_id.eq.'+pid+'),and(sender_id.eq.'+pid+',recipient_id.eq.'+currentUser.id+')')
+    .order('created_at',{ascending:true}).limit(300);
+  if(error){if(list)list.innerHTML='<div class="wm-empty">쪽지를 불러오지 못했습니다.</div>';return;}
+  worldMessageState.messages=data||[];
+  if(list){
+    list.innerHTML=worldMessageState.messages.map(m=>{
+      const mine=m.sender_id===currentUser.id;
+      const time=new Date(m.created_at).toLocaleString(currentProfile.preferred_lang||'ko',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+      return '<div class="wm-bubble '+(mine?'mine':'')+'">'+escapeHtml(m.body)+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
+    }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
+    list.scrollTop=list.scrollHeight;
+  }
+  const unread=worldMessageState.messages.filter(m=>m.recipient_id===currentUser.id&&!m.read_at);
+  if(unread.length){
+    await Promise.all(unread.map(m=>sb.rpc('mark_direct_message_read',{p_message_id:m.id})));
+    await refreshWorldMessageUnread(false);
+  }
+}
+
+async function sendWorldMessage(event) {
+  event.preventDefault();
+  if(!currentUser||!worldMessageState.peerId)return toast('먼저 대화할 회원을 선택하세요.');
+  const input=document.getElementById('wmMessageInput');
+  const body=String(input?.value||'').trim();
+  if(!body)return;
+  if(Date.now()-worldMessageState.lastSentAt<1200)return toast('잠시 후 다시 전송해주세요.');
+  if(hasProfanity(body))return toast('욕설이나 비속어가 포함된 메시지는 보낼 수 없습니다.');
+  worldMessageState.lastSentAt=Date.now();
+  const {error}=await sb.from('direct_messages').insert({sender_id:currentUser.id,recipient_id:worldMessageState.peerId,body});
+  if(error){worldMessageState.lastSentAt=0;console.error(error);return toast('쪽지를 전송하지 못했습니다. SQL 설정과 차단 여부를 확인해주세요.');}
+  input.value='';
+  await loadWorldConversation();
+  await loadWorldMessageConversations();
+}
+
+async function deleteWorldMessage(messageId) {
+  const {error}=await sb.rpc('delete_direct_message_for_me',{p_message_id:messageId});
+  if(error)return toast('쪽지를 삭제하지 못했습니다.');
+  await loadWorldConversation();
+  await loadWorldMessageConversations();
+  await refreshWorldMessageUnread(false);
+}
+
+async function loadWorldMessageFolder(folder) {
+  worldMessageState.folder=folder;
+  if(!currentUser)return openAuthModal();
+  const {data,error}=await sb.from('direct_messages').select('*')
+    .eq(folder==='inbox'?'recipient_id':'sender_id',currentUser.id)
+    .order('created_at',{ascending:false}).limit(100);
+  if(error)return toast('쪽지함을 불러오지 못했습니다.');
+  const ids=[...new Set((data||[]).map(m=>folder==='inbox'?m.sender_id:m.recipient_id))];
+  const {data:profiles}=ids.length?await sb.from('profiles').select('id,nickname,country_code').in('id',ids):{data:[]};
+  const map=new Map((profiles||[]).map(p=>[p.id,p]));
+  const list=document.getElementById('wmMessageList');
+  const header=document.getElementById('wmConversationHeader');
+  if(header)header.textContent=folder==='inbox'?'📥 받은 쪽지함':'📤 보낸 쪽지함';
+  if(list)list.innerHTML=(data||[]).map(m=>{
+    const peerId=folder==='inbox'?m.sender_id:m.recipient_id,p=map.get(peerId)||{nickname:'회원',country_code:''};
+    return '<button type="button" class="wm-conversation" onclick="openWorldConversation(\''+peerId+'\',\''+escapeHtml(p.nickname)+'\',\''+escapeHtml(p.country_code)+'\')"><span class="wm-person-meta"><span class="wm-person-name">'+escapeHtml(p.nickname)+'</span><span class="wm-person-country">'+escapeHtml(m.body.slice(0,90))+'</span></span></button>';
+  }).join('')||'<div class="wm-empty">표시할 쪽지가 없습니다.</div>';
+}
+
 function renderActiveView() {
   ({
     home: renderHome,
     chat: () => renderChatMessages(false),
+    messages: renderWorldMessage,
     talk: renderTalk,
     vote: renderVotes,
     country: renderGuides,
