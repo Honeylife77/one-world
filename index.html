@@ -1165,7 +1165,7 @@
   <button class="btn btn-primary btn-sm" onclick="openComposer('talk')" data-i18n="btnWritePost">✏️ 새 글 작성</button>
 </div>
 
-      <div class="toolbar"><div style="width:240px;" id="talkCountryPicker"></div><select id="talkCatFilter" class="select" style="width:auto;" onchange="renderTalk()"><option value="ALL" data-i18n="optAll">전체</option><option value="일상 이야기" data-i18n="catDaily">일상 이야기</option><option value="여행 · 문화" data-i18n="catTravel">여행 · 문화</option><option value="취미 · 관심사" data-i18n="catHobby">취미 · 관심사</option><option value="자유게시판" data-i18n="catFree">자유게시판</option></select><label style="font-size:0.82rem;"><input type="checkbox" id="talkBookmarkOnly" onchange="renderTalk()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label style="font-size:0.82rem;"><input type="checkbox" id="talkFollowOnly" onchange="renderTalk()" /> ⭐ <span data-i18n="lblFollowShort">팔로우</span></label><input id="talkSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderTalk()" /></div>
+      <div class="toolbar"><div style="width:240px;" id="talkCountryPicker"></div><select id="talkCatFilter" class="select" style="width:auto;" onchange="renderTalk()"><option value="ALL" data-i18n="optAll">전체</option><option value="일상 이야기" data-i18n="catDaily">일상 이야기</option><option value="여행 · 문화" data-i18n="catTravel">여행 · 문화</option><option value="취미 · 관심사" data-i18n="catHobby">취미 · 관심사</option><option value="자유게시판" data-i18n="catFree">자유게시판</option></select><label><input type="checkbox" id="talkLocalOnly" onchange="renderTalk()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label><label><input type="checkbox" id="talkBookmarkOnly" onchange="renderTalk()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label><input type="checkbox" id="talkFollowOnly" onchange="renderTalk()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label><input id="talkSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderTalk()" /></div>
       <div class="grid-2" id="talkGrid"></div>
     </section>
 
@@ -1214,7 +1214,7 @@
   <button class="btn btn-primary btn-sm" onclick="openComposer('my_country')" data-i18n="btnAddCountry">+ 우리나라 소개하기</button>
 </div>
 
-      <div class="toolbar"><div style="width:250px;" id="guideCountryPicker"></div><label style="font-size:0.82rem;"><input type="checkbox" id="localVerifiedOnly" onchange="renderGuides()" /> ✓ <span data-i18n="chkLocalOnly">실제 현지인 글만</span></label></div>
+      <div class="toolbar"><div style="width:250px;" id="guideCountryPicker"></div><label><input type="checkbox" id="countryLocalOnly" onchange="renderGuides()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label><label><input type="checkbox" id="countryBookmarkOnly" onchange="renderGuides()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label><input type="checkbox" id="countryFollowOnly" onchange="renderGuides()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label><input id="countrySearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderGuides()" /></div>
       <div class="grid-3" id="countryGrid"></div>
     </section>
 
@@ -1290,6 +1290,7 @@
 
   <button class="btn btn-primary btn-sm" onclick="openComposer('same_time')" data-i18n="btnAddSameTime">+ 지금 내 일상 공유</button>
 </div>
+      <div class="toolbar"><label><input type="checkbox" id="sameLocalOnly" onchange="renderSameTime()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label><label><input type="checkbox" id="sameBookmarkOnly" onchange="renderSameTime()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label><input type="checkbox" id="sameFollowOnly" onchange="renderSameTime()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label><input id="sameSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderSameTime()" /></div>
       <div class="grid-3" id="sameTimeGrid"></div>
     </section>
 
@@ -1314,6 +1315,7 @@
 
   <button class="btn btn-primary btn-sm" style="background:var(--rose);" onclick="openComposer('good_thing')" data-i18n="btnAddGood">+ 따뜻한 소식 쓰기</button>
 </div>
+      <div class="toolbar"><label><input type="checkbox" id="goodLocalOnly" onchange="renderGood()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label><label><input type="checkbox" id="goodBookmarkOnly" onchange="renderGood()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label><input type="checkbox" id="goodFollowOnly" onchange="renderGood()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label><input id="goodSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderGood()" /></div>
       <div class="grid-3" id="goodGrid"></div>
     </section>
 
@@ -5050,9 +5052,12 @@ function renderCommentsTree(postId, comments) {
       document.getElementById('homeLatestGrid').innerHTML = latestList.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
 
+    function getSharedPostFilters(key) { const el = s => document.getElementById(key+s); return { localOnly:!!el('LocalOnly')?.checked, bookmarkOnly:!!el('BookmarkOnly')?.checked, followOnly:!!el('FollowOnly')?.checked, query:(el('Search')?.value||'').trim().toLowerCase() }; }
+    function filterSharedBoardPosts(posts,key) { const f=getSharedPostFilters(key); return posts.filter(p => (!f.localOnly||isLocallyVerified(p.author_id)) && (!f.bookmarkOnly||dataStore.bookmarks.has(p.id)) && (!f.followOnly||matchesFollowFilter(p)) && (!f.query||[p.title,p.body,...(p.hashtags||[])].join(' ').toLowerCase().includes(f.query.replace(/^#/,'')))); }
+
     function renderTalk() {
-      const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value, bm = document.getElementById('talkBookmarkOnly').checked, fl = document.getElementById('talkFollowOnly').checked, q = document.getElementById('talkSearch').value.trim().toLowerCase();
-      const items = dataStore.posts.filter(p => p.service_type==='talk' && p.category !== '오류 보고' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
+      const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value;
+      const items = filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type==='talk' && p.category !== '오류 보고' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat)), 'talk');
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
     }
@@ -5382,15 +5387,8 @@ async function deleteVote(voteId) {
 
 function renderGuides() {
   const c = pickers.guideCountryPicker?.getValue() || 'ALL';
-  const localOnly = document.getElementById('localVerifiedOnly').checked;
-
   document.getElementById('countryGrid').innerHTML =
-    dataStore.posts
-      .filter(p =>
-        p.service_type === 'my_country' &&
-        (c === 'ALL' || p.target_country_code === c) &&
-        (!localOnly || p.author_country_code === p.target_country_code)
-      )
+    filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type === 'my_country' && (c === 'ALL' || p.target_country_code === c)), 'country')
       .map(renderPostCard)
       .join('') ||
     `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
@@ -6095,8 +6093,7 @@ function renderSameTime() {
   const isKo = currentProfile.preferred_lang === 'ko';
 
   document.getElementById('sameTimeGrid').innerHTML =
-    dataStore.posts
-      .filter(p => p.service_type === 'same_time')
+    filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type === 'same_time'), 'same')
       .map(p => {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
         console.log('SAME TIME 국가 데이터:', c);
@@ -6146,8 +6143,7 @@ function updateSameTimeClocks() {
 }
 function renderGood() {
   document.getElementById('goodGrid').innerHTML =
-    [...dataStore.posts
-      .filter(p => p.service_type === 'good_thing')]
+    [...filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type === 'good_thing'), 'good')
       .sort((a, b) =>
         (b.likes_count || 0) - (a.likes_count || 0)
       )
