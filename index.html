@@ -3426,7 +3426,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const sorted = allRooms
         .filter(r => {
           const code = String(r.country_code || (String(r.id).startsWith('country_') ? String(r.id).slice(8) : '')).toUpperCase();
-          return code !== 'ALL' || !canonicalAllRoom || r.id === canonicalAllRoom.id;
+          if (code === 'ALL') return !canonicalAllRoom || r.id === canonicalAllRoom.id;
+          // ALL 전용 방이 존재하면 기존 글로벌 라운지 항목은 목록에서 중복 노출하지 않습니다.
+          if (canonicalAllRoom && r.id === 'global_lounge') return false;
+          return true;
         })
         .filter(r => !q || (getChatRoomText(r, 'title') + ' ' + (r.description || '') + ' ' + (r.country_code || '')).toLowerCase().includes(q))
         .sort((a, b) => {
@@ -3442,12 +3445,13 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       list.innerHTML = sorted.map(r => {
         const online = chatState.roomOnlineCounts[r.id] || 0;
         const code = r.country_code || (r.id.startsWith('country_') ? r.id.slice(8) : '');
-        const roomTitle = code
-          ? (String(code).toUpperCase() === 'ALL'
-              ? `ALL${ui('chatRoomCountrySuffix')}`
-              : `${code} ${getLocalizedCountryName(code)}${ui('chatRoomCountrySuffix')}`)
-          : getChatRoomText(r, 'title');
-        const roomFlag = code ? (COUNTRY_MAP[code]?.flagImg || '') : '';
+        const isAllRoom = String(code).toUpperCase() === 'ALL';
+        const roomTitle = isAllRoom
+          ? '🌍 GLOBAL LOUNGE'
+          : code
+            ? `${code} ${getLocalizedCountryName(code)}${ui('chatRoomCountrySuffix')}`
+            : getChatRoomText(r, 'title');
+        const roomFlag = isAllRoom ? '' : (code ? (COUNTRY_MAP[code]?.flagImg || '') : '');
         return `
         <button type="button" class="chat-room-item ${r.id === chatState.currentRoomId ? 'active' : ''}" onclick="joinChatRoom('${escapeHtml(r.id)}')">
           ${roomFlag ? `<img class="chat-room-flag" src="${escapeHtml(roomFlag)}" alt="${escapeHtml(code)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}
