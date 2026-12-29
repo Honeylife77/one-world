@@ -5804,7 +5804,7 @@ function renderMyPageBookmarks() {
         return `
           <button type="button" class="mypage-bookmark-item" onclick="openMyActivity('post', '${escapeHtml(post.id)}')" title="${escapeHtml(title)}">
             <span>${escapeHtml(title)}</span>
-            <span class="mypage-bookmark-board">${escapeHtml(boardNames[post.service_type] || ui('boardPost'))}</span>
+            <span class="mypage-bookmark-board">${escapeHtml(post.category === '오류 보고' ? ui('errorReportTitle') : (boardNames[post.service_type] || ui('boardPost')))}</span>
           </button>
         `;
       }).join('')}
@@ -5836,8 +5836,8 @@ function renderMyPageActivity() {
 
   const postItems = myPosts.map(post => ({
     type: 'post',
-    board: post.service_type,
-    boardName: boardNames[post.service_type] || ui('boardPost'),
+    board: post.category === '오류 보고' ? 'error_report' : post.service_type,
+    boardName: post.category === '오류 보고' ? ui('errorReportTitle') : (boardNames[post.service_type] || ui('boardPost')),
     title: post.title || post.body || '(제목 없음)',
     id: post.id,
     createdAt: post.created_at
