@@ -8289,7 +8289,14 @@ function updateBoardViewButtons() {
     updateSameTimeClocks();
   }
 }, 1000);
-  </script>
+  
+    // 로그인 성공 알림: 20개 언어 고정 번역
+    const UI_SIGNED_IN_20 = {"ko":"로그인되었습니다!","en":"Signed in!","ja":"ログインしました！","zh":"已登录！","es":"¡Has iniciado sesión!","vi":"Đã đăng nhập!","fr":"Connexion réussie !","de":"Erfolgreich angemeldet!","pt":"Sessão iniciada!","hi":"सफलतापूर्वक साइन इन किया गया!","ar":"تم تسجيل الدخول!","ru":"Вход выполнен!","id":"Berhasil masuk!","bn":"সাইন ইন সফল হয়েছে!","tr":"Giriş yapıldı!","th":"เข้าสู่ระบบแล้ว!","it":"Accesso effettuato!","nl":"Ingelogd!","pl":"Zalogowano!","tl":"Matagumpay na naka-sign in!"};
+    for (const [language, label] of Object.entries(UI_SIGNED_IN_20)) {
+      if (UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language].toastSignedIn = label;
+    }
+
+</script>
   
 <!-- ASK THE WORLD 답변 수정 모달 -->
 <div class="modal-bg" id="askAnswerEditModal">
