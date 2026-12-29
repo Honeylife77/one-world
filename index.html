@@ -2722,14 +2722,58 @@ const UI_BOARD_LABEL_I18N = {
 
     const UI_GLOBE_COUNT_I18N = {
       ko:{memberCountLoading:'집계 중...',memberCountUnavailable:'확인 불가',memberCountUnit:'명'},
-      en:{memberCountLoading:'Loading...',memberCountUnavailable:'Unavailable',memberCountUnit:' members'},
+      en:{memberCountLoading:'Loading...',memberCountUnavailable:'Unavailable',memberCountUnit:'person'},
       ja:{memberCountLoading:'集計中...',memberCountUnavailable:'確認できません',memberCountUnit:'人'},
       zh:{memberCountLoading:'统计中...',memberCountUnavailable:'无法获取',memberCountUnit:'人'},
-      es:{memberCountLoading:'Cargando...',memberCountUnavailable:'No disponible',memberCountUnit:' miembros'},
-      vi:{memberCountLoading:'Đang tải...',memberCountUnavailable:'Không khả dụng',memberCountUnit:' thành viên'},
-      fr:{memberCountLoading:'Chargement...',memberCountUnavailable:'Indisponible',memberCountUnit:' membres'}
+      es:{memberCountLoading:'Cargando...',memberCountUnavailable:'No disponible',memberCountUnit:'persona'},
+      vi:{memberCountLoading:'Đang tải...',memberCountUnavailable:'Không khả dụng',memberCountUnit:'thành viên'},
+      fr:{memberCountLoading:'Chargement...',memberCountUnavailable:'Indisponible',memberCountUnit:'membre'},
+      de:{memberCountLoading:'Wird geladen...',memberCountUnavailable:'Nicht verfügbar',memberCountUnit:'Mitglied'},
+      pt:{memberCountLoading:'Carregando...',memberCountUnavailable:'Indisponível',memberCountUnit:'membro'},
+      hi:{memberCountLoading:'गिनती हो रही है...',memberCountUnavailable:'उपलब्ध नहीं',memberCountUnit:'सदस्य'},
+      ar:{memberCountLoading:'جارٍ التحميل...',memberCountUnavailable:'غير متاح',memberCountUnit:'عضو'},
+      ru:{memberCountLoading:'Загрузка...',memberCountUnavailable:'Недоступно',memberCountUnit:'участник'},
+      id:{memberCountLoading:'Memuat...',memberCountUnavailable:'Tidak tersedia',memberCountUnit:'anggota'},
+      bn:{memberCountLoading:'গণনা হচ্ছে...',memberCountUnavailable:'পাওয়া যাচ্ছে না',memberCountUnit:'জন'},
+      tr:{memberCountLoading:'Yükleniyor...',memberCountUnavailable:'Kullanılamıyor',memberCountUnit:'üye'},
+      th:{memberCountLoading:'กำลังโหลด...',memberCountUnavailable:'ไม่พร้อมใช้งาน',memberCountUnit:'สมาชิก'},
+      it:{memberCountLoading:'Caricamento...',memberCountUnavailable:'Non disponibile',memberCountUnit:'membro'},
+      nl:{memberCountLoading:'Laden...',memberCountUnavailable:'Niet beschikbaar',memberCountUnit:'lid'},
+      pl:{memberCountLoading:'Wczytywanie...',memberCountUnavailable:'Niedostępne',memberCountUnit:'użytkownik'},
+      tl:{memberCountLoading:'Naglo-load...',memberCountUnavailable:'Hindi available',memberCountUnit:'miyembro'}
     };
     for (const [language, values] of Object.entries(UI_GLOBE_COUNT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+    let selectedCountryMemberCount = null;
+    let selectedCountryMemberStatus = 'loading';
+
+    function renderSelectedCountryMemberCount(lang = currentProfile?.preferred_lang || initialLang || 'ko') {
+      const el = document.getElementById('selectedCountryMembers');
+      if (!el) return;
+      const t = UI_GLOBE_COUNT_I18N[lang] || UI_GLOBE_COUNT_I18N.en;
+      if (selectedCountryMemberStatus === 'loading') {
+        el.textContent = t.memberCountLoading;
+        return;
+      }
+      if (selectedCountryMemberStatus === 'unavailable') {
+        el.textContent = t.memberCountUnavailable;
+        return;
+      }
+      const count = Number(selectedCountryMemberCount || 0);
+      let unit = t.memberCountUnit;
+      if (['en','es','fr','pt','it','nl'].includes(lang) && count !== 1) unit += 's';
+      if (lang === 'ru') {
+        const n = Math.abs(count) % 100;
+        const last = n % 10;
+        unit = n > 10 && n < 20 ? 'участников' : last === 1 ? 'участник' : last >= 2 && last <= 4 ? 'участника' : 'участников';
+      } else if (lang === 'pl') {
+        const n = Math.abs(count) % 100;
+        const last = n % 10;
+        unit = n === 1 ? 'użytkownik' : n > 10 && n < 20 ? 'użytkowników' : last >= 2 && last <= 4 ? 'użytkowników' : 'użytkowników';
+      }
+      const separator = ['en','es','fr','de','pt','vi','id','tr','it','nl','tl'].includes(lang) ? ' ' : '';
+      el.textContent = count.toLocaleString(lang) + separator + unit;
+    }
 
     const UI_HERO_I18N = {
       ko:{heroBadge:'🌍 ONE WORLD · 글로벌 통합 소통 플랫폼',heroTitle:'하나의 지구, 다양한 사람들, 하나의 세상.',heroTagline:'우리나라를 소개하고, 세계를 발견하고, 사람들과 연결하세요.',heroSub:'모국어로 글을 작성하고 자동 번역으로 전 세계 사람들과 소통하세요. 지구본에서 원하는 나라를 선택해 실시간으로 대화할 수 있습니다.',btnWriteFirst:'✏️ 첫 이야기 작성하기'},
@@ -3422,6 +3466,11 @@ function applyUiLanguage(lang) {
   if (typeof renderVisitorCounts === 'function' && visitorCountData) {
     renderVisitorCounts(visitorCountData);
   }
+
+  // 언어를 바꾸면 이미 조회된 국가별 회원 수도 새 언어 단위로 즉시 다시 표시합니다.
+  if (typeof renderSelectedCountryMemberCount === 'function') {
+    renderSelectedCountryMemberCount(lang);
+  }
 }
 
     function toggleMobileControls() { document.getElementById('headerControls').classList.toggle('mobile-open'); }
@@ -3775,10 +3824,12 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
   const el = document.getElementById('selectedCountryMembers');
   if (!el) return;
 
-  el.textContent = ui('memberCountLoading');
+  selectedCountryMemberStatus = 'loading';
+  renderSelectedCountryMemberCount();
 
   if (!sb) {
-    el.textContent = ui('memberCountUnavailable');
+    selectedCountryMemberStatus = 'unavailable';
+    renderSelectedCountryMemberCount();
     return;
   }
 
@@ -3797,13 +3848,14 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
 
   if (error) {
     console.error('국가별 회원 수 조회 오류:', error);
-    el.textContent = '확인 불가';
+    selectedCountryMemberStatus = 'unavailable';
+    renderSelectedCountryMemberCount();
     return;
   }
 
-  el.textContent = (count ?? 0).toLocaleString(
-    currentProfile.preferred_lang || 'ko'
-  ) + ui('memberCountUnit');
+  selectedCountryMemberCount = count ?? 0;
+  selectedCountryMemberStatus = 'ready';
+  renderSelectedCountryMemberCount();
 }
 
 const selectedCountryInfoCache = {};
