@@ -4778,7 +4778,8 @@ async function submitComment(e, postId, parentId = null) {
   if (!currentUser) return openAuthModal();
   if (!sb) return toast('데이터베이스에 연결할 수 없습니다.');
 
-  const input = e.currentTarget.querySelector('input');
+  const form = e.currentTarget;
+  const input = form.querySelector('input');
   const body = input?.value.trim();
 
   if (!body) return;
@@ -4797,7 +4798,31 @@ async function submitComment(e, postId, parentId = null) {
     return toast(ui('commentPostFailed'));
   }
 
-  await loadAllFromSupabase();
+  // 댓글 등록 후 사이트 전체를 다시 불러오지 않고 해당 게시물의 댓글만 갱신합니다.
+  // 전체 화면 갱신 중 발생하는 별도 오류가 댓글 등록 성공 알림과 겹치지 않도록 합니다.
+  if (input) input.value = '';
+  if (parentId) {
+    window.openReplyInputs?.delete(parentId);
+  }
+
+  const { data: refreshedComments, error: refreshError } = await sb
+    .from('comments')
+    .select('*, profiles!author_id(nickname, country_code)')
+    .eq('post_id', postId)
+    .order('created_at', { ascending: true });
+
+  if (refreshError) {
+    console.warn('댓글 등록 후 목록 갱신 실패:', refreshError);
+  } else {
+    dataStore.commentsByPost[postId] = refreshedComments || [];
+    renderActiveView();
+  }
+
+  if (parentId) {
+    const replyForm = document.getElementById(`reply-form-${parentId}`);
+    if (replyForm) replyForm.style.display = 'none';
+  }
+
   toast(ui('commentPosted'));
 }
 
