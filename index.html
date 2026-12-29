@@ -828,7 +828,11 @@
     .wm-person-country { display:block; color:var(--muted); font-size:.7rem; }
     .wm-unread { background:#e11d48; color:#fff; border-radius:99px; padding:1px 7px; font-size:.68rem; font-weight:800; }
     .wm-main { display:flex; flex-direction:column; min-height:560px; }
-    .wm-header { padding:5px 4px 12px; border-bottom:1px solid var(--border); font-weight:800; }
+    .wm-header { padding:5px 4px 12px; border-bottom:1px solid var(--border); font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .wm-theme-tools { display:inline-flex; align-items:center; gap:6px; }
+    .wm-theme-button { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--border); border-radius:9px; padding:6px 9px; background:var(--surface-2); color:var(--text); font-size:.76rem; font-weight:700; cursor:pointer; }
+    .wm-theme-button:hover { border-color:var(--primary); }
+    .wm-theme-color-input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
     .wm-message-list { display:flex; flex-direction:column; gap:9px; padding:14px 4px; flex:1; min-height:350px; max-height:560px; overflow:auto; }
     .wm-bubble { max-width:min(78%,560px); padding:10px 13px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); align-self:flex-start; overflow-wrap:anywhere; white-space:pre-wrap; font-size:.88rem; }
     .wm-bubble.mine { align-self:flex-end; background:var(--primary-soft); border-color:var(--primary); }
@@ -7322,6 +7326,7 @@ async function loadWorldMessageConversations() {
 
 async function renderWorldMessage() {
   if(!currentUser){openAuthModal();return;}
+  restoreWorldMessageWindowColor();
   await Promise.all([loadWorldMessageConversations(),renderWorldMessageOnlineMembers()]);
   if(worldMessageState.peerId) await loadWorldConversation();
   if(!worldMessageState.loaded) await initWorldMessage();
@@ -7339,6 +7344,40 @@ async function openWorldConversation(peerId,nickname,country) {
   await loadWorldMessageConversations();
 }
 
+function applyWorldMessageWindowColor(color) {
+  const panel=document.querySelector('#view-messages .wm-main');
+  if(!panel)return;
+  const safeColor=/^#[0-9a-fA-F]{6}$/.test(String(color||''))?String(color):'';
+  panel.style.backgroundColor=safeColor;
+}
+function setWorldMessageWindowColor(color) {
+  if(!/^#[0-9a-fA-F]{6}$/.test(String(color||'')))return;
+  try { localStorage.setItem('oneWorldMessageWindowColor',color); } catch(error) {}
+  applyWorldMessageWindowColor(color);
+}
+function resetWorldMessageWindowColor() {
+  try { localStorage.removeItem('oneWorldMessageWindowColor'); } catch(error) {}
+  const panel=document.querySelector('#view-messages .wm-main');
+  if(panel)panel.style.backgroundColor='';
+  const picker=document.getElementById('wmWindowColorPicker');
+  if(picker)picker.value='#ffffff';
+}
+function getWorldMessageThemeControls() {
+  let color='';
+  try { color=localStorage.getItem('oneWorldMessageWindowColor')||''; } catch(error) {}
+  const safeColor=/^#[0-9a-fA-F]{6}$/.test(color)?color:'#ffffff';
+  return '<span class="wm-theme-tools">'+
+    '<label class="wm-theme-button" for="wmWindowColorPicker" title="쪽지창 배경색 변경">🎨 색상 변경'+
+    '<input id="wmWindowColorPicker" class="wm-theme-color-input" type="color" value="'+safeColor+'" oninput="setWorldMessageWindowColor(this.value)"></label>'+
+    '<button type="button" class="wm-theme-button" onclick="resetWorldMessageWindowColor()" title="기본 색상으로 되돌리기">기본색</button>'+
+    '</span>';
+}
+function restoreWorldMessageWindowColor() {
+  let color='';
+  try { color=localStorage.getItem('oneWorldMessageWindowColor')||''; } catch(error) {}
+  applyWorldMessageWindowColor(color);
+}
+
 async function loadWorldConversation() {
   if(!sb||!currentUser||!worldMessageState.peerId)return;
   const peer=worldMessageState.peer;
@@ -7347,8 +7386,10 @@ async function loadWorldConversation() {
   const list=document.getElementById('wmMessageList');
   if(header){
     const {data:myBlock}=await sb.from('user_message_blocks').select('blocked_id').eq('blocker_id',currentUser.id).eq('blocked_id',pid).maybeSingle();
-    header.innerHTML='💬 '+escapeHtml(peer?.nickname||'회원')+' · '+escapeHtml(peer?.country_code||'')+
-      ' <button type="button" class="btn btn-soft btn-sm" style="float:right;" onclick="toggleWorldMessageBlock()">'+(myBlock?'차단 해제':'회원 차단')+'</button>';
+    header.innerHTML='<span>💬 '+escapeHtml(peer?.nickname||'회원')+' · '+escapeHtml(peer?.country_code||'')+'</span>'+
+      '<span class="wm-theme-tools">'+getWorldMessageThemeControls()+
+      '<button type="button" class="btn btn-soft btn-sm" onclick="toggleWorldMessageBlock()">'+(myBlock?'차단 해제':'회원 차단')+'</button></span>';
+    restoreWorldMessageWindowColor();
   }
   const {data,error}=await sb.from('direct_messages').select('*')
     .or('and(sender_id.eq.'+currentUser.id+',recipient_id.eq.'+pid+'),and(sender_id.eq.'+pid+',recipient_id.eq.'+currentUser.id+')')
