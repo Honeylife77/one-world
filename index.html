@@ -6847,7 +6847,7 @@ async function renderWorldMessageOnlineMembers() {
 
 function worldMessageMemberButton(p,online=false,unread=0) {
   const flag=COUNTRY_MAP[p.country_code]?.flag || '🌍';
-  return '<button type="button" class="wm-member" onclick="openWorldConversation(\''+escapeHtml(p.id)+'\',\''+escapeHtml(p.nickname||'회원')+'\',\''+escapeHtml(p.country_code||'')+'\')">'+
+  return '<button type="button" class="wm-member" onclick="openWorldConversation(\''+escapeHtml(p.id)+'\',decodeURIComponent(\''+encodeURIComponent(p.nickname||'회원')+'\'),\''+escapeHtml(p.country_code||'')+'\')">'+
     '<span class="wm-status-dot '+(online?'online':'')+'"></span><span class="wm-person-meta"><span class="wm-person-name">'+flag+' '+escapeHtml(p.nickname||'회원')+'</span><span class="wm-person-country">'+escapeHtml(p.country_code||'')+'</span></span>'+
     (unread?'<span class="wm-unread">'+unread+'</span>':'')+'</button>';
 }
@@ -6973,7 +6973,7 @@ async function loadWorldMessageFolder(folder) {
   if(header)header.textContent=folder==='inbox'?'📥 받은 쪽지함':'📤 보낸 쪽지함';
   if(list)list.innerHTML=(data||[]).map(m=>{
     const peerId=folder==='inbox'?m.sender_id:m.recipient_id,p=map.get(peerId)||{nickname:'회원',country_code:''};
-    return '<button type="button" class="wm-conversation" onclick="openWorldConversation(\''+peerId+'\',\''+escapeHtml(p.nickname)+'\',\''+escapeHtml(p.country_code)+'\')"><span class="wm-person-meta"><span class="wm-person-name">'+escapeHtml(p.nickname)+'</span><span class="wm-person-country">'+escapeHtml(m.body.slice(0,90))+'</span></span></button>';
+    return '<button type="button" class="wm-conversation" onclick="openWorldConversation(\''+peerId+'\',decodeURIComponent(\''+encodeURIComponent(p.nickname||'회원')+'\'),\''+escapeHtml(p.country_code||'')+'\')"><span class="wm-person-meta"><span class="wm-person-name">'+escapeHtml(p.nickname)+'</span><span class="wm-person-country">'+escapeHtml(m.body.slice(0,90))+'</span></span></button>';
   }).join('')||'<div class="wm-empty">표시할 쪽지가 없습니다.</div>';
 }
 
