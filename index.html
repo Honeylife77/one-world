@@ -5015,43 +5015,42 @@ async function submitComment(e, postId, parentId = null) {
   toast(ui('commentPosted'));
 }
 
-// 본인 댓글 및 답글 수정
-async function editComment(cid) {
+// 본인 댓글 및 답글 수정: 게시물 카드 안에서 목록형 편집
+function editComment(cid) {
   if (!currentUser) return openAuthModal();
-
-  const comment = Object.values(dataStore.commentsByPost)
-    .flat()
-    .find(c => c.id === cid);
-
-  if (!comment || comment.author_id !== currentUser.id) {
-    return toast(ui('commentPermission'));
-  }
-
-  const body = prompt(ui('commentEditPrompt'), comment.body);
-  if (body === null) return;
-
-  const newBody = body.trim();
-  if (!newBody) return toast(ui('commentEmpty'));
-
-  const { data, error } = await sb
-    .from('comments')
-    .update({
-      body: newBody,
-      origin_lang: detectLang(newBody)
-    })
-    .eq('id', cid)
-    .eq('author_id', currentUser.id)
-    .select('id')
-    .maybeSingle();
-
-  if (error) {
-    console.error('댓글 수정 오류:', error);
-    return toast('댓글 수정 실패: ' + error.message);
-  }
-
+  const comment = Object.values(dataStore.commentsByPost).flat().find(c => c.id === cid);
+  if (!comment || comment.author_id !== currentUser.id) return toast(ui('commentPermission'));
+  editingCommentId = cid;
+  renderActiveView();
+  const input = document.querySelector(`#comment-edit-form-${cid} [data-comment-input]`);
+  if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+}
+function cancelCommentEdit(button) {
+  const form = button?.closest('form');
+  endCommentCompose(form);
+  editingCommentId = null;
+  renderActiveView();
+}
+async function saveCommentEdit(event, cid) {
+  event.preventDefault();
+  if (!currentUser) return openAuthModal();
+  const form = event.currentTarget;
+  const body = String(form.querySelector('[data-comment-input]')?.value || '').trim();
+  if (!body) return toast(ui('commentEmpty'));
+  const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body) })
+    .eq('id', cid).eq('author_id', currentUser.id).select('id').maybeSingle();
+  if (error) { console.error('댓글 수정 오류:', error); return toast('댓글 수정 실패: ' + error.message); }
   if (!data) return toast(ui('commentNoUpdate'));
-
-  await loadAllFromSupabase();
+  endCommentCompose(form);
+  editingCommentId = null;
+  const postId = form.closest('.post-card')?.id?.replace('post-', '');
+  if (postId) {
+    const { data: refreshed, error: refreshError } = await sb.from('comments')
+      .select('*, profiles!author_id(nickname, country_code)').eq('post_id', postId).order('created_at', { ascending: true });
+    if (!refreshError) dataStore.commentsByPost[postId] = refreshed || [];
+    else console.warn('댓글 수정 후 목록 갱신 실패:', refreshError);
+    renderActiveView();
+  } else await loadAllFromSupabase();
   toast(ui('commentUpdated'));
 }
 
@@ -5082,78 +5081,48 @@ async function deleteComment(cid) {
 
 // 댓글 및 답글 표시
 function renderCommentsTree(postId, comments) {
-  const visible = comments.filter(c =>
-    !dataStore.blockedUsers.has(c.profiles?.nickname)
-  );
-
-  const parents = visible.filter(c => !c.parent_id);
-  const childrenMap = {};
-
-  visible.filter(c => c.parent_id).forEach(c => {
-    (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c);
-  });
-
+  const visible = comments.filter(c => !dataStore.blockedUsers.has(c.profiles?.nickname));
+  const parents = visible.filter(c => !c.parent_id), childrenMap = {};
+  visible.filter(c => c.parent_id).forEach(c => { (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c); });
   const renderOne = (c, isReply = false) => {
-    const ct = getT(c.id, c.body, c.origin_lang);
-    const cc = COUNTRY_MAP[c.author_country_code];
-    const mine = currentUser && c.author_id === currentUser.id;
-
+    const ct = getT(c.id, c.body, c.origin_lang), cc = COUNTRY_MAP[c.author_country_code];
+    const mine = currentUser && c.author_id === currentUser.id, isEditing = editingCommentId === c.id;
     return `
       <div class="comment-item ${isReply ? 'comment-reply' : ''}">
-        <div style="font-size:0.73rem;color:var(--muted);
-                    display:flex;justify-content:space-between;gap:6px;">
-          <strong>
-            ${cc?.flag || ''} ${escapeHtml(c.profiles?.nickname || '')}
+        <div style="font-size:0.73rem;color:var(--muted);display:flex;justify-content:space-between;gap:6px;">
+          <strong>${cc?.flag || ''} ${escapeHtml(c.profiles?.nickname || '')}
             ${isLocallyVerified(c.author_id) ? `<span class="badge badge-green" style="margin-left:4px;">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
           </strong>
-
           <div style="display:flex;gap:6px;">
-            ${!isReply ? `
-              <button type="button"
-                class="btn btn-outline btn-sm"
-                style="padding:1px 7px;font-size:0.7rem;"
-                onclick="showReplyInput(this, '${c.id}')">↩️</button>
-            ` : ''}
-
-            ${mine ? `
-              <button type="button"
-                class="btn btn-outline btn-sm"
-                style="padding:1px 7px;font-size:0.7rem;"
-                onclick="editComment('${c.id}')">${ui('btnEdit')}</button>
-
-              <button type="button"
-                class="btn btn-danger btn-sm"
-                style="padding:1px 7px;font-size:0.7rem;"
-                onclick="deleteComment('${c.id}')">${ui('btnDel')}</button>
-            ` : ''}
+            ${!isReply ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="showReplyInput(this, '${c.id}')">↩️</button>` : ''}
+            ${mine ? `<button type="button" class="btn btn-outline btn-sm" onclick="editComment('${c.id}')">${ui('btnEdit')}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteComment('${c.id}')">${ui('btnDel')}</button>` : ''}
           </div>
         </div>
-
-        <div style="margin-top:3px;">
-          ${escapeHtml(ct.text)}
-        </div>
-
+        ${isEditing ? `
+          <form id="comment-edit-form-${c.id}" class="comment-compose-form" onsubmit="saveCommentEdit(event,'${c.id}')">
+            <textarea class="input comment-compose-input" data-comment-input rows="1" required>${escapeHtml(c.body || '')}</textarea>
+            ${renderCommentEmojiTools()}
+            <div class="comment-compose-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentEdit(this)">${escapeHtml(ui('cancel'))}</button>
+              <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
+            </div>
+          </form>
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>`}
         ${!isReply ? `
-<form id="reply-form-${c.id}"
-  class="comment-compose-form"
-  onsubmit="submitComment(event,'${postId}','${c.id}')"
-  style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
-  <textarea class="input comment-compose-input" data-comment-input rows="1"
-    placeholder="${escapeHtml(ui('phReply'))}" required></textarea>
-  <div class="comment-compose-tools" aria-label="이모티콘">${['😊','❤️','😂','👍','🙏','🎉','🌍','🌸','🔥','😍'].map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('')}</div>
-  <div class="comment-compose-actions">
-    <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">취소</button>
-    <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
-  </div>
-</form>        ` : ''}
+          <form id="reply-form-${c.id}" class="comment-compose-form" onsubmit="submitComment(event,'${postId}','${c.id}')"
+            style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
+            <textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phReply'))}" required></textarea>
+            ${renderCommentEmojiTools()}
+            <div class="comment-compose-actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button>
+              <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
+            </div>
+          </form>
+        ` : ''}
       </div>
-
-      ${(childrenMap[c.id] || [])
-        .map(rep => renderOne(rep, true))
-        .join('')}
+      ${(childrenMap[c.id] || []).map(rep => renderOne(rep, true)).join('')}
     `;
   };
-
   return parents.map(p => renderOne(p, false)).join('');
 }
     function getLocalizedCategoryName(category) {
@@ -5210,7 +5179,7 @@ function renderCommentsTree(postId, comments) {
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea><div class="comment-compose-tools" aria-label="이모티콘">${['😊','❤️','😂','👍','🙏','🎉','🌍','🌸','🔥','😍'].map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('')}</div><div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">취소</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
     }
