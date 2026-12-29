@@ -3627,7 +3627,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         }
         if (fullMsg) {
           chatState.messages.push(fullMsg);
-          await loadPublicLocalVerification([fullMsg.author_id]);
+          await loadPublicLocalVerification([fullMsg.author_id], true);
           renderChatMessages(true);
           if (activeTab !== 'chat') {
             chatState.unreadCount += 1;
@@ -4299,17 +4299,14 @@ await openAdminPostLink();
       })[lang] || 'Locally verified';
     }
 
-    async function loadPublicLocalVerification(extraUserIds = []) {
-      locallyVerifiedUserIds.clear();
+    async function loadPublicLocalVerification(extraUserIds = [], append = false) {
+      if (!append) locallyVerifiedUserIds.clear();
       const ids = [...new Set([
-        ...(dataStore.posts || []).map(post => post.author_id),
+        ...(append ? [] : (dataStore.posts || []).map(post => post.author_id)),
+        ...(append ? [] : (Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id))),
+        ...(append ? [] : (dataStore.votes || []).map(vote => vote.author_id)),
+        ...(append ? [] : (dataStore.questions || []).flatMap(question => [question.author_id, ...(question.answers || []).map(answer => answer.author_id)])),
         ...(extraUserIds || []),
-        ...Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id),
-        ...(dataStore.votes || []).map(vote => vote.author_id),
-        ...(dataStore.questions || []).flatMap(question => [
-          question.author_id,
-          ...(question.answers || []).map(answer => answer.author_id)
-        ])
       ].filter(Boolean))];
       for (let i = 0; i < ids.length; i += 100) {
         try {
