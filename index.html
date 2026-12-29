@@ -6146,7 +6146,7 @@ function updateSameTimeClocks() {
 }
 function renderGood() {
   document.getElementById('goodGrid').innerHTML =
-    [...filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type === 'good_thing'), 'good')
+    [...filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type === 'good_thing'), 'good')]
       .sort((a, b) =>
         (b.likes_count || 0) - (a.likes_count || 0)
       )
