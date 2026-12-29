@@ -2777,7 +2777,7 @@ function formatCountryFactNumber(value) {
 // 브라우저 CORS를 지원하는 정적 국가 데이터에서 면적과 통화 정보를 가져옵니다.
 async function getCountryStaticFacts(code) {
   if (!selectedCountryDatasetPromise) {
-    selectedCountryDatasetPromise = fetch('https://cdn.jsdelivr.net/npm/world-countries@5.1.0/dist/countries.json')
+    selectedCountryDatasetPromise = fetch('https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json')
       .then(response => {
         if (!response.ok) throw new Error(`Country dataset HTTP ${response.status}`);
         return response.json();
