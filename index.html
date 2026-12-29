@@ -4236,6 +4236,8 @@ if (currentUser) {
         dataStore.questions = qRes.data || [];
         dataStore.challengeLogs = chRes.data || [];
 
+        await loadPublicLocalVerification();
+
         if (currentUser) {
           const { data: vr } = await sb.from('vote_records').select('vote_id, option_id').eq('user_id', currentUser.id);
           dataStore.myVoteRecords = Object.fromEntries((vr || []).map(r => [r.vote_id, r.option_id]));
@@ -4254,6 +4256,49 @@ await openAdminPostLink();
         document.getElementById('greetingText').textContent = err.message || 'Network error';
         retryBtn.style.display = 'inline-flex';
         updateCountersAndGreeting(false);
+      }
+    }
+
+    // 공개 화면에는 IP 정보 없이 현지인 인증 여부만 불러옵니다.
+    const locallyVerifiedUserIds = new Set();
+
+    function isLocallyVerified(userId) {
+      return !!userId && locallyVerifiedUserIds.has(userId);
+    }
+
+    function localVerifiedLabel() {
+      const lang = currentProfile?.preferred_lang || initialLang || 'en';
+      return ({
+        ko: '현지인 인증',
+        en: 'Locally verified',
+        ja: '現地認証',
+        zh: '当地认证',
+        es: 'Verificado localmente',
+        vi: 'Đã xác minh địa phương',
+        fr: 'Vérifié localement'
+      })[lang] || 'Locally verified';
+    }
+
+    async function loadPublicLocalVerification() {
+      locallyVerifiedUserIds.clear();
+      const ids = [...new Set([
+        ...(dataStore.posts || []).map(post => post.author_id),
+        ...Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id)
+      ].filter(Boolean))];
+      for (let i = 0; i < ids.length; i += 100) {
+        try {
+          const response = await fetch('/api/member-access', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'public-status', user_ids: ids.slice(i, i + 100) }),
+            cache: 'no-store'
+          });
+          if (!response.ok) continue;
+          const result = await response.json();
+          (result.verified_user_ids || []).forEach(id => locallyVerifiedUserIds.add(id));
+        } catch (error) {
+          console.warn('현지인 인증 상태 조회 실패:', error);
+        }
       }
     }
 
@@ -4824,6 +4869,7 @@ function renderCommentsTree(postId, comments) {
                     display:flex;justify-content:space-between;gap:6px;">
           <strong>
             ${cc?.flag || ''} ${escapeHtml(c.profiles?.nickname || '')}
+            ${isLocallyVerified(c.author_id) ? `<span class="badge badge-green" style="margin-left:4px;">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
           </strong>
 
           <div style="display:flex;gap:6px;">
@@ -4909,6 +4955,7 @@ function renderCommentsTree(postId, comments) {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
+              ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${!isGuide && p.author_country_code === p.target_country_code ? `<span class="badge badge-green">${escapeHtml(ui('localBadge'))}</span>` : ''}
