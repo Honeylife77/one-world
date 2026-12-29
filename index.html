@@ -2305,6 +2305,17 @@ async function setBoardViewMode(boardKey, mode) {
     };
     for (const [language, values] of Object.entries(UI_CHAT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    const UI_MESSAGE_I18N = {
+      ko:{wmUnreadNotice:'읽지 않은 쪽지가 {count}개 있습니다.',wmNewMessage:'새 쪽지가 도착했습니다.'},
+      en:{wmUnreadNotice:'You have {count} unread messages.',wmNewMessage:'You have received a new message.'},
+      ja:{wmUnreadNotice:'未読メッセージが{count}件あります。',wmNewMessage:'新しいメッセージが届きました。'},
+      zh:{wmUnreadNotice:'您有{count}条未读消息。',wmNewMessage:'您收到了一条新消息。'},
+      es:{wmUnreadNotice:'Tienes {count} mensajes sin leer.',wmNewMessage:'Has recibido un mensaje nuevo.'},
+      vi:{wmUnreadNotice:'Bạn có {count} tin nhắn chưa đọc.',wmNewMessage:'Bạn vừa nhận được tin nhắn mới.'},
+      fr:{wmUnreadNotice:'Vous avez {count} messages non lus.',wmNewMessage:'Vous avez reçu un nouveau message.'}
+    };
+    for (const [language, values] of Object.entries(UI_MESSAGE_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     const UI_CHAT_ROOM_I18N = {
       ko:{chatRoomGlobalTitle:'🌍 글로벌 라운지',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:'방',chatRoomCountryDesc:'{country} 문화·일상·여행 실시간 대화방',chatRoomGlobalDesc:'전 세계 누구나 참여하는 공용 실시간 대화방',chatRoomLangDesc:'외국어 학습과 언어 교류를 위한 실시간 채팅방',chatRoomRules:'서로 존중하며 욕설, 스팸, 혐오 표현을 금지합니다.',chatRoomCountryRules:'서로 존중하며 즐겁게 대화해 주세요.',chatDbError:'채팅방 데이터베이스 설정을 확인해 주세요.',chatDbSetup:'Supabase에서 WORLD CHAT SQL을 먼저 실행해 주세요.',chatNoMessages:'아직 대화가 없습니다. 첫 인사를 건네보세요! 👋',chatOrigin:'원문',chatAutoTranslation:'자동 번역',chatShowTranslation:'번역 보기',chatShowOriginal:'원문 보기',chatReply:'답장',chatCopy:'복사',chatReplyTo:'님에게 답장'},
       en:{chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatRoomLangTitle:'🗣️ LANGUAGE EXCHANGE',chatRoomCountrySuffix:' Chat',chatRoomCountryDesc:'Live chat about {country} culture, daily life, and travel',chatRoomGlobalDesc:'A public live chat room open to everyone worldwide',chatRoomLangDesc:'Live chat for language learning and cultural exchange',chatRoomRules:'Respect everyone. Profanity, spam, and hate speech are prohibited.',chatRoomCountryRules:'Please respect one another and enjoy the conversation.',chatDbError:'Please check the chat database configuration.',chatDbSetup:'Please run the WORLD CHAT SQL in Supabase first.',chatNoMessages:'No messages yet. Say hello first! 👋',chatOrigin:'Original',chatAutoTranslation:'Auto-translated',chatShowTranslation:'Show translation',chatShowOriginal:'Show original',chatReply:'Reply',chatCopy:'Copy',chatReplyTo:' · reply to'},
@@ -4511,11 +4522,11 @@ await openAdminPostLink();
         const country_code = pickers.authCountryPicker.getValue();
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: SITE_URL } });
         if (error) return toast(localizeBackendError(error));
-        toast(data.session ? ui('toastSignedIn') : ui('toastSignedUp'));
+        if (!data.session) toast(ui('toastSignedUp'));
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password });
         if (error) return toast(localizeBackendError(error));
-        toast(ui('toastSignedIn'));
+        // 로그인 성공 알림은 SIGNED_IN 이벤트에서 한 번만 표시합니다.
       }
       document.getElementById('authPassword').value = ''; document.getElementById('authPasswordConfirm').value = '';
       closeModal('authModal'); await loadAllFromSupabase();
@@ -6797,7 +6808,7 @@ async function refreshWorldMessageUnread(showNotice=false) {
     .eq('recipient_id',currentUser.id).is('read_at',null).is('recipient_deleted_at',null);
   if (error) { console.warn('WORLD MESSAGE unread count:',error.message); return; }
   updateWorldMessageUnread(count || 0);
-  if (showNotice && count > 0) toast('✉️ 읽지 않은 쪽지가 '+count+'개 있습니다.');
+  if (showNotice && count > 0) toast('✉️ ' + ui('wmUnreadNotice').replace('{count}', String(count)));
 }
 
 async function initWorldMessage() {
@@ -6811,7 +6822,7 @@ async function initWorldMessage() {
       if (worldMessageState.peerId===m.sender_id && activeTab==='messages') {
         await loadWorldConversation();
       } else {
-        toast('✉️ 새 쪽지가 도착했습니다.');
+        toast('✉️ ' + ui('wmNewMessage'));
       }
     })
     .subscribe();
@@ -7059,6 +7070,8 @@ function updateBoardViewButtons() {
       // 로그인 성공 알림은 한국어 문구라도 일반 오류로 치환하지 않습니다.
       if (raw === '로그인되었습니다!') return ui('toastSignedIn');
       if (raw === '🎉 로그인되었습니다!') return '🎉 ' + ui('toastSignedIn');
+      if (raw === '✉️ 새 쪽지가 도착했습니다.') return '✉️ ' + ui('wmNewMessage');
+      if (/^✉️ 읽지 않은 쪽지가 \\d+개 있습니다\\.$/.test(raw)) return raw;
       // 랜덤 국가 알림에는 한국어 국가명이 포함되므로 일반 오류로 치환하지 않습니다.
       if (raw.startsWith('🎲 ')) return raw;
       const prefixes = [['댓글 수정 실패: ','commentUpdateFailed'],['댓글 삭제 실패: ','commentDeleteFailed'],['답변 수정 실패: ','answerUpdateFailed'],['답변 삭제 실패: ','answerDeleteFailed'],['질문 수정에 실패했습니다.','questionSaveFailed'],['질문 삭제 실패: ','questionDeleteFailed'],['게시물 삭제 실패: ','postDeleteFailed']];
