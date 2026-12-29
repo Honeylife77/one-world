@@ -6470,10 +6470,12 @@ function updateBoardViewButtons() {
       applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage();
     };
     document.getElementById('chatMessages')?.addEventListener('click', event => {
-      const box = event.currentTarget;
-      if (event.target === box || event.target.classList?.contains('chat-empty-brand')) {
-        if (!chatState.colorPickerOpen) openChatColorPicker();
-      }
+      const bubble = event.target.closest('.chat-bubble');
+      if (!bubble) return;
+      // 말풍선 안의 본문 영역을 클릭했을 때만 색상 선택창을 연다.
+      // 답글/복사/신고/삭제 버튼과 사진 클릭은 제외한다.
+      if (event.target.closest('button, .chat-message-image')) return;
+      if (!chatState.colorPickerOpen) openChatColorPicker();
     });
     document.addEventListener('click', e => {
       if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
