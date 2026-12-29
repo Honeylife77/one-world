@@ -6279,18 +6279,18 @@ async function openAdminPostLink() {
   }
 
   // 게시물이 필터에 가려지지 않도록 초기화
+  const filterKey = ({ talk: 'talk', my_country: 'country', same_time: 'same', good_thing: 'good' })[post.service_type];
+  if (filterKey) {
+    ['LocalOnly','BookmarkOnly','FollowOnly','Search'].forEach(suffix => {
+      const el = document.getElementById(filterKey + suffix);
+      if (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; }
+    });
+  }
   if (post.service_type === 'talk') {
     pickers.talkCountryPicker.setValue('ALL', true);
     document.getElementById('talkCatFilter').value = 'ALL';
-    document.getElementById('talkBookmarkOnly').checked = false;
-    document.getElementById('talkFollowOnly').checked = false;
-    document.getElementById('talkSearch').value = '';
   }
-
-  if (post.service_type === 'my_country') {
-    pickers.guideCountryPicker.setValue('ALL', true);
-    document.getElementById('localVerifiedOnly').checked = false;
-  }
+  if (post.service_type === 'my_country') pickers.guideCountryPicker.setValue('ALL', true);
 
   switchTab(targetTab);
 
