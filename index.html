@@ -2452,8 +2452,8 @@ async function setBoardViewMode(boardKey, mode) {
     for (const [language, values] of Object.entries(UI_CHAT_ROOM_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_COMMON_I18N = {
-      ko:{helpfulSuccess:'도움돼요가 반영되었습니다.',alreadyHelpful:'이미 도움돼요를 누르셨습니다.',messageUnblocked:'차단을 해제했습니다.',messageBlocked:'해당 회원을 차단했습니다.',voteCreated:'투표가 등록되었습니다!',authUnconfirmed:'이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.',genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
-      en:{helpfulSuccess:'Your helpful vote has been recorded.',alreadyHelpful:'You have already voted this answer as helpful.',messageUnblocked:'Member unblocked.',messageBlocked:'Member blocked.',voteCreated:'Your poll has been created!',authUnconfirmed:'Email verification is required. Please check your inbox for the confirmation link.',genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
+      ko:{helpfulSuccess:'도움돼요가 반영되었습니다.',helpfulCanceled:'도움돼요를 취소했습니다.',messageUnblocked:'차단을 해제했습니다.',messageBlocked:'해당 회원을 차단했습니다.',voteCreated:'투표가 등록되었습니다!',authUnconfirmed:'이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.',genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
+      en:{helpfulSuccess:'Your helpful vote has been recorded.',helpfulCanceled:'Your helpful vote was removed.',messageUnblocked:'Member unblocked.',messageBlocked:'Member blocked.',voteCreated:'Your poll has been created!',authUnconfirmed:'Email verification is required. Please check your inbox for the confirmation link.',genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
       ja:{voteCreated:'投票が登録されました！',authUnconfirmed:'メール認証が必要です。登録したメールアドレスに届いた確認リンクをご確認ください。',genericError:'リクエストを処理できませんでした。もう一度お試しください。',authInvalid:'メールアドレスまたはパスワードが正しくありません。',authExists:'このメールアドレスは既に登録されています。',authWeak:'パスワードは6文字以上で入力してください。',authRate:'リクエストが多すぎます。しばらくしてからお試しください。',nicknameRequired:'ニックネームを入力してください。',chatDeleteConfirm:'このメッセージを削除しますか？',chatDeleted:'メッセージを削除しました。',chatDeleteFailed:'メッセージの削除に失敗しました。',chatNoDelete:'メッセージを削除できませんでした。権限を確認してください。',questionDeleteWarning:'関連する回答もすべて削除されます。',questionNoDelete:'質問を削除できませんでした。権限を確認してください。'},
       zh:{voteCreated:'投票已创建！',authUnconfirmed:'需要验证电子邮箱。请检查注册邮箱并点击确认链接。',genericError:'无法完成请求，请稍后重试。',authInvalid:'电子邮箱或密码不正确。',authExists:'此电子邮箱已注册。',authWeak:'密码至少需要6个字符。',authRate:'请求过于频繁，请稍后重试。',nicknameRequired:'请输入昵称。',chatDeleteConfirm:'确定删除这条消息吗？',chatDeleted:'消息已删除。',chatDeleteFailed:'消息删除失败。',chatNoDelete:'无法删除消息，请检查权限。',questionDeleteWarning:'相关回答也会一并删除。',questionNoDelete:'无法删除问题，请检查权限。'},
       es:{voteCreated:'¡La encuesta se ha publicado!',authUnconfirmed:'Debes verificar tu correo electrónico. Revisa el enlace de confirmación enviado a tu correo.',genericError:'No se pudo completar la solicitud. Inténtalo de nuevo.',authInvalid:'El correo electrónico o la contraseña no son correctos.',authExists:'Este correo electrónico ya está registrado.',authWeak:'La contraseña debe tener al menos 6 caracteres.',authRate:'Demasiadas solicitudes. Inténtalo más tarde.',nicknameRequired:'Introduce un apodo.',chatDeleteConfirm:'¿Eliminar este mensaje?',chatDeleted:'Mensaje eliminado.',chatDeleteFailed:'No se pudo eliminar el mensaje.',chatNoDelete:'No se pudo eliminar el mensaje. Comprueba tus permisos.',questionDeleteWarning:'También se eliminarán todas las respuestas relacionadas.',questionNoDelete:'No se pudo eliminar la pregunta. Comprueba tus permisos.'},
@@ -4529,7 +4529,22 @@ if (currentUser) {
           dataStore.myVoteRecords = Object.fromEntries((vr || []).map(r => [r.vote_id, r.option_id]));
           const { data: lk } = await sb.from('post_likes').select('post_id').eq('user_id', currentUser.id);
           dataStore.myLikes = new Set((lk || []).map(x => x.post_id));
-        } else { dataStore.myVoteRecords = {}; dataStore.myLikes = new Set(); }
+          const { data: helpfulRows, error: helpfulLoadError } = await sb
+            .from('helpful_votes').select('target_id').eq('user_id', currentUser.id).eq('target_type', 'answer');
+          if (helpfulLoadError) throw helpfulLoadError;
+          const myHelpfulIds = new Set((helpfulRows || []).map(x => String(x.target_id)));
+          (dataStore.questions || []).forEach(question =>
+            (question.answers || []).forEach(answer => {
+              answer.my_helpful = myHelpfulIds.has(String(answer.id));
+            })
+          );
+        } else {
+          dataStore.myVoteRecords = {};
+          dataStore.myLikes = new Set();
+          (dataStore.questions || []).forEach(question =>
+            (question.answers || []).forEach(answer => { answer.my_helpful = false; })
+          );
+        }
 
         badge.textContent = ui('liveConn');
         computeCountryActivity();
@@ -6034,7 +6049,9 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
 
 
-<button class="btn btn-outline btn-sm"
+<button class="btn btn-outline btn-sm ${a.my_helpful ? 'active' : ''}"
+  aria-pressed="${!!a.my_helpful}"
+  style="${a.my_helpful ? 'background:var(--primary);color:#fff;border-color:var(--primary);' : ''}"
   ${currentUser && a.author_id === currentUser.id
     ? 'disabled title="본인 답변에는 추천할 수 없습니다."'
     : ''}
@@ -6634,34 +6651,16 @@ async function deleteAnswer(aid) {
 async function markHelpful(type, id) {
   if (!currentUser) return openAuthModal();
 
-  // 빠른 연속 클릭이나 중복 요청 방지
   markHelpful.pending ||= new Set();
   const pendingKey = `${type}:${id}`;
   if (markHelpful.pending.has(pendingKey)) return;
   markHelpful.pending.add(pendingKey);
 
   try {
-    // 이미 추천한 회원인지 먼저 확인합니다.
-    const { data: existingVote, error: voteCheckError } = await sb
-      .from('helpful_votes')
-      .select('id')
-      .eq('user_id', currentUser.id)
-      .eq('target_type', type)
-      .eq('target_id', id)
-      .maybeSingle();
-
-    if (voteCheckError) throw voteCheckError;
-
-    if (existingVote) {
-      toast(ui('alreadyHelpful'));
-      return;
-    }
-
-    const { error } = await sb.rpc('increment_helpful', {
+    const { data: isHelpful, error } = await sb.rpc('toggle_helpful', {
       p_type: type,
       p_id: id
     });
-
     if (error) throw error;
 
     if (type === 'answer') {
@@ -6669,12 +6668,15 @@ async function markHelpful(type, id) {
         .flatMap(question => question.answers || [])
         .find(item => String(item.id) === String(id));
       if (answer) {
-        answer.helpful_count = Number(answer.helpful_count || 0) + 1;
+        answer.helpful_count = Math.max(0,
+          Number(answer.helpful_count || 0) + (isHelpful ? 1 : -1)
+        );
+        answer.my_helpful = !!isHelpful;
       }
       renderAsk();
     }
 
-    toast(ui('helpfulSuccess'));
+    toast(ui(isHelpful ? 'helpfulSuccess' : 'helpfulCanceled'));
   } catch (error) {
     console.error('추천 처리 오류:', error);
     toast('추천 처리 중 오류가 발생했습니다.');
@@ -7457,7 +7459,7 @@ function updateBoardViewButtons() {
     function localizeRuntimeMessage(message) {
       const raw = String(message ?? '');
       const exact = {
-        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','이미 도움돼요를 누르셨습니다.':'alreadyHelpful','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
+        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
         '댓글을 수정하지 못했습니다. 권한을 확인해 주세요.':'commentNoUpdate','댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.':'commentNoDelete',
         '본인의 답변만 수정할 수 있습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 있습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
         '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
