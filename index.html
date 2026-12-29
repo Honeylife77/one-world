@@ -1445,6 +1445,7 @@
     <input
       type="file"
       id="askPhotosInput"
+      onchange="handleAskPhotoSelection(this)"
       accept="image/*"
       multiple
       style="display:none;"
@@ -2736,27 +2737,30 @@ for (const [language, values] of Object.entries(UI_FILE_INPUT_I18N)) Object.assi
 
 function updateComposerPhotoLabel(input) {
   const label = document.getElementById('compPhotosFileName');
-  if (!label) return;
   const lang = currentProfile?.preferred_lang || 'ko';
   const messages = UI_FILE_INPUT_I18N[lang] || UI_FILE_INPUT_I18N.en;
-  const existingCount = composerExistingImages.length;
-  const selected = [...(input.files || [])].filter(file => file.type.startsWith('image/'));
-  const allowed = Math.max(0, 4 - existingCount);
+  const selected = Array.from(input?.files || []).filter(file => file?.type?.startsWith('image/'));
+  const allowed = Math.max(0, 4 - composerExistingImages.length);
+  if (selected.length > allowed) toast(`사진은 기존 사진을 포함해 최대 4장까지 첨부할 수 있습니다. 현재 추가 가능: ${allowed}장`);
+  let finalFiles = selected.slice(0, allowed);
   if (selected.length > allowed) {
-    toast(`사진은 기존 사진을 포함해 최대 4장까지 첨부할 수 있습니다. 현재 추가 가능: ${allowed}장`);
+    try {
+      const transfer = new DataTransfer();
+      finalFiles.forEach(file => transfer.items.add(file));
+      input.files = transfer.files;
+      finalFiles = Array.from(input.files || []);
+    } catch (error) {
+      console.warn('사진 선택 개수 제한 적용 실패:', error);
+    }
   }
-  const transfer = new DataTransfer();
-  selected.slice(0, allowed).forEach(file => transfer.items.add(file));
-  input.files = transfer.files;
-  const count = input.files.length;
-  label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
+  if (label) label.textContent = finalFiles.length ? (finalFiles.length === 1 ? finalFiles[0].name : `${finalFiles.length} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
   const preview = document.getElementById('compNewPhotosPreview');
   if (preview) {
-    preview.innerHTML = [...input.files].map(file => {
+    preview.innerHTML = finalFiles.map(file => {
       const url = URL.createObjectURL(file);
       return `<div style="position:relative;width:100px;height:82px;"><img src="${url}" alt="새로 첨부할 사진" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>`;
     }).join('');
-    preview.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;';
+    preview.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:0;';
   }
 }
 
@@ -5082,20 +5086,20 @@ function removeComposePhoto(button, isExisting, index) {
   else { (form.__composeFiles || []).splice(index,1); }
   renderComposePhotoPreview(form);
 }
-document.addEventListener('change', event => {
-  const input = event.target.closest('[data-compose-photo-input]');
-  if (!input) return;
-  const form = input.closest('form'); if (!form) return;
+function handleComposePhotoSelection(input) {
+  const form = input?.closest('form'); if (!form) return;
+  const selectedFiles = Array.from(input.files || []);
   form.__composeFiles = form.__composeFiles || [];
-  const count = composeMediaFromForm(form).length + form.__composeFiles.length;
-  for (const file of [...input.files]) {
-    if (!file.type.startsWith('image/')) continue;
-    if (composeMediaFromForm(form).length + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
+  const existingCount = composeMediaFromForm(form).length;
+  for (const file of selectedFiles) {
+    if (!file || !file.type || !file.type.startsWith('image/')) continue;
+    if (existingCount + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
     form.__composeFiles.push(file);
   }
-  input.value = '';
   renderComposePhotoPreview(form);
-});
+  // 같은 파일을 다시 선택할 수 있도록 미리보기 데이터 확보 후 입력값만 초기화
+  input.value = '';
+}
 async function uploadComposePhotos(form) {
   if (!form) throw new Error('사진 입력 폼을 찾을 수 없습니다.');
   if (!currentUser || !sb) throw new Error('로그인 또는 데이터베이스 연결 상태를 확인해 주세요.');
@@ -5432,7 +5436,7 @@ function renderCommentsTree(postId, comments) {
           <form id="comment-edit-form-${c.id}" class="comment-compose-form" data-compose-media='${escapeHtml(JSON.stringify((c.media_urls || []).filter(m => m.type === 'image')))}' onsubmit="saveCommentEdit(event,'${c.id}')">
             <textarea class="input comment-compose-input" data-comment-input rows="1" required>${escapeHtml(c.body || '')}</textarea>
             ${renderCommentEmojiTools()}
-            ${`<label for="comment-edit-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-edit-photos-${c.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
+            ${`<label for="comment-edit-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-edit-photos-${c.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentEdit(this)">${escapeHtml(ui('cancel'))}</button>
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
@@ -6070,25 +6074,16 @@ function renderAsk() {
 // ASK THE WORLD 사진 선택 및 미리보기
 let askSelectedPhotos = [];
 
-document.addEventListener('change', function (event) {
-  if (event.target.id !== 'askPhotosInput') return;
-
-  const files = [...event.target.files];
-
+function handleAskPhotoSelection(input) {
+  const files = Array.from(input?.files || []);
   for (const file of files) {
-    if (!file.type.startsWith('image/')) continue;
-
-    if (askSelectedPhotos.length >= 4) {
-      toast('사진은 최대 4장까지 첨부할 수 있습니다.');
-      break;
-    }
-
+    if (!file || !file.type || !file.type.startsWith('image/')) continue;
+    if (askSelectedPhotos.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
     askSelectedPhotos.push(file);
   }
-
-  event.target.value = '';
   renderAskPhotoPreview();
-});
+  input.value = '';
+}
 
 // 사진 미리보기 표시
 function renderAskPhotoPreview() {
