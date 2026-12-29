@@ -739,6 +739,8 @@
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
     .chat-input-row .chat-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 48px; width: 48px; min-width: 48px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; text-align: center; border-radius: 12px !important; font-size: 1.65rem !important; line-height: 1; }
     .chat-input-row .chat-photo-btn > span { display: flex !important; width: 100%; height: 100%; margin: 0; padding: 0; align-items: center !important; justify-content: center !important; line-height: 1; }
+    .chat-input-row .chat-photo-btn { position: relative !important; }
+    .chat-input-row .chat-photo-btn > .chat-photo-camera-icon { position: absolute !important; left: 50% !important; top: 50% !important; display: block !important; width: 25px !important; height: 25px !important; margin: 0 !important; padding: 0 !important; transform: translate(-50%, -50%) !important; pointer-events: none; }
     .chat-input-row .chat-photo-btn > input { display: none !important; }
     #chatPhotoPreview.chat-photo-preview { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 220px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
     #chatPhotoPreview.chat-photo-preview img { display: block !important; flex: 0 0 260px !important; width: 260px !important; min-width: 260px !important; max-width: 260px !important; height: 190px !important; max-height: 190px !important; object-fit: contain !important; border-radius: 8px; background: var(--surface-solid); }
@@ -1102,7 +1104,7 @@
             <div id="chatPhotoPreview" class="chat-photo-preview" style="display:none;"></div>
             <div class="chat-input-row">
               <label class="btn btn-outline chat-photo-btn" style="cursor:pointer;" title="이미지 첨부" data-i18n-title="chatImageTitle" aria-label="이미지 첨부">
-                <span aria-hidden="true">📷</span>
+                <svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
                 <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="sendChatImage(this)" />
               </label>
               <input type="text" id="chatInput" class="input" placeholder="모국어로 메시지를 입력하세요 (자동 번역)..." data-i18n-ph="chatInputPlaceholder" />
