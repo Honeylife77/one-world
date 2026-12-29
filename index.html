@@ -61,7 +61,9 @@
     .theme-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
 
     .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; padding: 8px 0; }
+    .nav-tabs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 8px 0; white-space: nowrap; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tabs .nav-tab { flex: 0 0 auto; }
     .nav-tab { flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; border: none; background: transparent; color: var(--muted); font-size: 0.83rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .nav-tab:hover { background: var(--surface-2); color: var(--text); }
     .nav-tab.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
