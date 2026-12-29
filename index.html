@@ -702,10 +702,21 @@
     .vote-row { position: relative; z-index: 1; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; gap: 8px; }
 
     .comments-box { padding: 10px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
-    .comments-box form { display: flex; gap: 6px; width: 100%; min-width: 0; }
-    .comments-box form input { flex: 1; min-width: 0; }
+    .comments-box form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; width: 100%; min-width: 0; align-items: end; }
+    .comments-box form .comment-compose-input { grid-column: 1 / -1; width: 100%; min-height: 42px; resize: vertical; }
+    .comment-compose-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .comment-emoji-btn { min-width: 34px; min-height: 32px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-solid); cursor: pointer; font-size: 1rem; }
+    .comment-compose-actions { display: flex; justify-content: flex-end; gap: 6px; }
     .comment-item { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.83rem; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
     .comment-reply { margin-left: 16px; border-left: 3px solid var(--primary); }
+    .board-view-list.comment-compose-mode { grid-template-columns: minmax(0,1fr) !important; }
+    .comment-compose-active { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow); }
+    .comment-compose-active .comments-box { background: var(--surface-solid); border-color: var(--primary); }
+    .comment-compose-active .comments-box form .comment-compose-input { min-height: 104px; padding: 11px 13px; font-size: 0.92rem; }
+    @media (max-width: 600px) {
+      .comment-compose-active { grid-column: 1 / -1; }
+      .comment-compose-active .comments-box { padding: 12px; }
+    }
 
     /* WORLD CHAT UI */
     .chat-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: stretch; }
@@ -4802,20 +4813,67 @@ composerOriginalImages = [];
 // 열려 있는 답글 입력창 기억
 window.openReplyInputs = window.openReplyInputs || new Set();
 
+function beginCommentCompose(input) {
+  const postCard = input?.closest('.post-card');
+  const grid = postCard?.parentElement;
+  if (!postCard || !grid) return;
+  if (!grid.dataset.commentPreviousView) {
+    grid.dataset.commentPreviousView = [...grid.classList].find(name => name.startsWith('board-view-')) || 'board-view-card';
+  }
+  grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list');
+  grid.classList.add('board-view-list', 'comment-compose-mode');
+  postCard.classList.add('comment-compose-active');
+}
+
+function endCommentCompose(form) {
+  const postCard = form?.closest('.post-card');
+  const grid = postCard?.parentElement;
+  if (!postCard || !grid) return;
+  postCard.classList.remove('comment-compose-active');
+  const previousView = grid.dataset.commentPreviousView;
+  if (previousView) {
+    grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list', 'comment-compose-mode');
+    grid.classList.add(previousView);
+    delete grid.dataset.commentPreviousView;
+  }
+}
+
+function insertCommentEmoji(button, emoji) {
+  const form = button?.closest('form');
+  const input = form?.querySelector('[data-comment-input]');
+  if (!input) return;
+  const start = input.selectionStart ?? input.value.length;
+  const end = input.selectionEnd ?? start;
+  input.setRangeText(emoji, start, end, 'end');
+  input.focus();
+  beginCommentCompose(input);
+}
+
+function cancelCommentCompose(button) {
+  const form = button?.closest('form');
+  const postId = form?.closest('.post-card')?.id?.replace('post-', '');
+  const parentId = form?.id?.startsWith('reply-form-') ? form.id.replace('reply-form-', '') : null;
+  endCommentCompose(form);
+  if (parentId) window.openReplyInputs.delete(parentId);
+  if (postId) renderActiveView();
+}
+
+document.addEventListener('focusin', event => {
+  if (event.target.matches('[data-comment-input]')) beginCommentCompose(event.target);
+});
+
 function showReplyInput(button, cid) {
   const commentItem = button.closest('.comment-item');
   const el = commentItem?.querySelector('form[id^="reply-form-"]');
-
   if (!el) return;
-
   window.openReplyInputs = window.openReplyInputs || new Set();
-
   if (window.openReplyInputs.has(cid)) {
     window.openReplyInputs.delete(cid);
     el.style.setProperty('display', 'none', 'important');
   } else {
     window.openReplyInputs.add(cid);
-    el.style.setProperty('display', 'flex', 'important');
+    el.style.setProperty('display', 'grid', 'important');
+    el.querySelector('[data-comment-input]')?.focus();
   }
 }
 
@@ -4827,7 +4885,7 @@ async function submitComment(e, postId, parentId = null) {
   if (!sb) return toast('데이터베이스에 연결할 수 없습니다.');
 
   const form = e.currentTarget;
-  const input = form.querySelector('input');
+  const input = form.querySelector('[data-comment-input]');
   const body = input?.value.trim();
 
   if (!body) return;
@@ -4849,6 +4907,7 @@ async function submitComment(e, postId, parentId = null) {
   // 댓글 등록 후 사이트 전체를 다시 불러오지 않고 해당 게시물의 댓글만 갱신합니다.
   // 전체 화면 갱신 중 발생하는 별도 오류가 댓글 등록 성공 알림과 겹치지 않도록 합니다.
   if (input) input.value = '';
+  endCommentCompose(form);
   if (parentId) {
     window.openReplyInputs?.delete(parentId);
   }
@@ -4994,18 +5053,16 @@ function renderCommentsTree(postId, comments) {
 
         ${!isReply ? `
 <form id="reply-form-${c.id}"
+  class="comment-compose-form"
   onsubmit="submitComment(event,'${postId}','${c.id}')"
-  style="display:${window.openReplyInputs?.has(c.id) ? 'flex' : 'none'};gap:5px;margin-top:6px;">
-
-  <input class="input"
-    style="padding:5px 9px;font-size:0.8rem;"
-    placeholder="${escapeHtml(ui('phReply'))}"
-    required />
-
-  <button type="submit"
-    class="btn btn-primary btn-sm">
-    ${escapeHtml(ui('btnSubmit'))}
-  </button>
+  style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
+  <textarea class="input comment-compose-input" data-comment-input rows="1"
+    placeholder="${escapeHtml(ui('phReply'))}" required></textarea>
+  <div class="comment-compose-tools" aria-label="이모티콘">${['😊','❤️','😂','👍','🙏','🎉','🌍','🌸','🔥','😍'].map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('')}</div>
+  <div class="comment-compose-actions">
+    <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">취소</button>
+    <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
+  </div>
 </form>        ` : ''}
       </div>
 
@@ -5071,7 +5128,7 @@ function renderCommentsTree(postId, comments) {
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form onsubmit="submitComment(event,'${p.id}')" style="display:flex;gap:6px;"><input class="input" placeholder="${escapeHtml(ui('phComment'))}" required /><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></form></div>` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea><div class="comment-compose-tools" aria-label="이모티콘">${['😊','❤️','😂','👍','🙏','🎉','🌍','🌸','🔥','😍'].map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('')}</div><div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">취소</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
     }
