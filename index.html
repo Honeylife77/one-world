@@ -1666,6 +1666,7 @@
             <label for="compPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label>
             <span id="compPhotosFileName" data-i18n="fileNoneSelected" style="font-size:0.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">선택된 파일 없음</span>
           </div>
+          <div id="compNewPhotosPreview" style="display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;"></div>
           <input id="compVideoUrl" class="input" data-i18n-ph="phVideoUrl" placeholder="동영상 URL (YouTube / MP4)" />
         </div>
         <!-- 기존 사진 관리 영역 -->
@@ -2738,8 +2739,25 @@ function updateComposerPhotoLabel(input) {
   if (!label) return;
   const lang = currentProfile?.preferred_lang || 'ko';
   const messages = UI_FILE_INPUT_I18N[lang] || UI_FILE_INPUT_I18N.en;
-  const count = input.files?.length || 0;
+  const existingCount = composerExistingImages.length;
+  const selected = [...(input.files || [])].filter(file => file.type.startsWith('image/'));
+  const allowed = Math.max(0, 4 - existingCount);
+  if (selected.length > allowed) {
+    toast(`사진은 기존 사진을 포함해 최대 4장까지 첨부할 수 있습니다. 현재 추가 가능: ${allowed}장`);
+  }
+  const transfer = new DataTransfer();
+  selected.slice(0, allowed).forEach(file => transfer.items.add(file));
+  input.files = transfer.files;
+  const count = input.files.length;
   label.textContent = count ? (count === 1 ? input.files[0].name : `${count} ${messages.fileCountSelected}`) : messages.fileNoneSelected;
+  const preview = document.getElementById('compNewPhotosPreview');
+  if (preview) {
+    preview.innerHTML = [...input.files].map(file => {
+      const url = URL.createObjectURL(file);
+      return `<div style="position:relative;width:100px;height:82px;"><img src="${url}" alt="새로 첨부할 사진" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>`;
+    }).join('');
+    preview.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;';
+  }
 }
 
 const UI_FR_FOLLOW_ONLY_I18N = {
@@ -4882,6 +4900,8 @@ function parseSameTimeWeatherInfo(value) {
       document.getElementById('compAllowComments').checked = editPost ? editPost.allow_comments : true;
 // 사진 입력 및 기존 사진 초기화
 document.getElementById('compPhotos').value = '';
+document.getElementById('compNewPhotosPreview').innerHTML = '';
+document.getElementById('compPhotosFileName').textContent = (UI_FILE_INPUT_I18N[currentProfile?.preferred_lang || 'ko'] || UI_FILE_INPUT_I18N.en).fileNoneSelected;
 
 // 수정 중인 게시글의 기존 사진 불러오기
 composerExistingImages = editPost
@@ -4936,25 +4956,31 @@ document.getElementById('compBody').style.display = 'block';
 const media_urls = mood !== 'default' ? [{ type: 'mood', mood }] : [];
 
 // 삭제하지 않고 남겨둔 기존 사진 유지
-composerExistingImages.forEach(img => {
-  media_urls.push(img);
-});
+composerExistingImages.forEach(img => media_urls.push(img));
 
-// 새로 선택한 사진 추가
-for (const f of files.slice(0, Math.max(0, 4 - composerExistingImages.length))) {
-  const blob = await optimizeImage(f);
-  const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
-
-  const { error: upErr } = await sb.storage
-    .from('oneworld-media')
-    .upload(path, blob, { contentType: 'image/jpeg' });
-
-  if (!upErr) {
+// 새 사진은 기존 사진과 합쳐 최대 4장까지만 업로드합니다.
+// 업로드 오류를 무시하고 게시글만 저장하지 않도록 실패 시 저장을 중단합니다.
+const newPhotoFiles = [...document.getElementById('compPhotos').files];
+const uploadedNewPhotoPaths = [];
+try {
+  for (const file of newPhotoFiles.slice(0, Math.max(0, 4 - composerExistingImages.length))) {
+    const blob = await optimizeImage(file);
+    if (!blob) throw new Error('사진을 이미지로 변환하지 못했습니다.');
+    const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+    const { error: upErr } = await sb.storage
+      .from('oneworld-media')
+      .upload(path, blob, { contentType: 'image/jpeg' });
+    if (upErr) throw upErr;
+    uploadedNewPhotoPaths.push(path);
     media_urls.push({
       type: 'image',
       url: sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl
     });
   }
+} catch (uploadError) {
+  if (uploadedNewPhotoPaths.length) await sb.storage.from('oneworld-media').remove(uploadedNewPhotoPaths);
+  console.error('게시글 사진 첨부 실패:', uploadError);
+  return toast('사진을 첨부하지 못했습니다. 저장 공간 권한과 파일 형식을 확인해 주세요.');
 }
       if (videoUrl) media_urls.push({ type: 'video', url: videoUrl });
 
