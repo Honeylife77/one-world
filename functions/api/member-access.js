@@ -25,8 +25,7 @@ async function isAdmin(userId, env) {
     encodeURIComponent(userId) + "&select=is_admin&limit=1";
   const response = await fetch(url, {
     headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY
     }
   });
   if (!response.ok) return false;
@@ -56,7 +55,6 @@ export async function onRequest(context) {
       method: "POST",
       headers: {
         apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: "Bearer " + env.SUPABASE_SERVICE_ROLE_KEY,
         "Content-Type": "application/json",
         Prefer: "resolution=merge-duplicates,return=minimal"
       },
