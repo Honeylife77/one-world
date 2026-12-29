@@ -697,7 +697,7 @@
     .chat-room-list::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 999px; }
     .chat-room-list::-webkit-scrollbar-track { background: transparent; }
     .chat-room-item { display: flex; align-items: center; justify-content: flex-start; gap: 6px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); cursor: pointer; text-align: left; font-size: 0.82rem; min-width: 0; }
-    .chat-room-flag { flex: 0 0 20px; width: 20px; text-align: center; font-size: 1rem; line-height: 1; }
+    .chat-room-flag { flex: 0 0 22px; width: 22px; height: 16px; object-fit: cover; border-radius: 2px; vertical-align: middle; }
     .chat-room-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-weight: 800; }
     .chat-room-count { flex: 0 0 auto; color: var(--text); font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
     .chat-room-item.active .chat-room-count { color: var(--primary); }
@@ -3302,10 +3302,10 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const roomTitle = code
           ? `${code} ${getLocalizedCountryName(code)}${ui('chatRoomCountrySuffix')}`
           : getChatRoomText(r, 'title');
-        const roomFlag = code ? (COUNTRY_MAP[code]?.flag || '') : '';
+        const roomFlag = code ? (COUNTRY_MAP[code]?.flagImg || '') : '';
         return `
         <button type="button" class="chat-room-item ${r.id === chatState.currentRoomId ? 'active' : ''}" onclick="joinChatRoom('${escapeHtml(r.id)}')">
-          ${roomFlag ? `<span class="chat-room-flag" aria-hidden="true">${roomFlag}</span>` : ''}
+          ${roomFlag ? `<img class="chat-room-flag" src="${escapeHtml(roomFlag)}" alt="${escapeHtml(code)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}
           <span class="chat-room-name" title="${escapeHtml(roomTitle)}">${escapeHtml(roomTitle)}</span>
           <span class="chat-room-count">(${online})</span>
           ${chatState.favRooms.has(r.id) ? '<span aria-label="favorite">★</span>' : ''}
