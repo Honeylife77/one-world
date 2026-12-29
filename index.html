@@ -3400,6 +3400,13 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         if (!error && data && data.length) chatState.rooms = data;
         else if (error) console.error('채팅방 목록 조회 실패:', error);
         await ensureMyCountryChatRoom();
+        if (chatState.currentRoomId === 'global_lounge') {
+          const allRoom = chatState.rooms.find(room => {
+            const code = String(room.country_code || (String(room.id).startsWith('country_') ? String(room.id).slice(8) : '')).toUpperCase();
+            return code === 'ALL';
+          });
+          if (allRoom) chatState.currentRoomId = allRoom.id;
+        }
       } catch (error) {
         console.error('채팅방 목록 불러오기 실패:', error);
       }
@@ -6121,7 +6128,12 @@ async function openAdminPostLink() {
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
       document.title = tab === 'home' ? `ONE WORLD — ${ui('slogan')}` : `${tab.toUpperCase()} — ONE WORLD`;
-      if (tab === 'chat') { loadChatRooms(); if (chatState.currentRoomId) joinChatRoom(chatState.currentRoomId); else renderChatRooms(); }
+      if (tab === 'chat') {
+        loadChatRooms().then(() => {
+          if (chatState.currentRoomId) joinChatRoom(chatState.currentRoomId);
+          else renderChatRooms();
+        });
+      }
       else if (chatState.roomPresenceChannel && chatState.roomPresenceReady) {
         chatState.roomPresenceChannel.track({
           room_id: null,
