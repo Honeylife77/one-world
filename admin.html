@@ -83,12 +83,17 @@
     .tabs, .panel, .card, .grid-stat, .grid-2 { min-width:0; max-width:100%; }
     .panel { width:100%; }
     /* WORLD CHALLENGE 내부 영역도 현재 관리자 테마 변수를 사용 */
-    #tab-challenge .challenge-section {
+    #tab-challenge .challenge-section,
+    #tab-challenge .challenge-action-section {
       background:var(--admin-panel,#172235);
-      color:inherit;
+      color:var(--admin-text,#edf4ff);
       border:1px solid var(--admin-border,#334155);
       border-radius:10px;
     }
+    #tab-challenge .challenge-action-section { padding:16px; }
+    #tab-challenge .challenge-action-section h4,
+    #tab-challenge .challenge-action-section p { color:var(--admin-text,#edf4ff); }
+    #tab-challenge .challenge-action-section hr { border:0; border-top:1px solid var(--admin-border,#334155); }
     #tab-challenge .challenge-section h4 { color:var(--admin-accent,#60a5fa) !important; }
     #tab-challenge .challenge-section strong { color:inherit !important; }
     #tab-challenge #worldChallengeRestoreStatus { color:var(--admin-accent,#bfdbfe) !important; }
@@ -105,7 +110,7 @@
     .btn-primary { background:var(--admin-primary,#2563eb); }
     .stat-num { color:var(--admin-accent,#38bdf8); }
     input, select, textarea { max-width:100%; }
-    #tab-members { display:block; width:100%; min-width:0; max-width:100%; overflow:hidden; }
+    #tab-members { width:100%; min-width:0; max-width:100%; overflow:hidden; }
     #tab-members .grid-stat { grid-template-columns:repeat(2,minmax(0,1fr)); }
     #tab-members .grid-stat > .card { min-width:0; margin-bottom:0; }
     #tab-members .member-table-wrap { width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; border:1px solid var(--admin-border,#334155); border-radius:12px; }
@@ -116,11 +121,11 @@
     #tab-members .member-table th:nth-child(4) { width:18%; }
     #tab-members .member-table th:nth-child(5) { width:36%; }
     #tab-members .member-table td { overflow-wrap:anywhere; }
-    body[data-admin-theme="midnight"] { --admin-bg:#0b1220; --admin-card:#172235; --admin-panel:#111c2e; --admin-border:#2b3b52; --admin-primary:#3b82f6; --admin-accent:#60a5fa; --admin-muted:#a5b4c8; background:var(--admin-bg); color:#edf4ff; }
-    body[data-admin-theme="ocean"] { --admin-bg:#071b2b; --admin-card:#0d2a40; --admin-panel:#092238; --admin-border:#1c4963; --admin-primary:#0891b2; --admin-accent:#67e8f9; --admin-muted:#9cc7d8; background:var(--admin-bg); color:#e8fbff; }
-    body[data-admin-theme="emerald"] { --admin-bg:#0b1d19; --admin-card:#142d25; --admin-panel:#10251f; --admin-border:#285344; --admin-primary:#059669; --admin-accent:#6ee7b7; --admin-muted:#a4c9b9; background:var(--admin-bg); color:#ecfdf5; }
-    body[data-admin-theme="violet"] { --admin-bg:#171229; --admin-card:#251d3b; --admin-panel:#201832; --admin-border:#493866; --admin-primary:#7c3aed; --admin-accent:#c4b5fd; --admin-muted:#c2b8d8; background:var(--admin-bg); color:#f5f0ff; }
-    body[data-admin-theme="light"] { --admin-bg:#f1f5f9; --admin-card:#ffffff; --admin-panel:#e8eef6; --admin-border:#d4deea; --admin-primary:#2563eb; --admin-accent:#1d4ed8; --admin-muted:#64748b; background:var(--admin-bg); color:#172033; }
+    body[data-admin-theme="midnight"] { --admin-text:#edf4ff; --admin-bg:#0b1220; --admin-card:#172235; --admin-panel:#111c2e; --admin-border:#2b3b52; --admin-primary:#3b82f6; --admin-accent:#60a5fa; --admin-muted:#a5b4c8; background:var(--admin-bg); color:#edf4ff; }
+    body[data-admin-theme="ocean"] { --admin-text:#e8fbff; --admin-bg:#071b2b; --admin-card:#0d2a40; --admin-panel:#092238; --admin-border:#1c4963; --admin-primary:#0891b2; --admin-accent:#67e8f9; --admin-muted:#9cc7d8; background:var(--admin-bg); color:#e8fbff; }
+    body[data-admin-theme="emerald"] { --admin-text:#ecfdf5; --admin-bg:#0b1d19; --admin-card:#142d25; --admin-panel:#10251f; --admin-border:#285344; --admin-primary:#059669; --admin-accent:#6ee7b7; --admin-muted:#a4c9b9; background:var(--admin-bg); color:#ecfdf5; }
+    body[data-admin-theme="violet"] { --admin-text:#f5f0ff; --admin-bg:#171229; --admin-card:#251d3b; --admin-panel:#201832; --admin-border:#493866; --admin-primary:#7c3aed; --admin-accent:#c4b5fd; --admin-muted:#c2b8d8; background:var(--admin-bg); color:#f5f0ff; }
+    body[data-admin-theme="light"] { --admin-text:#172033; --admin-bg:#f1f5f9; --admin-card:#ffffff; --admin-panel:#e8eef6; --admin-border:#d4deea; --admin-primary:#2563eb; --admin-accent:#1d4ed8; --admin-muted:#64748b; background:var(--admin-bg); color:#172033; }
     body[data-admin-theme="light"] .card { color:#172033; box-shadow:0 5px 18px rgba(15,23,42,.05); }
     body[data-admin-theme="light"] .tab { background:#fff; color:#475569; border-color:#d4deea; }
     body[data-admin-theme="light"] .tab.active { background:#2563eb; color:#fff; border-color:#2563eb; }
@@ -349,8 +354,8 @@
   </p>
 </div>
 
-  <div style="margin-bottom:20px;">
-    <h4>전체 초기화</h4>
+  <div class="challenge-action-section" style="margin-bottom:20px;">
+    <h4 style="margin-bottom:8px;">전체 초기화</h4>
     <p>현재 WORLD CHALLENGE 참여 기록과 점수를 백업한 뒤 모두 초기화합니다.</p>
 <button
   id="btnResetWorldChallenge"
@@ -363,8 +368,8 @@
 
   <hr style="margin:20px 0;">
 
-  <div>
-    <h4>백업 기록 삭제</h4>
+  <div class="challenge-action-section">
+    <h4 style="margin-bottom:8px;">백업 기록 삭제</h4>
     <p>보관된 WORLD CHALLENGE 백업 기록을 영구 삭제합니다.</p>
 <button
   id="admChallengeArchiveDeleteBtn"
