@@ -4529,7 +4529,7 @@ await openAdminPostLink();
         // 로그인 성공 알림은 SIGNED_IN 이벤트에서 한 번만 표시합니다.
       }
       document.getElementById('authPassword').value = ''; document.getElementById('authPasswordConfirm').value = '';
-      closeModal('authModal'); await loadAllFromSupabase();
+      closeModal('authModal'); // SIGNED_IN 이벤트에서 사용자 데이터를 한 번만 갱신합니다.
     }
 
 if (sb?.auth) {
