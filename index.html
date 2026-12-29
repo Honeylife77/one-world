@@ -1930,7 +1930,7 @@ let selectedCountryMemberRequest = 0;
 let selectedCountryMemberLastCode = '__not_loaded__';
 
 
-    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null };
+    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null, pendingFocusZoom: false };
     let lastGlobeFocusedUserId = null;
     let animFrame = null;
 
@@ -3195,7 +3195,7 @@ function applyUiLanguage(lang) {
       globeState.features = topojson.feature(topo, topo.objects.countries).features;
       globeState.ready = true;
       setupMapSvg();
-      if (globeState.pendingFocus) { focusCountryOnGlobe(globeState.pendingFocus); globeState.pendingFocus = null; }
+      if (globeState.pendingFocus) { focusCountryOnGlobe(globeState.pendingFocus, globeState.pendingFocusZoom); globeState.pendingFocus = null; globeState.pendingFocusZoom = false; }
       else drawGlobe();
     }
 
@@ -3225,12 +3225,12 @@ function applyUiLanguage(lang) {
       if (!currentUser || !currentProfile?.country_code) return;
       if (lastGlobeFocusedUserId === currentUser.id) return;
       lastGlobeFocusedUserId = currentUser.id;
-      focusCountryOnGlobe(String(currentProfile.country_code).toUpperCase());
+      focusCountryOnGlobe(String(currentProfile.country_code).toUpperCase(), true);
     }
 
-    function focusCountryOnGlobe(code) {
+    function focusCountryOnGlobe(code, zoomToCountry = false) {
       if (!code || code === 'ALL') { globeState.spinning = true; document.getElementById('btnSpin').textContent = '⏸'; if (globeState.ready) drawGlobe(); return; }
-      if (!globeState.ready) { globeState.pendingFocus = code; return; }
+      if (!globeState.ready) { globeState.pendingFocus = code; globeState.pendingFocusZoom = zoomToCountry; return; }
       globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶';
       const targetCoords = getCountryCenter(code);
       if (!targetCoords) { drawGlobe(); return; }
@@ -3238,19 +3238,32 @@ function applyUiLanguage(lang) {
         const startRot = [...globeState.rotation], endRot = [-targetCoords[0], -targetCoords[1], 0];
         let dLon = endRot[0] - startRot[0]; if (dLon > 180) dLon -= 360; if (dLon < -180) dLon += 360;
         const dLat = endRot[1] - startRot[1];
+        const startScale = globeProj.scale();
+        const endScale = zoomToCountry ? Math.min(550, Math.max(startScale, Math.min(document.getElementById('mapStage').clientWidth || 640, document.getElementById('mapStage').clientHeight || 350) * 0.44) * 1.8) : startScale;
         if (animFrame) cancelAnimationFrame(animFrame);
         const startTime = performance.now();
         function step(now) {
-          const t = Math.min(1, (now - startTime) / 650), eased = 1 - Math.pow(1 - t, 3);
+          const t = Math.min(1, (now - startTime) / 850), eased = 1 - Math.pow(1 - t, 3);
           globeState.rotation = [startRot[0] + dLon * eased, startRot[1] + dLat * eased, 0];
-          globeProj.rotate(globeState.rotation); drawGlobe();
+          globeProj.rotate(globeState.rotation).scale(startScale + (endScale - startScale) * eased);
+          drawGlobe();
           if (t < 1) animFrame = requestAnimationFrame(step);
         }
         animFrame = requestAnimationFrame(step);
       } else {
-        const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350, pt = flatProj(targetCoords);
-        if (pt) { const [tx, ty] = flatProj.translate(); flatProj.translate([tx + (w / 2 - pt[0]), ty + (h / 2 - pt[1])]); }
-        drawGlobe();
+        const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
+        const startScale = flatProj.scale(), endScale = zoomToCountry ? Math.min(520, startScale * 1.7) : startScale;
+        if (animFrame) cancelAnimationFrame(animFrame);
+        const startTranslate = flatProj.translate(), startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / 850), eased = 1 - Math.pow(1 - t, 3);
+          flatProj.scale(startScale + (endScale - startScale) * eased);
+          const pt = flatProj(targetCoords);
+          if (pt) flatProj.translate([startTranslate[0] + (w / 2 - pt[0]) * eased, startTranslate[1] + (h / 2 - pt[1]) * eased]);
+          drawGlobe();
+          if (t < 1) animFrame = requestAnimationFrame(step);
+        }
+        animFrame = requestAnimationFrame(step);
       }
     }
 
