@@ -3007,6 +3007,72 @@ async function admRestoreWorldChallenge() {
     }
   });
 
+  Object.assign(adminText, {
+    "게시물 제목을 수정하세요:": {
+      "en": "Edit the post title:",
+      "ja": "投稿のタイトルを編集してください:",
+      "zh": "请编辑帖子标题：",
+      "es": "Edita el título de la publicación:",
+      "vi": "Chỉnh sửa tiêu đề bài viết:",
+      "fr": "Modifiez le titre de la publication :",
+      "de": "Beitragstitel bearbeiten:",
+      "pt": "Edite o título da publicação:",
+      "hi": "पोस्ट का शीर्षक संपादित करें:",
+      "ar": "عدّل عنوان المنشور:",
+      "ru": "Измените заголовок публикации:",
+      "id": "Edit judul postingan:",
+      "bn": "পোস্টের শিরোনাম সম্পাদনা করুন:",
+      "tr": "Gönderi başlığını düzenleyin:",
+      "th": "แก้ไขชื่อโพสต์:",
+      "it": "Modifica il titolo del post:",
+      "nl": "Bewerk de berichttitel:",
+      "pl": "Edytuj tytuł wpisu:",
+      "tl": "I-edit ang pamagat ng post:"
+    },
+    "게시물 내용을 수정하세요:": {
+      "en": "Edit the post content:",
+      "ja": "投稿内容を編集してください:",
+      "zh": "请编辑帖子内容：",
+      "es": "Edita el contenido de la publicación:",
+      "vi": "Chỉnh sửa nội dung bài viết:",
+      "fr": "Modifiez le contenu de la publication :",
+      "de": "Beitragsinhalt bearbeiten:",
+      "pt": "Edite o conteúdo da publicação:",
+      "hi": "पोस्ट की सामग्री संपादित करें:",
+      "ar": "عدّل محتوى المنشور:",
+      "ru": "Измените текст публикации:",
+      "id": "Edit isi postingan:",
+      "bn": "পোস্টের বিষয়বস্তু সম্পাদনা করুন:",
+      "tr": "Gönderi içeriğini düzenleyin:",
+      "th": "แก้ไขเนื้อหาโพสต์:",
+      "it": "Modifica il contenuto del post:",
+      "nl": "Bewerk de berichtinhoud:",
+      "pl": "Edytuj treść wpisu:",
+      "tl": "I-edit ang nilalaman ng post:"
+    },
+    "관리자 권한으로 삭제하시겠습니까?": {
+      "en": "Delete using administrator privileges?",
+      "ja": "管理者権限で削除しますか？",
+      "zh": "是否使用管理员权限删除？",
+      "es": "¿Eliminar con permisos de administrador?",
+      "vi": "Bạn có muốn xóa bằng quyền quản trị viên không?",
+      "fr": "Supprimer avec les droits d’administrateur ?",
+      "de": "Mit Administratorrechten löschen?",
+      "pt": "Excluir usando privilégios de administrador?",
+      "hi": "क्या एडमिन अधिकारों से हटाएं?",
+      "ar": "هل تريد الحذف باستخدام صلاحيات المسؤول؟",
+      "ru": "Удалить с правами администратора?",
+      "id": "Hapus menggunakan hak administrator?",
+      "bn": "অ্যাডমিন অধিকার দিয়ে মুছবেন?",
+      "tr": "Yönetici yetkileriyle silinsin mi?",
+      "th": "ลบโดยใช้สิทธิ์ผู้ดูแลระบบหรือไม่?",
+      "it": "Eliminare con i privilegi di amministratore?",
+      "nl": "Verwijderen met beheerdersrechten?",
+      "pl": "Usunąć z uprawnieniami administratora?",
+      "tl": "Burahin gamit ang administrator privileges?"
+    }
+  });
+
   const langs=["ko","en","ja","zh","es","vi","fr","de","pt","hi","ar","ru","id","bn","tr","th","it","nl","pl","tl"];
   const originals=new WeakMap();
   let active="ko",busy=false;
