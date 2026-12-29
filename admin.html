@@ -305,6 +305,18 @@
           <thead><tr><th>서비스</th><th>대상국가</th><th>제목/내용</th><th>작성자</th><th>관리</th></tr></thead>
           <tbody id="postsTbody"></tbody>
         </table>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;padding-top:18px;border-top:1px solid #334155;">
+          <div>
+            <h3>❓ ASK THE WORLD 질문 관리</h3>
+            <p style="margin-top:4px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">질문 내용과 답변 수를 확인하고 질문을 수정하거나 삭제할 수 있습니다. (최신 100건)</p>
+          </div>
+          <input id="admQuestionSearch" class="input" style="max-width:260px;" placeholder="질문/작성자/국가 검색..." oninput="renderAdmQuestions()" />
+        </div>
+        <table style="min-width:850px;table-layout:fixed;">
+          <thead><tr><th style="width:95px;">대상국가</th><th style="width:34%;">질문 제목</th><th style="width:105px;">답변 수</th><th style="width:130px;">작성자</th><th style="width:145px;">작성일</th><th style="width:145px;">관리</th></tr></thead>
+          <tbody id="questionsTbody"></tbody>
+        </table>
       </div>
 
 <!-- WORLD VOTE 관리 -->
@@ -646,7 +658,7 @@
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    let allPosts = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
+    let allPosts = [], allQuestions = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
     let chatTotalCount = null, chatCountError = null, chatRoomCounts = {}, chatMessageLoadError = null, chatRoomLoadError = null;
 
     function setAdminTheme(theme) {
@@ -694,9 +706,10 @@
     async function adminLogout() { await sb.auth.signOut(); location.reload(); }
 
     async function loadAdminData() {
-      const [uCnt, pRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes] = await Promise.all([
+      const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
+        sb.from('questions').select('*, profiles!author_id(nickname), answers(id)').order('created_at', { ascending: false }).limit(100),
         sb.from('reports').select('*').order('created_at', { ascending: false }),
         sb.from('translation_cache').select('*').order('created_at', { ascending: false }).limit(100),
         sb.from('chat_rooms').select('*').order('created_at', { ascending: true }),
@@ -707,6 +720,7 @@
       ]);
 
       allPosts = pRes.data || [];
+      allQuestions = qRes.data || [];
       allReports = rRes.data || [];
       allCache = cRes.data || [];
       allRooms = rmRes.data || [];
@@ -727,12 +741,12 @@
       }
 
       document.getElementById('admUsers').textContent = uCnt.count || 0;
-      document.getElementById('admPosts').textContent = allPosts.length;
+      document.getElementById('admPosts').textContent = allPosts.length + allQuestions.length;
       document.getElementById('admPendingReports').textContent = allReports.filter(r => r.status === 'pending').length;
       document.getElementById('admChatMsgs').textContent = chatCountError ? '오류' : (chatTotalCount ?? 0);
       document.getElementById('admCacheCount').textContent = allCache.length;
 
-      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmVotes(); renderCache();
+      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmQuestions(); renderAdmVotes(); renderCache();
     }
 
 // WORLD CHALLENGE 백업 기록 삭제
@@ -1072,6 +1086,100 @@ function renderAdmPosts() {
 }
 
 
+
+function renderAdmQuestions() {
+  const input = document.getElementById('admQuestionSearch');
+  const q = String(input?.value || '').trim().toLocaleLowerCase();
+  const tbody = document.getElementById('questionsTbody');
+  if (!tbody) return;
+  const list = allQuestions.filter(item => {
+    const haystack = [
+      item.title || '',
+      item.profiles?.nickname || '',
+      item.target_country_code || '',
+      item.body || ''
+    ].join(' ').toLocaleLowerCase();
+    return !q || haystack.includes(q);
+  });
+
+  tbody.innerHTML = list.map(item => {
+    const answerCount = Array.isArray(item.answers) ? item.answers.length : 0;
+    const date = item.created_at ? new Date(item.created_at).toLocaleString() : '-';
+    return `
+      <tr>
+        <td>${esc(item.target_country_code || 'ALL')}</td>
+        <td>
+          <strong>${esc(item.title || '(제목 없음)')}</strong>
+          <details style="margin-top:5px;">
+            <summary style="cursor:pointer;color:#93c5fd;font-size:.8rem;">질문 내용 보기</summary>
+            <div style="white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;padding:8px 0;font-size:.85rem;">${esc(item.body || item.title || '')}</div>
+          </details>
+        </td>
+        <td>${answerCount}개</td>
+        <td>${esc(item.profiles?.nickname || '-')}</td>
+        <td>${esc(date)}</td>
+        <td>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="admEditQuestion('${item.id}')">수정</button>
+            <button type="button" class="btn btn-danger" onclick="admDeleteQuestion('${item.id}')">삭제</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="6">등록된 ASK THE WORLD 질문이 없습니다.</td></tr>';
+}
+
+async function admEditQuestion(id) {
+  const question = allQuestions.find(item => item.id === id);
+  if (!question) return alert('질문을 찾을 수 없습니다.');
+
+  const title = prompt('질문 제목을 수정하세요:', question.title || '');
+  if (title === null) return;
+  if (!title.trim()) return alert('질문 제목을 입력해 주세요.');
+  if (title.trim() === question.title) return;
+
+  const { data, error } = await sb.from('questions')
+    .update({ title: title.trim(), origin_lang: admDetectLang(title.trim()) })
+    .eq('id', id)
+    .select('id')
+    .maybeSingle();
+
+  if (error) {
+    console.error('관리자 질문 수정 오류:', error);
+    return alert('질문 수정 실패: ' + error.message);
+  }
+  if (!data) return alert('질문을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.');
+
+  alert('ASK THE WORLD 질문이 수정되었습니다.');
+  await loadAdminData();
+}
+
+async function admDeleteQuestion(id) {
+  const question = allQuestions.find(item => item.id === id);
+  if (!question) return alert('질문을 찾을 수 없습니다.');
+  const answerCount = Array.isArray(question.answers) ? question.answers.length : 0;
+  const warning = answerCount
+    ? '\\n이 질문에 등록된 답변 ' + answerCount + '개도 함께 삭제될 수 있습니다.'
+    : '';
+  if (!confirm('ASK THE WORLD 질문을 삭제하시겠습니까?' + warning)) return;
+
+  const { error } = await sb.from('questions').delete().eq('id', id);
+  if (error) {
+    console.error('관리자 질문 삭제 오류:', error);
+    return alert('질문 삭제 실패: ' + error.message);
+  }
+
+  const { data: remaining, error: verifyError } = await sb.from('questions')
+    .select('id').eq('id', id).maybeSingle();
+  if (verifyError) return alert('삭제 여부 확인 실패: ' + verifyError.message);
+  if (remaining) return alert('질문이 아직 남아 있습니다. 관리자 삭제 권한을 확인해 주세요.');
+
+  allQuestions = allQuestions.filter(item => item.id !== id);
+  renderAdmQuestions();
+  document.getElementById('admPosts').textContent = allPosts.length + allQuestions.length;
+  alert('ASK THE WORLD 질문이 삭제되었습니다.');
+  await loadAdminData();
+}
 
 async function admDeletePost(id) {
   if (!confirm('관리자 권한으로 삭제하시겠습니까?')) return;
