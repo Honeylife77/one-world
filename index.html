@@ -4616,7 +4616,7 @@ function initSameTimeTemperatureOptions() {
 }
 function parseSameTimeWeatherInfo(value) {
   const text = String(value || '');
-  const tempMatch = text.match(/(-?\\d+)\\s*°?\\s*C?/i);
+  const tempMatch = text.match(/(-?\d+)\s*°?\s*C?/i);
   const conditionMap = [
     ['partly_cloudy', /구름 조금|부분적으로 흐림|partly cloudy|晴れ時々曇り|多云间晴|parcialmente nublado|có mây|partiellement nuageux/i],
     ['cloudy', /흐림|구름 많|cloudy|曇り|阴天|nublado|nhiều mây|nuageux/i],
@@ -4697,8 +4697,8 @@ document.getElementById('compBody').style.display = 'block';
        if (service_type === 'same_time') {
          const conditionSelect = document.getElementById('compWeatherCondition');
          const conditionText = conditionSelect.options[conditionSelect.selectedIndex].textContent.trim();
-         const conditionIcon = conditionText.split(/\\s+/)[0];
-         const conditionLabel = conditionText.replace(/^\\S+\\s*/, '');
+         const conditionIcon = conditionText.split(/\s+/)[0];
+         const conditionLabel = conditionText.replace(/^\\S+\s*/, '');
          const temperature = document.getElementById('compWeatherTemp').value;
          weather_info = `${conditionIcon} ${conditionLabel} · 현지 체감 ${temperature}°C`;
        }
