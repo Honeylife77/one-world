@@ -34,6 +34,24 @@ create table if not exists public.user_message_blocks (
 alter table public.direct_messages enable row level security;
 alter table public.user_message_blocks enable row level security;
 
+create or replace function public.is_direct_message_blocked(p_sender_id uuid, p_recipient_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+      from public.user_message_blocks b
+     where (b.blocker_id = p_sender_id and b.blocked_id = p_recipient_id)
+        or (b.blocker_id = p_recipient_id and b.blocked_id = p_sender_id)
+  );
+$;
+
+revoke all on function public.is_direct_message_blocked(uuid, uuid) from public;
+grant execute on function public.is_direct_message_blocked(uuid, uuid) to authenticated;
+
 drop policy if exists "Users read their own direct messages" on public.direct_messages;
 create policy "Users read their own direct messages"
 on public.direct_messages for select to authenticated
@@ -49,17 +67,13 @@ on public.direct_messages for insert to authenticated
 with check (
   sender_id = auth.uid()
   and recipient_id <> auth.uid()
-  and not exists (
-    select 1 from public.user_message_blocks b
-    where (b.blocker_id = auth.uid() and b.blocked_id = recipient_id)
-       or (b.blocker_id = recipient_id and b.blocked_id = auth.uid())
-  )
+  and not public.is_direct_message_blocked(auth.uid(), recipient_id)
 );
 
 drop policy if exists "Users view their own message blocks" on public.user_message_blocks;
 create policy "Users view their own message blocks"
 on public.user_message_blocks for select to authenticated
-using (blocker_id = auth.uid() or blocked_id = auth.uid());
+using (blocker_id = auth.uid());
 
 drop policy if exists "Users create their own message blocks" on public.user_message_blocks;
 create policy "Users create their own message blocks"
