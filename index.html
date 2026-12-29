@@ -5004,7 +5004,6 @@ function renderCommentsTree(postId, comments) {
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-              ${p.service_type !== 'good_thing' && !isGuide && p.author_country_code === p.target_country_code ? `<span class="badge badge-green">${escapeHtml(ui('localBadge'))}</span>` : ''}
             </div>
           </div>
           ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text)}</div>` : ''}
