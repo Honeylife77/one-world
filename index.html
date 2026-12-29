@@ -7071,7 +7071,7 @@ function updateBoardViewButtons() {
       if (raw === '로그인되었습니다!') return ui('toastSignedIn');
       if (raw === '🎉 로그인되었습니다!') return '🎉 ' + ui('toastSignedIn');
       if (raw === '✉️ 새 쪽지가 도착했습니다.') return '✉️ ' + ui('wmNewMessage');
-      if (/^✉️ 읽지 않은 쪽지가 \\d+개 있습니다\\.$/.test(raw)) return raw;
+      if (/^✉️ 읽지 않은 쪽지가 \d+개 있습니다\.$/.test(raw)) return raw;
       // 랜덤 국가 알림에는 한국어 국가명이 포함되므로 일반 오류로 치환하지 않습니다.
       if (raw.startsWith('🎲 ')) return raw;
       const prefixes = [['댓글 수정 실패: ','commentUpdateFailed'],['댓글 삭제 실패: ','commentDeleteFailed'],['답변 수정 실패: ','answerUpdateFailed'],['답변 삭제 실패: ','answerDeleteFailed'],['질문 수정에 실패했습니다.','questionSaveFailed'],['질문 삭제 실패: ','questionDeleteFailed'],['게시물 삭제 실패: ','postDeleteFailed']];
