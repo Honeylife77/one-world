@@ -3527,7 +3527,9 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const author = m.profiles?.nickname || '회원';
         const c = COUNTRY_MAP[m.author_country_code] || COUNTRIES[0];
         const cname = getLocalizedCountryName(c);
-        const t = getT('chat_' + m.id, m.body, m.origin_lang);
+        // 저장된 언어 코드가 잘못되어 있어도 실제 한글 본문이면 한국어 원문으로 처리
+        const messageLang = /[가-힣]/.test(m.body || '') ? 'ko' : (m.origin_lang || 'en');
+        const t = getT('chat_' + m.id, m.body, messageLang);
         const timeStr = new Date(m.created_at).toLocaleTimeString(targetLang, { hour: '2-digit', minute: '2-digit' });
         const showOrig = dataStore.showOriginSet.has('chat_' + m.id);
         return `
@@ -3539,9 +3541,9 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
             ${m.reply_preview ? `<div class="chat-reply-quote">↩️ ${escapeHtml(m.reply_preview)}</div>` : ''}
             ${m.image_url ? `<img src="${escapeHtml(m.image_url)}" alt="채팅 사진" class="chat-message-image" onclick="openChatImage(this.src)" role="button" tabindex="0" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openChatImage(this.src);}" />` : ''}
             <div style="font-size:0.92rem;">${escapeHtml(t.text)}</div>
-            ${m.origin_lang !== targetLang ? `
+            ${messageLang !== targetLang ? `
               <div class="chat-trans-tag">
-                <span>${showOrig ? `📄 ${ui('chatOrigin')} (${m.origin_lang.toUpperCase()})` : `🌐 ${targetLang.toUpperCase()} · ${ui('chatAutoTranslation')}`}</span>
+                <span>${showOrig ? `📄 ${ui('chatOrigin')} (${messageLang.toUpperCase()})` : `🌐 ${targetLang.toUpperCase()} · ${ui('chatAutoTranslation')}`}</span>
                 <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.68rem;" onclick="toggleOrigin('chat_${m.id}')">${showOrig ? ui('chatShowTranslation') : ui('chatShowOriginal')}</button>
               </div>
             ` : ''}
