@@ -822,7 +822,6 @@
           <button class="nav-tab" data-tab="sametime">🕒 SAME TIME</button>
           <button class="nav-tab" data-tab="good">💖 ONE GOOD THING</button>
           <button class="nav-tab" data-tab="challenge">🧩 WORLD CHALLENGE</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="openErrorReportBoard()" data-i18n="btnErrorReport">🐞 오류 보고</button>
         </nav>
       </div>
     </div>
@@ -838,6 +837,7 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="btn btn-soft btn-sm" onclick="exploreRandomCountry()" data-i18n="btnRandom">🎲 랜덤 나라 탐험</button>
         <button class="btn btn-primary btn-sm" onclick="switchTab('chat')" data-i18n="btnOpenChat">🗨️ 실시간 WORLD CHAT</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="openErrorReportBoard()" data-i18n="btnErrorReport">🐞 오류 보고</button>
       </div>
     </div>
 
@@ -2698,7 +2698,7 @@ function applyUiLanguage(lang) {
       document.getElementById('cntCountries').textContent = ui('statCountriesVal');
       document.getElementById('cntTrans').textContent = ui('statTransVal');
 
-      const talkList = dataStore.posts.filter(p => p.service_type === 'talk');
+      const talkList = dataStore.posts.filter(p => p.service_type === 'talk' && p.category !== '오류 보고');
       const countryList = dataStore.posts.filter(p => p.service_type === 'my_country');
       document.getElementById('coreTalkCount').textContent = `${talkList.length}`;
       document.getElementById('coreCountryCount').textContent = `${countryList.length}`;
@@ -4071,7 +4071,10 @@ for (const f of files.slice(0, Math.max(0, 4 - composerExistingImages.length))) 
 }
       if (videoUrl) media_urls.push({ type: 'video', url: videoUrl });
 
-      const payload = { service_type, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, media_urls };
+      // error_report는 전용 게시판 UI에서 관리하되 DB에는 기존 허용 서비스 유형(talk)으로 저장한다.
+      const storedServiceType = service_type === 'error_report' ? 'talk' : service_type;
+      const storedCategory = service_type === 'error_report' ? '오류 보고' : category;
+      const payload = { service_type: storedServiceType, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category: storedCategory, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, media_urls };
       const { error } = editId ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id) : await sb.from('posts').insert(payload);
       if (error) return toast(localizeBackendError(error));
       // 게시글 저장 성공 후 삭제 대상으로 지정한 기존 사진 파일 정리
@@ -4409,7 +4412,7 @@ function renderCommentsTree(postId, comments) {
 
     function renderTalk() {
       const c = pickers.talkCountryPicker?.getValue() || 'ALL', cat = document.getElementById('talkCatFilter').value, bm = document.getElementById('talkBookmarkOnly').checked, fl = document.getElementById('talkFollowOnly').checked, q = document.getElementById('talkSearch').value.trim().toLowerCase();
-      const items = dataStore.posts.filter(p => p.service_type==='talk' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
+      const items = dataStore.posts.filter(p => p.service_type==='talk' && p.category !== '오류 보고' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat) && (!bm||dataStore.bookmarks.has(p.id)) && (!fl||matchesFollowFilter(p)) && (!q||(p.title+p.body+(p.hashtags||[]).join(' ')).toLowerCase().includes(q)));
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
     }
@@ -4420,7 +4423,7 @@ function renderCommentsTree(postId, comments) {
 
     function renderErrorReports() {
       const items = dataStore.posts
-        .filter(post => post.service_type === 'error_report')
+        .filter(post => post.service_type === 'error_report' || (post.service_type === 'talk' && post.category === '오류 보고'))
         .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
       document.getElementById('errorReportGrid').innerHTML =
         items.map(renderPostCard).join('') ||
@@ -5623,7 +5626,7 @@ async function openAdminPostLink() {
     error_report: 'error'
   };
 
-  const targetTab = tabMap[post.service_type];
+  const targetTab = post.category === '오류 보고' ? 'error' : tabMap[post.service_type];
 
   if (!targetTab) {
     toast('이 게시물의 서비스 메뉴를 찾을 수 없습니다.');
@@ -5920,7 +5923,7 @@ function openMyActivity(type, id) {
       error_report: 'error'
     };
 
-    tab = tabMap[item.service_type];
+    tab = item.category === '오류 보고' ? 'error' : tabMap[item.service_type];
   } else if (type === 'question') {
     tab = 'ask';
   } else if (type === 'vote') {
