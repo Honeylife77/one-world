@@ -5032,6 +5032,73 @@ composerOriginalImages = [];
 window.openReplyInputs = window.openReplyInputs || new Set();
 let editingCommentId = null;
 const COMMENT_EMOJIS = ['👋','😊','😂','🤣','🥰','😍','❤️','💕','😭','👍','🙏','👏','🙌','🎉','🔥','💯','😎','😘','💪','🤔','🌍','✈️'];
+
+// 댓글·답변 공통 사진 첨부 (WORLD CHAT과 동일한 카메라 아이콘)
+function composeMediaFromForm(form) {
+  try { return JSON.parse(form?.dataset.composeMedia || '[]').filter(x => x && x.type === 'image' && x.url); }
+  catch (_) { return []; }
+}
+function renderComposePhotoPreview(form) {
+  const box = form?.querySelector('[data-compose-photo-preview]');
+  if (!box) return;
+  const existing = composeMediaFromForm(form);
+  const fresh = form.__composeFiles || [];
+  box.innerHTML = [...existing.map((m,i)=>({url:m.url,existing:true,index:i})), ...fresh.map((f,i)=>({url:URL.createObjectURL(f),existing:false,index:i}))].map(item => `
+    <div style="position:relative;width:100px;height:82px;">
+      <img src="${escapeHtml(item.url)}" alt="첨부 사진" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+      <button type="button" onclick="removeComposePhoto(this,${item.existing ? 'true' : 'false'},${item.index})" style="position:absolute;top:3px;right:3px;background:#dc2626;color:white;border:0;border-radius:50%;width:23px;height:23px;cursor:pointer;">✕</button>
+    </div>`).join('');
+  box.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;';
+}
+function removeComposePhoto(button, isExisting, index) {
+  const form = button?.closest('form'); if (!form) return;
+  if (isExisting) { const media = composeMediaFromForm(form); media.splice(index,1); form.dataset.composeMedia = JSON.stringify(media); }
+  else { (form.__composeFiles || []).splice(index,1); }
+  renderComposePhotoPreview(form);
+}
+document.addEventListener('change', event => {
+  const input = event.target.closest('[data-compose-photo-input]');
+  if (!input) return;
+  const form = input.closest('form'); if (!form) return;
+  form.__composeFiles = form.__composeFiles || [];
+  const count = composeMediaFromForm(form).length + form.__composeFiles.length;
+  for (const file of [...input.files]) {
+    if (!file.type.startsWith('image/')) continue;
+    if (count + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
+    form.__composeFiles.push(file);
+  }
+  input.value = '';
+  renderComposePhotoPreview(form);
+});
+async function uploadComposePhotos(form) {
+  const media = composeMediaFromForm(form);
+  const uploadedPaths = [];
+  for (const file of (form.__composeFiles || [])) {
+    const blob = await optimizeImage(file);
+    if (!blob) throw new Error('사진을 처리하지 못했습니다.');
+    const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+    const { error } = await sb.storage.from('oneworld-media').upload(path, blob, {contentType:'image/jpeg'});
+    if (error) {
+      if (uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploadedPaths);
+      throw error;
+    }
+    uploadedPaths.push(path);
+    media.push({type:'image',url:sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl});
+  }
+  return {media, uploadedPaths};
+}
+function renderAttachedMedia(media) {
+  const images = (media || []).filter(m => m?.type === 'image' && m.url);
+  if (!images.length) return '';
+  return `<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;">${images.map(m=>`<img class="content-photo" src="${escapeHtml(m.url)}" alt="첨부 사진" style="width:110px;height:90px;object-fit:cover;border-radius:8px;cursor:pointer;">`).join('')}</div>`;
+}
+function getComposeRemovedPaths(oldMedia, newMedia) {
+  const keep = new Set((newMedia || []).map(m=>m.url));
+  return (oldMedia || []).filter(m=>m?.url && !keep.has(m.url)).map(m=>{
+    try { return decodeURIComponent(new URL(m.url).pathname.split('/oneworld-media/')[1] || ''); } catch (_) { return ''; }
+  }).filter(Boolean);
+}
+
 function renderCommentEmojiTools() {
   return '<div class="comment-compose-tools" aria-label="이모티콘">' +
     COMMENT_EMOJIS.map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('') +
@@ -5182,6 +5249,8 @@ async function submitComment(e, postId, parentId = null) {
   const body = input?.value.trim();
 
   if (!body) return;
+  let uploaded;
+  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('사진 업로드에 실패했습니다.'); }
 
   const { error } = await sb.from('comments').insert({
     post_id: postId,
@@ -5189,10 +5258,12 @@ async function submitComment(e, postId, parentId = null) {
     author_id: currentUser.id,
     author_country_code: currentProfile.country_code,
     body,
-    origin_lang: detectLang(body)
+    origin_lang: detectLang(body),
+    media_urls: uploaded.media
   });
 
   if (error) {
+    if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
     console.error('댓글 작성 오류:', error);
     return toast(ui('commentPostFailed'));
   }
@@ -5249,10 +5320,18 @@ async function saveCommentEdit(event, cid) {
   const form = event.currentTarget;
   const body = String(form.querySelector('[data-comment-input]')?.value || '').trim();
   if (!body) return toast(ui('commentEmpty'));
-  const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body) })
+  const oldMedia = composeMediaFromForm(form);
+  let uploaded;
+  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('사진 업로드에 실패했습니다.'); }
+  const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body), media_urls: uploaded.media })
     .eq('id', cid).eq('author_id', currentUser.id).select('id').maybeSingle();
-  if (error) { console.error('댓글 수정 오류:', error); return toast('댓글 수정 실패: ' + error.message); }
-  if (!data) return toast(ui('commentNoUpdate'));
+  if (error || !data) {
+    if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
+    if (error) console.error('댓글 수정 오류:', error);
+    return toast(error ? '댓글 수정 실패: ' + error.message : ui('commentNoUpdate'));
+  }
+  const removedPaths = getComposeRemovedPaths(oldMedia, uploaded.media);
+  if (removedPaths.length) await sb.storage.from('oneworld-media').remove(removedPaths);
   endCommentCompose(form);
   editingCommentId = null;
   const postId = form.closest('.post-card')?.id?.replace('post-', '');
@@ -5311,20 +5390,22 @@ function renderCommentsTree(postId, comments) {
           </div>
         </div>
         ${isEditing ? `
-          <form id="comment-edit-form-${c.id}" class="comment-compose-form" onsubmit="saveCommentEdit(event,'${c.id}')">
+          <form id="comment-edit-form-${c.id}" class="comment-compose-form" data-compose-media='${escapeHtml(JSON.stringify((c.media_urls || []).filter(m => m.type === 'image')))}' onsubmit="saveCommentEdit(event,'${c.id}')">
             <textarea class="input comment-compose-input" data-comment-input rows="1" required>${escapeHtml(c.body || '')}</textarea>
             ${renderCommentEmojiTools()}
+            ${`<label for="comment-edit-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-edit-photos-${c.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentEdit(this)">${escapeHtml(ui('cancel'))}</button>
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}`}
         ${!isReply ? `
-          <form id="reply-form-${c.id}" class="comment-compose-form" onsubmit="submitComment(event,'${postId}','${c.id}')"
+          <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
             <textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phReply'))}" required></textarea>
             ${renderCommentEmojiTools()}
+            ${`<label for="reply-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="reply-photos-${c.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button>
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
@@ -5901,18 +5982,18 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               </div>
             </div>
 
-            <div style="margin-top:3px;">
-              A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}
-            </div>
+            <div style="margin-top:3px;">A. ${escapeHtml(getT(a.id, a.body, a.origin_lang).text)}</div>
+            ${renderAttachedMedia(a.media_urls)}
           </div>
         `).join('')}
 
         ${!q.is_closed ? `
-          <form class="comment-compose-form ask-answer-form" onsubmit="submitAnswer(event,'${q.id}')">
+          <form class="comment-compose-form ask-answer-form" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
             <input class="input comment-compose-input" data-comment-input
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
             ${renderCommentEmojiTools()}
+            ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelAnswerCompose(this)">
                 ${escapeHtml(ui('cancel'))}
@@ -6073,7 +6154,15 @@ async function submitQuestion(e) {
   toast(ui('questionCreateSuccess'));
 }
 
-    async function submitAnswer(e, qid) { e.preventDefault(); if (!currentUser) return openAuthModal(); const body = e.target.querySelector('input').value.trim(); await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) }); await loadAllFromSupabase(); }
+    async async function submitAnswer(e, qid) {
+  e.preventDefault(); if (!currentUser) return openAuthModal();
+  const form=e.currentTarget, body=form.querySelector('[data-comment-input]')?.value.trim();
+  if (!body) return toast(ui('answerEmpty'));
+  let uploaded; try { uploaded=await uploadComposePhotos(form); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('사진 업로드에 실패했습니다.'); }
+  const {error}=await sb.from('answers').insert({question_id:qid,author_id:currentUser.id,country_code:currentProfile.country_code,body,origin_lang:detectLang(body),media_urls:uploaded.media});
+  if(error){if(uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths); console.error('답변 등록 실패:',error); return toast('답변 등록에 실패했습니다: '+error.message);}
+  await loadAllFromSupabase();
+}
     
 // ASK THE WORLD 답변 수정: 큰 편집 모달 사용
 async function editAnswer(aid) {
@@ -6085,6 +6174,9 @@ async function editAnswer(aid) {
   document.getElementById('askAnswerEditId').value = aid;
   document.getElementById('askAnswerEditBody').value = answer.body || '';
   document.getElementById('askAnswerEditEmojiTools').innerHTML = renderCommentEmojiTools();
+  const editForm=document.querySelector('#askAnswerEditModal .ask-answer-edit-form');
+  editForm.dataset.composeMedia=JSON.stringify((answer.media_urls||[]).filter(m=>m.type==='image'));
+  editForm.__composeFiles=[]; renderComposePhotoPreview(editForm);
   openModal('askAnswerEditModal');
   requestAnimationFrame(() => {
     const input = document.getElementById('askAnswerEditBody');
@@ -6100,16 +6192,21 @@ async function submitAskAnswerEdit(event) {
   const body = document.getElementById('askAnswerEditBody').value.trim();
   if (!body) return toast(ui('answerEmpty'));
 
+  const editForm=document.querySelector('#askAnswerEditModal .ask-answer-edit-form');
+  const oldMedia=composeMediaFromForm(editForm);
+  let uploaded; try { uploaded=await uploadComposePhotos(editForm); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('사진 업로드에 실패했습니다.'); }
   const { data, error } = await sb.from('answers')
-    .update({ body, origin_lang: detectLang(body) })
+    .update({ body, origin_lang: detectLang(body), media_urls: uploaded.media })
     .eq('id', aid).eq('author_id', currentUser.id)
     .select('id').maybeSingle();
 
-  if (error) {
+  if (error || !data) {
+    if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
     console.error('답변 수정 오류:', error);
     return toast('답변 수정 실패: ' + error.message);
   }
-  if (!data) return toast(ui('answerNoUpdate'));
+  const removedPaths=getComposeRemovedPaths(oldMedia,uploaded.media);
+  if(removedPaths.length) await sb.storage.from('oneworld-media').remove(removedPaths);
   closeModal('askAnswerEditModal');
   await loadAllFromSupabase();
   toast(ui('answerUpdated'));
@@ -7355,6 +7452,7 @@ function updateBoardViewButtons() {
       <label for="askAnswerEditBody" style="font-size:0.9rem;font-weight:600;">답변 내용</label>
       <textarea id="askAnswerEditBody" class="input comment-compose-input" data-comment-input rows="8" required></textarea>
       <div id="askAnswerEditEmojiTools"></div>
+      ${camera.replaceAll("COMPOSE_INPUT_ID","askAnswerEditPhotos")}
       <div class="comment-compose-actions">
         <button type="button" class="btn btn-outline" onclick="closeModal('askAnswerEditModal')" data-i18n="cancel">취소</button>
         <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
