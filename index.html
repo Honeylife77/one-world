@@ -815,6 +815,10 @@
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblLangCode">대표 언어 / 코드</span><strong id="selectedCountryLang">Multi / ALL</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblCountryPosts">해당 국가 게시물</span><strong id="selectedCountryPosts" data-i18n="valReady">탐험 준비 완료</strong></div>
               <div style="display:flex;justify-content:space-between;"><span data-i18n="lblMembers">가입 회원 수</span><strong id="selectedCountryMembers">집계 중...</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblArea">국토 면적</span><strong id="selectedCountryArea">-</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblPopulation">인구</span><strong id="selectedCountryPopulation">-</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblCurrency">통화</span><strong id="selectedCountryCurrency">-</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span data-i18n="lblExchangeRate">원화 환율</span><strong id="selectedCountryExchange">-</strong></div>
             </div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1974,6 +1978,17 @@ async function setBoardViewMode(boardKey, mode) {
       vi:{globeTitle:'🌐 Địa cầu 3D tương tác & bản đồ hoạt động',globeSub:'Các quốc gia được tô sáng có câu chuyện mới. Nhấp vào quốc gia để khám phá.',btnGlobe:'🌐 Địa cầu 3D',btnFlat:'🗺️ Bản đồ thế giới',globalTitle:'🌍 Toàn cầu',selectedGlobalMeta:'Chọn một quốc gia trên địa cầu để xem giờ địa phương và thông tin chi tiết.',lblLocalTime:'Giờ địa phương',lblLangCode:'Ngôn ngữ / Mã quốc gia',lblCountryPosts:'Bài đăng của quốc gia',lblMembers:'Thành viên đã đăng ký',valSelectCountry:'Chọn một quốc gia',valReady:'Sẵn sàng khám phá',btnWriteCountry:'✏️ Viết tại đây',btnAskCountry:'❓ Hỏi quốc gia này',btnViewCountry:'🏯 Hướng dẫn địa phương',btnShareView:'🔗 Chia sẻ chế độ xem',globeLoading:'🌐 Đang tải địa cầu...',continentAsia:'Châu Á',continentEurope:'Châu Âu',continentAmericas:'Châu Mỹ',continentAfrica:'Châu Phi',continentOceania:'Châu Đại Dương'},
       fr:{globeTitle:'🌐 Globe 3D interactif et carte des activités',globeSub:'Les pays en surbrillance ont de nouvelles histoires. Cliquez sur un pays pour explorer.',btnGlobe:'🌐 Globe 3D',btnFlat:'🗺️ Carte du monde',globalTitle:'🌍 Monde',selectedGlobalMeta:'Sélectionnez un pays sur le globe pour voir son heure locale et ses informations.',lblLocalTime:'Heure locale',lblLangCode:'Langue / Code',lblCountryPosts:'Publications du pays',lblMembers:'Membres inscrits',valSelectCountry:'Sélectionnez un pays',valReady:'Prêt à explorer',btnWriteCountry:'✏️ Écrire ici',btnAskCountry:'❓ Poser une question à ce pays',btnViewCountry:'🏯 Guides locaux',btnShareView:'🔗 Partager la vue',globeLoading:'🌐 Chargement du globe...',continentAsia:'Asie',continentEurope:'Europe',continentAmericas:'Amériques',continentAfrica:'Afrique',continentOceania:'Océanie'}
     };
+    const UI_COUNTRY_FACTS_I18N = {
+      ko:{lblArea:'국토 면적',lblPopulation:'인구',lblCurrency:'통화',lblExchangeRate:'원화 환율',countryInfoLoading:'정보 조회 중...',countryInfoUnavailable:'정보 확인 불가',exchangeUnavailable:'환율 확인 불가'},
+      en:{lblArea:'Area',lblPopulation:'Population',lblCurrency:'Currency',lblExchangeRate:'Exchange to KRW',countryInfoLoading:'Loading information...',countryInfoUnavailable:'Unavailable',exchangeUnavailable:'Rate unavailable'},
+      ja:{lblArea:'面積',lblPopulation:'人口',lblCurrency:'通貨',lblExchangeRate:'韓国ウォン為替レート',countryInfoLoading:'情報を読み込み中...',countryInfoUnavailable:'情報を取得できません',exchangeUnavailable:'為替レートを取得できません'},
+      zh:{lblArea:'国土面积',lblPopulation:'人口',lblCurrency:'货币',lblExchangeRate:'韩元汇率',countryInfoLoading:'正在加载信息...',countryInfoUnavailable:'无法获取信息',exchangeUnavailable:'无法获取汇率'},
+      es:{lblArea:'Superficie',lblPopulation:'Población',lblCurrency:'Moneda',lblExchangeRate:'Tipo de cambio a KRW',countryInfoLoading:'Cargando información...',countryInfoUnavailable:'No disponible',exchangeUnavailable:'Tipo de cambio no disponible'},
+      vi:{lblArea:'Diện tích',lblPopulation:'Dân số',lblCurrency:'Tiền tệ',lblExchangeRate:'Tỷ giá sang KRW',countryInfoLoading:'Đang tải thông tin...',countryInfoUnavailable:'Không có thông tin',exchangeUnavailable:'Không có tỷ giá'},
+      fr:{lblArea:'Superficie',lblPopulation:'Population',lblCurrency:'Devise',lblExchangeRate:'Taux de change en KRW',countryInfoLoading:'Chargement des informations...',countryInfoUnavailable:'Indisponible',exchangeUnavailable:'Taux indisponible'}
+    };
+    for (const [language, values] of Object.entries(UI_COUNTRY_FACTS_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     for (const [language, values] of Object.entries(UI_GLOBE_PANEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_GLOBE_COUNT_I18N = {
@@ -2547,12 +2562,29 @@ function applyUiLanguage(lang) {
       SM:[12.45,43.94], JM:[-77.3,18.1], JO:[36.2,31.2], HK:[114.17,22.3], MO:[113.54,22.2]
     };
 
+    function normalizeMapCountryName(value) {
+      return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+    }
     function resolveCountryFromFeature(feat) {
       const name = feat?.properties?.name || '';
-      if (NAME_TO_CODE[name]) return COUNTRY_MAP[NAME_TO_CODE[name]];
-      const low = name.toLowerCase();
-      return COUNTRIES.find(c => c.en.toLowerCase() === low) || COUNTRIES.find(c => c.en.toLowerCase().includes(low)) || null;
+      if (NAME_TO_CODE[name] && COUNTRY_MAP[NAME_TO_CODE[name]]) return COUNTRY_MAP[NAME_TO_CODE[name]];
+      const normalized = normalizeMapCountryName(name);
+      const direct = COUNTRIES.find(c => [c.en, c.native, c.ko, c.name].some(v => v && normalizeMapCountryName(v) === normalized));
+      if (direct) return direct;
+      const aliases = {
+        unitedstatesofamerica:'US',southkorea:'KR',republicofkorea:'KR',korea:'KR',
+        russianfederation:'RU',czechrepublic:'CZ',democraticrepublicofthecongo:'CD',
+        republicofthecongo:'CG',ivorycoast:'CI',swaziland:'SZ',macedonia:'MK',
+        unitedkingdomofgreatbritainandnorthernireland:'GB',iranislamicrepublicof:'IR',
+        syrianarabrepublic:'SY',laopeoplesdemocraticrepublic:'LA',bruneidarussalam:'BN',
+        myanmarburma:'MM',tanzaniaunitedrepublicof:'TZ',boliviaplurinationalstateof:'BO',
+        venezuelabolivarianrepublicof:'VE',moldovarepublicof:'MD',micronesiafederatedstatesof:'FM',
+        palestinestateof:'PS',bahamas:'BS',gambia:'GM'
+      };
+      const aliasCode = aliases[normalized];
+      return aliasCode ? (COUNTRY_MAP[aliasCode] || null) : null;
     }
+
     function getLargestPolygonCentroid(feat) {
       if (!feat?.geometry) return null;
       if (feat.geometry.type === 'Polygon') return d3.geoCentroid(feat);
@@ -2570,7 +2602,9 @@ function applyUiLanguage(lang) {
       if (!code || code === 'ALL') return null;
       if (COUNTRY_COORDS_OVERRIDE[code]) return COUNTRY_COORDS_OVERRIDE[code];
       const feat = globeState.features.find(f => resolveCountryFromFeature(f)?.code === code);
-      return feat ? getLargestPolygonCentroid(feat) : null;
+      if (feat) return getLargestPolygonCentroid(feat);
+      const latlng = selectedCountryInfoCache[code]?.latlng;
+      return Array.isArray(latlng) && latlng.length === 2 ? [latlng[1], latlng[0]] : null;
     }
 
     async function initWorldMap() {
@@ -2681,10 +2715,13 @@ function applyUiLanguage(lang) {
     setInterval(() => { if (globeState.ready && globeState.mode === 'globe' && globeState.spinning && activeTab === 'home') { globeState.rotation[0] += 0.35; globeProj.rotate(globeState.rotation); drawGlobe(); } }, 60);
 
     function exploreRandomCountry() {
-      if (!COUNTRIES.length) return;
-      const rand = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
+      const available = COUNTRIES.filter(c => c && c.code && COUNTRY_MAP[c.code]);
+      if (!available.length) return;
+      let candidates = available.filter(c => c.code !== globalCountryFilter);
+      if (!candidates.length) candidates = available;
+      const rand = candidates[Math.floor(Math.random() * candidates.length)];
       selectGlobalCountry(rand.code);
-      toast(`🎲 ${rand.flag} ${currentProfile.preferred_lang==='ko'?rand.ko:rand.en}`);
+      toast(`🎲 ${rand.flag || '🌍'} ${getLocalizedCountryName(rand)}`);
     }
 
     function selectGlobalCountry(code) {
@@ -2728,6 +2765,57 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
   ) + ui('memberCountUnit');
 }
 
+const selectedCountryInfoCache = {};
+let selectedCountryInfoRequest = 0;
+function formatCountryFactNumber(value) {
+  return Number(value || 0).toLocaleString(currentProfile.preferred_lang || 'ko', { maximumFractionDigits: 0 });
+}
+async function loadSelectedCountryFacts(country) {
+  const requestId = ++selectedCountryInfoRequest, code = country.code;
+  const areaEl = document.getElementById('selectedCountryArea');
+  const populationEl = document.getElementById('selectedCountryPopulation');
+  const currencyEl = document.getElementById('selectedCountryCurrency');
+  const exchangeEl = document.getElementById('selectedCountryExchange');
+  if (!areaEl || !populationEl || !currencyEl || !exchangeEl) return;
+  [areaEl,populationEl,currencyEl,exchangeEl].forEach(el => el.textContent = ui('countryInfoLoading'));
+  try {
+    let facts = selectedCountryInfoCache[code];
+    if (!facts) {
+      const response = await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}?fields=name,area,population,currencies,latlng`);
+      if (!response.ok) throw new Error(`Country data HTTP ${response.status}`);
+      const payload = await response.json(), data = Array.isArray(payload) ? payload[0] : payload;
+      if (!data) throw new Error('Country data is empty');
+      const currencyEntry = Object.entries(data.currencies || {})[0] || [];
+      facts = {area:Number.isFinite(data.area)?data.area:null,population:Number.isFinite(data.population)?data.population:null,
+        currencyCode:currencyEntry[0]||'',currencyName:currencyEntry[1]?.name||currencyEntry[0]||'',
+        currencySymbol:currencyEntry[1]?.symbol||'',latlng:Array.isArray(data.latlng)?data.latlng:null};
+      selectedCountryInfoCache[code] = facts;
+    }
+    if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+    areaEl.textContent = facts.area == null ? ui('countryInfoUnavailable') : `${formatCountryFactNumber(facts.area)} km²`;
+    populationEl.textContent = facts.population == null ? ui('countryInfoUnavailable') : formatCountryFactNumber(facts.population);
+    currencyEl.textContent = facts.currencyCode ? `${facts.currencyName} (${facts.currencyCode})${facts.currencySymbol ? ' · ' + facts.currencySymbol : ''}` : ui('countryInfoUnavailable');
+    if (facts.currencyCode === 'KRW') exchangeEl.textContent = '1 KRW = ₩1';
+    else if (facts.currencyCode) {
+      try {
+        const fxResponse = await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(facts.currencyCode)}`);
+        if (!fxResponse.ok) throw new Error(`FX HTTP ${fxResponse.status}`);
+        const fxData = await fxResponse.json(), rate = Number(fxData?.rates?.KRW);
+        if (!Number.isFinite(rate)) throw new Error('KRW rate unavailable');
+        if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+        exchangeEl.textContent = `1 ${facts.currencyCode} ≈ ₩${rate.toLocaleString(currentProfile.preferred_lang || 'ko', {maximumFractionDigits:2})}`;
+      } catch (error) {
+        console.warn('환율 조회 실패:',code,error);
+        if (requestId === selectedCountryInfoRequest && globalCountryFilter === code) exchangeEl.textContent = ui('exchangeUnavailable');
+      }
+    } else exchangeEl.textContent = ui('exchangeUnavailable');
+    if (facts.latlng && !COUNTRY_COORDS_OVERRIDE[code] && !globeState.features.some(f => resolveCountryFromFeature(f)?.code === code)) focusCountryOnGlobe(code);
+  } catch (error) {
+    console.warn('국가 정보 조회 실패:',code,error);
+    if (requestId === selectedCountryInfoRequest && globalCountryFilter === code) [areaEl,populationEl,currencyEl,exchangeEl].forEach(el => el.textContent = ui('countryInfoUnavailable'));
+  }
+}
+
 function updateSelectedCountryBox() {
   const c = COUNTRY_MAP[globalCountryFilter];
   const fBtn = document.getElementById('followCountryBtn');
@@ -2750,6 +2838,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
     document.getElementById('selectedCountryLang').textContent = 'Multi / ALL';
     document.getElementById('selectedCountryPosts').textContent = `${dataStore.posts.length}`;
     document.getElementById('selectedCountryClock').textContent = ui('valSelectCountry');
+    ['selectedCountryArea','selectedCountryPopulation','selectedCountryCurrency','selectedCountryExchange'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent='-'; });
 
     fBtn.textContent = `⭐ ${ui('followBtn')} (${dataStore.followedCountries.size})`;
     fBtn.className = 'btn btn-outline btn-sm';
@@ -2778,6 +2867,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         }).format(new Date());
     } catch {}
 
+    loadSelectedCountryFacts(c);
     const isF = dataStore.followedCountries.has(c.code);
 
     fBtn.textContent = isF
