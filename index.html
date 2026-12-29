@@ -3427,7 +3427,9 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const online = chatState.roomOnlineCounts[r.id] || 0;
         const code = r.country_code || (r.id.startsWith('country_') ? r.id.slice(8) : '');
         const roomTitle = code
-          ? `${code} ${getLocalizedCountryName(code)}${ui('chatRoomCountrySuffix')}`
+          ? (String(code).toUpperCase() === 'ALL'
+              ? `ALL${ui('chatRoomCountrySuffix')}`
+              : `${code} ${getLocalizedCountryName(code)}${ui('chatRoomCountrySuffix')}`)
           : getChatRoomText(r, 'title');
         const roomFlag = code ? (COUNTRY_MAP[code]?.flagImg || '') : '';
         return `
