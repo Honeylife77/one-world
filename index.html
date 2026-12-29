@@ -3359,9 +3359,17 @@ const UI_STATIC_CORE_I18N = {
   tl:{navHome:'Home',mobileMenu:'☰ Menu',btnLogin:'👤 Mag-log in',btnWritePost:'✏️ Bagong Post',btnAskQ:'Magtanong',btnMakeVote:'+ Gumawa ng Botohan',btnEdit:'I-edit',btnDel:'Burahin',btnSubmit:'Isumite',btnOpen:'Buksan',btnClose:'Isara',tabLogin:'Mag-log in',tabSignup:'Mag-sign up',lblEmail:'Email',lblPassword:'Password',btnSaveProfile:'I-save ang Profile',btnLogout:'Mag-log out',btnPublish:'I-publish',originBtn:'📄 Tingnan ang Orihinal',transBtn:'🌐 Tingnan ang Salin',followBtn:'+ Sundan',followingBtn:'✓ Sinusundan',myPage:'👤 Aking Pahina',adminLink:'Admin Console'}
 };
 
+const UI_CANCEL_LABEL_I18N = {
+  ko:{cancel:'취소'}, en:{cancel:'Cancel'}, ja:{cancel:'キャンセル'}, zh:{cancel:'取消'},
+  es:{cancel:'Cancelar'}, vi:{cancel:'Hủy'}, fr:{cancel:'Annuler'}, de:{cancel:'Abbrechen'},
+  pt:{cancel:'Cancelar'}, hi:{cancel:'रद्द करें'}, ar:{cancel:'إلغاء'}, ru:{cancel:'Отмена'},
+  id:{cancel:'Batal'}, bn:{cancel:'বাতিল'}, tr:{cancel:'İptal'}, th:{cancel:'ยกเลิก'},
+  it:{cancel:'Annulla'}, nl:{cancel:'Annuleren'}, pl:{cancel:'Anuluj'}, tl:{cancel:'Kanselahin'}
+};
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
-      return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
+      return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
 // Translate fixed UI labels through the existing translation Edge Function when no dictionary entry exists.
