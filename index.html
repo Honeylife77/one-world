@@ -5107,7 +5107,7 @@ document.addEventListener('change', event => {
   if (!(input instanceof HTMLInputElement) || !input.matches('[data-compose-photo-input]')) return;
   if (input.dataset.previewHandled === '1') { delete input.dataset.previewHandled; return; }
   handleComposePhotoSelection(input);
-}, true);
+});
 async function uploadComposePhotos(form) {
   if (!form) throw new Error('사진 입력 폼을 찾을 수 없습니다.');
   if (!currentUser || !sb) throw new Error('로그인 또는 데이터베이스 연결 상태를 확인해 주세요.');
