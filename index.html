@@ -5037,12 +5037,29 @@ composerOriginalImages = [];
       }
 
       if (deleteError) {
-        console.error('게시물 삭제 실패:', deleteError);
-        toast(localizeBackendError(deleteError));
-        return;
+        // 응답 오류/네트워크 끊김으로 삭제 결과가 불명확한 경우 실제 DB 상태를 재확인합니다.
+        // 삭제 요청은 처리됐지만 응답만 실패한 경우, 이미 삭제된 게시물에 오류를 띄우지 않습니다.
+        let stillExists = true;
+        try {
+          const { data: remainingPost, error: verifyError } = await sb
+            .from('posts')
+            .select('id')
+            .eq('id', id)
+            .maybeSingle();
+          if (!verifyError) stillExists = !!remainingPost;
+          else console.warn('게시물 삭제 상태 재확인 실패:', verifyError);
+        } catch (verifyError) {
+          console.warn('게시물 삭제 상태 재확인 예외:', verifyError);
+        }
+        if (stillExists) {
+          console.error('게시물 삭제 실패:', deleteError);
+          toast(localizeBackendError(deleteError));
+          return;
+        }
+        console.info('게시물은 삭제되었으나 삭제 응답에서 오류가 발생했습니다. DB 재확인으로 삭제 완료를 확인했습니다.', deleteError);
       }
 
-      // DB 삭제가 성공했으면 이후 화면 갱신 오류가 삭제 실패 안내로 오인되지 않도록 분리합니다.
+      // DB 삭제가 성공했거나 재확인으로 삭제 완료가 확인된 경우, 이후 화면 갱신 오류와 분리합니다.
       dataStore.posts = (dataStore.posts || []).filter(post => String(post.id) !== String(id));
       dataStore.bookmarks.delete(id);
       try {
