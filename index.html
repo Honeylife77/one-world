@@ -5064,7 +5064,7 @@ document.addEventListener('change', event => {
   const count = composeMediaFromForm(form).length + form.__composeFiles.length;
   for (const file of [...input.files]) {
     if (!file.type.startsWith('image/')) continue;
-    if (count + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
+    if (composeMediaFromForm(form).length + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
     form.__composeFiles.push(file);
   }
   input.value = '';
@@ -5305,7 +5305,9 @@ function editComment(cid) {
   window.openReplyInputs?.clear();
   editingCommentId = cid;
   renderActiveView();
-  const input = document.querySelector(`#comment-edit-form-${cid} [data-comment-input]`);
+  const editForm = document.getElementById(`comment-edit-form-${cid}`);
+  if (editForm) renderComposePhotoPreview(editForm);
+  const input = editForm?.querySelector('[data-comment-input]');
   if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
 }
 function cancelCommentEdit(button) {
@@ -6203,7 +6205,7 @@ async function submitAskAnswerEdit(event) {
   if (error || !data) {
     if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
     console.error('답변 수정 오류:', error);
-    return toast('답변 수정 실패: ' + error.message);
+    return toast(error ? '답변 수정 실패: ' + error.message : ui('answerNoUpdate'));
   }
   const removedPaths=getComposeRemovedPaths(oldMedia,uploaded.media);
   if(removedPaths.length) await sb.storage.from('oneworld-media').remove(removedPaths);
