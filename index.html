@@ -5087,19 +5087,27 @@ function removeComposePhoto(button, isExisting, index) {
   renderComposePhotoPreview(form);
 }
 function handleComposePhotoSelection(input) {
-  const form = input?.closest('form'); if (!form) return;
+  const form = input?.closest('form');
+  if (!form) { console.error('사진 입력창의 부모 폼을 찾지 못했습니다.', input); return; }
   const selectedFiles = Array.from(input.files || []);
   form.__composeFiles = form.__composeFiles || [];
   const existingCount = composeMediaFromForm(form).length;
   for (const file of selectedFiles) {
-    if (!file || !file.type || !file.type.startsWith('image/')) continue;
+    if (!file || !file.type?.startsWith('image/')) continue;
     if (existingCount + form.__composeFiles.length >= 4) { toast('사진은 최대 4장까지 첨부할 수 있습니다.'); break; }
     form.__composeFiles.push(file);
   }
   renderComposePhotoPreview(form);
-  // 같은 파일을 다시 선택할 수 있도록 미리보기 데이터 확보 후 입력값만 초기화
+  input.dataset.previewHandled = '1';
   input.value = '';
 }
+// 인라인 이벤트가 실행되지 않는 브라우저/동적 폼에 대한 위임 백업
+document.addEventListener('change', event => {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement) || !input.matches('[data-compose-photo-input]')) return;
+  if (input.dataset.previewHandled === '1') { delete input.dataset.previewHandled; return; }
+  handleComposePhotoSelection(input);
+}, true);
 async function uploadComposePhotos(form) {
   if (!form) throw new Error('사진 입력 폼을 찾을 수 없습니다.');
   if (!currentUser || !sb) throw new Error('로그인 또는 데이터베이스 연결 상태를 확인해 주세요.');
@@ -5448,7 +5456,7 @@ function renderCommentsTree(postId, comments) {
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
             <textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phReply'))}" required></textarea>
             ${renderCommentEmojiTools()}
-            ${`<label for="reply-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="reply-photos-${c.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
+            ${`<label for="reply-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="reply-photos-${c.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button>
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
@@ -5515,7 +5523,7 @@ function renderCommentsTree(postId, comments) {
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="${comments.some(c => c.id === editingCommentId) ? 'display:none;' : ''}" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="${comments.some(c => c.id === editingCommentId) ? 'display:none;' : ''}" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
     }
@@ -6036,7 +6044,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
             ${renderCommentEmojiTools()}
-            ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
+            ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelAnswerCompose(this)">
                 ${escapeHtml(ui('cancel'))}
@@ -7486,7 +7494,7 @@ function updateBoardViewButtons() {
       <label for="askAnswerEditBody" style="font-size:0.9rem;font-weight:600;">답변 내용</label>
       <textarea id="askAnswerEditBody" class="input comment-compose-input" data-comment-input rows="8" required></textarea>
       <div id="askAnswerEditEmojiTools"></div>
-      <label for="askAnswerEditPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="askAnswerEditPhotos" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>
+      <label for="askAnswerEditPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="askAnswerEditPhotos" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>
       <div class="comment-compose-actions">
         <button type="button" class="btn btn-outline" onclick="closeModal('askAnswerEditModal')" data-i18n="cancel">취소</button>
         <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
