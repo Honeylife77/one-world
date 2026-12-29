@@ -194,6 +194,7 @@
         <button class="tab active" onclick="openAdmTab('reports', this)">🚨 신고 관리</button>
         <button class="tab" onclick="openAdmTab('chat', this)">🗨️ WORLD CHAT 관리</button>
         <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
+        <button class="tab" onclick="openAdmTab('votes', this)">📊 WORLD VOTE 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
         <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
         <button class="tab" onclick="openAdmTab('members', this)">👥 회원 관리</button>
@@ -264,6 +265,19 @@
           <tbody id="postsTbody"></tbody>
         </table>
       </div>
+
+<!-- WORLD VOTE 관리 -->
+<div id="tab-votes" class="panel card" style="overflow-x:auto;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
+    <h3>📊 전체 투표 관리</h3>
+    <input id="admVoteSearch" class="input" style="max-width:280px;" placeholder="투표 질문 검색..." oninput="renderAdmVotes()" />
+  </div>
+  <p style="color:var(--admin-muted,#94a3b8);margin-bottom:12px;">등록된 투표와 선택지별 득표 현황을 확인하고, 부적절한 투표를 삭제할 수 있습니다.</p>
+  <table style="min-width:780px;table-layout:fixed;">
+    <thead><tr><th style="width:30%;">질문</th><th style="width:16%;">작성자</th><th style="width:28%;">선택지 / 득표</th><th style="width:12%;">종료일</th><th style="width:14%;">관리</th></tr></thead>
+    <tbody id="admVotesTbody"></tbody>
+  </table>
+</div>
 
 <!-- 4. 번역 캐시 관리 -->
 <div id="tab-cache" class="panel card">
@@ -588,7 +602,7 @@
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    let allPosts = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], currentAdminId = null;
+    let allPosts = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
 
     function setAdminTheme(theme) {
       const allowed = ['midnight', 'ocean', 'emerald', 'light', 'violet'];
@@ -635,14 +649,15 @@
     async function adminLogout() { await sb.auth.signOut(); location.reload(); }
 
     async function loadAdminData() {
-      const [uCnt, pRes, rRes, cRes, rmRes, cmRes, bRes] = await Promise.all([
+      const [uCnt, pRes, rRes, cRes, rmRes, cmRes, bRes, vRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
         sb.from('reports').select('*').order('created_at', { ascending: false }),
         sb.from('translation_cache').select('*').order('created_at', { ascending: false }).limit(100),
         sb.from('chat_rooms').select('*').order('created_at', { ascending: true }),
         sb.from('chat_messages').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(80),
-        sb.from('chat_bans').select('*, profiles!user_id(nickname)').order('created_at', { ascending: false })
+        sb.from('chat_bans').select('*, profiles!user_id(nickname)').order('created_at', { ascending: false }),
+        sb.from('votes').select('*, profiles!author_id(nickname), vote_options(*)').order('created_at', { ascending: false }).limit(200)
       ]);
 
       allPosts = pRes.data || [];
@@ -651,6 +666,7 @@
       allRooms = rmRes.data || [];
       allChatMsgs = cmRes.data || [];
       allBans = bRes.data || [];
+      allVotes = vRes.data || [];
 
       document.getElementById('admUsers').textContent = uCnt.count || 0;
       document.getElementById('admPosts').textContent = allPosts.length;
@@ -658,7 +674,7 @@
       document.getElementById('admChatMsgs').textContent = allChatMsgs.length;
       document.getElementById('admCacheCount').textContent = allCache.length;
 
-      renderReports(); renderAdmChat(); renderAdmPosts(); renderCache();
+      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmVotes(); renderCache();
     }
 
 // WORLD CHALLENGE 백업 기록 삭제
@@ -971,6 +987,54 @@ function admDetectLang(text) {
       await sb.from('translation_cache').delete().eq('cache_key', key);
       await loadAdminData();
     }
+
+function renderAdmVotes() {
+  const tbody = document.getElementById('admVotesTbody');
+  if (!tbody) return;
+  const q = (document.getElementById('admVoteSearch')?.value || '').trim().toLowerCase();
+  const list = allVotes.filter(v => !q || (v.question || '').toLowerCase().includes(q));
+
+  tbody.innerHTML = list.map(v => {
+    const options = (v.vote_options || []).map(o =>
+      `<div>${esc(o.label)} <strong>(${Number(o.votes_count || 0)}표)</strong></div>`
+    ).join('') || '<span style="color:var(--admin-muted,#94a3b8);">선택지 없음</span>';
+    const endDate = v.ends_at ? new Date(v.ends_at).toLocaleString('ko-KR') : '-';
+    const expired = v.ends_at && new Date(v.ends_at) < new Date();
+    return `
+      <tr>
+        <td><strong>${esc(v.question || '')}</strong><div style="color:var(--admin-muted,#94a3b8);font-size:.78rem;">${expired ? '종료됨' : '진행 중'}</div></td>
+        <td>${esc(v.profiles?.nickname || '-')}</td>
+        <td>${options}</td>
+        <td>${esc(endDate)}</td>
+        <td><button class="btn btn-danger" onclick="admDeleteVote('${v.id}')">삭제</button></td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="5" style="text-align:center;padding:24px;">등록된 투표가 없습니다.</td></tr>';
+}
+
+async function admDeleteVote(id) {
+  const vote = allVotes.find(v => v.id === id);
+  if (!vote) return alert('투표를 찾을 수 없습니다.');
+  if (!confirm(`다음 투표를 삭제하시겠습니까?\n\n${vote.question}\n\n투표와 선택지 및 관련 기록이 삭제될 수 있습니다.`)) return;
+
+  const button = document.querySelector(`button[onclick="admDeleteVote('${id}')"]`);
+  if (button) { button.disabled = true; button.textContent = '삭제 중...'; }
+
+  try {
+    const { error } = await sb.from('votes').delete().eq('id', id);
+    if (error) throw error;
+    const { data: remaining, error: verifyError } = await sb.from('votes').select('id').eq('id', id).maybeSingle();
+    if (verifyError) throw verifyError;
+    if (remaining) throw new Error('투표가 아직 남아 있습니다. 삭제 권한을 확인해 주세요.');
+    allVotes = allVotes.filter(v => v.id !== id);
+    renderAdmVotes();
+    alert('투표가 삭제되었습니다.');
+  } catch (error) {
+    console.error('관리자 투표 삭제 오류:', error);
+    alert('투표 삭제 실패: ' + (error.message || error));
+    if (button) { button.disabled = false; button.textContent = '삭제'; }
+  }
+}
 
 function openAdmTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
