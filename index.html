@@ -1371,7 +1371,30 @@
     <input id="askTitleInput" class="input ask-input" data-comment-input data-i18n-ph="phAskTitle" placeholder="전 세계 또는 특정 국가에 궁금한 점을 질문하세요..." required />
     <button type="submit" class="btn btn-primary" data-i18n="btnAskQ">질문하기</button>
   </div>
-  ${renderCommentEmojiTools()}
+  <div class="comment-compose-tools ask-question-emoji-tools" aria-label="이모티콘">
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'👋')" aria-label="이모티콘 👋">👋</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😊')" aria-label="이모티콘 😊">😊</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😂')" aria-label="이모티콘 😂">😂</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🤣')" aria-label="이모티콘 🤣">🤣</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🥰')" aria-label="이모티콘 🥰">🥰</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😍')" aria-label="이모티콘 😍">😍</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'❤️')" aria-label="이모티콘 ❤️">❤️</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'💕')" aria-label="이모티콘 💕">💕</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😭')" aria-label="이모티콘 😭">😭</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'👍')" aria-label="이모티콘 👍">👍</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🙏')" aria-label="이모티콘 🙏">🙏</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'👏')" aria-label="이모티콘 👏">👏</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🙌')" aria-label="이모티콘 🙌">🙌</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🎉')" aria-label="이모티콘 🎉">🎉</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🔥')" aria-label="이모티콘 🔥">🔥</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'💯')" aria-label="이모티콘 💯">💯</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😎')" aria-label="이모티콘 😎">😎</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'😘')" aria-label="이모티콘 😘">😘</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'💪')" aria-label="이모티콘 💪">💪</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🤔')" aria-label="이모티콘 🤔">🤔</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'🌍')" aria-label="이모티콘 🌍">🌍</button>
+    <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'✈️')" aria-label="이모티콘 ✈️">✈️</button>
+  </div>
 
   <div style="margin-top:10px;">
     <label for="askPhotosInput" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
