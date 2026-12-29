@@ -2461,6 +2461,35 @@ Object.assign(UI_EXTRA_I18N.es, { myBookmarks:'🔖 Publicaciones guardadas', my
 Object.assign(UI_EXTRA_I18N.vi, { myBookmarks:'🔖 Bài viết đã lưu', myBookmarksDesc:'Xem tất cả bài viết đã lưu từ mọi diễn đàn tại một nơi.', myBookmarksEmpty:'Bạn chưa lưu bài viết nào. Nhấn 🔖 bên dưới bài viết để lưu.' });
 Object.assign(UI_EXTRA_I18N.fr, { myBookmarks:'🔖 Publications enregistrées', myBookmarksDesc:'Retrouvez ici les publications enregistrées de tous les forums.', myBookmarksEmpty:'Aucune publication enregistrée. Appuyez sur 🔖 sous une publication pour la sauvegarder.' });
 
+Object.assign(UI_EXTRA_I18N.ko, {
+  postDeleteNoRows: '게시글이 삭제되지 않았습니다. 삭제 권한 또는 게시글 상태를 확인해 주세요.',
+  activityNotFound: '해당 활동은 삭제되었거나 더 이상 존재하지 않습니다.'
+});
+Object.assign(UI_EXTRA_I18N.en, {
+  postDeleteNoRows: 'The post was not deleted. Please check your permissions or the post status.',
+  activityNotFound: 'This activity has been deleted or is no longer available.'
+});
+Object.assign(UI_EXTRA_I18N.ja, {
+  postDeleteNoRows: '投稿を削除できませんでした。削除権限または投稿の状態を確認してください。',
+  activityNotFound: 'このアクティビティは削除されたか、利用できなくなりました。'
+});
+Object.assign(UI_EXTRA_I18N.zh, {
+  postDeleteNoRows: '帖子未能删除。请检查删除权限或帖子状态。',
+  activityNotFound: '此动态已删除或不再可用。'
+});
+Object.assign(UI_EXTRA_I18N.es, {
+  postDeleteNoRows: 'No se eliminó la publicación. Comprueba los permisos o el estado de la publicación.',
+  activityNotFound: 'Esta actividad se ha eliminado o ya no está disponible.'
+});
+Object.assign(UI_EXTRA_I18N.vi, {
+  postDeleteNoRows: 'Bài viết chưa được xóa. Vui lòng kiểm tra quyền hoặc trạng thái bài viết.',
+  activityNotFound: 'Hoạt động này đã bị xóa hoặc không còn khả dụng.'
+});
+Object.assign(UI_EXTRA_I18N.fr, {
+  postDeleteNoRows: 'La publication n’a pas été supprimée. Vérifiez les autorisations ou son état.',
+  activityNotFound: 'Cette activité a été supprimée ou n’est plus disponible.'
+});
+
 function ui(key) {
       const lang = currentProfile.preferred_lang || 'ko';
       return UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
@@ -3987,14 +4016,28 @@ composerOriginalImages = [];
       if (!confirm(ui('confirmDelete'))) return;
 
       try {
-        const { error } = await sb
+        const { data: deletedRows, error } = await sb
           .from('posts')
           .delete()
           .eq('id', id)
-          .eq('author_id', currentUser.id);
+          .eq('author_id', currentUser.id)
+          .select('id');
 
         if (error) throw error;
+
+        if (!deletedRows || deletedRows.length === 0) {
+          await loadAllFromSupabase();
+          toast(ui('postDeleteNoRows'));
+          return;
+        }
+
+        // Remove the deleted post from the current view and its local bookmark.
+        dataStore.posts = dataStore.posts.filter(post => post.id !== id);
+        dataStore.bookmarks.delete(id);
+        localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
+
         await loadAllFromSupabase();
+        toast(ui('postDeleted'));
       } catch (error) {
         console.error('게시물 삭제 또는 목록 갱신 오류:', error);
         toast(localizeBackendError(error));
@@ -5760,7 +5803,8 @@ function openMyActivity(type, id) {
       : dataStore.votes.find(v => v.id === id);
 
   if (!item) {
-    return toast('해당 활동을 찾을 수 없습니다.');
+    renderMyPageActivity();
+    return toast(ui('activityNotFound'));
   }
 
   let tab = '';
