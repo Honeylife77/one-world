@@ -3411,7 +3411,23 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const myCountryRoomId = currentProfile?.country_code
         ? `country_${String(currentProfile.country_code).toUpperCase()}`
         : '';
-      const sorted = [...chatState.rooms]
+      // ALL 국가 채팅방이 중복 등록된 경우 목록에는 대표 방 하나만 표시합니다.
+      // 실제 방/메시지 데이터는 삭제하지 않아 기존 대화 기록을 보존합니다.
+      const allRooms = [...chatState.rooms];
+      const allCandidates = allRooms.filter(r => {
+        const code = String(r.country_code || (String(r.id).startsWith('country_') ? String(r.id).slice(8) : '')).toUpperCase();
+        return code === 'ALL';
+      });
+      const canonicalAllRoom = allCandidates.find(r => String(r.id).toLowerCase() === 'country_all')
+        || [...allCandidates].sort((a, b) =>
+          String(a.created_at || '').localeCompare(String(b.created_at || '')) ||
+          String(a.id).localeCompare(String(b.id))
+        )[0];
+      const sorted = allRooms
+        .filter(r => {
+          const code = String(r.country_code || (String(r.id).startsWith('country_') ? String(r.id).slice(8) : '')).toUpperCase();
+          return code !== 'ALL' || !canonicalAllRoom || r.id === canonicalAllRoom.id;
+        })
         .filter(r => !q || (getChatRoomText(r, 'title') + ' ' + (r.description || '') + ' ' + (r.country_code || '')).toLowerCase().includes(q))
         .sort((a, b) => {
           const aIsMine = a.id === myCountryRoomId ? 1 : 0;
