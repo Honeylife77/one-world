@@ -696,7 +696,7 @@
             <div class="pop-menu" id="fontMenu"></div>
           </div>
 
-          <button type="button" class="btn btn-outline btn-sm" onclick="cycleFontSize()" title="글자 크기">가±</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="cycleFontSize()" data-i18n-title="fontSizeControl" aria-label="A±" title="글자 크기 조절">A±</button>
           <div style="display:flex;align-items:center;gap:6px;">
   <button
     type="button"
@@ -2367,6 +2367,19 @@ const UI_FOOTER_CONTACT_I18N = {
   fr: { footerContactAdmin: '✉️ Envoyer un e-mail à l’administrateur' }
 };
 for (const [language, values] of Object.entries(UI_FOOTER_CONTACT_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
+const UI_FONT_SIZE_CONTROL_I18N = {
+  ko: { fontSizeControl: '글자 크기 조절' },
+  en: { fontSizeControl: 'Adjust text size' },
+  ja: { fontSizeControl: '文字サイズを調整' },
+  zh: { fontSizeControl: '调整文字大小' },
+  es: { fontSizeControl: 'Ajustar el tamaño del texto' },
+  vi: { fontSizeControl: 'Điều chỉnh cỡ chữ' },
+  fr: { fontSizeControl: 'Ajuster la taille du texte' }
+};
+for (const [language, values] of Object.entries(UI_FONT_SIZE_CONTROL_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
