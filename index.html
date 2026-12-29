@@ -6109,10 +6109,10 @@ async function deleteAnswer(aid) {
 
   try {
     if (isAccepted) {
-      const { error } = await sb
-        .from('answers')
-        .update({ is_accepted: false })
-        .eq('id', aid);
+      const { error } = await sb.rpc('accept_answer', {
+        p_question_id: qid,
+        p_answer_id: null
+      });
       if (error) throw error;
     } else {
       const { error } = await sb.rpc('accept_answer', {
