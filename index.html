@@ -2452,8 +2452,8 @@ async function setBoardViewMode(boardKey, mode) {
     for (const [language, values] of Object.entries(UI_CHAT_ROOM_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_COMMON_I18N = {
-      ko:{helpfulSuccess:'도움돼요가 반영되었습니다.',helpfulCanceled:'도움돼요를 취소했습니다.',messageUnblocked:'차단을 해제했습니다.',messageBlocked:'해당 회원을 차단했습니다.',voteCreated:'투표가 등록되었습니다!',authUnconfirmed:'이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.',genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
-      en:{helpfulSuccess:'Your helpful vote has been recorded.',helpfulCanceled:'Your helpful vote was removed.',messageUnblocked:'Member unblocked.',messageBlocked:'Member blocked.',voteCreated:'Your poll has been created!',authUnconfirmed:'Email verification is required. Please check your inbox for the confirmation link.',genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
+      ko:{likeAdded:'좋아요를 눌렀습니다.',likeRemoved:'좋아요를 취소했습니다.',helpfulSuccess:'도움돼요가 반영되었습니다.',helpfulCanceled:'도움돼요를 취소했습니다.',messageUnblocked:'차단을 해제했습니다.',messageBlocked:'해당 회원을 차단했습니다.',voteCreated:'투표가 등록되었습니다!',authUnconfirmed:'이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.',genericError:'요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',authInvalid:'이메일 또는 비밀번호가 올바르지 않습니다.',authExists:'이미 사용 중인 이메일입니다.',authWeak:'비밀번호는 6자 이상 입력해 주세요.',authRate:'요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',nicknameRequired:'닉네임을 입력해 주세요.',chatDeleteConfirm:'메시지를 삭제하시겠습니까?',chatDeleted:'메시지가 삭제되었습니다.',chatDeleteFailed:'메시지 삭제에 실패했습니다.',chatNoDelete:'메시지를 삭제하지 못했습니다. 권한을 확인해 주세요.',questionDeleteWarning:'연결된 답변도 함께 삭제됩니다.',questionNoDelete:'질문을 삭제하지 못했습니다. 권한을 확인해 주세요.'},
+      en:{likeAdded:'You liked this post.',likeRemoved:'Your like was removed.',helpfulSuccess:'Your helpful vote has been recorded.',helpfulCanceled:'Your helpful vote was removed.',messageUnblocked:'Member unblocked.',messageBlocked:'Member blocked.',voteCreated:'Your poll has been created!',authUnconfirmed:'Email verification is required. Please check your inbox for the confirmation link.',genericError:'The request could not be completed. Please try again.',authInvalid:'The email or password is incorrect.',authExists:'This email is already registered.',authWeak:'Please use a password with at least 6 characters.',authRate:'Too many requests. Please try again later.',nicknameRequired:'Please enter a nickname.',chatDeleteConfirm:'Delete this message?',chatDeleted:'Message deleted.',chatDeleteFailed:'Failed to delete message.',chatNoDelete:'Could not delete the message. Check your permissions.',questionDeleteWarning:'All associated answers will also be deleted.',questionNoDelete:'Could not delete the question. Check your permissions.'},
       ja:{voteCreated:'投票が登録されました！',authUnconfirmed:'メール認証が必要です。登録したメールアドレスに届いた確認リンクをご確認ください。',genericError:'リクエストを処理できませんでした。もう一度お試しください。',authInvalid:'メールアドレスまたはパスワードが正しくありません。',authExists:'このメールアドレスは既に登録されています。',authWeak:'パスワードは6文字以上で入力してください。',authRate:'リクエストが多すぎます。しばらくしてからお試しください。',nicknameRequired:'ニックネームを入力してください。',chatDeleteConfirm:'このメッセージを削除しますか？',chatDeleted:'メッセージを削除しました。',chatDeleteFailed:'メッセージの削除に失敗しました。',chatNoDelete:'メッセージを削除できませんでした。権限を確認してください。',questionDeleteWarning:'関連する回答もすべて削除されます。',questionNoDelete:'質問を削除できませんでした。権限を確認してください。'},
       zh:{voteCreated:'投票已创建！',authUnconfirmed:'需要验证电子邮箱。请检查注册邮箱并点击确认链接。',genericError:'无法完成请求，请稍后重试。',authInvalid:'电子邮箱或密码不正确。',authExists:'此电子邮箱已注册。',authWeak:'密码至少需要6个字符。',authRate:'请求过于频繁，请稍后重试。',nicknameRequired:'请输入昵称。',chatDeleteConfirm:'确定删除这条消息吗？',chatDeleted:'消息已删除。',chatDeleteFailed:'消息删除失败。',chatNoDelete:'无法删除消息，请检查权限。',questionDeleteWarning:'相关回答也会一并删除。',questionNoDelete:'无法删除问题，请检查权限。'},
       es:{voteCreated:'¡La encuesta se ha publicado!',authUnconfirmed:'Debes verificar tu correo electrónico. Revisa el enlace de confirmación enviado a tu correo.',genericError:'No se pudo completar la solicitud. Inténtalo de nuevo.',authInvalid:'El correo electrónico o la contraseña no son correctos.',authExists:'Este correo electrónico ya está registrado.',authWeak:'La contraseña debe tener al menos 6 caracteres.',authRate:'Demasiadas solicitudes. Inténtalo más tarde.',nicknameRequired:'Introduce un apodo.',chatDeleteConfirm:'¿Eliminar este mensaje?',chatDeleted:'Mensaje eliminado.',chatDeleteFailed:'No se pudo eliminar el mensaje.',chatNoDelete:'No se pudo eliminar el mensaje. Comprueba tus permisos.',questionDeleteWarning:'También se eliminarán todas las respuestas relacionadas.',questionNoDelete:'No se pudo eliminar la pregunta. Comprueba tus permisos.'},
@@ -5092,9 +5092,39 @@ composerOriginalImages = [];
     }
     async function toggleLike(id) {
       if (!currentUser) return openAuthModal();
-      if (dataStore.myLikes.has(id)) await sb.from('post_likes').delete().eq('post_id', id).eq('user_id', currentUser.id);
-      else await sb.from('post_likes').insert({ post_id: id, user_id: currentUser.id });
-      await loadAllFromSupabase();
+
+      toggleLike.pending ||= new Set();
+      if (toggleLike.pending.has(id)) return;
+      toggleLike.pending.add(id);
+
+      const post = dataStore.posts.find(item => String(item.id) === String(id));
+      const wasLiked = dataStore.myLikes.has(id);
+
+      try {
+        if (wasLiked) {
+          const { error } = await sb.from('post_likes')
+            .delete().eq('post_id', id).eq('user_id', currentUser.id);
+          if (error) throw error;
+          dataStore.myLikes.delete(id);
+          if (post) post.likes_count = Math.max(0, Number(post.likes_count || 0) - 1);
+          toast(ui('likeRemoved'));
+        } else {
+          const { error } = await sb.from('post_likes')
+            .insert({ post_id: id, user_id: currentUser.id });
+          if (error) throw error;
+          dataStore.myLikes.add(id);
+          if (post) post.likes_count = Number(post.likes_count || 0) + 1;
+          toast(ui('likeAdded'));
+        }
+
+        // 현재 게시판만 다시 그려 상단 회원 인사말과 전체 화면은 유지합니다.
+        renderActiveView();
+      } catch (error) {
+        console.error('게시글 좋아요 처리 오류:', error);
+        toast('좋아요 처리 중 오류가 발생했습니다.');
+      } finally {
+        toggleLike.pending.delete(id);
+      }
     }
     function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
 // 열려 있는 답글 입력창과 댓글 수정 상태
