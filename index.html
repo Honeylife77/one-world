@@ -764,6 +764,10 @@
     .board-view-list.comment-compose-mode { grid-template-columns: minmax(0,1fr) !important; }
     .comment-compose-active { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow); }
     .comment-compose-active .comments-box { background: var(--surface-solid); border-color: var(--primary); }
+    .ask-question-form .comment-compose-tools { margin-top: 8px; }
+    .ask-question-form.comment-compose-active #askTitleInput { min-height: 76px; padding: 11px 13px; font-size: 0.92rem; }
+    .question-card.comment-compose-active { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow); }
+    .question-card.comment-compose-active .comments-box { background: var(--surface-solid); border-color: var(--primary); }
     .comment-compose-active .comments-box form .comment-compose-input { min-height: 104px; padding: 11px 13px; font-size: 0.92rem; }
     @media (max-width: 600px) {
       .comment-compose-active { grid-column: 1 / -1; }
@@ -1361,12 +1365,13 @@
   </div>
 </div>
       
-<form class="card" style="margin-bottom:18px;" onsubmit="submitQuestion(event)">
+<form class="card ask-question-form" style="margin-bottom:18px;" onsubmit="submitQuestion(event)">
   <div class="ask-form-row">
     <div class="ask-picker-box" id="askTargetPicker"></div>
-    <input id="askTitleInput" class="input ask-input" data-i18n-ph="phAskTitle" placeholder="전 세계 또는 특정 국가에 궁금한 점을 질문하세요..." required />
+    <input id="askTitleInput" class="input ask-input" data-comment-input data-i18n-ph="phAskTitle" placeholder="전 세계 또는 특정 국가에 궁금한 점을 질문하세요..." required />
     <button type="submit" class="btn btn-primary" data-i18n="btnAskQ">질문하기</button>
   </div>
+  ${renderCommentEmojiTools()}
 
   <div style="margin-top:10px;">
     <label for="askPhotosInput" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
@@ -4954,11 +4959,11 @@ function renderCommentEmojiTools() {
 }
 
 function getCommentBoardGrid(postCard) {
-  return postCard?.closest('#talkGrid, #countryGrid, #sameTimeGrid, #goodGrid');
+  return postCard?.closest('#talkGrid, #countryGrid, #sameTimeGrid, #goodGrid, #askGrid');
 }
 
 function beginCommentCompose(input) {
-  const postCard = input?.closest('.post-card');
+  const postCard = input?.closest('.post-card, .question-card');
   const grid = getCommentBoardGrid(postCard);
   if (!postCard || !grid) return;
   if (!grid.dataset.commentPreviousView) {
@@ -4970,7 +4975,7 @@ function beginCommentCompose(input) {
 }
 
 function endCommentCompose(form) {
-  const postCard = form?.closest('.post-card');
+  const postCard = form?.closest('.post-card, .question-card');
   const grid = getCommentBoardGrid(postCard);
   if (!postCard || !grid) return;
   postCard.classList.remove('comment-compose-active');
@@ -5003,7 +5008,13 @@ function cancelCommentCompose(button) {
 }
 
 document.addEventListener('focusin', event => {
-  if (event.target.matches('[data-comment-input]')) beginCommentCompose(event.target);
+  if (event.target.matches('[data-comment-input]')) {
+    if (event.target.id === 'askTitleInput') {
+      event.target.closest('.ask-question-form')?.classList.add('comment-compose-active');
+    } else {
+      beginCommentCompose(event.target);
+    }
+  }
 });
 
 function showReplyInput(button, cid) {
@@ -5773,14 +5784,16 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         `).join('')}
 
         ${!q.is_closed ? `
-          <form onsubmit="submitAnswer(event,'${q.id}')"
-            style="display:flex;gap:6px;">
-            <input class="input"
+          <form class="comment-compose-form" onsubmit="submitAnswer(event,'${q.id}')">
+            <input class="input comment-compose-input" data-comment-input
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
-            <button type="submit" class="btn btn-primary btn-sm">
-              ${escapeHtml(ui('btnSubmit'))}
-            </button>
+            ${renderCommentEmojiTools()}
+            <div class="comment-compose-actions">
+              <button type="submit" class="btn btn-primary btn-sm">
+                ${escapeHtml(ui('btnSubmit'))}
+              </button>
+            </div>
           </form>
         ` : ''}
       </div>
