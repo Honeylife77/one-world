@@ -765,6 +765,13 @@
     .comment-compose-active { border-color: var(--primary) !important; box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow); }
     .comment-compose-active .comments-box { background: var(--surface-solid); border-color: var(--primary); }
     .ask-question-form .comment-compose-tools { margin-top: 8px; }
+    #editQuestionModal .modal-box { width: min(900px, calc(100vw - 28px)); max-width: 900px; }
+    .edit-question-form { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; width: 100%; }
+    .edit-question-form > label { display: block; }
+    .edit-question-form .comment-compose-input { box-sizing: border-box; width: 100%; min-height: 150px; resize: vertical; }
+    .edit-question-form.comment-compose-active .comment-compose-input { min-height: 190px; padding: 12px 14px; font-size: 0.95rem; }
+    .edit-question-form .comment-compose-tools { display: flex; flex-wrap: wrap; margin-top: 0; }
+    .edit-question-form .comment-compose-actions { display: flex; justify-content: flex-end; gap: 8px; }
     .edit-question-form { display: grid; gap: 12px; }
     .edit-question-form .comment-compose-input { width: 100%; min-height: 104px; resize: vertical; }
     .edit-question-form.comment-compose-active .comment-compose-input { min-height: 150px; padding: 11px 13px; font-size: 0.92rem; }
@@ -4999,6 +5006,13 @@ function beginCommentCompose(input) {
   grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list');
   grid.classList.add('board-view-list', 'comment-compose-mode');
   postCard.classList.add('comment-compose-active');
+
+  // 목록형 전환으로 카드 위치가 바뀐 뒤, 입력한 질문 카드가 화면 중앙에 오도록 이동합니다.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      postCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
 }
 
 function endCommentCompose(form) {
