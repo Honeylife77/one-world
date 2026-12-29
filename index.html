@@ -4664,13 +4664,14 @@ function renderCommentsTree(postId, comments) {
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
-          ${mediaHtml ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div><div class="media-grid">${mediaHtml}</div>` : ''}
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
+          ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
               <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleBookmark('${p.id}')">🔖</button>
-              <button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>
+
             </div>
             <div style="display:flex;gap:5px;">
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button class="btn btn-danger btn-sm" onclick="deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
