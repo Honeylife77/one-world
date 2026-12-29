@@ -310,6 +310,32 @@
   }
 }
 
+/* MY COUNTRY 댓글 작업 버튼이 카드 밖으로 밀리지 않도록 조정 */
+#countryGrid .comment-item {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#countryGrid .comment-item > div:first-child {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+#countryGrid .comment-item > div:first-child > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#countryGrid .comment-item > div:first-child > div {
+  margin-left: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#countryGrid .comment-item > div:first-child > div button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+
 /* ASK THE WORLD 게시판 보기 방식 */
 
 /* 카드형 */
