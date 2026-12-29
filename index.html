@@ -2767,10 +2767,51 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
 
 const selectedCountryInfoCache = {};
 let selectedCountryInfoRequest = 0;
+let selectedCountryDatasetPromise = null;
 let selectedCountryFactsLastCode = null;
+
 function formatCountryFactNumber(value) {
   return Number(value || 0).toLocaleString(currentProfile.preferred_lang || 'ko', { maximumFractionDigits: 0 });
 }
+
+// 브라우저 CORS를 지원하는 정적 국가 데이터에서 면적과 통화 정보를 가져옵니다.
+async function getCountryStaticFacts(code) {
+  if (!selectedCountryDatasetPromise) {
+    selectedCountryDatasetPromise = fetch('https://cdn.jsdelivr.net/npm/world-countries@5.1.0/dist/countries.json')
+      .then(response => {
+        if (!response.ok) throw new Error(`Country dataset HTTP ${response.status}`);
+        return response.json();
+      });
+  }
+
+  const countries = await selectedCountryDatasetPromise;
+  const countryData = countries.find(item => item.cca2 === code);
+  if (!countryData) throw new Error(`Country data not found: ${code}`);
+
+  const currencyEntry = Object.entries(countryData.currencies || {})[0] || [];
+  return {
+    area: Number.isFinite(countryData.area) ? countryData.area : null,
+    currencyCode: currencyEntry[0] || '',
+    currencyName: currencyEntry[1]?.name || currencyEntry[0] || '',
+    currencySymbol: currencyEntry[1]?.symbol || ''
+  };
+}
+
+// 세계은행 인구 통계는 가장 최근에 값이 등록된 연도를 사용합니다.
+async function getCountryPopulation(code) {
+  const url = `https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/SP.POP.TOTL?format=json&date=2015:2025&per_page=100`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Population API HTTP ${response.status}`);
+
+  const payload = await response.json();
+  const rows = Array.isArray(payload?.[1]) ? payload[1] : [];
+  const latest = rows
+    .filter(row => row && row.value != null && Number.isFinite(Number(row.value)))
+    .sort((a, b) => Number(b.date) - Number(a.date))[0];
+
+  return latest ? Number(latest.value) : null;
+}
+
 async function loadSelectedCountryFacts(country) {
   const requestId = ++selectedCountryInfoRequest;
   const code = country.code;
@@ -2784,27 +2825,25 @@ async function loadSelectedCountryFacts(country) {
   try {
     let data = selectedCountryInfoCache[code];
     if (!data) {
-      // ISO 국가 코드 조회를 우선 시도하고, 사용자 정의 국가 코드인 경우 국가명으로 재조회
-      let response = await fetch(`https://restcountries.com/v3.1/alpha/${encodeURIComponent(code)}`);
-      if (!response.ok) {
-        const countryName = country.en || country.ko || code;
-        response = await fetch(`https://restcountries.com/v3.1/name/${encodeURIComponent(countryName)}?fullText=true`);
-      }
-      if (!response.ok) throw new Error(`Country data HTTP ${response.status}`);
+      const [staticResult, populationResult] = await Promise.allSettled([
+        getCountryStaticFacts(code),
+        getCountryPopulation(code)
+      ]);
 
-      const payload = await response.json();
-      data = Array.isArray(payload) ? payload[0] : payload;
-      if (!data) throw new Error('Country data is empty');
-
-      const currencyEntry = Object.entries(data.currencies || {})[0] || [];
-      data = {
-        area: Number.isFinite(data.area) ? data.area : null,
-        population: Number.isFinite(data.population) ? data.population : null,
-        currencyCode: currencyEntry[0] || '',
-        currencyName: currencyEntry[1]?.name || currencyEntry[0] || '',
-        currencySymbol: currencyEntry[1]?.symbol || ''
+      const staticFacts = staticResult.status === 'fulfilled' ? staticResult.value : {
+        area: null, currencyCode: '', currencyName: '', currencySymbol: ''
       };
+      const population = populationResult.status === 'fulfilled' ? populationResult.value : null;
+
+      data = { ...staticFacts, population };
       selectedCountryInfoCache[code] = data;
+
+      if (staticResult.status === 'rejected') {
+        console.warn('국가 면적/통화 정보 조회 실패:', code, staticResult.reason);
+      }
+      if (populationResult.status === 'rejected') {
+        console.warn('국가 인구 정보 조회 실패:', code, populationResult.reason);
+      }
     }
 
     if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
