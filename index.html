@@ -4993,24 +4993,35 @@ function renderCommentEmojiTools() {
 }
 
 function getCommentBoardGrid(postCard) {
-  return postCard?.closest('#talkGrid, #countryGrid, #sameTimeGrid, #goodGrid, #askGrid');
+  // 게시판 ID를 일일이 나열하지 않고, 게시글을 담고 있는 가장 가까운 Grid를 찾습니다.
+  return postCard?.closest('[id$="Grid"]');
 }
 
 function beginCommentCompose(input) {
   const postCard = input?.closest('.post-card, .question-card');
+  if (!postCard) return;
   const grid = getCommentBoardGrid(postCard);
-  if (!postCard || !grid) return;
-  if (!grid.dataset.commentPreviousView) {
-    grid.dataset.commentPreviousView = [...grid.classList].find(name => name.startsWith('board-view-')) || 'board-view-card';
+
+  if (grid) {
+    if (!Object.prototype.hasOwnProperty.call(grid.dataset, 'commentPreviousView')) {
+      grid.dataset.commentPreviousView = [...grid.classList]
+        .filter(name => ['board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list'].includes(name))
+        .join(' ');
+    }
+    grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list');
+    grid.classList.add('board-view-list', 'comment-compose-mode');
+    // 같은 게시판에서 다른 입력창을 선택하면 이전 카드의 강조 표시를 해제합니다.
+    grid.querySelectorAll('.comment-compose-active').forEach(card => {
+      if (card !== postCard) card.classList.remove('comment-compose-active');
+    });
   }
-  grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list');
-  grid.classList.add('board-view-list', 'comment-compose-mode');
+
   postCard.classList.add('comment-compose-active');
 
-  // 목록형 전환으로 카드 위치가 바뀐 뒤, 입력한 질문 카드가 화면 중앙에 오도록 이동합니다.
+  // 목록형 전환과 카드 재배치가 끝난 뒤, 실제 입력한 게시글을 화면 중앙에 배치합니다.
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      postCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (postCard.isConnected) postCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   });
 }
@@ -5018,14 +5029,14 @@ function beginCommentCompose(input) {
 function endCommentCompose(form) {
   const postCard = form?.closest('.post-card, .question-card');
   const grid = getCommentBoardGrid(postCard);
-  if (!postCard || !grid) return;
+  if (!postCard) return;
   postCard.classList.remove('comment-compose-active');
-  const previousView = grid.dataset.commentPreviousView;
-  if (previousView) {
-    grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list', 'comment-compose-mode');
-    grid.classList.add(previousView);
-    delete grid.dataset.commentPreviousView;
-  }
+  if (!grid || !Object.prototype.hasOwnProperty.call(grid.dataset, 'commentPreviousView')) return;
+
+  const previousViews = grid.dataset.commentPreviousView;
+  grid.classList.remove('board-view-card', 'board-view-compact', 'board-view-gallery', 'board-view-list', 'comment-compose-mode');
+  if (previousViews) grid.classList.add(...previousViews.split(' ').filter(Boolean));
+  delete grid.dataset.commentPreviousView;
 }
 
 function insertCommentEmoji(button, emoji) {
