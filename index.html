@@ -1068,7 +1068,7 @@
 
       <div class="counters-strip">
         <div class="counter-pill"><div class="counter-icon">🌍</div><div><div class="counter-val" id="cntCountries" data-i18n="statCountriesVal">195개국</div><div class="counter-lbl" data-i18n="statCountriesLbl">지원 국가</div></div></div>
-        <div class="counter-pill"><div class="counter-icon">🌐</div><div><div class="counter-val" id="cntTrans" data-i18n="statTransVal">7개 언어</div><div class="counter-lbl" data-i18n="statTransLbl">실시간 자동 번역</div></div></div>
+        <div class="counter-pill"><div class="counter-icon">🌐</div><div><div class="counter-val" id="cntTrans" data-i18n="statTransVal">12개 언어</div><div class="counter-lbl" data-i18n="statTransLbl">실시간 자동 번역</div></div></div>
         <div class="counter-pill"><div class="counter-icon">📝</div><div><div class="counter-val" id="cntPosts" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statPostsLbl">등록된 이야기</div></div></div>
         <div class="counter-pill"><div class="counter-icon">📊</div><div><div class="counter-val" id="cntVotes" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statVotesLbl">진행 중인 투표</div></div></div>
         <div class="counter-pill"><div class="counter-icon">🧩</div><div><div class="counter-val" id="cntMission" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statMissionLbl">공동 미션 참여</div></div></div>
@@ -2981,6 +2981,7 @@ function ui(key) {
 
 function applyUiLanguage(lang) {
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.getElementById('uiLangSelect').value = lang;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
