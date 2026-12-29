@@ -2766,6 +2766,7 @@ async function refreshSelectedCountryMemberCount(countryCode, requestId) {
 }
 
 const selectedCountryInfoCache = {};
+const selectedCountryInfoPending = {};
 let selectedCountryInfoRequest = 0;
 let selectedCountryDatasetPromise = null;
 let selectedCountryFactsLastCode = null;
@@ -2774,13 +2775,17 @@ function formatCountryFactNumber(value) {
   return Number(value || 0).toLocaleString(currentProfile.preferred_lang || 'ko', { maximumFractionDigits: 0 });
 }
 
-// 브라우저 CORS를 지원하는 정적 국가 데이터에서 면적과 통화 정보를 가져옵니다.
+// 정적 국가 데이터는 한 번만 내려받고, 실패하면 다음 선택 때 다시 시도합니다.
 async function getCountryStaticFacts(code) {
   if (!selectedCountryDatasetPromise) {
     selectedCountryDatasetPromise = fetch('https://cdn.jsdelivr.net/npm/world-countries@5.1.0/countries.json')
       .then(response => {
         if (!response.ok) throw new Error(`Country dataset HTTP ${response.status}`);
         return response.json();
+      })
+      .catch(error => {
+        selectedCountryDatasetPromise = null;
+        throw error;
       });
   }
 
@@ -2797,7 +2802,7 @@ async function getCountryStaticFacts(code) {
   };
 }
 
-// 세계은행 인구 통계에서 연도 범위를 제한하지 않고 최신 유효 값을 찾습니다.
+// 세계은행 인구 통계에서 가장 최근의 유효한 값을 가져옵니다.
 async function getCountryPopulation(code) {
   const url = `https://api.worldbank.org/v2/country/${encodeURIComponent(code)}/indicator/SP.POP.TOTL?format=json&per_page=1000`;
   const response = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -2813,57 +2818,74 @@ async function getCountryPopulation(code) {
   return latest ? Number(latest.value) : null;
 }
 
+function renderSelectedCountryFacts(code, elements) {
+  const data = selectedCountryInfoCache[code] || {};
+  const { areaEl, populationEl, currencyEl } = elements;
+
+  areaEl.textContent = data.area != null
+    ? `${formatCountryFactNumber(data.area)} km²`
+    : data.areaLoaded ? ui('countryInfoUnavailable') : ui('countryInfoLoading');
+  populationEl.textContent = data.population != null
+    ? formatCountryFactNumber(data.population)
+    : data.populationLoaded ? ui('countryInfoUnavailable') : ui('countryInfoLoading');
+  currencyEl.textContent = data.currencyCode
+    ? `${data.currencyName} (${data.currencyCode})${data.currencySymbol ? ' · ' + data.currencySymbol : ''}`
+    : data.staticLoaded ? ui('countryInfoUnavailable') : ui('countryInfoLoading');
+}
+
 async function loadSelectedCountryFacts(country) {
   const requestId = ++selectedCountryInfoRequest;
   const code = country.code;
-  const areaEl = document.getElementById('selectedCountryArea');
-  const populationEl = document.getElementById('selectedCountryPopulation');
-  const currencyEl = document.getElementById('selectedCountryCurrency');
-  if (!areaEl || !populationEl || !currencyEl) return;
+  const elements = {
+    areaEl: document.getElementById('selectedCountryArea'),
+    populationEl: document.getElementById('selectedCountryPopulation'),
+    currencyEl: document.getElementById('selectedCountryCurrency')
+  };
+  if (!elements.areaEl || !elements.populationEl || !elements.currencyEl) return;
 
-  [areaEl, populationEl, currencyEl].forEach(el => el.textContent = ui('countryInfoLoading'));
+  if (!selectedCountryInfoCache[code]) selectedCountryInfoCache[code] = {};
+  const data = selectedCountryInfoCache[code];
 
-  try {
-    let data = selectedCountryInfoCache[code];
-    if (!data) {
-      const [staticResult, populationResult] = await Promise.allSettled([
-        getCountryStaticFacts(code),
-        getCountryPopulation(code)
-      ]);
+  // 이미 조회한 값은 새 요청을 기다리지 않고 바로 표시합니다.
+  renderSelectedCountryFacts(code, elements);
 
-      const staticFacts = staticResult.status === 'fulfilled' ? staticResult.value : {
-        area: null, currencyCode: '', currencyName: '', currencySymbol: ''
-      };
-      const population = populationResult.status === 'fulfilled' ? populationResult.value : null;
+  if (!selectedCountryInfoPending[code]) {
+    const tasks = [];
 
-      data = { ...staticFacts, population };
-      selectedCountryInfoCache[code] = data;
-
-      if (staticResult.status === 'rejected') {
-        console.warn('국가 면적/통화 정보 조회 실패:', code, staticResult.reason);
-      }
-      if (populationResult.status === 'rejected') {
-        console.warn('국가 인구 정보 조회 실패:', code, populationResult.reason);
-      }
+    if (!data.staticLoaded) {
+      tasks.push(
+        getCountryStaticFacts(code).then(result => {
+          Object.assign(data, result, { staticLoaded: true });
+        }).catch(error => {
+          console.warn('국가 면적/통화 정보 조회 실패:', code, error);
+        })
+      );
     }
 
-    if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+    if (!data.populationLoaded) {
+      tasks.push(
+        getCountryPopulation(code).then(population => {
+          data.population = population;
+          data.populationLoaded = true;
+        }).catch(error => {
+          console.warn('국가 인구 정보 조회 실패:', code, error);
+        })
+      );
+    }
 
-    areaEl.textContent = data.area == null
-      ? ui('countryInfoUnavailable')
-      : `${formatCountryFactNumber(data.area)} km²`;
-    populationEl.textContent = data.population == null
-      ? ui('countryInfoUnavailable')
-      : formatCountryFactNumber(data.population);
-    currencyEl.textContent = data.currencyCode
-      ? `${data.currencyName} (${data.currencyCode})${data.currencySymbol ? ' · ' + data.currencySymbol : ''}`
-      : ui('countryInfoUnavailable');
-  } catch (error) {
-    console.warn('국가 정보 조회 실패:', code, country.en, error);
-    if (requestId === selectedCountryInfoRequest && globalCountryFilter === code) {
-      [areaEl, populationEl, currencyEl].forEach(el => el.textContent = ui('countryInfoUnavailable'));
+    if (tasks.length) {
+      selectedCountryInfoPending[code] = Promise.allSettled(tasks).finally(() => {
+        delete selectedCountryInfoPending[code];
+      });
     }
   }
+
+  const pending = selectedCountryInfoPending[code];
+  if (pending) await pending;
+
+  // 조회 도중 다른 국가로 이동했다면 현재 화면을 덮어쓰지 않습니다.
+  if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+  renderSelectedCountryFacts(code, elements);
 }
 
 function updateSelectedCountryBox() {
