@@ -4698,7 +4698,7 @@ document.getElementById('compBody').style.display = 'block';
          const conditionSelect = document.getElementById('compWeatherCondition');
          const conditionText = conditionSelect.options[conditionSelect.selectedIndex].textContent.trim();
          const conditionIcon = conditionText.split(/\s+/)[0];
-         const conditionLabel = conditionText.replace(/^\\S+\s*/, '');
+         const conditionLabel = conditionText.replace(/^\S+\s*/, '');
          const temperature = document.getElementById('compWeatherTemp').value;
          weather_info = `${conditionIcon} ${conditionLabel} · 현지 체감 ${temperature}°C`;
        }
