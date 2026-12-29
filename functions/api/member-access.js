@@ -97,6 +97,8 @@ export async function onRequest(context) {
   }
 
   if (request.method === "GET") {
+    const user = await supabaseUser(request, env);
+    if (!user?.id) return json({ error: "로그인이 필요합니다." }, 401);
     if (!(await isAdmin(user.id, env))) return json({ error: "관리자 권한이 필요합니다." }, 403);
     const response = await fetch(env.SUPABASE_URL +
       "/rest/v1/member_access_private?select=user_id,last_ip,ip_country,last_seen_at", {
