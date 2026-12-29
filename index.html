@@ -4648,7 +4648,6 @@ function parseSameTimeWeatherInfo(value) {
       }
       document.getElementById('compCategory').value = editPost?.category || (serviceType === 'my_country' ? '현지 생활정보' : serviceType === 'error_report' ? '오류 보고' : '일상 이야기');
       document.getElementById('compHashtags').value = editPost ? (editPost.hashtags || []).join(' ') : '';
-      document.getElementById('compWeather').value = editPost ? (editPost.weather_info || '') : '';
       document.getElementById('compMood').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'mood')?.mood || 'default') : 'default';
       document.getElementById('compVideoUrl').value = editPost ? ((editPost.media_urls || []).find(m => m.type === 'video')?.url || '') : '';
       document.getElementById('compAllowComments').checked = editPost ? editPost.allow_comments : true;
