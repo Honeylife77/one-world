@@ -470,6 +470,9 @@
           <th>국가</th>
           <th>언어</th>
           <th>가입일</th>
+          <th>최근 접속 IP</th>
+          <th>IP 국가</th>
+          <th>국가 인증</th>
           <th>구분</th>
         </tr>
       </thead>
@@ -1232,7 +1235,7 @@ async function admLoadMembers() {
 
   tbody.innerHTML = `
     <tr>
-      <td colspan="5" style="text-align:center;">회원 정보를 불러오는 중...</td>
+      <td colspan="8" style="text-align:center;">회원 정보를 불러오는 중...</td>
     </tr>
   `;
 
@@ -1246,7 +1249,7 @@ async function admLoadMembers() {
     console.error('회원 목록 조회 오류:', error);
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" style="text-align:center;color:#ef4444;">
+        <td colspan="8" style="text-align:center;color:#ef4444;">
           회원 정보를 불러오지 못했습니다.
         </td>
       </tr>
@@ -1263,7 +1266,7 @@ async function admLoadMembers() {
     console.error('정지 회원 조회 오류:', banError);
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" style="text-align:center;color:#ef4444;">
+        <td colspan="8" style="text-align:center;color:#ef4444;">
           정지 회원 정보를 불러오지 못했습니다.
         </td>
       </tr>
@@ -1271,14 +1274,44 @@ async function admLoadMembers() {
     return;
   }
 
+  // IP 정보는 관리자 인증을 거치는 서버 API에서만 가져옵니다.
+  let accessRows = [];
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    if (session?.access_token) {
+      const accessResponse = await fetch('/api/member-access', {
+        headers: { Authorization: 'Bearer ' + session.access_token },
+        cache: 'no-store'
+      });
+      if (accessResponse.ok) {
+        const accessResult = await accessResponse.json();
+        accessRows = Array.isArray(accessResult.records) ? accessResult.records : [];
+      } else {
+        console.warn('회원 IP 정보 조회 실패:', accessResponse.status);
+      }
+    }
+  } catch (accessError) {
+    console.warn('회원 IP 정보 조회 오류:', accessError);
+  }
+
+  const accessMap = new Map(accessRows.map(row => [row.user_id, row]));
   const banMap = new Map(
     (banData || []).map(b => [b.user_id, b])
   );
 
-  admMembersData = (data || []).map(m => ({
-    ...m,
-    siteBan: banMap.get(m.id) || null
-  }));
+  admMembersData = (data || []).map(m => {
+    const access = accessMap.get(m.id) || {};
+    const ipCountry = String(access.ip_country || '').trim().toUpperCase();
+    const selectedCountry = String(m.country_code || '').trim().toUpperCase();
+    return {
+      ...m,
+      lastIp: access.last_ip || '',
+      ipCountry,
+      lastSeenAt: access.last_seen_at || null,
+      verificationStatus: ipCountry && ipCountry === selectedCountry ? '현지인 인증' : '불일치',
+      siteBan: banMap.get(m.id) || null
+    };
+  });
 
   totalEl.textContent = admMembersData.length.toLocaleString();
   adminsEl.textContent = admMembersData.filter(m => m.is_admin).length.toLocaleString();
@@ -1334,7 +1367,7 @@ function admFilterMembers() {
   if (!filtered.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" style="text-align:center;color:#94a3b8;">
+        <td colspan="8" style="text-align:center;color:#94a3b8;">
           검색 결과가 없습니다.
         </td>
       </tr>
@@ -1348,6 +1381,9 @@ tbody.innerHTML = filtered.map(m => `
     <td>${admEscapeHtml(m.country_code)}</td>
     <td>${admEscapeHtml(m.preferred_lang)}</td>
     <td>${m.created_at ? new Date(m.created_at).toLocaleDateString() : '-'}</td>
+    <td style="font-family:monospace;font-size:12px;word-break:break-all;">${admEscapeHtml(m.lastIp || '-')}</td>
+    <td>${admEscapeHtml(m.ipCountry || '-')}</td>
+    <td style="font-weight:700;color:${m.verificationStatus === '현지인 인증' ? '#22c55e' : '#f59e0b'};">${admEscapeHtml(m.verificationStatus)}</td>
     <td>
       ${m.is_admin
         ? '<span>관리자</span>'
