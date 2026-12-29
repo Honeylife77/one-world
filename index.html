@@ -485,6 +485,31 @@
   object-fit: cover;
 }
 
+/* SAME TIME 댓글 작업 버튼이 카드 밖으로 밀리지 않도록 조정 */
+#sameTimeGrid .comment-item {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#sameTimeGrid .comment-item > div:first-child {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+#sameTimeGrid .comment-item > div:first-child > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#sameTimeGrid .comment-item > div:first-child > div {
+  margin-left: auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#sameTimeGrid .comment-item > div:first-child > div button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 /* 모바일 대응 */
 @media (max-width: 600px) {
   #sameTimeGrid.board-view-card,
