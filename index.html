@@ -4016,7 +4016,7 @@ renderComposerExistingImages();
 
 document.getElementById('compPreviewBox').style.display = 'none';
 document.getElementById('compBody').style.display = 'block';
-      pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (serviceType === 'error_report' ? 'ALL' : (globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile.country_code)), true);
+      pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' && serviceType !== 'error_report' ? globalCountryFilter : currentProfile.country_code), true);
       onComposerInput(); openModal('composerModal');
     }
 
@@ -4076,7 +4076,10 @@ for (const f of files.slice(0, Math.max(0, 4 - composerExistingImages.length))) 
       const storedCategory = service_type === 'error_report' ? '오류 보고' : category;
       const payload = { service_type: storedServiceType, author_id: currentUser.id, author_country_code: currentProfile.country_code, target_country_code, category: storedCategory, title, body, hashtags, allow_comments, origin_lang: detectLang(title + ' ' + body), weather_info, media_urls };
       const { error } = editId ? await sb.from('posts').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', editId).eq('author_id', currentUser.id) : await sb.from('posts').insert(payload);
-      if (error) return toast(localizeBackendError(error));
+      if (error) {
+        console.error('게시글 저장 실패:', { code: error.code, message: error.message, details: error.details, hint: error.hint, service_type: storedServiceType, category: storedCategory, target_country_code });
+        return toast(localizeBackendError(error));
+      }
       // 게시글 저장 성공 후 삭제 대상으로 지정한 기존 사진 파일 정리
 if (editId) {
   const removedPaths = getComposerRemovedImagePaths();
