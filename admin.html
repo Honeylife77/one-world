@@ -787,7 +787,13 @@ async function admDeleteWorldChallengeArchive() {
           const flag = country?.flagImg
             ? `<img src="${esc(country.flagImg)}" alt="${esc(code)}" loading="lazy" style="width:22px;height:16px;object-fit:cover;border-radius:2px;vertical-align:middle;margin-right:6px;" onerror="this.style.display='none'">`
             : `<span style="display:inline-block;width:22px;text-align:center;margin-right:6px;">${r.room_type === 'global' ? '🌍' : r.room_type === 'language' ? '🗣️' : '💬'}</span>`;
-          const roomName = country ? `${code} ${country.ko}방` : (r.room_type === 'global' ? String(r.title || 'GLOBAL LOUNGE').replace(/^🌍+\s*/, '') : (r.title || r.id));
+          const roomName = country
+            ? (code === 'ALL' ? 'ALL방' : `${code} ${country.ko}방`)
+            : (r.room_type === 'global'
+                ? String(r.title || 'GLOBAL LOUNGE').replace(/^(?:🌍|🗣️)+\s*/, '')
+                : r.room_type === 'language'
+                  ? String(r.title || 'LANGUAGE EXCHANGE').replace(/^(?:🌍|🗣️)+\s*/, '')
+                  : (r.title || r.id));
           const roomType = r.room_type === 'country' ? '국가 채팅방' : r.room_type === 'global' ? '글로벌 채팅방' : r.room_type === 'language' ? '언어 교류방' : (r.room_type || '-');
           return `
           <tr>
