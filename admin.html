@@ -69,8 +69,26 @@
 #tab-posts td:nth-child(3) {
   overflow-wrap: anywhere;
 }
-    /* 관리자 전용 레이아웃 및 테마 */
+    /* 관리자 화면 세로 스크롤 및 하단 콘텐츠 잘림 방지 */
+    html, body {
+      width:100%;
+      min-height:100%;
+      height:auto !important;
+      overflow-y:auto !important;
+      overflow-x:hidden;
+    }
     body { transition: background .2s ease, color .2s ease; }
+    .container, #adminDashboard, .panel {
+      height:auto !important;
+      max-height:none !important;
+    }
+    #adminDashboard, .panel.active {
+      overflow-y:visible !important;
+    }
+    .container {
+      overflow:visible !important;
+      padding-bottom:48px;
+    }
     /* 관리자 페이지의 모든 제목은 선택한 테마의 강조 색상 적용 */
     body h1, body h2, body h3, body h4, body h5, body h6 {
       color:var(--admin-accent,#60a5fa) !important;
