@@ -6930,7 +6930,7 @@ async function loadWorldConversation() {
       const transKey='wm_'+m.id+'_'+(currentProfile.preferred_lang||'ko');
       const translated=dataStore.transCache[transKey];
       if(!translated && !dataStore.failedTransSet.has(transKey) && m.body.length<=500 && detectLang(m.body)!==(currentProfile.preferred_lang||'ko')) queueTranslate(m.body,detectLang(m.body),currentProfile.preferred_lang||'ko',transKey);
-      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
+      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget('message',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
     }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
     list.scrollTop=list.scrollHeight;
   }
