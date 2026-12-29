@@ -5684,6 +5684,9 @@ function updateBoardViewButtons() {
         '프로필 수정에 실패했습니다. 다시 시도해 주세요.':'profileSaveFailed'
       };
       if (exact[raw]) return ui(exact[raw]);
+      // 로그인 성공 알림은 한국어 문구라도 일반 오류로 치환하지 않습니다.
+      if (raw === '로그인되었습니다!') return ui('toastSignedIn');
+      if (raw === '🎉 로그인되었습니다!') return '🎉 ' + ui('toastSignedIn');
       // 랜덤 국가 알림에는 한국어 국가명이 포함되므로 일반 오류로 치환하지 않습니다.
       if (raw.startsWith('🎲 ')) return raw;
       const prefixes = [['댓글 수정 실패: ','commentUpdateFailed'],['댓글 삭제 실패: ','commentDeleteFailed'],['답변 수정 실패: ','answerUpdateFailed'],['답변 삭제 실패: ','answerDeleteFailed'],['질문 수정에 실패했습니다.','questionSaveFailed'],['질문 삭제 실패: ','questionDeleteFailed'],['게시물 삭제 실패: ','postDeleteFailed']];
