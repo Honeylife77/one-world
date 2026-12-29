@@ -240,7 +240,8 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:12px;background:var(--admin-bg,#0f172a);border-radius:10px;">
             <label for="chatExportDate" style="font-size:.85rem;font-weight:700;">날짜별 다운로드</label>
-            <input type="date" id="chatExportDate" class="input" style="width:auto;max-width:190px;">
+            <input type="date" id="chatExportDate" class="input" style="width:auto;max-width:190px;cursor:pointer;" onclick="openChatExportCalendar()" onfocus="openChatExportCalendar()">
+            <button type="button" class="btn btn-outline" onclick="openChatExportCalendar()" aria-label="달력 열기" title="달력 열기">📅 달력</button>
             <span style="font-size:.8rem;color:var(--admin-muted,#94a3b8);">선택한 날짜의 대화만 내려받습니다. 요일은 파일명과 기록에 포함됩니다.</span>
           </div>
           <table>
@@ -786,7 +787,7 @@ async function admDeleteWorldChallengeArchive() {
           const flag = country?.flagImg
             ? `<img src="${esc(country.flagImg)}" alt="${esc(code)}" loading="lazy" style="width:22px;height:16px;object-fit:cover;border-radius:2px;vertical-align:middle;margin-right:6px;" onerror="this.style.display='none'">`
             : `<span style="display:inline-block;width:22px;text-align:center;margin-right:6px;">${r.room_type === 'global' ? '🌍' : r.room_type === 'language' ? '🗣️' : '💬'}</span>`;
-          const roomName = country ? `${code} ${country.ko}방` : (r.title || r.id);
+          const roomName = country ? `${code} ${country.ko}방` : (r.room_type === 'global' ? String(r.title || 'GLOBAL LOUNGE').replace(/^🌍+\s*/, '') : (r.title || r.id));
           const roomType = r.room_type === 'country' ? '국가 채팅방' : r.room_type === 'global' ? '글로벌 채팅방' : r.room_type === 'language' ? '언어 교류방' : (r.room_type || '-');
           return `
           <tr>
@@ -820,6 +821,16 @@ async function admDeleteWorldChallengeArchive() {
           <td><button class="btn btn-primary" onclick="admUnbanUser('${b.user_id}')">제한 해제</button></td>
         </tr>
       `).join('') || '<tr><td colspan="4">이용 제한된 사용자가 없습니다.</td></tr>';
+    }
+
+    function openChatExportCalendar() {
+      const dateInput = document.getElementById('chatExportDate');
+      if (!dateInput) return;
+      if (typeof dateInput.showPicker === 'function') {
+        try { dateInput.showPicker(); return; } catch (error) { /* 브라우저 제한 시 기본 입력으로 진행 */ }
+      }
+      dateInput.focus();
+      dateInput.click();
     }
 
     async function downloadChatRoom(roomId, mode) {
