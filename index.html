@@ -5024,30 +5024,36 @@ composerOriginalImages = [];
       if (!confirm(ui('confirmDelete'))) return;
 
       try {
-        const { data: deletedRows, error } = await sb
+        // DELETE에 SELECT 반환을 붙이면 SELECT 정책까지 요구될 수 있으므로
+        // 삭제 요청은 반환 데이터 없이 실행한다.
+        const { error } = await sb
           .from('posts')
           .delete()
           .eq('id', id)
-          .eq('author_id', currentUser.id)
-          .select('id');
+          .eq('author_id', currentUser.id);
 
         if (error) throw error;
 
-        if (!deletedRows || deletedRows.length === 0) {
-          await loadAllFromSupabase();
+        await loadAllFromSupabase();
+
+        // RLS 정책 등으로 실제 삭제 대상에서 제외되었는지 새 목록으로 확인한다.
+        const stillExists = dataStore.posts.some(post => String(post.id) === String(id));
+        if (stillExists) {
           toast(ui('postDeleteNoRows'));
           return;
         }
 
-        // Remove the deleted post from the current view and its local bookmark.
-        dataStore.posts = dataStore.posts.filter(post => post.id !== id);
         dataStore.bookmarks.delete(id);
         localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
-
-        await loadAllFromSupabase();
         toast(ui('postDeleted'));
       } catch (error) {
-        console.error('게시물 삭제 또는 목록 갱신 오류:', error);
+        console.error('WORLD TALK 게시물 삭제 실패:', {
+          message: error?.message,
+          code: error?.code,
+          details: error?.details,
+          hint: error?.hint,
+          error
+        });
         toast(localizeBackendError(error));
       }
     }
