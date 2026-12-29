@@ -4223,7 +4223,7 @@ if (currentUser) {
         const [pRes, cRes, vRes, qRes, chRes] = await Promise.all([
           sb.from('posts').select('*, profiles!author_id(nickname, country_code)').neq('service_type', 'news').order('created_at', { ascending: false }).limit(80),
           sb.from('comments').select('*, profiles!author_id(nickname, country_code)').order('created_at', { ascending: true }).limit(250),
-          sb.from('votes').select('*, profiles!author_id(nickname), vote_options(*)').order('created_at', { ascending: false }).limit(20),
+          sb.from('votes').select('*, profiles!author_id(nickname, country_code), vote_options(*)').order('created_at', { ascending: false }).limit(20),
           sb.from('questions').select('*, profiles!author_id(nickname, country_code), answers(*, profiles!author_id(nickname, country_code))').order('created_at', { ascending: false }).limit(40),
           sb.from('challenge_logs').select('*').order('created_at', { ascending: false }).limit(200)
         ]);
@@ -4283,7 +4283,12 @@ await openAdminPostLink();
       locallyVerifiedUserIds.clear();
       const ids = [...new Set([
         ...(dataStore.posts || []).map(post => post.author_id),
-        ...Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id)
+        ...Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id),
+        ...(dataStore.votes || []).map(vote => vote.author_id),
+        ...(dataStore.questions || []).flatMap(question => [
+          question.author_id,
+          ...(question.answers || []).map(answer => answer.author_id)
+        ])
       ].filter(Boolean))];
       for (let i = 0; i < ids.length; i += 100) {
         try {
@@ -5071,6 +5076,10 @@ ${canManageVote ? `
       <h4 style="font-size:1.02rem;font-weight:700;">
         ${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}
       </h4>
+      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
+        <span>${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')}</span>
+        ${isLocallyVerified(v.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+      </div>
 
       <div>
         ${opts.map(o => {
@@ -5434,6 +5443,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
           ${authorCountry?.flag || '🌍'}
           ${escapeHtml(authorNickname)}
         </strong>
+        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
         <span>📅 ${questionDate}</span>
       </div>
       <div class="comments-box">
@@ -5446,6 +5456,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               <strong>
                 ${COUNTRY_MAP[a.country_code]?.flag || ''}
                 ${escapeHtml(a.profiles?.nickname || '')}
+                ${isLocallyVerified(a.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
                 ${a.is_accepted ? '<span class="badge badge-green">✓</span>' : ''}
               </strong>
 
