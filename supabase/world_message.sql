@@ -40,15 +40,13 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
-  select exists (
-    select 1
-      from public.user_message_blocks b
-     where (b.blocker_id = p_sender_id and b.blocked_id = p_recipient_id)
-        or (b.blocker_id = p_recipient_id and b.blocked_id = p_sender_id)
-  );
-$;
-
+as 'select exists (
+  select 1
+    from public.user_message_blocks b
+   where (b.blocker_id = p_sender_id and b.blocked_id = p_recipient_id)
+      or (b.blocker_id = p_recipient_id and b.blocked_id = p_sender_id)
+)';
+ 
 revoke all on function public.is_direct_message_blocked(uuid, uuid) from public;
 grant execute on function public.is_direct_message_blocked(uuid, uuid) to authenticated;
 
