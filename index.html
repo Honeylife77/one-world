@@ -7781,20 +7781,26 @@ function renderMyPageActivity() {
     error_report: ui('errorReportTitle')
   };
 
-  const postItems = myPosts.map(post => ({
-    type: 'post',
-    board: post.category === '오류 보고' ? 'error_report' : post.service_type,
-    boardName: post.category === '오류 보고' ? ui('errorReportTitle') : (boardNames[post.service_type] || ui('boardPost')),
-    title: post.title || post.body || '(제목 없음)',
-    id: post.id,
-    createdAt: post.created_at
-  }));
+  const postItems = myPosts.map(post => {
+    const rawTitle = post.title || post.body || '(제목 없음)';
+    // 예시/작성 안내 게시물은 한국어 원문을 기준으로 번역합니다.
+    const guide = (post.title || '').startsWith('[예시');
+    const translatedTitle = getT(post.id + '_t', rawTitle, guide ? 'ko' : (post.origin_lang || 'ko')).text;
+    return {
+      type: 'post',
+      board: post.category === '오류 보고' ? 'error_report' : post.service_type,
+      boardName: post.category === '오류 보고' ? ui('errorReportTitle') : (boardNames[post.service_type] || ui('boardPost')),
+      title: translatedTitle,
+      id: post.id,
+      createdAt: post.created_at
+    };
+  });
 
   const questionItems = myQuestions.map(question => ({
     type: 'question',
     board: 'ask',
     boardName: boardNames.ask,
-    title: question.title,
+    title: getT(question.id + '_t', question.title, question.origin_lang || 'ko').text,
     id: question.id,
     createdAt: question.created_at
   }));
@@ -7803,7 +7809,7 @@ function renderMyPageActivity() {
     type: 'vote',
     board: 'vote',
     boardName: boardNames.vote,
-    title: vote.question,
+    title: getT(vote.id + '_t', vote.question, vote.origin_lang || 'ko').text,
     id: vote.id,
     createdAt: vote.created_at
   }));
