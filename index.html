@@ -985,7 +985,7 @@
           <div style="min-width: 205px; flex: 1;" id="globalCountryPicker"></div>
           <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="Language">
             <option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option>
-            <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="ru">🇷🇺 Русский</option>
+            <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="ru">🇷🇺 Русский</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="bn">🇧🇩 বাংলা</option><option value="tr">🇹🇷 Türkçe</option><option value="th">🇹🇭 ไทย</option><option value="it">🇮🇹 Italiano</option><option value="nl">🇳🇱 Nederlands</option><option value="pl">🇵🇱 Polski</option><option value="tl">🇵🇭 Filipino</option>
           </select>
 
           <div class="pop-wrap">
@@ -1068,7 +1068,7 @@
 
       <div class="counters-strip">
         <div class="counter-pill"><div class="counter-icon">🌍</div><div><div class="counter-val" id="cntCountries" data-i18n="statCountriesVal">195개국</div><div class="counter-lbl" data-i18n="statCountriesLbl">지원 국가</div></div></div>
-        <div class="counter-pill"><div class="counter-icon">🌐</div><div><div class="counter-val" id="cntTrans" data-i18n="statTransVal">12개 언어</div><div class="counter-lbl" data-i18n="statTransLbl">실시간 자동 번역</div></div></div>
+        <div class="counter-pill"><div class="counter-icon">🌐</div><div><div class="counter-val" id="cntTrans" data-i18n="statTransVal">20개 언어</div><div class="counter-lbl" data-i18n="statTransLbl">실시간 자동 번역</div></div></div>
         <div class="counter-pill"><div class="counter-icon">📝</div><div><div class="counter-val" id="cntPosts" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statPostsLbl">등록된 이야기</div></div></div>
         <div class="counter-pill"><div class="counter-icon">📊</div><div><div class="counter-val" id="cntVotes" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statVotesLbl">진행 중인 투표</div></div></div>
         <div class="counter-pill"><div class="counter-icon">🧩</div><div><div class="counter-val" id="cntMission" data-i18n="loadingCnt">집계 중</div><div class="counter-lbl" data-i18n="statMissionLbl">공동 미션 참여</div></div></div>
@@ -1804,7 +1804,7 @@
       ).join('');
     }
 
-    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr', 'de', 'pt', 'hi', 'ar', 'ru'];
+    const SUPPORTED_LANGS = ['ko', 'en', 'ja', 'zh', 'es', 'vi', 'fr', 'de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
     function detectBrowserLang() {
       const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
       for (const l of langs) { const b = String(l).toLowerCase().split('-')[0]; if (SUPPORTED_LANGS.includes(b)) return b; }
@@ -2193,7 +2193,7 @@ async function setBoardViewMode(boardKey, mode) {
         heroBadge:'🌍 ONE WORLD · 글로벌 통합 소통 플랫폼', heroTitle:'세상은 하나, 우리는 모두 연결되어 있습니다.',
         heroSub:'한국어로 작성해도 해외 친구에게는 그 나라의 언어로 자동 번역되어 전달됩니다. 지구본에서 나라를 선택하고, 실시간 채팅과 이야기로 세계인과 연결되세요.',
         btnWriteFirst:'✏️ 첫 이야기 작성하기',
-        statCountriesVal:'195개국', statCountriesLbl:'지원 국가', statTransVal:'12개 언어', statTransLbl:'실시간 자동 번역',
+        statCountriesVal:'195개국', statCountriesLbl:'지원 국가', statTransVal:'20개 언어', statTransLbl:'실시간 자동 번역',
         loadingCnt:'집계 중', unitPosts:'건', unitVotes:'개', unitMissions:'회', unitPerson:'명',
         statPostsLbl:'등록된 이야기', statVotesLbl:'진행 중인 투표', statMissionLbl:'공동 미션 참여',
         visTitle:'ONE WORLD 방문자 현황', visToday:'오늘 방문', visWeek:'일주일(7일)', visMonth:'한달(30일)', visTotal:'총 방문수',
@@ -2243,7 +2243,7 @@ async function setBoardViewMode(boardKey, mode) {
         heroBadge:'🌍 ONE WORLD · Global Integrated Platform', heroTitle:'One Planet. Many People. One World.',
         heroSub:'Write in your native language and connect worldwide with automatic translation. Pick any country on the globe and chat live with the world.',
         btnWriteFirst:'✏️ Write First Story',
-        statCountriesVal:'195 Countries', statCountriesLbl:'Supported Countries', statTransVal:'12 Languages', statTransLbl:'Auto Translation',
+        statCountriesVal:'195 Countries', statCountriesLbl:'Supported Countries', statTransVal:'20 Languages', statTransLbl:'Auto Translation',
         loadingCnt:'Loading...', unitPosts:' posts', unitVotes:' polls', unitMissions:' joins', unitPerson:'',
         statPostsLbl:'World Stories', statVotesLbl:'Active Votes', statMissionLbl:'Mission Joins',
         visTitle:'ONE WORLD Visitors', visToday:'Today', visWeek:'7 Days', visMonth:'30 Days', visTotal:'Total Visits',
@@ -2289,7 +2289,7 @@ async function setBoardViewMode(boardKey, mode) {
         slogan:'世界はひとつ、私たちはつながっています', navHome:'ホーム', mobileMenu:'☰ メニュー', btnTheme:'🎨 テーマ', btnFont:'🔤 フォント', btnLogin:'👤 ログイン',
         badgeCommunity:'🌍 グローバルコミュニティ', welcomeMsg:'ONE WORLDへようこそ！', btnRetry:'🔄 再接続', btnRandom:'🎲 ランダム探検', btnOpenChat:'🗨️ ライブチャット', btnJoinChatNow:'🗨️ チャットに参加',
         visTitle:'訪問者カウンター', visToday:'本日', visWeek:'7日間', visMonth:'30日間', visTotal:'累計', unitPerson:'人',
-        heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'12言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
+        heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'20言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
         allCountries:'すべての国', searchCountryPh:'国を検索...', originBtn:'📄 原文', transBtn:'🌐 翻訳', followBtn:'+ フォロー', followingBtn:'✓ フォロー中', liveConn:'🟢 接続完了',
         btnEdit:'編集', btnDel:'削除', phComment:'コメント...', btnSubmit:'送信', phReply:'返信...', phAnswer:'回答...', boardTalk:'💬 ワールドトーク', boardMyCountry:'🏯 わが国紹介', boardAsk:'❓ 世界に質問', boardVote:'📊 ワールド投票', 
         boardSameTime:'🕒 世界の時間', boardGoodThing:'💖 今日のいいこと', boardPost:'投稿', myPage:'👤 マイページ', myPageTitle:'👤 マイページ', myProfile:'👤 マイプロフィール', myNickname:'ニックネーム', myCountry:'国', myEmail:'メールアドレス',
@@ -2333,7 +2333,7 @@ async function setBoardViewMode(boardKey, mode) {
     };
 
     // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
-const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru'];
+const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
 NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
 
 const UI_BOARD_LABEL_I18N = {
@@ -2642,7 +2642,7 @@ for (const [language, values] of Object.entries(UI_ANSWER_PLACEHOLDER_I18N)) {
 const UI_ZH_HOME_STATS_I18N = {
   statCountriesVal: '195个国家',
   statCountriesLbl: '支持的国家',
-  statTransVal: '12种语言',
+  statTransVal: '20种语言',
   statTransLbl: '自动翻译',
   loadingCnt: '统计中...',
   unitPosts: '篇帖子',
@@ -2657,7 +2657,7 @@ Object.assign(UI_EXTRA_I18N.zh, UI_ZH_HOME_STATS_I18N);
 const UI_ES_HOME_STATS_I18N = {
   statCountriesVal: '195 países',
   statCountriesLbl: 'Países disponibles',
-  statTransVal: '12 idiomas',
+  statTransVal: '20 idiomas',
   statTransLbl: 'Traducción automática',
   loadingCnt: 'Contando...',
   unitPosts: ' publicaciones',
@@ -2673,7 +2673,7 @@ Object.assign(UI_EXTRA_I18N.es, UI_ES_HOME_STATS_I18N);
 const UI_VI_HOME_STATS_I18N = {
   statCountriesVal: '195 quốc gia',
   statCountriesLbl: 'Quốc gia được hỗ trợ',
-  statTransVal: '12 ngôn ngữ',
+  statTransVal: '20 ngôn ngữ',
   statTransLbl: 'Tự động dịch',
   loadingCnt: 'Đang thống kê...',
   unitPosts: ' bài viết',
@@ -2990,7 +2990,7 @@ function getUiTranslationSource(el) {
 }
 
 async function translateUiElement(el, lang, kind) {
-  if (!el || !el.isConnected || !['de','pt','hi','ar','ru'].includes(lang)) return;
+  if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
   if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
   const source = getUiTranslationSource(el);
@@ -3021,7 +3021,7 @@ async function translateUiElement(el, lang, kind) {
 }
 
 function translateMissingUi(lang, root = document) {
-  if (!['de','pt','hi','ar','ru'].includes(lang)) return;
+  if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
   const scan = scope => {
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
     if (scope.matches?.('[data-i18n-title]')) translateUiElement(scope, lang, 'title');
@@ -3034,7 +3034,7 @@ function translateMissingUi(lang, root = document) {
   if (!uiTranslationObserver && document.body) {
     uiTranslationObserver = new MutationObserver(records => {
       const activeLang = currentProfile?.preferred_lang || initialLang || 'ko';
-      if (!['de','pt','hi','ar','ru'].includes(activeLang)) return;
+      if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
       records.forEach(record => record.addedNodes.forEach(node => {
         if (node.nodeType === 1) scan(node);
       }));
@@ -3095,8 +3095,8 @@ function applyUiLanguage(lang) {
 
     function renderOnlineMemberCount(count) {
       const lang = currentProfile?.preferred_lang || initialLang || 'ko';
-      const labels = { ko:'현재 접속 회원', en:'Members online', ja:'現在オンラインの会員', zh:'当前在线会员', es:'Miembros conectados', vi:'Thành viên trực tuyến', fr:'Membres en ligne', de:'Mitglieder online', pt:'Membros online', hi:'ऑनलाइन सदस्य', ar:'الأعضاء المتصلون', ru:'Участники онлайн' };
-      const units = { ko:'명', en:'', ja:'人', zh:'人', es:'', vi:'', fr:'', de:'', pt:'', hi:'', ar:'', ru:'' };
+      const labels = { ko:'현재 접속 회원', en:'Members online', ja:'現在オンラインの会員', zh:'当前在线会员', es:'Miembros conectados', vi:'Thành viên trực tuyến', fr:'Membres en ligne', de:'Mitglieder online', pt:'Membros online', hi:'ऑनलाइन सदस्य', ar:'الأعضاء المتصلون', ru:'Участники онлайн' , id:'Anggota online', bn:'অনলাইন সদস্য', tr:'Çevrimiçi üyeler', th:'สมาชิกออนไลน์', it:'Membri online', nl:'Leden online', pl:'Użytkownicy online', tl:'Mga online na miyembro'};
+      const units = { ko:'명', en:'', ja:'人', zh:'人', es:'', vi:'', fr:'', de:'', pt:'', hi:'', ar:'', ru:'' , id:'', bn:'', tr:'', th:'', it:'', nl:'', pl:'', tl:''};
       const label = document.getElementById('visOnlineMembersLabel');
       const value = document.getElementById('visOnlineMembersVal');
       if (label) label.textContent = labels[lang] || labels.en;
@@ -4439,6 +4439,8 @@ async function deleteChatMessage(id) {
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
       if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
       if (/[\u0900-\u097F]/.test(text)) return 'hi';
+      if (/[\u0980-\u09FF]/.test(text)) return 'bn';
+      if (/[\u0E00-\u0E7F]/.test(text)) return 'th';
       if (/[\u0600-\u06FF]/.test(text)) return 'ar';
       if (/[\u0400-\u04FF]/.test(text)) return 'ru';
       if (/[äöüß]/i.test(text)) return 'de';
