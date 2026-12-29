@@ -6227,9 +6227,8 @@ async function deleteAnswer(aid) {
 
   try {
     if (isAccepted) {
-      const { error } = await sb.rpc('accept_answer', {
-        p_question_id: qid,
-        p_answer_id: null
+      const { error } = await sb.rpc('unaccept_answer', {
+        p_question_id: qid
       });
       if (error) throw error;
     } else {
