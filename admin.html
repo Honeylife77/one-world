@@ -657,7 +657,9 @@
       allReports = rRes.data || [];
       allCache = cRes.data || [];
       allRooms = rmRes.data || [];
-      allChatMsgs = cmRes.data || [];\n      chatMessageLoadError = cmRes.error || null;\n      chatRoomLoadError = rmRes.error || null;
+      allChatMsgs = cmRes.data || [];
+      chatMessageLoadError = cmRes.error || null;
+      chatRoomLoadError = rmRes.error || null;
       allBans = bRes.data || [];
       allVotes = vRes.data || [];
       chatTotalCount = chatTotalRes.error ? null : chatTotalRes.count;
