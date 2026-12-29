@@ -5097,21 +5097,29 @@ document.addEventListener('change', event => {
   renderComposePhotoPreview(form);
 });
 async function uploadComposePhotos(form) {
+  if (!form) throw new Error('사진 입력 폼을 찾을 수 없습니다.');
+  if (!currentUser || !sb) throw new Error('로그인 또는 데이터베이스 연결 상태를 확인해 주세요.');
   const media = composeMediaFromForm(form);
+  const files = [...(form.__composeFiles || [])].filter(file => file && file.type?.startsWith('image/'));
+  if (media.length + files.length > 4) throw new Error('사진은 기존 사진을 포함해 최대 4장까지 첨부할 수 있습니다.');
   const uploadedPaths = [];
-  for (const file of (form.__composeFiles || [])) {
-    const blob = await optimizeImage(file);
-    if (!blob) throw new Error('사진을 처리하지 못했습니다.');
-    const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
-    const { error } = await sb.storage.from('oneworld-media').upload(path, blob, {contentType:'image/jpeg'});
-    if (error) {
-      if (uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploadedPaths);
-      throw error;
+  try {
+    for (const file of files) {
+      const blob = await optimizeImage(file);
+      if (!blob) throw new Error('사진을 처리하지 못했습니다. 다른 이미지 파일로 다시 시도해 주세요.');
+      const path = `${currentUser.id}/${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+      const { error } = await sb.storage.from('oneworld-media').upload(path, blob, {contentType:'image/jpeg', upsert:false});
+      if (error) throw error;
+      uploadedPaths.push(path);
+      const publicUrl = sb.storage.from('oneworld-media').getPublicUrl(path)?.data?.publicUrl;
+      if (!publicUrl) throw new Error('사진 주소를 생성하지 못했습니다.');
+      media.push({type:'image',url:publicUrl});
     }
-    uploadedPaths.push(path);
-    media.push({type:'image',url:sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl});
+    return {media, uploadedPaths};
+  } catch (error) {
+    if (uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploadedPaths);
+    throw error;
   }
-  return {media, uploadedPaths};
 }
 function renderAttachedMedia(media) {
   const images = (media || []).filter(m => m?.type === 'image' && m.url);
@@ -5279,7 +5287,7 @@ async function submitComment(e, postId, parentId = null) {
 
   if (!body) return;
   let uploaded;
-  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('사진 업로드에 실패했습니다.'); }
+  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('댓글 사진 업로드 실패: ' + (err?.message || '저장 공간 권한을 확인해 주세요.')); }
 
   const { error } = await sb.from('comments').insert({
     post_id: postId,
@@ -5294,7 +5302,7 @@ async function submitComment(e, postId, parentId = null) {
   if (error) {
     if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
     console.error('댓글 작성 오류:', error);
-    return toast(ui('commentPostFailed'));
+    return toast('댓글 등록 실패: ' + (error.message || ui('commentPostFailed')));
   }
 
   // 댓글 등록 후 사이트 전체를 다시 불러오지 않고 해당 게시물의 댓글만 갱신합니다.
@@ -5353,7 +5361,7 @@ async function saveCommentEdit(event, cid) {
   if (!body) return toast(ui('commentEmpty'));
   const oldMedia = composeMediaFromForm(form);
   let uploaded;
-  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('사진 업로드에 실패했습니다.'); }
+  try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('댓글 사진 업로드 실패: ' + (err?.message || '저장 공간 권한을 확인해 주세요.')); }
   const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body), media_urls: uploaded.media })
     .eq('id', cid).eq('author_id', currentUser.id).select('id').maybeSingle();
   if (error || !data) {
@@ -6189,7 +6197,7 @@ async function submitQuestion(e) {
   e.preventDefault(); if (!currentUser) return openAuthModal();
   const form=e.currentTarget, body=form.querySelector('[data-comment-input]')?.value.trim();
   if (!body) return toast(ui('answerEmpty'));
-  let uploaded; try { uploaded=await uploadComposePhotos(form); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('사진 업로드에 실패했습니다.'); }
+  let uploaded; try { uploaded=await uploadComposePhotos(form); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('답변 사진 업로드 실패: ' + (err?.message || '저장 공간 권한을 확인해 주세요.')); }
   const {error}=await sb.from('answers').insert({question_id:qid,author_id:currentUser.id,country_code:currentProfile.country_code,body,origin_lang:detectLang(body),media_urls:uploaded.media});
   if(error){if(uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths); console.error('답변 등록 실패:',error); return toast('답변 등록에 실패했습니다: '+error.message);}
   await loadAllFromSupabase();
@@ -6225,7 +6233,7 @@ async function submitAskAnswerEdit(event) {
 
   const editForm=document.querySelector('#askAnswerEditModal .ask-answer-edit-form');
   const oldMedia=composeMediaFromForm(editForm);
-  let uploaded; try { uploaded=await uploadComposePhotos(editForm); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('사진 업로드에 실패했습니다.'); }
+  let uploaded; try { uploaded=await uploadComposePhotos(editForm); } catch(err) { console.error('답변 사진 업로드 실패:',err); return toast('답변 사진 업로드 실패: ' + (err?.message || '저장 공간 권한을 확인해 주세요.')); }
   const { data, error } = await sb.from('answers')
     .update({ body, origin_lang: detectLang(body), media_urls: uploaded.media })
     .eq('id', aid).eq('author_id', currentUser.id)
