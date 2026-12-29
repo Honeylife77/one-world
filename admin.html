@@ -306,6 +306,20 @@
           <tbody id="postsTbody"></tbody>
         </table>
 
+        
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;padding-top:18px;border-top:1px solid #334155;">
+          <div>
+            <h3>💬 댓글 관리</h3>
+            <p style="margin-top:4px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">최근 댓글을 확인하고 내용을 수정하거나 삭제할 수 있습니다. (최신 300건)</p>
+          </div>
+          <input id="admCommentSearch" class="input" style="max-width:280px;" placeholder="댓글 내용/작성자/게시물 검색..." oninput="renderAdmComments()" />
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="min-width:900px;table-layout:fixed;">
+            <thead><tr><th style="width:145px;">작성자</th><th style="width:170px;">게시물</th><th>댓글 내용</th><th style="width:155px;">작성일</th><th style="width:135px;">관리</th></tr></thead>
+            <tbody id="admCommentsTbody"></tbody>
+          </table>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 12px;padding-top:18px;border-top:1px solid #334155;">
           <div>
             <h3>❓ ASK THE WORLD 질문 관리</h3>
@@ -658,7 +672,7 @@
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    let allPosts = [], allQuestions = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
+    let allPosts = [], allQuestions = [], allComments = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
     let chatTotalCount = null, chatCountError = null, chatRoomCounts = {}, chatMessageLoadError = null, chatRoomLoadError = null;
 
     function setAdminTheme(theme) {
@@ -706,7 +720,7 @@
     async function adminLogout() { await sb.auth.signOut(); location.reload(); }
 
     async function loadAdminData() {
-      const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes] = await Promise.all([
+      const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes, commentsRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
         sb.from('questions').select('*, profiles!author_id(nickname), answers(id)').order('created_at', { ascending: false }).limit(100),
@@ -716,11 +730,13 @@
         sb.from('chat_messages').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(80),
         sb.from('chat_bans').select('*, profiles!user_id(nickname)').order('created_at', { ascending: false }),
         sb.from('votes').select('*, profiles!author_id(nickname), vote_options(*)').order('created_at', { ascending: false }).limit(200),
-        sb.from('chat_messages').select('id', { count: 'exact', head: true })
+        sb.from('chat_messages').select('id', { count: 'exact', head: true }),
+        sb.from('comments').select('*, profiles!author_id(nickname), posts!post_id(title)').order('created_at', { ascending: false }).limit(300)
       ]);
 
       allPosts = pRes.data || [];
       allQuestions = qRes.data || [];
+      allComments = commentsRes.data || [];
       allReports = rRes.data || [];
       allCache = cRes.data || [];
       allRooms = rmRes.data || [];
@@ -746,7 +762,7 @@
       document.getElementById('admChatMsgs').textContent = chatCountError ? '오류' : (chatTotalCount ?? 0);
       document.getElementById('admCacheCount').textContent = allCache.length;
 
-      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmQuestions(); renderAdmVotes(); renderCache();
+      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmQuestions(); renderAdmComments(); renderAdmVotes(); renderCache();
     }
 
 // WORLD CHALLENGE 백업 기록 삭제
@@ -1086,6 +1102,60 @@ function renderAdmPosts() {
 }
 
 
+
+function renderAdmComments() {
+  const input=document.getElementById('admCommentSearch');
+  const q=String(input?.value||'').trim().toLocaleLowerCase();
+  const tbody=document.getElementById('admCommentsTbody');
+  if(!tbody)return;
+  const list=allComments.filter(c=>{
+    const hay=[c.body||'',c.profiles?.nickname||'',c.posts?.title||''].join(' ').toLocaleLowerCase();
+    return !q||hay.includes(q);
+  });
+  tbody.innerHTML=list.map(c=>{
+    const date=c.created_at?new Date(c.created_at).toLocaleString():'-';
+    const preview=String(c.body||'');
+    return `<tr>
+      <td>${esc(c.profiles?.nickname||'-')}</td>
+      <td>${esc(c.posts?.title||c.post_id||'-')}</td>
+      <td><div style="white-space:pre-wrap;overflow-wrap:anywhere;">${esc(preview)}</div>${Array.isArray(c.media_urls)&&c.media_urls.length?'<small style="color:#93c5fd;">사진 '+c.media_urls.length+'개</small>':''}</td>
+      <td>${esc(date)}</td>
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="admEditComment('${c.id}')">수정</button>
+        <button type="button" class="btn btn-danger" onclick="admDeleteComment('${c.id}')">삭제</button>
+      </div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="5" style="text-align:center;padding:20px;">검색 결과가 없습니다.</td></tr>';
+}
+
+async function admEditComment(id) {
+  const comment=allComments.find(c=>c.id===id);
+  if(!comment)return alert('댓글을 찾을 수 없습니다.');
+  const body=prompt('댓글 내용을 수정하세요:',comment.body||'');
+  if(body===null)return;
+  if(!body.trim())return alert('댓글 내용을 입력해 주세요.');
+  if(body.trim()===(comment.body||''))return;
+  const {data,error}=await sb.from('comments').update({body:body.trim(),origin_lang:admDetectLang(body.trim())}).eq('id',id).select('id').maybeSingle();
+  if(error){console.error('관리자 댓글 수정 오류:',error);return alert('댓글 수정 실패: '+error.message);}
+  if(!data)return alert('댓글을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.');
+  alert('댓글이 수정되었습니다.');
+  await loadAdminData();
+}
+
+async function admDeleteComment(id) {
+  const comment=allComments.find(c=>c.id===id);
+  if(!comment)return alert('댓글을 찾을 수 없습니다.');
+  if(!confirm('이 댓글을 삭제하시겠습니까? 답글이 연결되어 있다면 함께 삭제될 수 있습니다.'))return;
+  const {error}=await sb.from('comments').delete().eq('id',id);
+  if(error){console.error('관리자 댓글 삭제 오류:',error);return alert('댓글 삭제 실패: '+error.message);}
+  const {data:remaining,error:verifyError}=await sb.from('comments').select('id').eq('id',id).maybeSingle();
+  if(verifyError)return alert('삭제 여부 확인 실패: '+verifyError.message);
+  if(remaining)return alert('댓글이 아직 남아 있습니다. 관리자 삭제 권한을 확인해 주세요.');
+  allComments=allComments.filter(c=>c.id!==id);
+  renderAdmComments();
+  alert('댓글이 삭제되었습니다.');
+  await loadAdminData();
+}
 
 function renderAdmQuestions() {
   const input = document.getElementById('admQuestionSearch');
