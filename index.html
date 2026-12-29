@@ -3220,6 +3220,32 @@ for (const [language, values] of Object.entries(UI_ALL_FILTER_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
 
+const UI_CHAT_NATIVE_PLACEHOLDER_20_I18N = {
+  ko:{chatInputPlaceholder:'모국어로 메시지를 입력하세요 (자동 번역)...'},
+  en:{chatInputPlaceholder:'Write in your native language (automatic translation)...'},
+  ja:{chatInputPlaceholder:'母語でメッセージを入力してください（自動翻訳）...'},
+  zh:{chatInputPlaceholder:'请使用母语输入消息（自动翻译）...'},
+  es:{chatInputPlaceholder:'Escribe en tu idioma nativo (traducción automática)...'},
+  vi:{chatInputPlaceholder:'Nhập tin nhắn bằng ngôn ngữ mẹ đẻ (tự động dịch)...'},
+  fr:{chatInputPlaceholder:'Écrivez dans votre langue maternelle (traduction automatique)...'},
+  de:{chatInputPlaceholder:'Schreibe in deiner Muttersprache (automatische Übersetzung)...'},
+  pt:{chatInputPlaceholder:'Escreva na sua língua materna (tradução automática)...'},
+  hi:{chatInputPlaceholder:'अपनी मातृभाषा में संदेश लिखें (स्वचालित अनुवाद)...'},
+  ar:{chatInputPlaceholder:'اكتب رسالتك بلغتك الأم (ترجمة تلقائية)...'},
+  ru:{chatInputPlaceholder:'Пишите на родном языке (автоматический перевод)...'},
+  id:{chatInputPlaceholder:'Tulis pesan dalam bahasa ibu Anda (terjemahan otomatis)...'},
+  bn:{chatInputPlaceholder:'নিজের মাতৃভাষায় বার্তা লিখুন (স্বয়ংক্রিয় অনুবাদ)...'},
+  tr:{chatInputPlaceholder:'Ana dilinizde yazın (otomatik çeviri)...'},
+  th:{chatInputPlaceholder:'พิมพ์ข้อความเป็นภาษาแม่ของคุณ (แปลอัตโนมัติ)...'},
+  it:{chatInputPlaceholder:'Scrivi nella tua lingua madre (traduzione automatica)...'},
+  nl:{chatInputPlaceholder:'Schrijf in je moedertaal (automatische vertaling)...'},
+  pl:{chatInputPlaceholder:'Pisz w swoim ojczystym języku (automatyczne tłumaczenie)...'},
+  tl:{chatInputPlaceholder:'Sumulat sa iyong sariling wika (awtomatikong pagsasalin)...'}
+};
+for (const [language, values] of Object.entries(UI_CHAT_NATIVE_PLACEHOLDER_20_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language], values);
+}
+
 const UI_CONNECTED_GLOBALLY_20_I18N = {
   ko:{liveConn:'🟢 전 세계와 연결되었습니다'},
   en:{liveConn:'🟢 Connected Globally'},
