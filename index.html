@@ -4928,9 +4928,13 @@ function renderCommentEmojiTools() {
     '</div>';
 }
 
+function getCommentBoardGrid(postCard) {
+  return postCard?.closest('#talkGrid, #countryGrid, #sameTimeGrid, #goodGrid');
+}
+
 function beginCommentCompose(input) {
   const postCard = input?.closest('.post-card');
-  const grid = postCard?.parentElement;
+  const grid = getCommentBoardGrid(postCard);
   if (!postCard || !grid) return;
   if (!grid.dataset.commentPreviousView) {
     grid.dataset.commentPreviousView = [...grid.classList].find(name => name.startsWith('board-view-')) || 'board-view-card';
@@ -4942,7 +4946,7 @@ function beginCommentCompose(input) {
 
 function endCommentCompose(form) {
   const postCard = form?.closest('.post-card');
-  const grid = postCard?.parentElement;
+  const grid = getCommentBoardGrid(postCard);
   if (!postCard || !grid) return;
   postCard.classList.remove('comment-compose-active');
   const previousView = grid.dataset.commentPreviousView;
