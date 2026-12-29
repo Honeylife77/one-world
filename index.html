@@ -3652,7 +3652,6 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
           const occupied = chatState.usedBubbleColors.has(item.color) && current !== item.color;
           return `<button type="button" class="chat-color-option ${current === item.color ? 'active' : ''}" title="${item.name}${occupied ? ' (사용 중)' : ''}" aria-label="${item.name}" ${occupied ? 'disabled aria-disabled="true"' : ''} onclick="selectChatBubbleColor('${item.color}')"><span class="chat-color-swatch" style="background:${item.color};border-color:${item.border};"></span></button>`;
         }).join('')}</div>
-        <button type="button" class="btn btn-outline btn-sm" style="margin-top:9px;" onclick="closeChatColorPicker()">${escapeHtml(ui('btnClose'))}</button>
       </div>`;
     }
 
