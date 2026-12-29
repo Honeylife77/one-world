@@ -4869,6 +4869,7 @@ function showReplyInput(button, cid) {
   window.openReplyInputs = window.openReplyInputs || new Set();
   if (window.openReplyInputs.has(cid)) {
     window.openReplyInputs.delete(cid);
+    endCommentCompose(el);
     el.style.setProperty('display', 'none', 'important');
   } else {
     window.openReplyInputs.add(cid);
