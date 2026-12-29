@@ -3844,7 +3844,7 @@ async function deleteChatMessage(id) {
     function detectLang(text) {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
-      if (/[\\u4e00-\\u9fff]/.test(text)) return 'zh';
+      if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
       if (/[ăâđêôơưàáảãạ]/i.test(text)) return 'vi';
       if (/[áéíóúñ¿¡]/i.test(text)) return 'es';
       if (/[àâçéèêëîïôûùüÿœ]/i.test(text)) return 'fr';
