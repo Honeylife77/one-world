@@ -1455,7 +1455,12 @@
           <div id="compCountryField"><label style="font-size:0.75rem;font-weight:700;" data-i18n="lblTargetCountry">대상 국가</label><div id="compCountryPicker"></div></div>
           <div><label style="font-size:0.75rem;font-weight:700;" data-i18n="lblCategory">카테고리</label><select id="compCategory" class="select"><option value="일상 이야기" data-i18n="catDaily">일상 이야기</option><option value="여행 · 문화" data-i18n="catTravel">여행 · 문화</option><option value="취미 · 관심사" data-i18n="catHobby">취미 · 관심사</option><option value="현지 생활정보" data-i18n="catLocal">현지 생활정보</option><option value="자유게시판" data-i18n="catFree">자유게시판</option></select></div>
         </div>
-        <div id="compWeatherWrap" style="display:none;position:relative;"><input id="compWeather" class="input" style="padding-right:52px;" data-i18n-ph="phWeather" placeholder="날씨 및 출처 (예: 맑음 12)" /><span aria-hidden="true" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted);pointer-events:none;">°C</span></div>
+        <div id="compWeatherWrap" style="display:none;gap:8px;grid-template-columns:1.2fr 1fr;">
+  <div><label for="compWeatherCondition" style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;" data-i18n="lblWeatherCondition">날씨 상태</label><select id="compWeatherCondition" class="select" style="width:100%;">
+    <option value="sunny" data-i18n="weatherSunny">☀️ 맑음</option><option value="partly_cloudy" data-i18n="weatherPartlyCloudy">🌤️ 구름 조금</option><option value="cloudy" data-i18n="weatherCloudy">☁️ 흐림</option><option value="rainy" data-i18n="weatherRainy">🌧️ 비</option><option value="snowy" data-i18n="weatherSnowy">❄️ 눈</option><option value="thunder" data-i18n="weatherThunder">⛈️ 천둥·번개</option><option value="windy" data-i18n="weatherWindy">💨 바람</option><option value="foggy" data-i18n="weatherFoggy">🌫️ 안개</option>
+  </select></div>
+  <div><label for="compWeatherTemp" style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;" data-i18n="lblFeelsLikeTemp">현지 체감 온도</label><select id="compWeatherTemp" class="select" style="width:100%;"></select></div>
+</div>
         <input id="compTitle" class="input" data-i18n-ph="phCompTitle" placeholder="제목을 입력하세요..." oninput="onComposerInput()" required />
         <div id="richToolsWrap" style="display:none;gap:8px;">
           <div style="display:flex;align-items:center;gap:8px;"><label style="font-size:0.75rem;font-weight:700;white-space:nowrap;" data-i18n="lblCardMood">카드 분위기:</label><select id="compMood" class="select"><option value="default" data-i18n="moodDefault">기본 깔끔 카드</option><option value="warm" data-i18n="moodWarm">따뜻한 감성 카드</option><option value="ocean" data-i18n="moodOcean">시원한 오션 카드</option><option value="highlight" data-i18n="moodHighlight">강조 테두리 카드</option></select></div>
@@ -2354,6 +2359,18 @@ async function setBoardViewMode(boardKey, mode) {
 for (const [language, values] of Object.entries(UI_SAME_TIME_BUTTON_I18N)) {
   Object.assign(UI_EXTRA_I18N[language], values);
 }
+
+const UI_SAME_TIME_WEATHER_I18N = {
+  ko:{lblWeatherCondition:'날씨 상태',lblFeelsLikeTemp:'현지 체감 온도',weatherSunny:'☀️ 맑음',weatherPartlyCloudy:'🌤️ 구름 조금',weatherCloudy:'☁️ 흐림',weatherRainy:'🌧️ 비',weatherSnowy:'❄️ 눈',weatherThunder:'⛈️ 천둥·번개',weatherWindy:'💨 바람',weatherFoggy:'🌫️ 안개'},
+  en:{lblWeatherCondition:'Weather',lblFeelsLikeTemp:'Feels-like temperature',weatherSunny:'☀️ Sunny',weatherPartlyCloudy:'🌤️ Partly cloudy',weatherCloudy:'☁️ Cloudy',weatherRainy:'🌧️ Rain',weatherSnowy:'❄️ Snow',weatherThunder:'⛈️ Thunderstorm',weatherWindy:'💨 Windy',weatherFoggy:'🌫️ Fog'},
+  ja:{lblWeatherCondition:'天気',lblFeelsLikeTemp:'体感温度',weatherSunny:'☀️ 晴れ',weatherPartlyCloudy:'🌤️ 晴れ時々曇り',weatherCloudy:'☁️ 曇り',weatherRainy:'🌧️ 雨',weatherSnowy:'❄️ 雪',weatherThunder:'⛈️ 雷雨',weatherWindy:'💨 強風',weatherFoggy:'🌫️ 霧'},
+  zh:{lblWeatherCondition:'天气',lblFeelsLikeTemp:'体感温度',weatherSunny:'☀️ 晴天',weatherPartlyCloudy:'🌤️ 多云间晴',weatherCloudy:'☁️ 阴天',weatherRainy:'🌧️ 下雨',weatherSnowy:'❄️ 下雪',weatherThunder:'⛈️ 雷暴',weatherWindy:'💨 有风',weatherFoggy:'🌫️ 有雾'},
+  es:{lblWeatherCondition:'Clima',lblFeelsLikeTemp:'Sensación térmica',weatherSunny:'☀️ Soleado',weatherPartlyCloudy:'🌤️ Parcialmente nublado',weatherCloudy:'☁️ Nublado',weatherRainy:'🌧️ Lluvia',weatherSnowy:'❄️ Nieve',weatherThunder:'⛈️ Tormenta',weatherWindy:'💨 Ventoso',weatherFoggy:'🌫️ Niebla'},
+  vi:{lblWeatherCondition:'Thời tiết',lblFeelsLikeTemp:'Nhiệt độ cảm nhận',weatherSunny:'☀️ Nắng',weatherPartlyCloudy:'🌤️ Có mây',weatherCloudy:'☁️ Nhiều mây',weatherRainy:'🌧️ Mưa',weatherSnowy:'❄️ Tuyết',weatherThunder:'⛈️ Dông',weatherWindy:'💨 Có gió',weatherFoggy:'🌫️ Sương mù'},
+  fr:{lblWeatherCondition:'Météo',lblFeelsLikeTemp:'Température ressentie',weatherSunny:'☀️ Ensoleillé',weatherPartlyCloudy:'🌤️ Partiellement nuageux',weatherCloudy:'☁️ Nuageux',weatherRainy:'🌧️ Pluie',weatherSnowy:'❄️ Neige',weatherThunder:'⛈️ Orage',weatherWindy:'💨 Venteux',weatherFoggy:'🌫️ Brouillard'}
+};
+for (const [language, values] of Object.entries(UI_SAME_TIME_WEATHER_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
 
 const UI_ERROR_REPORT_I18N = {
   ko: { btnErrorReport:'🐞 오류 보고', errorReportTitle:'🐞 오류 보고 게시판', btnWriteErrorReport:'✏️ 오류 보고 작성', errorReportIntro:'사이트 이용 중 발견한 오류나 불편 사항을 알려주세요. 운영자가 확인하겠습니다.', errorReportEmpty:'아직 등록된 오류 보고가 없습니다.' },
@@ -4592,12 +4609,35 @@ function removeComposerImage(index) {
   composerExistingImages.splice(index, 1);
   renderComposerExistingImages();
 }
+function initSameTimeTemperatureOptions() {
+  const select = document.getElementById('compWeatherTemp');
+  if (!select || select.options.length) return;
+  for (let temp = -20; temp <= 50; temp++) select.add(new Option(`${temp > 0 ? '+' : ''}${temp}°C`, String(temp)));
+}
+function parseSameTimeWeatherInfo(value) {
+  const text = String(value || '');
+  const tempMatch = text.match(/(-?\\d+)\\s*°?\\s*C?/i);
+  const conditionMap = [
+    ['partly_cloudy', /구름 조금|부분적으로 흐림|partly cloudy|晴れ時々曇り|多云间晴|parcialmente nublado|có mây|partiellement nuageux/i],
+    ['cloudy', /흐림|구름 많|cloudy|曇り|阴天|nublado|nhiều mây|nuageux/i],
+    ['rainy', /비|rain|雨|下雨|lluvia|mưa|pluie/i], ['snowy', /눈|snow|雪|nieve|tuyết|neige/i],
+    ['thunder', /천둥|번개|thunder|雷|tormenta|dông|orage/i], ['windy', /바람|wind|強風|风|ventoso|gió|venteux/i],
+    ['foggy', /안개|fog|霧|雾|niebla|sương|brouillard/i], ['sunny', /맑음|sunny|晴れ|晴天|soleado|nắng|ensoleillé/i]
+  ];
+  return {condition:conditionMap.find(([, pattern]) => pattern.test(text))?.[0] || 'sunny',temperature:tempMatch ? String(Math.max(-20,Math.min(50,Number(tempMatch[1])))) : '20'};
+}
+
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
       document.getElementById('composerTitle').textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
-      document.getElementById('compWeatherWrap').style.display = serviceType === 'same_time' ? 'block' : 'none';
+      const weatherWrap = document.getElementById('compWeatherWrap');
+      weatherWrap.style.display = serviceType === 'same_time' ? 'grid' : 'none';
+      initSameTimeTemperatureOptions();
+      const savedWeather = parseSameTimeWeatherInfo(editPost?.weather_info || '');
+      document.getElementById('compWeatherCondition').value = savedWeather.condition;
+      document.getElementById('compWeatherTemp').value = savedWeather.temperature;
       document.getElementById('richToolsWrap').style.display = 'none';
       const draft = !editPost ? safeJson('ow_post_draft', {}) : {};
       document.getElementById('compTitle').value = editPost ? (editPost.title || '') : (draft.title || '');
@@ -4653,8 +4693,15 @@ document.getElementById('compBody').style.display = 'block';
       const editId = document.getElementById('compEditId').value, service_type = document.getElementById('compServiceType').value;
       const target_country_code = pickers.compCountryPicker.getValue(), mood = document.getElementById('compMood').value;
       const category = document.getElementById('compCategory').value, title = document.getElementById('compTitle').value.trim(), body = document.getElementById('compBody').value.trim();
-      let weather_info = document.getElementById('compWeather').value.trim();
-      if (service_type === 'same_time' && weather_info && !/°\s*C\b/i.test(weather_info)) weather_info += '°C';
+       let weather_info = '';
+       if (service_type === 'same_time') {
+         const conditionSelect = document.getElementById('compWeatherCondition');
+         const conditionText = conditionSelect.options[conditionSelect.selectedIndex].textContent.trim();
+         const conditionIcon = conditionText.split(/\\s+/)[0];
+         const conditionLabel = conditionText.replace(/^\\S+\\s*/, '');
+         const temperature = document.getElementById('compWeatherTemp').value;
+         weather_info = `${conditionIcon} ${conditionLabel} · 현지 체감 ${temperature}°C`;
+       }
       const allow_comments = document.getElementById('compAllowComments').checked, hashtags = document.getElementById('compHashtags').value.split(/\s+/).filter(t => t.startsWith('#'));
       const videoUrl = document.getElementById('compVideoUrl').value.trim(), files = [...document.getElementById('compPhotos').files];
 
@@ -5008,7 +5055,7 @@ function renderCommentsTree(postId, comments) {
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
             </div>
           </div>
-          ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">🕒 ${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text.replace(/°\s*C\b/gi, '').trim())}°C</div>` : ''}
+           ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, p.origin_lang).text)}</span></div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
           <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
