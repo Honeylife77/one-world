@@ -1930,7 +1930,7 @@ let selectedCountryMemberRequest = 0;
 let selectedCountryMemberLastCode = '__not_loaded__';
 
 
-    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null, pendingFocusZoom: false };
+    const globeState = { mode: 'globe', spinning: true, ready: false, features: [], rotation: [-127, -36, 0], pendingFocus: null, pendingFocusZoom: false, highlightedCountry: null };
     let lastGlobeFocusedUserId = null;
     let animFrame = null;
 
@@ -3229,7 +3229,8 @@ function applyUiLanguage(lang) {
     }
 
     function focusCountryOnGlobe(code, zoomToCountry = false) {
-      if (!code || code === 'ALL') { globeState.spinning = true; document.getElementById('btnSpin').textContent = '⏸'; if (globeState.ready) drawGlobe(); return; }
+      if (!code || code === 'ALL') { globeState.highlightedCountry = null; globeState.spinning = true; document.getElementById('btnSpin').textContent = '⏸'; if (globeState.ready) drawGlobe(); return; }
+      globeState.highlightedCountry = code;
       if (!globeState.ready) { globeState.pendingFocus = code; globeState.pendingFocusZoom = zoomToCountry; return; }
       globeState.spinning = false; document.getElementById('btnSpin').textContent = '▶';
       const targetCoords = getCountryCenter(code);
@@ -3276,7 +3277,7 @@ function applyUiLanguage(lang) {
       if (globeState.mode === 'globe') mapG.append('path').datum({ type: 'Sphere' }).attr('d', pathGen).attr('fill', 'var(--ocean)').attr('stroke', 'var(--border)').attr('stroke-width', 1.5);
       mapG.append('path').datum(d3.geoGraticule10()).attr('d', pathGen).attr('fill', 'none').attr('stroke', 'rgba(148,163,184,0.22)').attr('stroke-width', 0.6);
       mapG.selectAll('.country-path').data(globeState.features).enter().append('path').attr('class', 'country-path').attr('d', pathGen)
-        .attr('fill', d => { const c = resolveCountryFromFeature(d); if (!c) return 'var(--land)'; if (c.code === globalCountryFilter) return 'var(--rose)'; if (dataStore.countryActivity[c.code]) return 'var(--land-active)'; return 'var(--land)'; })
+        .attr('fill', d => { const c = resolveCountryFromFeature(d); if (!c) return 'var(--land)'; if (c.code === globeState.highlightedCountry || c.code === globalCountryFilter) return 'var(--rose)'; if (dataStore.countryActivity[c.code]) return 'var(--land-active)'; return 'var(--land)'; })
         .attr('stroke', 'rgba(255,255,255,0.45)').attr('stroke-width', 0.6).style('cursor', 'pointer')
         .on('mousemove', (event, d) => {
           const c = resolveCountryFromFeature(d), rect = document.getElementById('mapStage').getBoundingClientRect();
@@ -3287,13 +3288,14 @@ function applyUiLanguage(lang) {
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
         .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) selectGlobalCountry(c.code); });
 
-      if (globalCountryFilter !== 'ALL') {
-        const coords = getCountryCenter(globalCountryFilter);
+      const pinCountryCode = globeState.highlightedCountry || globalCountryFilter;
+      if (pinCountryCode && pinCountryCode !== 'ALL') {
+        const coords = getCountryCenter(pinCountryCode);
         if (coords) {
           const projected = proj(coords);
           const isVisible = globeState.mode !== 'globe' || d3.geoDistance(coords, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2;
           if (projected && isVisible) {
-            const cInfo = COUNTRY_MAP[globalCountryFilter];
+            const cInfo = COUNTRY_MAP[pinCountryCode];
             const gPin = mapG.append('g').attr('transform', `translate(${projected[0]}, ${projected[1]})`).style('pointer-events', 'none');
             gPin.append('circle').attr('r', 13).attr('fill', 'rgba(244, 63, 94, 0.28)');
             gPin.append('circle').attr('r', 5.5).attr('fill', '#f43f5e').attr('stroke', '#fff').attr('stroke-width', 2);
