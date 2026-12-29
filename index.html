@@ -6912,7 +6912,11 @@ async function loadWorldConversation() {
   const peer=worldMessageState.peer;
   const header=document.getElementById('wmConversationHeader');
   const list=document.getElementById('wmMessageList');
-  if(header)header.textContent='💬 '+(peer?.nickname||'회원')+' · '+(peer?.country_code||'');
+  if(header){
+    const {data:myBlock}=await sb.from('user_message_blocks').select('blocked_id').eq('blocker_id',currentUser.id).eq('blocked_id',pid).maybeSingle();
+    header.innerHTML='💬 '+escapeHtml(peer?.nickname||'회원')+' · '+escapeHtml(peer?.country_code||'')+
+      ' <button type="button" class="btn btn-soft btn-sm" style="float:right;" onclick="toggleWorldMessageBlock()">'+(myBlock?'차단 해제':'회원 차단')+'</button>';
+  }
   const pid=worldMessageState.peerId;
   const {data,error}=await sb.from('direct_messages').select('*')
     .or('and(sender_id.eq.'+currentUser.id+',recipient_id.eq.'+pid+'),and(sender_id.eq.'+pid+',recipient_id.eq.'+currentUser.id+')')
@@ -6923,7 +6927,10 @@ async function loadWorldConversation() {
     list.innerHTML=worldMessageState.messages.map(m=>{
       const mine=m.sender_id===currentUser.id;
       const time=new Date(m.created_at).toLocaleString(currentProfile.preferred_lang||'ko',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
-      return '<div class="wm-bubble '+(mine?'mine':'')+'">'+escapeHtml(m.body)+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
+      const transKey='wm_'+m.id+'_'+(currentProfile.preferred_lang||'ko');
+      const translated=dataStore.transCache[transKey];
+      if(!translated && !dataStore.failedTransSet.has(transKey) && m.body.length<=500 && detectLang(m.body)!==(currentProfile.preferred_lang||'ko')) queueTranslate(m.body,detectLang(m.body),currentProfile.preferred_lang||'ko',transKey);
+      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
     }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
     list.scrollTop=list.scrollHeight;
   }
@@ -6948,6 +6955,19 @@ async function sendWorldMessage(event) {
   input.value='';
   await loadWorldConversation();
   await loadWorldMessageConversations();
+}
+
+async function toggleWorldMessageBlock() {
+  if(!currentUser||!worldMessageState.peerId)return;
+  const peerId=worldMessageState.peerId;
+  const {data:existing,error:readError}=await sb.from('user_message_blocks').select('blocked_id').eq('blocker_id',currentUser.id).eq('blocked_id',peerId).maybeSingle();
+  if(readError)return toast('차단 설정을 확인하지 못했습니다.');
+  let result;
+  if(existing) result=await sb.from('user_message_blocks').delete().eq('blocker_id',currentUser.id).eq('blocked_id',peerId);
+  else result=await sb.from('user_message_blocks').insert({blocker_id:currentUser.id,blocked_id:peerId});
+  if(result.error)return toast(existing?'차단을 해제하지 못했습니다.':'회원을 차단하지 못했습니다.');
+  toast(existing?'차단을 해제했습니다.':'해당 회원을 차단했습니다.');
+  await loadWorldConversation();
 }
 
 async function deleteWorldMessage(messageId) {
