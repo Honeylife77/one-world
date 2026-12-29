@@ -3310,24 +3310,56 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         : ui('chatRoomRules');
     }
 
+    async function ensureMyCountryChatRoom() {
+      const code = String(currentProfile?.country_code || '').toUpperCase();
+      if (!currentUser || !COUNTRY_MAP[code] || !sb) return;
+      const roomId = `country_${code}`;
+      if (chatState.rooms.some(r => r.id === roomId)) return;
+
+      const c = COUNTRY_MAP[code];
+      const newRoom = {
+        id: roomId,
+        room_type: 'country',
+        title: `${c.flag} ${c.ko} 방 (${c.en})`,
+        description: `${c.ko} · ${c.en} 실시간 대화방`,
+        country_code: code,
+        created_by: currentUser.id
+      };
+      const { error } = await sb.from('chat_rooms').upsert(newRoom, { onConflict: 'id' });
+      if (error) {
+        console.error('내 국가 채팅방 자동 생성 실패:', error);
+        return;
+      }
+      chatState.rooms.push(newRoom);
+    }
+
     async function loadChatRooms() {
       if (!sb) { renderChatRooms(); return; }
       try {
         const { data, error } = await sb.from('chat_rooms').select('*').order('created_at', { ascending: true });
         if (!error && data && data.length) chatState.rooms = data;
-      } catch {}
+        else if (error) console.error('채팅방 목록 조회 실패:', error);
+        await ensureMyCountryChatRoom();
+      } catch (error) {
+        console.error('채팅방 목록 불러오기 실패:', error);
+      }
       renderChatRooms();
     }
 
     function renderChatRooms() {
       const q = (document.getElementById('chatRoomSearch')?.value || '').trim().toLowerCase();
+      const myCountryRoomId = currentProfile?.country_code
+        ? `country_${String(currentProfile.country_code).toUpperCase()}`
+        : '';
       const sorted = [...chatState.rooms]
         .filter(r => !q || (getChatRoomText(r, 'title') + ' ' + (r.description || '') + ' ' + (r.country_code || '')).toLowerCase().includes(q))
-        .sort((a, b) =>
-          (chatState.roomOnlineCounts[b.id] || 0) - (chatState.roomOnlineCounts[a.id] || 0) ||
-          (chatState.favRooms.has(b.id) - chatState.favRooms.has(a.id)) ||
-          String(a.id).localeCompare(String(b.id))
-        );
+        .sort((a, b) => {
+          const aIsMine = a.id === myCountryRoomId ? 1 : 0;
+          const bIsMine = b.id === myCountryRoomId ? 1 : 0;
+          return bIsMine - aIsMine ||
+            (chatState.roomOnlineCounts[b.id] || 0) - (chatState.roomOnlineCounts[a.id] || 0) ||
+            String(a.id).localeCompare(String(b.id));
+        });
 
       const list = document.getElementById('chatRoomList');
       if (!list) return;
