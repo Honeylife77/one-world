@@ -735,8 +735,14 @@
     .chat-emoji-bar { display: flex !important; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; min-height: 40px; padding: 4px 0; visibility: visible !important; opacity: 1 !important; }
     .chat-emoji-bar .chat-emoji-btn { appearance: none; -webkit-appearance: none; display: inline-flex !important; flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-solid); color: var(--text); font-family: var(--font-main); font-size: 1.15rem; line-height: 1; cursor: pointer; visibility: visible !important; opacity: 1 !important; }
     .chat-emoji-bar .chat-emoji-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
-    .chat-input-row { display: flex; gap: 6px; align-items: center; width: 100%; }
+    .chat-input-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
+    .chat-photo-btn { flex: 0 0 48px; width: 48px; height: 44px; min-width: 48px; padding: 0 !important; border-radius: 12px !important; font-size: 1.65rem !important; line-height: 1; }
+    .chat-photo-btn span { display: inline-flex; align-items: center; justify-content: center; }
+    .chat-photo-preview { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+    .chat-photo-preview img { width: 58px; height: 58px; object-fit: cover; border-radius: 8px; }
+    .chat-photo-preview-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.82rem; color: var(--muted); }
+    .chat-photo-preview-remove { flex: 0 0 auto; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface-solid); color: var(--text); font-size: 1.1rem; cursor: pointer; }
 
     .community-cta { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; text-align: center; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .community-cta-desc { text-wrap: balance; word-break: normal; overflow-wrap: normal; width: 100%; }
@@ -1092,12 +1098,13 @@
               <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('🌍')">🌍</button>
               <button type="button" class="chat-emoji-btn" onclick="insertChatEmoji('✈️')">✈️</button>
             </div>
+            <div id="chatPhotoPreview" class="chat-photo-preview" style="display:none;"></div>
             <div class="chat-input-row">
-              <label class="btn btn-outline btn-sm" style="cursor:pointer;" title="이미지 전송" data-i18n-title="chatImageTitle">
-                📷
+              <label class="btn btn-outline chat-photo-btn" style="cursor:pointer;" title="이미지 첨부" data-i18n-title="chatImageTitle" aria-label="이미지 첨부">
+                <span aria-hidden="true">📷</span>
                 <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="sendChatImage(this)" />
               </label>
-              <input type="text" id="chatInput" class="input" placeholder="모국어로 메시지를 입력하세요 (자동 번역)..." data-i18n-ph="chatInputPlaceholder" required />
+              <input type="text" id="chatInput" class="input" placeholder="모국어로 메시지를 입력하세요 (자동 번역)..." data-i18n-ph="chatInputPlaceholder" />
               <button type="submit" class="btn btn-primary" data-i18n="chatSend">전송</button>
             </div>
           </form>
@@ -3545,6 +3552,23 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         .catch(() => toast(ui('toastCopyFailed')));
     }
 
+    let pendingChatImageFile = null;
+    let pendingChatImagePreviewUrl = null;
+
+    function clearPendingChatImage() {
+      pendingChatImageFile = null;
+      if (pendingChatImagePreviewUrl) URL.revokeObjectURL(pendingChatImagePreviewUrl);
+      pendingChatImagePreviewUrl = null;
+      const preview = document.getElementById('chatPhotoPreview');
+      if (preview) { preview.innerHTML = ''; preview.style.display = 'none'; }
+      const picker = document.getElementById('chatPhotoInput');
+      if (picker) picker.value = '';
+    }
+
+    function removePendingChatImage() {
+      clearPendingChatImage();
+    }
+
     async function sendChatMessage(e) {
       e.preventDefault();
       if (!currentUser) return openAuthModal();
@@ -3552,37 +3576,68 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const now = Date.now();
       if (now - chatState.lastSentAt < 1200) return toast(ui('rateLimit'));
       const inp = document.getElementById('chatInput'), body = inp.value.trim();
-      if (!body) return;
-      if (hasProfanity(body)) return toast(ui('profanity'));
+      const imageFile = pendingChatImageFile;
+      if (!body && !imageFile) return;
+      if (body && hasProfanity(body)) return toast(ui('profanity'));
 
       chatState.lastSentAt = now;
+      let imageUrl = null;
+      if (imageFile) {
+        try {
+          const blob = await optimizeImage(imageFile);
+          const path = `chat/${currentUser.id}/${Date.now()}.jpg`;
+          const { error: upErr } = await sb.storage.from('oneworld-media').upload(path, blob, { contentType: 'image/jpeg' });
+          if (upErr) {
+            chatState.lastSentAt = 0;
+            return toast('이미지 업로드 실패: ' + upErr.message);
+          }
+          imageUrl = sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl;
+        } catch (error) {
+          chatState.lastSentAt = 0;
+          console.error('채팅 이미지 업로드 오류:', error);
+          return toast('이미지 업로드에 실패했습니다. 다시 시도해 주세요.');
+        }
+      }
+
       const payload = {
         room_id: chatState.currentRoomId, author_id: currentUser.id,
         author_country_code: currentProfile.country_code || 'KR',
-        body, origin_lang: detectLang(body),
+        body: body || '📷 사진',
+        origin_lang: body ? detectLang(body) : 'ko',
+        image_url: imageUrl,
         reply_to_id: chatState.replyTo?.id || null,
         reply_preview: chatState.replyTo?.preview || null
       };
-      inp.value = ''; cancelChatReply();
       const { error } = await sb.from('chat_messages').insert(payload);
-      if (error) return toast('전송 제한 또는 오류: ' + error.message);
+      if (error) {
+        chatState.lastSentAt = 0;
+        return toast('전송 제한 또는 오류: ' + error.message);
+      }
+      inp.value = '';
+      clearPendingChatImage();
+      cancelChatReply();
     }
 
-    async function sendChatImage(input) {
+    function sendChatImage(input) {
       const file = input.files?.[0];
       if (!file) return;
       if (!currentUser) { input.value = ''; return openAuthModal(); }
-      const blob = await optimizeImage(file);
-      const path = `chat/${currentUser.id}/${Date.now()}.jpg`;
-      const { error: upErr } = await sb.storage.from('oneworld-media').upload(path, blob, { contentType: 'image/jpeg' });
-      if (upErr) return toast('이미지 업로드 실패: ' + upErr.message);
-      const url = sb.storage.from('oneworld-media').getPublicUrl(path).data.publicUrl;
-      await sb.from('chat_messages').insert({
-        room_id: chatState.currentRoomId, author_id: currentUser.id,
-        author_country_code: currentProfile.country_code || 'KR',
-        body: '📷 사진', image_url: url, origin_lang: 'ko'
-      });
-      input.value = '';
+      if (!file.type.startsWith('image/')) {
+        input.value = '';
+        return toast('이미지 파일을 선택해 주세요.');
+      }
+      if (pendingChatImagePreviewUrl) URL.revokeObjectURL(pendingChatImagePreviewUrl);
+      pendingChatImageFile = file;
+      pendingChatImagePreviewUrl = URL.createObjectURL(file);
+      const preview = document.getElementById('chatPhotoPreview');
+      if (preview) {
+        preview.innerHTML = `
+          <img src="${pendingChatImagePreviewUrl}" alt="첨부할 사진 미리보기">
+          <span class="chat-photo-preview-name">${escapeHtml(file.name)}</span>
+          <button type="button" class="chat-photo-preview-remove" onclick="removePendingChatImage()" aria-label="사진 첨부 취소" title="사진 첨부 취소">×</button>
+        `;
+        preview.style.display = 'flex';
+      }
     }
 
 async function deleteChatMessage(id) {
