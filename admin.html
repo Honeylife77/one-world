@@ -1593,7 +1593,12 @@ async function admDeleteMember(memberId) {
 
     document.getElementById('admMemberDetailModal').style.display = 'none';
 
-    await admLoadMembers();
+    // 회원 삭제 시 연결된 게시물·투표·댓글 등도 함께 정리되므로
+    // 회원 목록뿐 아니라 관리자 대시보드의 모든 데이터 캐시를 즉시 다시 조회합니다.
+    await Promise.all([
+      loadAdminData(),
+      admLoadMembers()
+    ]);
 
   } catch (error) {
     console.error('회원 삭제 예외:', error);
