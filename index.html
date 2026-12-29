@@ -61,7 +61,7 @@
     .theme-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
 
     .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
-    .nav-tabs { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; overflow-y: hidden; padding: 8px 0; white-space: nowrap; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; padding: 8px 0; white-space: normal; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tabs .nav-tab { flex: 0 0 auto; }
     .nav-tab { flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; border: none; background: transparent; color: var(--muted); font-size: 0.83rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -704,7 +704,8 @@
     .comments-box { padding: 10px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
     .comments-box form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; width: 100%; min-width: 0; align-items: end; }
     .comments-box form .comment-compose-input { grid-column: 1 / -1; width: 100%; min-height: 42px; resize: vertical; }
-    .comment-compose-tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .comment-compose-tools { grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .comment-compose-active .comment-compose-tools { display: flex; }
     .comment-emoji-btn { min-width: 34px; min-height: 32px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-solid); cursor: pointer; font-size: 1rem; }
     .comment-compose-actions { display: flex; justify-content: flex-end; gap: 6px; }
     .comment-item { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.83rem; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
@@ -4870,8 +4871,15 @@ composerOriginalImages = [];
       await loadAllFromSupabase();
     }
     function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
-// 열려 있는 답글 입력창 기억
+// 열려 있는 답글 입력창과 댓글 수정 상태
 window.openReplyInputs = window.openReplyInputs || new Set();
+let editingCommentId = null;
+const COMMENT_EMOJIS = ['👋','😊','😂','🤣','🥰','😍','❤️','💕','😭','👍','🙏','👏','🙌','🎉','🔥','💯','😎','😘','💪','🤔','🌍','✈️'];
+function renderCommentEmojiTools() {
+  return '<div class="comment-compose-tools" aria-label="이모티콘">' +
+    COMMENT_EMOJIS.map(emoji => '<button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,\'' + emoji + '\')" aria-label="이모티콘 ' + emoji + '">' + emoji + '</button>').join('') +
+    '</div>';
+}
 
 function beginCommentCompose(input) {
   const postCard = input?.closest('.post-card');
