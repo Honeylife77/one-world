@@ -5023,33 +5023,39 @@ composerOriginalImages = [];
       if (!currentUser) return openAuthModal();
       if (!confirm(ui('confirmDelete'))) return;
 
+      // 실제 DB 삭제 요청만 실패 처리 대상으로 둡니다.
+      let deleteError = null;
       try {
-        // DELETE에 SELECT 반환을 붙이면 SELECT 정책까지 요구될 수 있으므로
-        // 삭제 요청은 반환 데이터 없이 실행한다.
         const { error } = await sb
           .from('posts')
           .delete()
           .eq('id', id)
           .eq('author_id', currentUser.id);
-
-        if (error) throw error;
-
-        // 삭제 성공 후 전체 데이터 재조회에 의존하지 않고 화면의 게시글만 즉시 제거합니다.
-        // 전체 재조회 중 다른 메뉴/API 오류가 발생해 삭제 성공 안내가 실패로 바뀌는 현상을 방지합니다.
-        dataStore.posts = (dataStore.posts || []).filter(post => String(post.id) !== String(id));
-        dataStore.bookmarks.delete(id);
-        localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
-        renderActiveView();
-        toast(ui('postDeleted'));
+        deleteError = error;
       } catch (error) {
-        console.error('WORLD TALK 게시물 삭제 실패:', {
-          message: error?.message,
-          code: error?.code,
-          details: error?.details,
-          hint: error?.hint,
-          error
-        });
-        toast(localizeBackendError(error));
+        deleteError = error;
+      }
+
+      if (deleteError) {
+        console.error('게시물 삭제 실패:', deleteError);
+        toast(localizeBackendError(deleteError));
+        return;
+      }
+
+      // DB 삭제가 성공했으면 이후 화면 갱신 오류가 삭제 실패 안내로 오인되지 않도록 분리합니다.
+      dataStore.posts = (dataStore.posts || []).filter(post => String(post.id) !== String(id));
+      dataStore.bookmarks.delete(id);
+      try {
+        localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
+      } catch (error) {
+        console.warn('북마크 로컬 저장 실패:', error);
+      }
+
+      toast(ui('postDeleted'));
+      try {
+        renderActiveView();
+      } catch (error) {
+        console.error('게시물 삭제 후 화면 갱신 실패:', error);
       }
     }
     async function toggleLike(id) {
