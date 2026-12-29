@@ -785,6 +785,19 @@
       .comment-compose-active .comments-box { padding: 12px; }
     }
 
+    /* ASK THE WORLD 질문 작성/답변 수정 편집 화면 */
+    .ask-question-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    #askAnswerEditModal .modal-box { width:min(900px, calc(100vw - 28px)) !important; max-width:900px !important; padding:24px !important; }
+    #askAnswerEditModal .ask-answer-edit-form { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; width:100%; }
+    #askAnswerEditModal #askAnswerEditBody { display:block; box-sizing:border-box; width:100% !important; min-height:260px !important; height:260px; padding:14px !important; resize:vertical; font-size:1rem !important; line-height:1.6; }
+    #askAnswerEditModal .comment-compose-tools { display:flex !important; flex-wrap:wrap; gap:5px; }
+    #askAnswerEditModal .comment-compose-actions { display:flex; justify-content:flex-end; gap:8px; }
+    @media (max-width:600px) {
+      #askAnswerEditModal .modal-box { width:100% !important; max-width:100% !important; padding:16px !important; }
+      #askAnswerEditModal #askAnswerEditBody { min-height:220px !important; height:220px; }
+      .ask-question-actions { width:100%; justify-content:flex-end; }
+    }
+
     /* ASK THE WORLD: 답변 취소 버튼 및 질문 편집창 강제 확장 */
     #askGrid .ask-answer-form .comment-compose-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
     #editQuestionModal .modal-box { width:min(900px, calc(100vw - 28px)) !important; max-width:900px !important; padding:24px !important; }
@@ -1395,7 +1408,10 @@
   <div class="ask-form-row">
     <div class="ask-picker-box" id="askTargetPicker"></div>
     <input id="askTitleInput" class="input ask-input" data-comment-input data-i18n-ph="phAskTitle" placeholder="전 세계 또는 특정 국가에 궁금한 점을 질문하세요..." required />
-    <button type="submit" class="btn btn-primary" data-i18n="btnAskQ">질문하기</button>
+    <div class="ask-question-actions">
+      <button type="button" class="btn btn-outline" onclick="cancelAskQuestionCompose()" data-i18n="cancel">취소</button>
+      <button type="submit" class="btn btn-primary" data-i18n="btnAskQ">질문하기</button>
+    </div>
   </div>
   <div class="comment-compose-tools ask-question-emoji-tools" aria-label="이모티콘">
     <button type="button" class="comment-emoji-btn" onclick="insertCommentEmoji(this,'👋')" aria-label="이모티콘 👋">👋</button>
@@ -5054,6 +5070,19 @@ function endCommentCompose(form) {
   delete grid.dataset.commentPreviousView;
 }
 
+function cancelAskQuestionCompose() {
+  const form = document.querySelector('.ask-question-form');
+  if (!form) return;
+  const input = document.getElementById('askTitleInput');
+  if (input) { input.value = ''; input.blur(); }
+  const photos = document.getElementById('askPhotosInput');
+  if (photos) photos.value = '';
+  askSelectedPhotos = [];
+  const preview = document.getElementById('askPhotosPreview');
+  if (preview) preview.innerHTML = '';
+  form.classList.remove('comment-compose-active');
+}
+
 function cancelAnswerCompose(button) {
   const form = button?.closest('.ask-answer-form');
   if (!form) return;
@@ -6031,48 +6060,42 @@ async function submitQuestion(e) {
 
     async function submitAnswer(e, qid) { e.preventDefault(); if (!currentUser) return openAuthModal(); const body = e.target.querySelector('input').value.trim(); await sb.from('answers').insert({ question_id: qid, author_id: currentUser.id, country_code: currentProfile.country_code, body, origin_lang: detectLang(body) }); await loadAllFromSupabase(); }
     
-// ASK THE WORLD 답변 수정
+// ASK THE WORLD 답변 수정: 큰 편집 모달 사용
 async function editAnswer(aid) {
   if (!currentUser) return openAuthModal();
 
-  const answer = dataStore.questions
-    .flatMap(q => q.answers || [])
-    .find(a => a.id === aid);
+  const answer = dataStore.questions.flatMap(q => q.answers || []).find(a => a.id === aid);
+  if (!answer || answer.author_id !== currentUser.id) return toast(ui('answerPermissionEdit'));
 
-  if (!answer || answer.author_id !== currentUser.id) {
-    return toast(ui('answerPermissionEdit'));
-  }
+  document.getElementById('askAnswerEditId').value = aid;
+  document.getElementById('askAnswerEditBody').value = answer.body || '';
+  document.getElementById('askAnswerEditEmojiTools').innerHTML = renderCommentEmojiTools();
+  openModal('askAnswerEditModal');
+  requestAnimationFrame(() => {
+    const input = document.getElementById('askAnswerEditBody');
+    input?.focus();
+    input?.setSelectionRange(input.value.length, input.value.length);
+  });
+}
 
-  const isKo = currentProfile.preferred_lang === 'ko';
-  const body = prompt(
-    ui('answerEditPrompt'),
-    answer.body
-  );
+async function submitAskAnswerEdit(event) {
+  event.preventDefault();
+  if (!currentUser) return openAuthModal();
+  const aid = document.getElementById('askAnswerEditId').value;
+  const body = document.getElementById('askAnswerEditBody').value.trim();
+  if (!body) return toast(ui('answerEmpty'));
 
-  if (body === null) return;
-
-  const newBody = body.trim();
-  if (!newBody) return toast(ui('answerEmpty'));
-  if (newBody === answer.body) return;
-
-  const { data, error } = await sb
-    .from('answers')
-    .update({
-      body: newBody,
-      origin_lang: detectLang(newBody)
-    })
-    .eq('id', aid)
-    .eq('author_id', currentUser.id)
-    .select('id')
-    .maybeSingle();
+  const { data, error } = await sb.from('answers')
+    .update({ body, origin_lang: detectLang(body) })
+    .eq('id', aid).eq('author_id', currentUser.id)
+    .select('id').maybeSingle();
 
   if (error) {
     console.error('답변 수정 오류:', error);
     return toast('답변 수정 실패: ' + error.message);
   }
-
   if (!data) return toast(ui('answerNoUpdate'));
-
+  closeModal('askAnswerEditModal');
   await loadAllFromSupabase();
   toast(ui('answerUpdated'));
 }
@@ -7305,6 +7328,26 @@ function updateBoardViewButtons() {
 }, 1000);
   </script>
   
+<!-- ASK THE WORLD 답변 수정 모달 -->
+<div class="modal-bg" id="askAnswerEditModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 data-i18n="answerEditPrompt">✏️ 답변 수정</h3>
+      <button class="btn btn-sm" type="button" onclick="closeModal('askAnswerEditModal')">✕</button>
+    </div>
+    <form class="ask-answer-edit-form" onsubmit="submitAskAnswerEdit(event)">
+      <input type="hidden" id="askAnswerEditId">
+      <label for="askAnswerEditBody" style="font-size:0.9rem;font-weight:600;">답변 내용</label>
+      <textarea id="askAnswerEditBody" class="input comment-compose-input" data-comment-input rows="8" required></textarea>
+      <div id="askAnswerEditEmojiTools"></div>
+      <div class="comment-compose-actions">
+        <button type="button" class="btn btn-outline" onclick="closeModal('askAnswerEditModal')" data-i18n="cancel">취소</button>
+        <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ASK THE WORLD 질문 수정 모달 -->
 <div class="modal-bg" id="editQuestionModal">
   <div class="modal-box">
