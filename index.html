@@ -128,6 +128,48 @@
       margin-left: auto;
       margin-right: auto;
     }
+
+    .mypage-bookmark-list {
+      display: grid;
+      gap: 6px;
+      width: 100%;
+    }
+    .mypage-bookmark-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .mypage-bookmark-item > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .mypage-bookmark-board {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .mypage-bookmark-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    @media (max-width: 520px) {
+      .mypage-bookmark-board { display: none; }
+    }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
     /* 핵심 레이아웃 안정화: 모든 그리드 자식 min-width: 0 + 모바일 100% 폭 자동 맞춤 */
@@ -5702,15 +5744,16 @@ function renderMyPageBookmarks() {
   }
 
   container.innerHTML = `
-    <div class="grid-2" id="myPageBookmarksGrid">
-      ${savedPosts.map(post => `
-        <div style="min-width:0;">
-          <div style="font-size:0.75rem;color:var(--muted);margin:0 0 6px 2px;">
-            ${escapeHtml(boardNames[post.service_type] || ui('boardPost'))}
-          </div>
-          ${renderPostCard(post)}
-        </div>
-      `).join('')}
+    <div id="myPageBookmarksGrid" class="mypage-bookmark-list">
+      ${savedPosts.map(post => {
+        const title = getT(post.id + '_t', post.title || post.body || '(제목 없음)', post.origin_lang).text;
+        return `
+          <button type="button" class="mypage-bookmark-item" onclick="openMyActivity('post', '${escapeHtml(post.id)}')" title="${escapeHtml(title)}">
+            <span>${escapeHtml(title)}</span>
+            <span class="mypage-bookmark-board">${escapeHtml(boardNames[post.service_type] || ui('boardPost'))}</span>
+          </button>
+        `;
+      }).join('')}
     </div>
   `;
 }
