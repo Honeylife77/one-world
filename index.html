@@ -5173,6 +5173,9 @@ function cancelAnswerCompose(button) {
     input.value = '';
     input.blur();
   }
+  form.__composeFiles = [];
+  form.dataset.composeMedia = '[]';
+  renderComposePhotoPreview(form);
   endCommentCompose(form);
 }
 
@@ -7454,7 +7457,7 @@ function updateBoardViewButtons() {
       <label for="askAnswerEditBody" style="font-size:0.9rem;font-weight:600;">답변 내용</label>
       <textarea id="askAnswerEditBody" class="input comment-compose-input" data-comment-input rows="8" required></textarea>
       <div id="askAnswerEditEmojiTools"></div>
-      ${camera.replaceAll("COMPOSE_INPUT_ID","askAnswerEditPhotos")}
+      <label for="askAnswerEditPhotos" class="btn btn-outline chat-photo-btn board-photo-btn" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="askAnswerEditPhotos" data-compose-photo-input accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>
       <div class="comment-compose-actions">
         <button type="button" class="btn btn-outline" onclick="closeModal('askAnswerEditModal')" data-i18n="cancel">취소</button>
         <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
