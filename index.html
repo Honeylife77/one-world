@@ -3565,6 +3565,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
           return;
         }
         chatState.messages = data || [];
+        await loadPublicLocalVerification(chatState.messages.map(message => message.author_id));
         renderChatMessages(true);
         subscribeChatRealtime(roomId);
       } catch (e) {
@@ -3626,6 +3627,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         }
         if (fullMsg) {
           chatState.messages.push(fullMsg);
+          await loadPublicLocalVerification([fullMsg.author_id]);
           renderChatMessages(true);
           if (activeTab !== 'chat') {
             chatState.unreadCount += 1;
@@ -3711,7 +3713,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         return `
           <div class="chat-bubble ${mine ? 'mine' : 'other'}"${bubbleStyle}>
             <div class="chat-meta">
-              <strong>${c.flag} ${escapeHtml(cname)} · ${escapeHtml(author)}</strong>
+              <strong>${c.flag} ${escapeHtml(cname)} · ${escapeHtml(author)} ${isLocallyVerified(m.author_id) ? '<span class="badge badge-green" style="margin-left:4px;">✓ ' + escapeHtml(localVerifiedLabel()) + '</span>' : ''}</strong>
               <span>${timeStr}</span>
             </div>
             ${m.reply_preview ? `<div class="chat-reply-quote">↩️ ${escapeHtml(m.reply_preview)}</div>` : ''}
@@ -4297,10 +4299,11 @@ await openAdminPostLink();
       })[lang] || 'Locally verified';
     }
 
-    async function loadPublicLocalVerification() {
+    async function loadPublicLocalVerification(extraUserIds = []) {
       locallyVerifiedUserIds.clear();
       const ids = [...new Set([
         ...(dataStore.posts || []).map(post => post.author_id),
+        ...(extraUserIds || []),
         ...Object.values(dataStore.commentsByPost || {}).flat().map(comment => comment.author_id),
         ...(dataStore.votes || []).map(vote => vote.author_id),
         ...(dataStore.questions || []).flatMap(question => [
