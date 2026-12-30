@@ -6150,8 +6150,8 @@ if (currentUser) {
           sb.from('comments').select('*, profiles!author_id(nickname, country_code)').order('created_at', { ascending: true }).limit(250),
           sb.from('votes').select('*, profiles!author_id(nickname, country_code), vote_options(*)').order('created_at', { ascending: false }).limit(20),
           sb.from('questions').select('*, profiles!author_id(nickname, country_code), answers(*, profiles!author_id(nickname, country_code))').order('created_at', { ascending: false }).limit(40),
-          sb.from('challenge_logs').select('*').order('created_at', { ascending: false }).limit(5000),
-          sb.from('country_competition_points').select('*').order('created_at', { ascending: false }).limit(5000)
+          sb.from('challenge_logs_public_points').select('*').order('created_at', { ascending: false }).limit(5000),
+          sb.from('country_competition_points_public').select('*').order('created_at', { ascending: false }).limit(5000)
         ]);
         if (pRes.error) throw pRes.error;
 
@@ -8490,7 +8490,20 @@ function renderGood() {
     list.forEach(row => { if(row.country_code) totals[row.country_code]=(totals[row.country_code]||0)+row.points; });
     return Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
   };
-  const renderRank = (key, ranking) => `<div style="margin-bottom:10px;"><div style="font-size:.82rem;font-weight:800;margin:2px 0 7px;" data-i18n="${key}">${escapeHtml(ui(key))}</div>${ranking.length ? ranking.map(([code,pts],i)=>`<div style="display:flex;justify-content:space-between;padding:7px 8px;margin-bottom:5px;border-radius:9px;background:var(--surface-2);font-size:.84rem;"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${escapeHtml(getLocalizedCountryName(code))}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:.8rem;color:var(--muted);padding:4px 0;">'+escapeHtml(ui('challengeNoRecords'))+'</div>'}</div>`;
+  const renderRank = (key, ranking) => {
+    const maxPoints = Math.max(1, ...ranking.map(([, points]) => points));
+    return `<div style="margin-bottom:14px;">
+      <div style="font-size:.82rem;font-weight:800;margin:2px 0 9px;" data-i18n="${key}">${escapeHtml(ui(key))} · TOP 5</div>
+      ${ranking.length ? ranking.map(([code,pts],i)=>{
+        const width = Math.max(3, Math.round(pts / maxPoints * 100));
+        return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 8px;margin-bottom:7px;border-radius:9px;background:var(--surface-2);font-size:.84rem;">
+          <span style="min-width:0;overflow-wrap:anywhere;">${['🥇','🥈','🥉','4️⃣','5️⃣'][i]} ${COUNTRY_MAP[code]?.flag||''} ${escapeHtml(getLocalizedCountryName(code))}</span>
+          <strong style="white-space:nowrap;">${pts.toLocaleString()} pt</strong>
+          <div style="grid-column:1 / -1;height:9px;background:var(--border);border-radius:99px;overflow:hidden;"><div role="img" aria-label="${escapeHtml(getLocalizedCountryName(code))}: ${pts} points" style="height:100%;width:${width}%;background:linear-gradient(90deg,#2563eb,#06b6d4);border-radius:99px;"></div></div>
+        </div>`;
+      }).join('') : '<div style="font-size:.8rem;color:var(--muted);padding:4px 0;">'+escapeHtml(ui('challengeNoRecords'))+'</div>'}
+    </div>`;
+  };
   document.getElementById('challengeCountryRank').innerHTML =
     renderRank('scoreRankWeek',sumByCountry(rows.filter(r=>new Date(r.created_at)>=weekStart))) +
     renderRank('scoreRankMonth',sumByCountry(rows.filter(r=>new Date(r.created_at)>=monthStart))) +
