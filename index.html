@@ -5308,13 +5308,13 @@ await openAdminPostLink();
     function localVerifiedLabel() {
       const lang = currentProfile?.preferred_lang || initialLang || 'en';
       return ({
-        ko:'✓ 현지인 인증', en:'✓ Locally verified', ja:'✓ 現地認証済み', zh:'✓ 已通过当地认证',
-        es:'✓ Verificado localmente', vi:'✓ Đã xác minh địa phương', fr:'✓ Vérifié localement',
-        de:'✓ Lokal verifiziert', pt:'✓ Verificado localmente', hi:'✓ स्थानीय रूप से सत्यापित',
-        ar:'✓ تم التحقق محليًا', ru:'✓ Подтверждённый местный житель', id:'✓ Terverifikasi sebagai warga lokal',
-        bn:'✓ স্থানীয়ভাবে যাচাইকৃত', tr:'✓ Yerel olarak doğrulandı', th:'✓ ยืนยันตัวตนในพื้นที่แล้ว',
-        it:'✓ Verificato localmente', nl:'✓ Lokaal geverifieerd', pl:'✓ Zweryfikowano lokalnie', tl:'✓ Beripikadong lokal'
-      })[lang] || '✓ Locally verified';
+        ko:'현지인 인증', en:'Locally verified', ja:'現地認証済み', zh:'已通过当地认证',
+        es:'Verificado localmente', vi:'Đã xác minh địa phương', fr:'Vérifié localement',
+        de:'Lokal verifiziert', pt:'Verificado localmente', hi:'स्थानीय रूप से सत्यापित',
+        ar:'تم التحقق محليًا', ru:'Местный пользователь подтверждён', id:'Terverifikasi lokal',
+        bn:'স্থানীয়ভাবে যাচাইকৃত', tr:'Yerel olarak doğrulandı', th:'ยืนยันตัวตนในพื้นที่แล้ว',
+        it:'Verificato localmente', nl:'Lokaal geverifieerd', pl:'Zweryfikowano lokalnie', tl:'Beripikadong lokal'
+      })[lang] || 'Locally verified';
     }
 
     async function loadPublicLocalVerification(extraUserIds = [], append = false) {
