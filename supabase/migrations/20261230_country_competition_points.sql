@@ -8,9 +8,10 @@ create table if not exists public.country_competition_points (
   country_code text not null,
   activity_type text not null check (activity_type in ('post','comment','vote','answer')),
   source_id text not null,
+  dedupe_key text not null,
   points integer not null check (points > 0),
   created_at timestamptz not null default now(),
-  unique (activity_type, source_id)
+  unique (user_id, activity_type, dedupe_key)
 );
 
 create index if not exists country_competition_points_created_idx
@@ -30,6 +31,7 @@ create or replace function public.award_country_competition_points(
   p_user_id uuid,
   p_activity_type text,
   p_source_id text,
+  p_dedupe_key text,
   p_points integer,
   p_daily_limit integer
 ) returns void
@@ -43,7 +45,7 @@ declare
   v_count integer;
   v_total integer;
 begin
-  if p_user_id is null or p_source_id is null then return; end if;
+  if p_user_id is null or p_source_id is null or p_dedupe_key is null then return; end if;
 
   -- Serialize the member's daily awards to prevent concurrent requests bypassing caps.
   perform pg_advisory_xact_lock(hashtextextended(p_user_id::text || ':' || v_day_start::text, 0));
@@ -68,12 +70,14 @@ begin
   if v_total + p_points > 8 then return; end if;
 
   insert into public.country_competition_points
-    (user_id, country_code, activity_type, source_id, points)
+    (user_id, country_code, activity_type, source_id, dedupe_key, points)
   values
-    (p_user_id, v_country, p_activity_type, p_source_id, p_points)
-  on conflict (activity_type, source_id) do nothing;
+    (p_user_id, v_country, p_activity_type, p_source_id, p_dedupe_key, p_points)
+  on conflict (user_id, activity_type, dedupe_key) do nothing;
 end;
 $$;
+
+revoke all on function public.award_country_competition_points(uuid, text, text, text, integer, integer) from public, anon, authenticated;
 
 create or replace function public.handle_country_competition_activity()
 returns trigger
@@ -101,27 +105,29 @@ begin
   if tg_table_name = 'posts' then
     if new.service_type in ('talk','my_country','same_time','good_thing')
        and coalesce(new.category,'') <> '오류 보고' then
-      perform public.award_country_competition_points(new.author_id, 'post', new.id::text, 2, 1);
+      perform public.award_country_competition_points(new.author_id, 'post', new.id::text, new.id::text, 2, 1);
     end if;
   elsif tg_table_name = 'comments' then
     select author_id into v_post_author
     from public.posts where id = new.post_id;
     if v_post_author is not null and v_post_author <> new.author_id then
-      perform public.award_country_competition_points(new.author_id, 'comment', new.id::text, 1, 3);
+      perform public.award_country_competition_points(new.author_id, 'comment', new.id::text, new.post_id::text, 1, 3);
     end if;
   elsif tg_table_name = 'vote_records' then
-    perform public.award_country_competition_points(new.user_id, 'vote', new.vote_id::text || ':' || new.user_id::text, 1, 3);
+    perform public.award_country_competition_points(new.user_id, 'vote', new.vote_id::text || ':' || new.user_id::text, new.vote_id::text || ':' || new.user_id::text, 1, 3);
   elsif tg_table_name = 'answers' then
     select author_id into v_question_author
     from public.questions where id = new.question_id;
     if v_question_author is not null and v_question_author <> new.author_id then
-      perform public.award_country_competition_points(new.author_id, 'answer', new.id::text, 2, 2);
+      perform public.award_country_competition_points(new.author_id, 'answer', new.id::text, new.id::text, 2, 2);
     end if;
   end if;
 
   return new;
 end;
 $$;
+
+revoke all on function public.handle_country_competition_activity() from public, anon, authenticated;
 
 drop trigger if exists award_country_points_from_posts on public.posts;
 create trigger award_country_points_from_posts
