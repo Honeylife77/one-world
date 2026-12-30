@@ -1079,7 +1079,7 @@
           <button class="nav-tab" data-tab="country">🏯 <span data-i18n="navCountry">우리나라</span></button>
           <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">세계에 질문</span></button>
           <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">세계 투표</span></button>
-          <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">세계 시각</span></button>
+          <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">지금 이 순간</span></button>
           <button class="nav-tab" data-tab="good">💖 <span data-i18n="navGood">오늘의 좋은 일</span></button>
           <button class="nav-tab" data-tab="challenge">🧩 <span data-i18n="navChallenge">세계 도전</span></button>
         </nav>
@@ -1235,7 +1235,7 @@
       <div class="section-head"><h3 data-i18n="more4Title">🧭 더 많은 글로벌 참여 서비스 4</h3></div>
       <div class="other-4">
         <div class="mini-svc" onclick="switchTab('vote')"><strong>📊 WORLD VOTE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcVoteDesc">세계인과 함께하는 실시간 투표</span></div>
-        <div class="mini-svc" onclick="switchTab('sametime')"><strong>⏰ SAME TIME</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcTimeDesc">각 나라 현재 시각·날씨·일상</span></div>
+        <div class="mini-svc" onclick="switchTab('sametime')"><strong>⏰ <span data-i18n="navSameTime">지금 이 순간</span></strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcTimeDesc">각 나라 현재 시각·날씨·일상</span></div>
         <div class="mini-svc" onclick="switchTab('good')"><strong>💖 ONE GOOD THING</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcGoodDesc">세계의 따뜻하고 긍정적인 소식</span></div>
         <div class="mini-svc" onclick="switchTab('challenge')"><strong>🧩 WORLD CHALLENGE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcChalDesc">세계인이 함께 달성하는 공동 미션</span></div>
       </div>
@@ -2283,7 +2283,7 @@ async function setBoardViewMode(boardKey, mode) {
         chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔', myPage:'👤 마이페이지', myPageTitle:'👤 마이페이지',
         myProfile:'내 프로필', myNickname:'닉네임', myCountry:'국가', myEmail:'이메일', myBoardSettings:'🖥️ 게시판 보기 설정', myBoardSettingsDesc:'각 게시판에서 사용할 기본 화면 모양을 선택할 수 있습니다.', viewCard:'카드형', viewList:'목록형',
         viewCompact:'간편형', viewGallery:'갤러리형', myActivity:'📚 내 활동', myActivityDesc:'내가 작성한 게시글, 질문, 투표를 확인할 수 있습니다.', myActivityEmpty:'아직 작성한 게시글, 질문 또는 투표가 없습니다.', boardTalk:'📝 WORLD TALK', 
-        boardMyCountry:'🏯 MY COUNTRY', boardAsk:'❓ ASK THE WORLD', boardVote:'📊 WORLD VOTE', boardSameTime:'🕒 SAME TIME', boardGoodThing:'💖 ONE GOOD THING', boardPost:'게시글',
+        boardMyCountry:'🏯 MY COUNTRY', boardAsk:'❓ ASK THE WORLD', boardVote:'📊 WORLD VOTE', boardSameTime:'🕒 지금 이 순간', boardGoodThing:'💖 ONE GOOD THING', boardPost:'게시글',
         authTitle:'👤 ONE WORLD 계정', tabLogin:'로그인', tabSignup:'회원가입', tabReset:'비밀번호 찾기', lblEmail:'이메일', lblPassword:'비밀번호 (6자 이상)', lblPasswordConfirm:'비밀번호 확인', lblNickname:'닉네임', lblCountry:'실제 거주/설정 국가',
         phPassword:'비밀번호 입력', phPasswordConfirm:'비밀번호를 한 번 더 입력하세요', phNickname:'표시될 닉네임', lblLoggedAccount:'로그인 계정', btnSaveProfile:'프로필 저장', btnLogout:'로그아웃',
         recTitle:'🔑 새 비밀번호 설정', phNewPw:'새 비밀번호 (6자 이상)', btnUpdatePw:'비밀번호 변경',
@@ -2347,7 +2347,7 @@ async function setBoardViewMode(boardKey, mode) {
         toastPublished:'Published!', toastSignedIn:'Signed in!', toastSignedUp:'Please check your email to confirm.', toastVoted:'Voted!', toastDupVote:'Already voted.', toastChallenge:'+1 pt! 🧩', toastCopied:'Copied!',
         toastResetSent:'Password reset link sent.', toastPwUpdated:'Password updated!', toastProfileSaved:'Profile saved!', toastReported:'Report submitted.',
         confirmDelete:'Delete this post?', confirmBlock:'Block {name}?', promptReport:'Please enter a reason:', boardTalk:'📝 WORLD TALK', boardMyCountry:'🏯 MY COUNTRY', boardAsk:'❓ ASK THE WORLD', boardVote:'📊 WORLD VOTE', 
-        boardSameTime:'🕒 SAME TIME', boardGoodThing:'💖 ONE GOOD THING', boardPost:'Post', myPage:'👤 My Page', myPageTitle:'👤 My Page', myProfile:'👤 My Profile', myNickname:'Nickname', myCountry:'Country', myEmail:'Email',
+        boardSameTime:'🕒 This Moment', boardGoodThing:'💖 ONE GOOD THING', boardPost:'Post', myPage:'👤 My Page', myPageTitle:'👤 My Page', myProfile:'👤 My Profile', myNickname:'Nickname', myCountry:'Country', myEmail:'Email',
         myBoardSettings:'🖥️ Board Display Settings', myBoardSettingsDesc:'Choose your preferred display mode for each board.', viewCard:'Card', viewList:'List', viewCompact:'Compact', viewGallery:'Gallery', myActivity:'📚 My Activity',
         myActivityDesc:'View your posts, questions, and polls.', myActivityEmpty:'You have not created any posts, questions, or polls yet.'
       },
@@ -2358,30 +2358,30 @@ async function setBoardViewMode(boardKey, mode) {
         heroTitle:'世界はひとつ、私たちはつながっています。', statCountriesVal:'195カ国', statTransVal:'20言語', loadingCnt:'集計中', unitPosts:'件', unitVotes:'件', unitMissions:'回',
         allCountries:'すべての国', searchCountryPh:'国を検索...', originBtn:'📄 原文', transBtn:'🌐 翻訳', followBtn:'+ フォロー', followingBtn:'✓ フォロー中', liveConn:'🟢 接続完了',
         btnEdit:'編集', btnDel:'削除', phComment:'コメント...', btnSubmit:'送信', phReply:'返信...', phAnswer:'回答...', boardTalk:'📝 ワールドトーク', boardMyCountry:'🏯 わが国紹介', boardAsk:'❓ 世界に質問', boardVote:'📊 ワールド投票', 
-        boardSameTime:'🕒 世界の時間', boardGoodThing:'💖 今日のいいこと', boardPost:'投稿', myPage:'👤 マイページ', myPageTitle:'👤 マイページ', myProfile:'👤 マイプロフィール', myNickname:'ニックネーム', myCountry:'国', myEmail:'メールアドレス',
+        boardSameTime:'🕒 今この瞬間', boardGoodThing:'💖 今日のいいこと', boardPost:'投稿', myPage:'👤 マイページ', myPageTitle:'👤 マイページ', myProfile:'👤 マイプロフィール', myNickname:'ニックネーム', myCountry:'国', myEmail:'メールアドレス',
         myBoardSettings:'🖥️ 掲示板の表示設定', myBoardSettingsDesc:'各掲示板で使用する表示形式を選択できます。', viewCard:'カード形式', viewList:'リスト形式', viewCompact:'コンパクト形式', viewGallery:'ギャラリー形式', myActivity:'📚 自分の活動',
         myActivityDesc:'自分が投稿した記事、質問、投票を確認できます。', myActivityEmpty:'まだ投稿、質問、投票はありません。'
       },
       zh: { slogan:'同一个地球，我们紧密相连', navHome:'首页', mobileMenu:'☰ 菜单', btnTheme:'🎨 主题', btnFont:'🔤 字体', btnLogin:'👤 登录', badgeCommunity:'🌍 全球社区', welcomeMsg:'欢迎来到 ONE WORLD！', btnRetry:'🔄 重新连接', btnRandom:'🎲 随机探索国家', btnOpenChat:'🗨️ 实时世界聊天', btnJoinChatNow:'🗨️ 加入实时聊天', visTitle:'访客统计', visToday:'今日', visWeek:'7天', visMonth:'30天', visTotal:'总计', unitPerson:'人',
-      allCountries:'全部国家', originBtn:'📄 原文', transBtn:'🌐 译文', liveConn:'🟢 已连接', boardTalk:'📝 世界交流', boardMyCountry:'🏯 我的国家', boardAsk:'❓ 向世界提问', boardVote:'📊 世界投票', boardSameTime:'🕒 世界时间', boardGoodThing:'💖 今日美好',
+      allCountries:'全部国家', originBtn:'📄 原文', transBtn:'🌐 译文', liveConn:'🟢 已连接', boardTalk:'📝 世界交流', boardMyCountry:'🏯 我的国家', boardAsk:'❓ 向世界提问', boardVote:'📊 世界投票', boardSameTime:'🕒 此时此刻', boardGoodThing:'💖 今日美好',
       boardPost:'帖子', myPage:'👤 我的页面', myPageTitle:'👤 我的页面', myProfile:'👤 我的个人资料', myNickname:'昵称', myCountry:'国家', myEmail:'电子邮箱', myBoardSettings:'🖥️ 版面显示设置', myBoardSettingsDesc:'选择每个版面使用的默认显示方式。',
       viewCard:'卡片模式', viewList:'列表模式', viewCompact:'紧凑模式', viewGallery:'图库模式', myActivity:'📚 我的活动', myActivityDesc:'查看我发布的帖子、问题和投票。', myActivityEmpty:'您还没有发布帖子、问题或投票。'
       },
       es: { slogan:'Un planeta, un solo mundo', navHome:'Inicio', mobileMenu:'☰ Menú', btnTheme:'🎨 Tema', btnFont:'🔤 Fuente', btnLogin:'👤 Acceder', badgeCommunity:'🌍 Comunidad global', welcomeMsg:'¡Te damos la bienvenida a ONE WORLD!', btnRetry:'🔄 Reintentar conexión', btnRandom:'🎲 País aleatorio', btnOpenChat:'🗨️ Chat mundial en vivo', btnJoinChatNow:'🗨️ Unirse al chat en vivo', visTitle:'Visitantes', visToday:'Hoy', visWeek:'7 Días', visMonth:'30 Días', visTotal:'Total',
       unitPerson:'', allCountries:'Todos', originBtn:'📄 Original', transBtn:'🌐 Traducción', boardTalk:'📝 Conversación mundial', boardMyCountry:'🏯 Mi país', boardAsk:'❓ Pregunta al mundo', boardVote:'📊 Votación mundial', 
-      boardSameTime:'🕒 Hora mundial', boardGoodThing:'💖 Algo bueno de hoy', boardPost:'Publicación', myPage:'👤 Mi página', myPageTitle:'👤 Mi página', myProfile:'👤 Mi perfil', myNickname:'Apodo', myCountry:'País', myEmail:'Correo electrónico',
+      boardSameTime:'🕒 Este momento', boardGoodThing:'💖 Algo bueno de hoy', boardPost:'Publicación', myPage:'👤 Mi página', myPageTitle:'👤 Mi página', myProfile:'👤 Mi perfil', myNickname:'Apodo', myCountry:'País', myEmail:'Correo electrónico',
       myBoardSettings:'🖥️ Configuración de visualización', myBoardSettingsDesc:'Elige el modo de visualización que prefieras para cada sección.', viewCard:'Tarjetas', viewList:'Lista', viewCompact:'Compacto', viewGallery:'Galería',
       myActivity:'📚 Mi actividad', myActivityDesc:'Consulta tus publicaciones, preguntas y votaciones.', myActivityEmpty:'Todavía no has creado publicaciones, preguntas ni votaciones.'
        },
       vi: { slogan:'Một hành tinh, một thế giới', navHome:'Trang chủ', mobileMenu:'☰ Menu', btnTheme:'🎨 Giao diện', btnFont:'🔤 Phông chữ', btnLogin:'👤 Đăng nhập', badgeCommunity:'🌍 Cộng đồng toàn cầu', welcomeMsg:'Chào mừng đến với ONE WORLD!', btnRetry:'🔄 Kết nối lại', btnRandom:'🎲 Khám phá quốc gia ngẫu nhiên', btnOpenChat:'🗨️ Trò chuyện thế giới trực tiếp', btnJoinChatNow:'🗨️ Tham gia trò chuyện trực tiếp', visTitle:'Lượt truy cập', visToday:'Hôm nay', visWeek:'7 Ngày',
       visMonth:'30 Ngày', visTotal:'Tổng cộng', unitPerson:'', allCountries:'Tất cả', originBtn:'📄 Bản gốc', transBtn:'🌐 Bản dịch', boardTalk:'📝 Trò chuyện thế giới', boardMyCountry:'🏯 Đất nước của tôi', boardAsk:'❓ Hỏi thế giới',
-      boardVote:'📊 Bình chọn thế giới', boardSameTime:'🕒 Giờ thế giới', boardGoodThing:'💖 Điều tốt đẹp hôm nay', boardPost:'Bài đăng', myPage:'👤 Trang của tôi', myPageTitle:'👤 Trang của tôi', myProfile:'👤 Hồ sơ của tôi', 
+      boardVote:'📊 Bình chọn thế giới', boardSameTime:'🕒 Ngay lúc này', boardGoodThing:'💖 Điều tốt đẹp hôm nay', boardPost:'Bài đăng', myPage:'👤 Trang của tôi', myPageTitle:'👤 Trang của tôi', myProfile:'👤 Hồ sơ của tôi', 
       myNickname:'Biệt danh', myCountry:'Quốc gia', myEmail:'Email', myBoardSettings:'🖥️ Cài đặt hiển thị bảng', myBoardSettingsDesc:'Chọn chế độ hiển thị mặc định cho từng bảng.', viewCard:'Dạng thẻ', viewList:'Dạng danh sách',
       viewCompact:'Dạng thu gọn', viewGallery:'Dạng thư viện', myActivity:'📚 Hoạt động của tôi', myActivityDesc:'Xem bài đăng, câu hỏi và cuộc bình chọn của bạn.', myActivityEmpty:'Bạn chưa có bài đăng, câu hỏi hoặc cuộc bình chọn nào.'
        },
       fr: { slogan:'Une planète, un seul monde', navHome:'Accueil', mobileMenu:'☰ Menu', btnTheme:'🎨 Thème', btnFont:'🔤 Police', btnLogin:'👤 Connexion', badgeCommunity:'🌍 Communauté mondiale', welcomeMsg:'Bienvenue sur ONE WORLD !', btnRetry:'🔄 Réessayer la connexion', btnRandom:'🎲 Pays au hasard', btnOpenChat:'🗨️ Discussion mondiale en direct', btnJoinChatNow:'🗨️ Rejoindre le chat en direct', visTitle:'Visiteurs', visToday:'Aujourd’hui', visWeek:'7 Jours', visMonth:'30 Jours',
       visTotal:'Total', unitPerson:'', allCountries:'Tous', originBtn:'📄 Original', transBtn:'🌐 Traduit', boardTalk:'📝 Discussion mondiale', boardMyCountry:'🏯 Mon pays', boardAsk:'❓ Demander au monde', boardVote:'📊 Vote mondial',
-      boardSameTime:'🕒 Heure mondiale', boardGoodThing:'💖 Un moment positif', boardPost:'Publication', myPage:'👤 Ma page', myPageTitle:'👤 Ma page', myProfile:'👤 Mon profil', myNickname:'Pseudonyme', myCountry:'Pays', myEmail:'E-mail',
+      boardSameTime:'🕒 En ce moment', boardGoodThing:'💖 Un moment positif', boardPost:'Publication', myPage:'👤 Ma page', myPageTitle:'👤 Ma page', myProfile:'👤 Mon profil', myNickname:'Pseudonyme', myCountry:'Pays', myEmail:'E-mail',
       myBoardSettings:'🖥️ Paramètres d’affichage des rubriques', myBoardSettingsDesc:'Choisissez le mode d’affichage souhaité pour chaque rubrique.', viewCard:'Cartes', viewList:'Liste', viewCompact:'Compact', viewGallery:'Galerie',
       myActivity:'📚 Mon activité', myActivityDesc:'Consultez vos publications, questions et votes.', myActivityEmpty:'Vous n’avez encore publié aucun article, aucune question ni aucun vote.'
        }
@@ -2497,7 +2497,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Dieser Moment",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Beitrag"
   },
@@ -2519,7 +2519,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Este momento",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Publicação"
   },
@@ -2541,7 +2541,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 इस पल",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "पोस्ट"
   },
@@ -2563,7 +2563,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 هذه اللحظة",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "منشور"
   },
@@ -2585,7 +2585,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Прямо сейчас",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Публикация"
   },
@@ -2607,7 +2607,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Saat Ini",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Postingan"
   },
@@ -2629,7 +2629,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 এই মুহূর্তে",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "পোস্ট"
   },
@@ -2651,7 +2651,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Şu An",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Gönderi"
   },
@@ -2673,7 +2673,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 ณ ขณะนี้",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "โพสต์"
   },
@@ -2695,7 +2695,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Questo momento",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Post"
   },
@@ -2717,7 +2717,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Dit moment",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Bericht"
   },
@@ -2739,7 +2739,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Ta chwila",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Wpis"
   },
@@ -2761,7 +2761,7 @@ const UI_BOARD_LABEL_I18N = {
     "boardMyCountry": "🏯 MY COUNTRY",
     "boardAsk": "❓ ASK THE WORLD",
     "boardVote": "📊 WORLD VOTE",
-    "boardSameTime": "🕒 SAME TIME",
+    "boardSameTime": "🕒 Sa Sandaling Ito",
     "boardGoodThing": "💖 ONE GOOD THING",
     "boardPost": "Post"
   }
@@ -3595,26 +3595,26 @@ for (const [language, values] of Object.entries(UI_EDIT_DELETE_LABEL_I18N)) Obje
 
 
 const UI_NAV_LABELS_20 = {
-ko:{navChat:'채팅',navMessages:'메시지',navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'각국 시각',navGood:'오늘의 좋은 일',navChallenge:'도전'},
-en:{navChat:'Chat',navMessages:'Messages',navTalk:'Free Board',navCountry:'My Country',navAsk:'Ask',navVote:'Vote',navSameTime:'Local Times',navGood:'Good Thing Today',navChallenge:'Challenge'},
-ja:{navChat:'チャット',navMessages:'メッセージ',navTalk:'自由掲示板',navCountry:'わが国',navAsk:'質問',navVote:'投票',navSameTime:'各国の時刻',navGood:'今日のいいこと',navChallenge:'チャレンジ'},
-zh:{navChat:'聊天',navMessages:'消息',navTalk:'自由论坛',navCountry:'我的国家',navAsk:'提问',navVote:'投票',navSameTime:'各国时间',navGood:'今日美好',navChallenge:'挑战'},
-es:{navChat:'Chat',navMessages:'Mensajes',navTalk:'Foro libre',navCountry:'Mi país',navAsk:'Preguntar',navVote:'Votar',navSameTime:'Horas locales',navGood:'Algo bueno hoy',navChallenge:'Desafío'},
-vi:{navChat:'Trò chuyện',navMessages:'Tin nhắn',navTalk:'Diễn đàn tự do',navCountry:'Đất nước tôi',navAsk:'Đặt câu hỏi',navVote:'Bình chọn',navSameTime:'Giờ các nước',navGood:'Điều tốt hôm nay',navChallenge:'Thử thách'},
-fr:{navChat:'Discussion',navMessages:'Messages',navTalk:'Forum libre',navCountry:'Mon pays',navAsk:'Questionner',navVote:'Voter',navSameTime:'Heures locales',navGood:'Une bonne chose',navChallenge:'Défi'},
-de:{navChat:'Chat',navMessages:'Nachrichten',navTalk:'Freies Forum',navCountry:'Mein Land',navAsk:'Fragen',navVote:'Abstimmen',navSameTime:'Ortszeiten',navGood:'Etwas Gutes heute',navChallenge:'Challenge'},
-pt:{navChat:'Bate-papo',navMessages:'Mensagens',navTalk:'Fórum livre',navCountry:'Meu país',navAsk:'Perguntar',navVote:'Votar',navSameTime:'Horários locais',navGood:'Algo bom hoje',navChallenge:'Desafio'},
-hi:{navChat:'चैट',navMessages:'संदेश',navTalk:'मुक्त मंच',navCountry:'मेरा देश',navAsk:'सवाल',navVote:'मतदान',navSameTime:'देशों का समय',navGood:'आज की अच्छी बात',navChallenge:'चुनौती'},
-ar:{navChat:'دردشة',navMessages:'رسائل',navTalk:'منتدى مفتوح',navCountry:'بلدي',navAsk:'اسأل',navVote:'تصويت',navSameTime:'توقيت البلدان',navGood:'شيء جميل اليوم',navChallenge:'تحدي'},
-ru:{navChat:'Чат',navMessages:'Сообщения',navTalk:'Свободный форум',navCountry:'Моя страна',navAsk:'Вопрос',navVote:'Голосование',navSameTime:'Время в странах',navGood:'Хорошее событие дня',navChallenge:'Испытание'},
-id:{navChat:'Obrolan',navMessages:'Pesan',navTalk:'Forum Bebas',navCountry:'Negara Saya',navAsk:'Bertanya',navVote:'Voting',navSameTime:'Waktu Setiap Negara',navGood:'Hal Baik Hari Ini',navChallenge:'Tantangan'},
-bn:{navChat:'চ্যাট',navMessages:'বার্তা',navTalk:'মুক্ত ফোরাম',navCountry:'আমার দেশ',navAsk:'প্রশ্ন',navVote:'ভোট',navSameTime:'দেশভিত্তিক সময়',navGood:'আজকের ভালো কিছু',navChallenge:'চ্যালেঞ্জ'},
-tr:{navChat:'Sohbet',navMessages:'Mesajlar',navTalk:'Serbest Forum',navCountry:'Ülkem',navAsk:'Sor',navVote:'Oyla',navSameTime:'Ülke Saatleri',navGood:'Bugünün Güzelliği',navChallenge:'Meydan Okuma'},
-th:{navChat:'แชท',navMessages:'ข้อความ',navTalk:'เว็บบอร์ดอิสระ',navCountry:'ประเทศของฉัน',navAsk:'ถาม',navVote:'โหวต',navSameTime:'เวลาของแต่ละประเทศ',navGood:'เรื่องดี ๆ วันนี้',navChallenge:'ความท้าทาย'},
-it:{navChat:'Chat',navMessages:'Messaggi',navTalk:'Forum libero',navCountry:'Il mio paese',navAsk:'Chiedi',navVote:'Vota',navSameTime:'Orari locali',navGood:'Una cosa bella oggi',navChallenge:'Sfida'},
-nl:{navChat:'Chat',navMessages:'Berichten',navTalk:'Vrij forum',navCountry:'Mijn land',navAsk:'Vraag',navVote:'Stemmen',navSameTime:'Lokale tijden',navGood:'Iets goeds vandaag',navChallenge:'Uitdaging'},
-pl:{navChat:'Czat',navMessages:'Wiadomości',navTalk:'Forum ogólne',navCountry:'Mój kraj',navAsk:'Zapytaj',navVote:'Głosuj',navSameTime:'Czas w krajach',navGood:'Coś dobrego dziś',navChallenge:'Wyzwanie'},
-tl:{navChat:'Chat',navMessages:'Mga Mensahe',navTalk:'Libreng Forum',navCountry:'Aking Bansa',navAsk:'Magtanong',navVote:'Bumoto',navSameTime:'Oras ng mga Bansa',navGood:'Magandang Bagay Ngayon',navChallenge:'Hamon'}
+ko:{navChat:'채팅',navMessages:'메시지',navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'지금 이 순간',navGood:'오늘의 좋은 일',navChallenge:'도전'},
+en:{navChat:'Chat',navMessages:'Messages',navTalk:'Free Board',navCountry:'My Country',navAsk:'Ask',navVote:'Vote',navSameTime:'This Moment',navGood:'Good Thing Today',navChallenge:'Challenge'},
+ja:{navChat:'チャット',navMessages:'メッセージ',navTalk:'自由掲示板',navCountry:'わが国',navAsk:'質問',navVote:'投票',navSameTime:'今この瞬間',navGood:'今日のいいこと',navChallenge:'チャレンジ'},
+zh:{navChat:'聊天',navMessages:'消息',navTalk:'自由论坛',navCountry:'我的国家',navAsk:'提问',navVote:'投票',navSameTime:'此时此刻',navGood:'今日美好',navChallenge:'挑战'},
+es:{navChat:'Chat',navMessages:'Mensajes',navTalk:'Foro libre',navCountry:'Mi país',navAsk:'Preguntar',navVote:'Votar',navSameTime:'Este momento',navGood:'Algo bueno hoy',navChallenge:'Desafío'},
+vi:{navChat:'Trò chuyện',navMessages:'Tin nhắn',navTalk:'Diễn đàn tự do',navCountry:'Đất nước tôi',navAsk:'Đặt câu hỏi',navVote:'Bình chọn',navSameTime:'Ngay lúc này',navGood:'Điều tốt hôm nay',navChallenge:'Thử thách'},
+fr:{navChat:'Discussion',navMessages:'Messages',navTalk:'Forum libre',navCountry:'Mon pays',navAsk:'Questionner',navVote:'Voter',navSameTime:'En ce moment',navGood:'Une bonne chose',navChallenge:'Défi'},
+de:{navChat:'Chat',navMessages:'Nachrichten',navTalk:'Freies Forum',navCountry:'Mein Land',navAsk:'Fragen',navVote:'Abstimmen',navSameTime:'Dieser Moment',navGood:'Etwas Gutes heute',navChallenge:'Challenge'},
+pt:{navChat:'Bate-papo',navMessages:'Mensagens',navTalk:'Fórum livre',navCountry:'Meu país',navAsk:'Perguntar',navVote:'Votar',navSameTime:'Este momento',navGood:'Algo bom hoje',navChallenge:'Desafio'},
+hi:{navChat:'चैट',navMessages:'संदेश',navTalk:'मुक्त मंच',navCountry:'मेरा देश',navAsk:'सवाल',navVote:'मतदान',navSameTime:'इस पल',navGood:'आज की अच्छी बात',navChallenge:'चुनौती'},
+ar:{navChat:'دردشة',navMessages:'رسائل',navTalk:'منتدى مفتوح',navCountry:'بلدي',navAsk:'اسأل',navVote:'تصويت',navSameTime:'هذه اللحظة',navGood:'شيء جميل اليوم',navChallenge:'تحدي'},
+ru:{navChat:'Чат',navMessages:'Сообщения',navTalk:'Свободный форум',navCountry:'Моя страна',navAsk:'Вопрос',navVote:'Голосование',navSameTime:'Прямо сейчас',navGood:'Хорошее событие дня',navChallenge:'Испытание'},
+id:{navChat:'Obrolan',navMessages:'Pesan',navTalk:'Forum Bebas',navCountry:'Negara Saya',navAsk:'Bertanya',navVote:'Voting',navSameTime:'Saat Ini',navGood:'Hal Baik Hari Ini',navChallenge:'Tantangan'},
+bn:{navChat:'চ্যাট',navMessages:'বার্তা',navTalk:'মুক্ত ফোরাম',navCountry:'আমার দেশ',navAsk:'প্রশ্ন',navVote:'ভোট',navSameTime:'এই মুহূর্তে',navGood:'আজকের ভালো কিছু',navChallenge:'চ্যালেঞ্জ'},
+tr:{navChat:'Sohbet',navMessages:'Mesajlar',navTalk:'Serbest Forum',navCountry:'Ülkem',navAsk:'Sor',navVote:'Oyla',navSameTime:'Şu An',navGood:'Bugünün Güzelliği',navChallenge:'Meydan Okuma'},
+th:{navChat:'แชท',navMessages:'ข้อความ',navTalk:'เว็บบอร์ดอิสระ',navCountry:'ประเทศของฉัน',navAsk:'ถาม',navVote:'โหวต',navSameTime:'ณ ขณะนี้',navGood:'เรื่องดี ๆ วันนี้',navChallenge:'ความท้าทาย'},
+it:{navChat:'Chat',navMessages:'Messaggi',navTalk:'Forum libero',navCountry:'Il mio paese',navAsk:'Chiedi',navVote:'Vota',navSameTime:'Questo momento',navGood:'Una cosa bella oggi',navChallenge:'Sfida'},
+nl:{navChat:'Chat',navMessages:'Berichten',navTalk:'Vrij forum',navCountry:'Mijn land',navAsk:'Vraag',navVote:'Stemmen',navSameTime:'Dit moment',navGood:'Iets goeds vandaag',navChallenge:'Uitdaging'},
+pl:{navChat:'Czat',navMessages:'Wiadomości',navTalk:'Forum ogólne',navCountry:'Mój kraj',navAsk:'Zapytaj',navVote:'Głosuj',navSameTime:'Ta chwila',navGood:'Coś dobrego dziś',navChallenge:'Wyzwanie'},
+tl:{navChat:'Chat',navMessages:'Mga Mensahe',navTalk:'Libreng Forum',navCountry:'Aking Bansa',navAsk:'Magtanong',navVote:'Bumoto',navSameTime:'Sa Sandaling Ito',navGood:'Magandang Bagay Ngayon',navChallenge:'Hamon'}
 };
 Object.keys(UI_NAV_LABELS_20).forEach(lang => Object.assign(UI_EXTRA_I18N[lang] ||= {}, UI_NAV_LABELS_20[lang]));
 
@@ -7746,7 +7746,7 @@ function renderMyPage() {
     { key: 'my_country', name: '🏯 MY COUNTRY' },
     { key: 'ask', name: '❓ ASK THE WORLD' },
     { key: 'vote', name: '📊 WORLD VOTE' },
-    { key: 'same_time', name: '🕒 SAME TIME' },
+    { key: 'same_time', name: ui('boardSameTime') },
     { key: 'good_thing', name: '💖 ONE GOOD THING' }
   ];
 
