@@ -5396,11 +5396,17 @@ await openAdminPostLink();
       const { data } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
       if (data) currentProfile = data;
       else {
-        const up = { id: currentUser.id, nickname: currentUser.user_metadata?.nickname || currentUser.email.split('@')[0], country_code: currentUser.user_metadata?.country_code || 'KR', preferred_lang: currentProfile.preferred_lang || 'ko', is_admin: false };
+        const signupLang = String(currentUser.user_metadata?.preferred_lang || currentProfile.preferred_lang || initialLang || 'ko').toLowerCase();
+        const up = { id: currentUser.id, nickname: currentUser.user_metadata?.nickname || currentUser.email.split('@')[0], country_code: currentUser.user_metadata?.country_code || 'KR', preferred_lang: SUPPORTED_LANGS.includes(signupLang) ? signupLang : 'ko', is_admin: false };
         await sb.from('profiles').upsert(up);
         currentProfile = up;
       }
-      applyUiLanguage(currentProfile.preferred_lang || initialLang);
+      const profileLang = SUPPORTED_LANGS.includes(String(currentProfile.preferred_lang || '').toLowerCase())
+        ? String(currentProfile.preferred_lang).toLowerCase()
+        : (currentUser.user_metadata?.preferred_lang || initialLang || 'ko');
+      currentProfile.preferred_lang = profileLang;
+      localStorage.setItem('ow_lang', profileLang);
+      applyUiLanguage(profileLang);
       recordMemberAccess();
       // 로그인 시 회원 프로필의 국가를 선택 국가 실시간 정보와 국가 필터에 반영합니다.
       const memberCountryCode=String(currentProfile.country_code||'').toUpperCase();
@@ -5469,7 +5475,13 @@ await openAdminPostLink();
         if (password !== document.getElementById('authPasswordConfirm').value) { checkPasswordMatch(); return toast(ui('pwMatchErr')); }
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code, preferred_lang: initialLang || 'en' }, emailRedirectTo: SITE_URL } });
+        // 가입 직전에 선택한 표시 언어를 읽습니다. initialLang은 페이지 최초 로딩값이라
+        // 화면에서 언어를 바꾼 경우 이전 언어(예: 한국어)가 남아 있을 수 있습니다.
+        const signupLang = document.getElementById('uiLangSelect')?.value
+          || currentProfile.preferred_lang
+          || initialLang
+          || 'en';
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code, preferred_lang: signupLang }, emailRedirectTo: SITE_URL } });
         if (error) return toast(localizeBackendError(error));
         if (!data.session) toast(ui('toastSignedUp'));
       } else {
