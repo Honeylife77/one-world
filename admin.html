@@ -175,7 +175,13 @@
       .admin-theme-select { min-width:130px; }
       #tab-members .member-table { min-width:1100px; }
     }
-  </style>
+  
+    @media (max-width:700px) {
+      .grid-2 { grid-template-columns:minmax(0,1fr); }
+      .tab { min-height:40px; }
+      .btn { min-height:38px; }
+    }
+</style>
 </head>
 <body>
   <div class="container">
