@@ -236,6 +236,7 @@
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
         <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
         <button class="tab" onclick="openAdmTab('members', this)">👥 회원 관리</button>
+        <button class="tab" onclick="openAdmTab('messages', this)">✉️ 관리자 발송 쪽지</button>
       </div>
 
       <!-- 1. 신고 관리 -->
@@ -547,6 +548,32 @@
     </span>
     <button class="btn" onclick="admLoadMembers()">🔄 회원 목록 새로고침</button>
   </div>
+</div>
+
+<!-- 관리자 발송 쪽지 및 수신확인 -->
+<div id="tab-messages" class="panel card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+    <div>
+      <h3 style="margin:0 0 4px;">✉️ 관리자 발송 쪽지 수신확인</h3>
+      <p style="margin:0;color:var(--admin-muted,#94a3b8);font-size:.82rem;">관리자 계정으로 발송한 쪽지의 수신 회원과 읽음 여부를 확인합니다. 회원이 쪽지 대화를 열면 읽음으로 표시됩니다.</p>
+    </div>
+    <button class="btn btn-outline" type="button" onclick="admLoadSentMessages()">🔄 새로고침</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <input id="admMessageSearch" class="input" style="max-width:280px;" placeholder="회원 닉네임 또는 쪽지 내용 검색" oninput="admFilterSentMessages()">
+    <select id="admMessageReadFilter" class="input" style="max-width:160px;" onchange="admFilterSentMessages()">
+      <option value="all">전체 쪽지</option>
+      <option value="unread">읽지 않음</option>
+      <option value="read">읽음</option>
+    </select>
+  </div>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead><tr><th>발송일</th><th>받는 회원</th><th>쪽지 내용</th><th>수신확인</th></tr></thead>
+      <tbody id="admSentMessagesTbody"><tr><td colspan="4" style="text-align:center;">쪽지 관리 탭을 선택하면 발송 기록을 불러옵니다.</td></tr></tbody>
+    </table>
+  </div>
+  <p id="admSentMessagesCount" style="margin-top:10px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">최근 발송 쪽지 최대 500건 표시</p>
 </div>
 </div>
 </div>
@@ -1448,6 +1475,58 @@ async function admDeleteVote(id) {
   }
 }
 
+let admSentMessagesData = [];
+
+async function admLoadSentMessages() {
+  const tbody = document.getElementById('admSentMessagesTbody');
+  if (!tbody || !currentAdminId) return;
+  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">발송 기록을 불러오는 중...</td></tr>';
+  const { data, error } = await sb.from('direct_messages')
+    .select('id, recipient_id, body, created_at, read_at')
+    .eq('sender_id', currentAdminId)
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) {
+    console.error('관리자 발송 쪽지 조회 오류:', error);
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#ef4444;">발송 기록을 불러오지 못했습니다. WORLD MESSAGE SQL 및 관리자 권한을 확인하세요.</td></tr>';
+    return;
+  }
+  const ids = [...new Set((data || []).map(m => m.recipient_id))];
+  const { data: profiles, error: profileError } = ids.length
+    ? await sb.from('profiles').select('id,nickname,country_code,preferred_lang').in('id', ids)
+    : { data: [], error: null };
+  if (profileError) console.warn('수신 회원 정보 조회 오류:', profileError);
+  const profileMap = new Map((profiles || []).map(p => [p.id, p]));
+  admSentMessagesData = (data || []).map(m => ({ ...m, recipient: profileMap.get(m.recipient_id) || null }));
+  admFilterSentMessages();
+}
+
+function admFilterSentMessages() {
+  const tbody = document.getElementById('admSentMessagesTbody');
+  if (!tbody) return;
+  const q = String(document.getElementById('admMessageSearch')?.value || '').trim().toLowerCase();
+  const filter = document.getElementById('admMessageReadFilter')?.value || 'all';
+  const rows = admSentMessagesData.filter(m => {
+    const name = m.recipient?.nickname || '';
+    const haystack = (name + ' ' + (m.recipient?.country_code || '') + ' ' + (m.body || '')).toLowerCase();
+    return (!q || haystack.includes(q)) && (filter === 'all' || (filter === 'read' ? !!m.read_at : !m.read_at));
+  });
+  tbody.innerHTML = rows.map(m => {
+    const recipient = m.recipient;
+    const receipt = m.read_at
+      ? '<span style="color:#22c55e;font-weight:700;">✓ 읽음</span><br><small>' + new Date(m.read_at).toLocaleString() + '</small>'
+      : '<span style="color:#f59e0b;font-weight:700;">● 읽지 않음</span>';
+    return '<tr><td style="white-space:nowrap;">' + new Date(m.created_at).toLocaleString() + '</td>' +
+      '<td>' + admEscapeHtml(recipient?.nickname || '알 수 없는 회원') + '<br><small>' + admEscapeHtml(recipient?.country_code || '') + ' · ' + admEscapeHtml(recipient?.preferred_lang || '') + '</small></td>' +
+      '<td style="min-width:220px;white-space:pre-wrap;word-break:break-word;">' + admEscapeHtml(m.body) + '</td>' +
+      '<td style="white-space:nowrap;">' + receipt + '</td></tr>';
+  }).join('') || '<tr><td colspan="4" style="text-align:center;">조건에 맞는 발송 쪽지가 없습니다.</td></tr>';
+  const readCount = admSentMessagesData.filter(m => !!m.read_at).length;
+  const unreadCount = admSentMessagesData.length - readCount;
+  const countEl = document.getElementById('admSentMessagesCount');
+  if (countEl) countEl.textContent = '최근 ' + admSentMessagesData.length + '건 · 읽음 ' + readCount + '건 · 읽지 않음 ' + unreadCount + '건 (최대 500건)';
+}
+
 function openAdmTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
@@ -1456,6 +1535,9 @@ function openAdmTab(name, btn) {
 
   if (name === 'members') {
     admLoadMembers();
+  }
+  if (name === 'messages') {
+    admLoadSentMessages();
   }
 }
 
