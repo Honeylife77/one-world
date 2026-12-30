@@ -1190,21 +1190,21 @@
       <div class="featured-3">
         <div class="feature-card" onclick="switchTab('talk')">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">📝</span><span class="badge badge-blue" id="coreTalkCount">0</span></div>
-          <h4 style="font-size:1.08rem;font-weight:800;">WORLD TALK</h4>
+          <h4 style="font-size:1.08rem;font-weight:800;" data-i18n="navTalk">📝 자유 게시판</h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreTalkDesc">국적과 언어가 달라도 내 모국어로 일상, 여행, 취미를 자유롭게 나누는 공간입니다.</p>
           <div class="feature-preview" id="coreTalkPreview">📝 ...</div>
           <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreTalkCta">세계인과 소통하기 →</span>
         </div>
         <div class="feature-card" onclick="switchTab('country')">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">🏯</span><span class="badge badge-green" id="coreCountryCount">0</span></div>
-          <h4 style="font-size:1.08rem;font-weight:800;">MY COUNTRY</h4>
+          <h4 style="font-size:1.08rem;font-weight:800;" data-i18n="navCountry">🏯 우리나라</h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreCountryDesc">각 나라 현지인이 직접 알려주는 진짜 대표 음식, 숨은 명소, 생활비와 문화 이야기입니다.</p>
           <div class="feature-preview" id="coreCountryPreview">🏯 ...</div>
           <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreCountryCta">나라별 소개 보기 →</span>
         </div>
         <div class="feature-card" onclick="switchTab('ask')">
           <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">❓</span><span class="badge badge-amber" id="coreAskCount">0</span></div>
-          <h4 style="font-size:1.08rem;font-weight:800;">ASK THE WORLD</h4>
+          <h4 style="font-size:1.08rem;font-weight:800;" data-i18n="navAsk">❓ 질문</h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreAskDesc">특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.</p>
           <div class="feature-preview" id="coreAskPreview">❓ ...</div>
           <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">세계에 질문하기 →</span>
@@ -1232,12 +1232,12 @@
         <div class="grid-3" id="homeLatestGrid"></div>
       </div>
 
-      <div class="section-head"><h3 data-i18n="more4Title">🧭 더 많은 글로벌 참여 서비스 4</h3></div>
+      <div class="section-head"><h3 data-i18n="more4Title">🧭 추가 글로벌 서비스 4가지</h3></div>
       <div class="other-4">
-        <div class="mini-svc" onclick="switchTab('vote')"><strong>📊 WORLD VOTE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcVoteDesc">세계인과 함께하는 실시간 투표</span></div>
+        <div class="mini-svc" onclick="switchTab('vote')"><strong data-i18n="navVote">📊 투표</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcVoteDesc">세계인과 함께하는 실시간 투표</span></div>
         <div class="mini-svc" onclick="switchTab('sametime')"><strong>⏰ <span data-i18n="navSameTime">지금 이 순간</span></strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcTimeDesc">각 나라 현재 시각·날씨·일상</span></div>
-        <div class="mini-svc" onclick="switchTab('good')"><strong>💖 ONE GOOD THING</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcGoodDesc">세계의 따뜻하고 긍정적인 소식</span></div>
-        <div class="mini-svc" onclick="switchTab('challenge')"><strong>🧩 WORLD CHALLENGE</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcChalDesc">세계인이 함께 달성하는 공동 미션</span></div>
+        <div class="mini-svc" onclick="switchTab('good')"><strong data-i18n="navGood">💖 오늘의 좋은 일</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcGoodDesc">세계의 따뜻하고 긍정적인 소식</span></div>
+        <div class="mini-svc" onclick="switchTab('challenge')"><strong data-i18n="navChallenge">🧩 도전</strong><span style="font-size:0.78rem;color:var(--muted);" data-i18n="svcChalDesc">세계인이 함께 달성하는 공동 미션</span></div>
       </div>
 
       <div class="community-cta">
@@ -2862,6 +2862,31 @@ const UI_BOARD_LABEL_I18N = {
       fr:{more4Title:'🧭 4 autres services mondiaux',svcVoteDesc:'Sondages mondiaux en temps réel',svcTimeDesc:'Heure locale, météo et vie quotidienne',svcGoodDesc:'Des histoires chaleureuses et positives',svcChalDesc:'Des missions collectives à travers le monde',globalLoungeTitle:'💬 ONE WORLD Global Lounge (Culture)',ctaTitle:'Entrez en contact avec des personnes du monde entier.',ctaDesc:'Discutez en direct dans WORLD CHAT ou participez aux échanges culturels ouverts du Disqus Global Lounge.',ctaBtn:'💬 Ouvrir le salon culturel',footerSlogan:'Une planète. Des peuples. Un seul monde.',footerCopy:'Une planète. Des peuples. Un seul monde. · Toutes les fonctions essentielles de communication sont gratuites.',adminLink:'Console d’administration'}
     };
     for (const [language, values] of Object.entries(UI_HOME_EXTRA_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+    const UI_HOME_SECTION_TITLES_I18N = {
+      ko:{coreSectionTitle:'✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3',more4Title:'🧭 추가 글로벌 서비스 4가지'},
+      en:{coreSectionTitle:'✨ Start Here — 3 Core Services',more4Title:'🧭 4 Additional Global Services'},
+      ja:{coreSectionTitle:'✨ まずはこちら — 3つの主要サービス',more4Title:'🧭 追加のグローバルサービス 4つ'},
+      zh:{coreSectionTitle:'✨ 从这里开始 — 3项核心服务',more4Title:'🧭 另外 4 项全球服务'},
+      es:{coreSectionTitle:'✨ Empieza aquí — 3 servicios principales',more4Title:'🧭 4 servicios globales adicionales'},
+      vi:{coreSectionTitle:'✨ Bắt đầu tại đây — 3 dịch vụ chính',more4Title:'🧭 4 dịch vụ toàn cầu bổ sung'},
+      fr:{coreSectionTitle:'✨ Commencez ici — 3 services essentiels',more4Title:'🧭 4 services mondiaux supplémentaires'},
+      de:{coreSectionTitle:'✨ Hier starten — 3 zentrale Angebote',more4Title:'🧭 4 weitere globale Angebote'},
+      pt:{coreSectionTitle:'✨ Comece por aqui — 3 serviços principais',more4Title:'🧭 Mais 4 serviços globais'},
+      hi:{coreSectionTitle:'✨ यहाँ से शुरू करें — 3 मुख्य सेवाएँ',more4Title:'🧭 4 अतिरिक्त वैश्विक सेवाएँ'},
+      ar:{coreSectionTitle:'✨ ابدأ من هنا — 3 خدمات أساسية',more4Title:'🧭 4 خدمات عالمية إضافية'},
+      ru:{coreSectionTitle:'✨ Начните здесь — 3 основные службы',more4Title:'🧭 Ещё 4 глобальные службы'},
+      id:{coreSectionTitle:'✨ Mulai dari sini — 3 layanan utama',more4Title:'🧭 4 layanan global tambahan'},
+      bn:{coreSectionTitle:'✨ এখান থেকে শুরু করুন — ৩টি প্রধান সেবা',more4Title:'🧭 আরও ৪টি বৈশ্বিক সেবা'},
+      tr:{coreSectionTitle:'✨ Buradan başlayın — 3 temel hizmet',more4Title:'🧭 4 ek küresel hizmet'},
+      th:{coreSectionTitle:'✨ เริ่มต้นที่นี่ — 3 บริการหลัก',more4Title:'🧭 บริการระดับโลกเพิ่มเติมอีก 4 รายการ'},
+      it:{coreSectionTitle:'✨ Inizia da qui — 3 servizi principali',more4Title:'🧭 Altri 4 servizi globali'},
+      nl:{coreSectionTitle:'✨ Begin hier — 3 kerndiensten',more4Title:'🧭 4 extra wereldwijde diensten'},
+      pl:{coreSectionTitle:'✨ Zacznij tutaj — 3 główne usługi',more4Title:'🧭 4 dodatkowe usługi globalne'},
+      tl:{coreSectionTitle:'✨ Magsimula rito — 3 pangunahing serbisyo',more4Title:'🧭 4 pang karagdagang pandaigdigang serbisyo'}
+    };
+    for (const [language, values] of Object.entries(UI_HOME_SECTION_TITLES_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
 
     const UI_CHAT_I18N = {
       ko:{chatColorChanged:'내 말풍선 색상이 변경되었습니다.',chatColorTitle:"말풍선 색상 설정",chatColorNote:"다른 회원이 사용 중인 색상은 중복해서 사용할 수 없습니다.",chatSendRestricted:'채팅 메시지 전송이 제한된 계정입니다. 관리자에게 문의해 주세요.',chatSendFailed:'메시지를 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.',chatOnlineUnit:'명',chatPageTitle:'🗨️ WORLD CHAT — 실시간 다국어 글로벌 채팅',chatPageDesc:'접속 중인 전 세계인과 새로고침 없이 즉시 대화하세요. 모든 메시지는 내 언어로 자동 번역됩니다.',chatAddCountry:'+ 국가별 채팅방 추가',chatSearchPlaceholder:'채팅방 검색...',chatRoomListTitle:'채팅방 목록 (★ 즐겨찾기 / 최근)',chatOnlineTitle:'현재 접속자',chatLeave:'🚪 나가기',chatRulesDefault:'📢 운영 규칙: 서로 존중하며 욕설, 스팸, 혐오 표현을 금지합니다. 부적절한 메시지는 신고(🚨)·차단(🚫)하세요.',chatLoading:'채팅방을 불러오는 중...',chatImageTitle:'이미지 전송',chatInputPlaceholder:'모국어로 메시지를 입력하세요 (자동 번역)...',chatSend:'전송',chatFav:'☆ 즐겨찾기',chatFavOn:'★ 즐겨찾기 중',chatEmpty:'아직 대화가 없습니다. 첫 인사를 건네보세요! 👋',chatRulesLabel:'📢 운영 규칙:',chatNoRoom:'채팅방을 불러올 수 없습니다.',chatGlobalDesc:'전 세계 누구나 참여하는 공용 실시간 대화방',chatLangDesc:'외국어 학습과 언어 교류를 위한 실시간 채팅방',chatKrDesc:'한국 문화·일상·여행 실시간 대화방',chatUsDesc:'미국 생활·문화·영어 대화방',chatJpDesc:'일본 여행·문화·일본어 대화방',chatVnDesc:'베트남 일상·여행 실시간 대화방'},
