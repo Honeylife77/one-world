@@ -552,6 +552,20 @@
 
 <!-- 관리자 발송 쪽지 및 수신확인 -->
 <div id="tab-messages" class="panel card">
+  <div class="card" style="margin-bottom:18px;">
+    <h3 style="margin:0 0 8px;">📨 전체 회원에게 쪽지 보내기</h3>
+    <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">현재 로그인한 관리자 명의로 본인을 제외한 전체 회원에게 동일한 쪽지를 발송합니다. 발송 후 각 회원의 읽음 여부는 아래 수신확인 목록에서 확인할 수 있습니다.</p>
+    <label for="admBulkMessageBody" style="display:block;margin-bottom:6px;">쪽지 내용</label>
+    <textarea id="admBulkMessageBody" maxlength="5000" rows="6" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;resize:vertical;" placeholder="전체 회원에게 전달할 내용을 입력하세요."></textarea>
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+      <small id="admBulkMessageTargetCount" style="color:var(--admin-muted,#94a3b8);">발송 대상을 확인하려면 회원 수를 불러오세요.</small>
+      <button class="btn btn-outline" type="button" onclick="admCountBulkRecipients()">대상 회원 수 확인</button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+      <button id="admBulkMessageSendBtn" class="btn btn-primary" type="button" onclick="admSendBulkMessage()">📨 전체 회원에게 발송</button>
+    </div>
+    <p id="admBulkMessageStatus" role="status" style="margin:10px 0 0;font-size:.85rem;color:var(--admin-muted,#94a3b8);"></p>
+  </div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
     <div>
       <h3 style="margin:0 0 4px;">✉️ 관리자 발송 쪽지 수신확인</h3>
@@ -1476,6 +1490,85 @@ async function admDeleteVote(id) {
 }
 
 let admSentMessagesData = [];
+let admBulkSending = false;
+
+async function admCountBulkRecipients() {
+  const target = document.getElementById('admBulkMessageTargetCount');
+  if (!target) return;
+  target.textContent = '회원 수를 확인하는 중...';
+  const { count, error } = await sb.from('profiles').select('id', { count: 'exact', head: true }).neq('id', currentAdminId);
+  if (error) {
+    console.error('전체 발송 대상 수 조회 오류:', error);
+    target.textContent = '대상 회원 수를 확인하지 못했습니다.';
+    return;
+  }
+  target.textContent = '발송 대상: ' + (count || 0) + '명 (현재 관리자 계정 제외)';
+}
+
+async function admSendBulkMessage() {
+  if (admBulkSending) return;
+  const body = String(document.getElementById('admBulkMessageBody')?.value || '').trim();
+  const status = document.getElementById('admBulkMessageStatus');
+  const button = document.getElementById('admBulkMessageSendBtn');
+  if (!body) return alert('쪽지 내용을 입력해 주세요.');
+  if (body.length > 5000) return alert('쪽지 내용은 5,000자 이내로 입력해 주세요.');
+  const { data: recipients, error: recipientError } = await sb.from('profiles')
+    .select('id')
+    .neq('id', currentAdminId);
+  if (recipientError) {
+    console.error('전체 발송 대상 조회 오류:', recipientError);
+    return alert('회원 목록을 불러오지 못해 발송할 수 없습니다.');
+  }
+  const targets = (recipients || []).filter(p => p.id && p.id !== currentAdminId);
+  if (!targets.length) return alert('발송할 회원이 없습니다.');
+  const confirmed = confirm(
+    '본인 계정을 제외한 전체 회원 ' + targets.length + '명에게 쪽지를 발송하시겠습니까?\n\n' +
+    '발송한 쪽지는 회원별 받은 쪽지함에 저장되며, 읽음 여부를 수신확인 목록에서 확인할 수 있습니다.\n\n' +
+    '발송 후에는 회수할 수 없습니다.'
+  );
+  if (!confirmed) return;
+  admBulkSending = true;
+  if (button) { button.disabled = true; button.textContent = '발송 중...'; }
+  if (status) status.textContent = '전체 ' + targets.length + '명에게 발송을 시작합니다.';
+  let sent = 0, failed = 0;
+  const failedIds = [];
+  try {
+    // 작은 묶음으로 먼저 전송하고, 정책에 의해 일부 수신자가 거부되면 해당 묶음만 개별 재시도합니다.
+    for (let i = 0; i < targets.length; i += 40) {
+      const chunk = targets.slice(i, i + 40);
+      const rows = chunk.map(p => ({ sender_id: currentAdminId, recipient_id: p.id, body }));
+      const { error } = await sb.from('direct_messages').insert(rows);
+      if (!error) {
+        sent += rows.length;
+      } else {
+        console.warn('전체 쪽지 묶음 발송 실패, 개별 재시도:', error);
+        for (const row of rows) {
+          const one = await sb.from('direct_messages').insert(row);
+          if (one.error) { failed++; failedIds.push(row.recipient_id); }
+          else sent++;
+        }
+      }
+      if (status) status.textContent = '발송 진행 중: 성공 ' + sent + '명 · 실패 ' + failed + '명 / 전체 ' + targets.length + '명';
+    }
+    if (status) status.textContent = '발송 완료: 성공 ' + sent + '명 · 실패 ' + failed + '명';
+    if (failed) {
+      console.error('쪽지 발송 실패 회원 ID:', failedIds);
+      alert('전체 쪽지 발송이 완료되었습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명\n\n실패한 회원은 메시지 차단 등 권한 정책의 영향을 받았을 수 있습니다. 콘솔에서 실패 회원 ID를 확인할 수 있습니다.');
+    } else {
+      alert('전체 회원 쪽지 발송이 완료되었습니다.\n성공: ' + sent + '명');
+    }
+    await admLoadSentMessages();
+    const textarea = document.getElementById('admBulkMessageBody');
+    if (textarea && sent > 0) textarea.value = '';
+  } catch (error) {
+    console.error('전체 회원 쪽지 발송 예외:', error);
+    if (status) status.textContent = '발송 도중 오류가 발생했습니다. 성공 ' + sent + '명 · 실패 ' + failed + '명';
+    alert('발송 도중 오류가 발생했습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명\n' + (error.message || ''));
+  } finally {
+    admBulkSending = false;
+    if (button) { button.disabled = false; button.textContent = '📨 전체 회원에게 발송'; }
+  }
+}
 
 async function admLoadSentMessages() {
   const tbody = document.getElementById('admSentMessagesTbody');
