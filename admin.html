@@ -1569,9 +1569,9 @@ function admDetectLang(text) {
       if (cacheStatsError) return alert('캐시 통계를 확인할 수 없어 전체 삭제를 진행할 수 없습니다.');
       if (!cacheTotalCount) return alert('삭제할 번역 캐시가 없습니다.');
       const confirmed = confirm(
-        '정말 번역 캐시 전체를 삭제하시겠습니까?\\n\\n' +
-        '삭제 대상: ' + cacheTotalCount.toLocaleString('ko-KR') + '개\\n' +
-        '용량: ' + admFormatCacheSize(cacheTextBytes) + '\\n\\n' +
+        '정말 번역 캐시 전체를 삭제하시겠습니까?\n\n' +
+        '삭제 대상: ' + cacheTotalCount.toLocaleString('ko-KR') + '개\n' +
+        '용량: ' + admFormatCacheSize(cacheTextBytes) + '\n\n' +
         '삭제 후 같은 문장은 Google 번역 API를 다시 호출합니다. 이 작업은 되돌릴 수 없습니다.'
       );
       if (!confirmed) return;
