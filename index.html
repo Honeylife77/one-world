@@ -3477,6 +3477,33 @@ const UI_BOARD_LABEL_I18N = {
       fr:{chatColorChanged:'La couleur de votre bulle de discussion a été modifiée.',chatColorTitle:"Couleur de la bulle de discussion",chatColorNote:"Les couleurs déjà utilisées par d’autres membres ne peuvent pas être sélectionnées.",chatSendRestricted:'Ce compte est limité dans l’envoi de messages. Veuillez contacter un administrateur.',chatSendFailed:'Le message n’a pas pu être envoyé. Veuillez réessayer plus tard.',chatOnlineUnit:'',chatPageTitle:'🗨️ WORLD CHAT — Discussion mondiale multilingue en direct',chatPageDesc:'Discutez instantanément avec des personnes du monde entier sans actualiser la page. Tous les messages sont automatiquement traduits dans votre langue.',chatAddCountry:'+ Ajouter un salon par pays',chatSearchPlaceholder:'Rechercher un salon...',chatRoomListTitle:'Salons de discussion (★ Favoris / Récents)',chatOnlineTitle:'En ligne actuellement',chatLeave:'🚪 Quitter',chatRulesDefault:'📢 Règles de la communauté : respectez les autres. Les insultes, le spam et les discours haineux sont interdits. Signalez (🚨) ou bloquez (🚫) les messages inappropriés.',chatLoading:'Chargement du salon...',chatImageTitle:'Envoyer une image',chatInputPlaceholder:'Écrivez dans votre langue maternelle (traduction automatique)...',chatSend:'Envoyer',chatFav:'☆ Favori',chatFavOn:'★ Dans les favoris',chatEmpty:'Aucun message pour le moment. Soyez le premier à saluer ! 👋',chatRulesLabel:'📢 Règles de la communauté :',chatNoRoom:'Impossible de charger les salons.',chatGlobalDesc:'Salon public de discussion en direct ouvert au monde entier',chatLangDesc:'Discussion en direct pour apprendre et échanger des langues',chatKrDesc:'Discussions en direct sur la culture, le quotidien et les voyages en Corée',chatUsDesc:'Discussions sur la vie, la culture et l’anglais aux États-Unis',chatJpDesc:'Discussions sur les voyages, la culture et le japonais au Japon',chatVnDesc:'Discussions en direct sur le quotidien et les voyages au Vietnam'}
     };
     for (const [language, values] of Object.entries(UI_CHAT_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+    // WORLD CHAT 접속자 표시 및 접속자 명단 팝업 — 20개 언어
+    const UI_CHAT_ONLINE_I18N_20 = {
+      ko:{chatOnlineTitle:'현재 접속자',chatOnlineUnit:'명'},
+      en:{chatOnlineTitle:'Online now',chatOnlineUnit:''},
+      ja:{chatOnlineTitle:'現在オンライン',chatOnlineUnit:'人'},
+      zh:{chatOnlineTitle:'当前在线',chatOnlineUnit:'人'},
+      es:{chatOnlineTitle:'Conectados ahora',chatOnlineUnit:' personas'},
+      vi:{chatOnlineTitle:'Đang trực tuyến',chatOnlineUnit:' người'},
+      fr:{chatOnlineTitle:'En ligne actuellement',chatOnlineUnit:' personnes'},
+      de:{chatOnlineTitle:'Jetzt online',chatOnlineUnit:' Personen'},
+      pt:{chatOnlineTitle:'在线 agora',chatOnlineUnit:' pessoas'},
+      hi:{chatOnlineTitle:'अभी ऑनलाइन',chatOnlineUnit:' सदस्य'},
+      ar:{chatOnlineTitle:'المتصلون الآن',chatOnlineUnit:' أعضاء'},
+      ru:{chatOnlineTitle:'Сейчас онлайн',chatOnlineUnit:' чел.'},
+      id:{chatOnlineTitle:'Sedang online',chatOnlineUnit:' orang'},
+      bn:{chatOnlineTitle:'এখন অনলাইনে',chatOnlineUnit:' জন'},
+      tr:{chatOnlineTitle:'Şu anda çevrimiçi',chatOnlineUnit:' kişi'},
+      th:{chatOnlineTitle:'ออนไลน์อยู่',chatOnlineUnit:' คน'},
+      it:{chatOnlineTitle:'Online ora',chatOnlineUnit:' persone'},
+      nl:{chatOnlineTitle:'Nu online',chatOnlineUnit:' personen'},
+      pl:{chatOnlineTitle:'Teraz online',chatOnlineUnit:' osób'},
+      tl:{chatOnlineTitle:'Kasalukuyang online',chatOnlineUnit:' tao'}
+    };
+    for (const [language, values] of Object.entries(UI_CHAT_ONLINE_I18N_20)) {
+      Object.assign(UI_EXTRA_I18N[language] ||= {}, values);
+    }
+
 
     const UI_MESSAGE_I18N = {
       ko:{wmUnreadNotice:'읽지 않은 쪽지가 {count}개 있습니다.',wmNewMessage:'새 쪽지가 도착했습니다.'},
