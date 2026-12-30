@@ -6759,12 +6759,12 @@ const questionDate = q.created_at
 ${canManageQuestion ? `
   <button class="btn btn-outline btn-sm"
     onclick="editQuestion('${q.id}')">
-    ✏️ ${escapeHtml(ui('btnEdit'))}
+    ${escapeHtml(ui('btnEdit'))}
   </button>
 
   <button class="btn btn-danger btn-sm"
     onclick="deleteQuestion('${q.id}')">
-    🗑️ ${escapeHtml(ui('btnDel'))}
+    ${escapeHtml(ui('btnDel'))}
   </button>
 ` : ''}
 
