@@ -4217,7 +4217,9 @@ tl:{navChat:'Chat',navMessages:'Mga Mensahe',navTalk:'Libreng Forum',navCountry:
 Object.keys(UI_NAV_LABELS_20).forEach(lang => Object.assign(UI_EXTRA_I18N[lang] ||= {}, UI_NAV_LABELS_20[lang]));
 
 function ui(key) {
-      const lang = currentProfile.preferred_lang || 'ko';
+      const selectedLang = String(currentProfile.preferred_lang || 'ko').toLowerCase();
+      // Indonesian is ISO 639-1 "id"; accept legacy/alternate "in" values as well.
+      const lang = selectedLang === 'in' ? 'id' : selectedLang;
       return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
