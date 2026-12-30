@@ -28,69 +28,40 @@ async function fetchWithRetry(fn: () => Promise<string>, retries = 2): Promise<s
   throw lastErr;
 }
 
+const googleTarget = (lang: string): string => {
+  const normalized = lang.toLowerCase();
+  if (normalized === "zh") return "zh-CN";
+  return normalized;
+};
+
 async function callTranslator(text: string, from: string, to: string): Promise<string> {
-  const deeplKey = Deno.env.get("DEEPL_API_KEY");
-  const openaiKey = Deno.env.get("OPENAI_API_KEY");
-
-  // 1순위: DeepL API
-  if (deeplKey) {
-    const endpoint = deeplKey.endsWith(":fx")
-      ? "https://api-free.deepl.com/v2/translate"
-      : "https://api.deepl.com/v2/translate";
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        Authorization: `DeepL-Auth-Key ${deeplKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        text: [text],
-        target_lang: to.toUpperCase() === "EN" ? "EN-US" : to.toUpperCase(),
-      }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.translations?.[0]?.text) return json.translations[0].text;
-    }
+  const apiKey = Deno.env.get("GOOGLE_TRANSLATE_API_KEY");
+  if (!apiKey) {
+    throw new Error("GOOGLE_TRANSLATE_API_KEY is not configured");
   }
 
-  // 2순위: OpenAI API
-  if (openaiKey) {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const source = from.toLowerCase();
+  const target = googleTarget(to);
+  const response = await fetch(
+    "https://translation.googleapis.com/language/translate/v2?key=" + encodeURIComponent(apiKey),
+    {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${openaiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
-        temperature: 0.2,
-        messages: [
-          {
-            role: "system",
-            content: `Translate naturally from ${from} to ${to}. Return ONLY the translated text without quotes or explanations.`,
-          },
-          { role: "user", content: text },
-        ],
+        q: text,
+        target,
+        format: "text",
+        ...(source && source !== "auto" ? { source: googleTarget(source) } : {}),
       }),
-    });
-    if (res.ok) {
-      const json = await res.json();
-      const out = json.choices?.[0]?.message?.content?.trim();
-      if (out) return out;
-    }
-  }
-
-  // 3순위: 기본 폴백 (MyMemory)
-  const res = await fetch(
-    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`
+    },
   );
-  const json = await res.json();
-  const fallback = json?.responseData?.translatedText;
-  if (!fallback || fallback.includes("MYMEMORY WARNING")) {
-    throw new Error("Translation provider unavailable");
+
+  const result = await response.json();
+  const translated = result?.data?.translations?.[0]?.translatedText;
+  if (!response.ok || typeof translated !== "string" || !translated) {
+    throw new Error(result?.error?.message || "Google Cloud Translation failed");
   }
-  return fallback;
+  return translated;
 }
 
 serve(async (req) => {
@@ -111,7 +82,7 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
 
-    const cacheKey = await sha256(`${from}|${to}|${text.trim()}`);
+    const cacheKey = await sha256(`google-v1|${from}|${to}|${text.trim()}`);
 
     // 1) 서버 공용 캐시 조회
     const { data: cachedRow } = await supabase
