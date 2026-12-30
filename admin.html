@@ -236,7 +236,7 @@
         <button class="tab active" onclick="openAdmTab('reports', this)">🚨 신고 관리</button>
         <button class="tab" onclick="openAdmTab('chat', this)">🗨️ WORLD CHAT 관리</button>
         <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
-        <button class="tab" onclick="openAdmTab('comments', this)">💬 댓글 관리</button>
+        <button class="tab" onclick="openAdmTab('comments', this)">🗨️ 댓글 관리</button>
         <button class="tab" onclick="openAdmTab('votes', this)">📊 WORLD VOTE 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
         <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
@@ -340,7 +340,7 @@
 <div id="tab-comments" class="panel card" style="overflow-x:auto;">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
     <div>
-      <h3>💬 전체 댓글 관리 (최신 300건)</h3>
+      <h3>🗨️ 전체 댓글 관리 (최신 300건)</h3>
       <p style="margin-top:4px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">댓글과 답글을 확인하고 내용을 수정하거나 삭제할 수 있습니다.</p>
     </div>
     <input id="admCommentSearch" class="input" style="max-width:280px;" placeholder="댓글 내용/작성자/게시물 검색..." oninput="renderAdmComments()" />
@@ -2607,7 +2607,7 @@ async function admRestoreWorldChallenge() {
     "🚨 신고 관리":{en:"🚨 Reports",ja:"🚨 通報管理",zh:"🚨 举报管理",es:"🚨 Denuncias",vi:"🚨 Quản lý báo cáo",fr:"🚨 Signalements",de:"🚨 Meldungen",pt:"🚨 Denúncias",hi:"🚨 रिपोर्ट प्रबंधन",ar:"🚨 إدارة البلاغات",ru:"🚨 Жалобы",id:"🚨 Laporan",bn:"🚨 রিপোর্ট ব্যবস্থাপনা",tr:"🚨 Bildirimler",th:"🚨 รายงาน",it:"🚨 Segnalazioni",nl:"🚨 Meldingen",pl:"🚨 Zgłoszenia",tl:"🚨 Mga Ulat"},
     "🗨️ WORLD CHAT 관리":{en:"🗨️ WORLD CHAT",ja:"🗨️ WORLD CHAT 管理",zh:"🗨️ WORLD CHAT 管理",es:"🗨️ Gestión de WORLD CHAT",vi:"🗨️ Quản lý WORLD CHAT",fr:"🗨️ Gestion WORLD CHAT",de:"🗨️ WORLD CHAT verwalten",pt:"🗨️ Gerenciar WORLD CHAT",hi:"🗨️ WORLD CHAT प्रबंधन",ar:"🗨️ إدارة WORLD CHAT",ru:"🗨️ Управление WORLD CHAT",id:"🗨️ Kelola WORLD CHAT",bn:"🗨️ WORLD CHAT ব্যবস্থাপনা",tr:"🗨️ WORLD CHAT yönetimi",th:"🗨️ จัดการ WORLD CHAT",it:"🗨️ Gestione WORLD CHAT",nl:"🗨️ WORLD CHAT beheren",pl:"🗨️ Zarządzanie WORLD CHAT",tl:"🗨️ Pamamahala ng WORLD CHAT"},
     "📝 게시물 관리":{en:"📝 Posts",ja:"📝 投稿管理",zh:"📝 帖子管理",es:"📝 Publicaciones",vi:"📝 Quản lý bài đăng",fr:"📝 Publications",de:"📝 Beiträge",pt:"📝 Publicações",hi:"📝 पोस्ट प्रबंधन",ar:"📝 إدارة المنشورات",ru:"📝 Публикации",id:"📝 Postingan",bn:"📝 পোস্ট ব্যবস্থাপনা",tr:"📝 Gönderiler",th:"📝 จัดการโพสต์",it:"📝 Post",nl:"📝 Berichten",pl:"📝 Wpisy",tl:"📝 Mga Post"},
-    "💬 댓글 관리":{en:"💬 Comments",ja:"💬 コメント管理",zh:"💬 评论管理",es:"💬 Comentarios",vi:"💬 Quản lý bình luận",fr:"💬 Commentaires",de:"💬 Kommentare",pt:"💬 Comentários",hi:"💬 टिप्पणी प्रबंधन",ar:"💬 إدارة التعليقات",ru:"💬 Комментарии",id:"💬 Komentar",bn:"💬 মন্তব্য ব্যবস্থাপনা",tr:"💬 Yorumlar",th:"💬 จัดการความคิดเห็น",it:"💬 Commenti",nl:"💬 Reacties",pl:"💬 Komentarze",tl:"💬 Mga Komento"},
+    "🗨️ 댓글 관리":{en:"💬 Comments",ja:"💬 コメント管理",zh:"💬 评论管理",es:"💬 Comentarios",vi:"💬 Quản lý bình luận",fr:"💬 Commentaires",de:"💬 Kommentare",pt:"💬 Comentários",hi:"💬 टिप्पणी प्रबंधन",ar:"💬 إدارة التعليقات",ru:"💬 Комментарии",id:"💬 Komentar",bn:"💬 মন্তব্য ব্যবস্থাপনা",tr:"💬 Yorumlar",th:"💬 จัดการความคิดเห็น",it:"💬 Commenti",nl:"💬 Reacties",pl:"💬 Komentarze",tl:"💬 Mga Komento"},
     "📊 WORLD VOTE 관리":{en:"📊 WORLD VOTE",ja:"📊 WORLD VOTE 管理",zh:"📊 WORLD VOTE 管理",es:"📊 Gestión de WORLD VOTE",vi:"📊 Quản lý WORLD VOTE",fr:"📊 Gestion WORLD VOTE",de:"📊 WORLD VOTE verwalten",pt:"📊 Gerenciar WORLD VOTE",hi:"📊 WORLD VOTE प्रबंधन",ar:"📊 إدارة WORLD VOTE",ru:"📊 Управление WORLD VOTE",id:"📊 Kelola WORLD VOTE",bn:"📊 WORLD VOTE ব্যবস্থাপনা",tr:"📊 WORLD VOTE yönetimi",th:"📊 จัดการ WORLD VOTE",it:"📊 Gestione WORLD VOTE",nl:"📊 WORLD VOTE beheren",pl:"📊 Zarządzanie WORLD VOTE",tl:"📊 Pamamahala ng WORLD VOTE"},
     "🌐 번역 캐시 관리":{en:"🌐 Translation Cache",ja:"🌐 翻訳キャッシュ管理",zh:"🌐 翻译缓存管理",es:"🌐 Caché de traducción",vi:"🌐 Quản lý bộ nhớ đệm dịch",fr:"🌐 Cache de traduction",de:"🌐 Übersetzungscache",pt:"🌐 Cache de tradução",hi:"🌐 अनुवाद कैश प्रबंधन",ar:"🌐 إدارة ذاكرة الترجمة",ru:"🌐 Кэш переводов",id:"🌐 Cache Terjemahan",bn:"🌐 অনুবাদ ক্যাশ",tr:"🌐 Çeviri önbelleği",th:"🌐 แคชคำแปล",it:"🌐 Cache traduzioni",nl:"🌐 Vertaalcache",pl:"🌐 Pamięć tłumaczeń",tl:"🌐 Translation Cache"},
     "🧩 WORLD CHALLENGE 관리":{en:"🧩 WORLD CHALLENGE",ja:"🧩 WORLD CHALLENGE 管理",zh:"🧩 WORLD CHALLENGE 管理",es:"🧩 Gestión de WORLD CHALLENGE",vi:"🧩 Quản lý WORLD CHALLENGE",fr:"🧩 Gestion WORLD CHALLENGE",de:"🧩 WORLD CHALLENGE verwalten",pt:"🧩 Gerenciar WORLD CHALLENGE",hi:"🧩 WORLD CHALLENGE प्रबंधन",ar:"🧩 إدارة WORLD CHALLENGE",ru:"🧩 Управление WORLD CHALLENGE",id:"🧩 Kelola WORLD CHALLENGE",bn:"🧩 WORLD CHALLENGE ব্যবস্থাপনা",tr:"🧩 WORLD CHALLENGE yönetimi",th:"🧩 จัดการ WORLD CHALLENGE",it:"🧩 Gestione WORLD CHALLENGE",nl:"🧩 WORLD CHALLENGE beheren",pl:"🧩 Zarządzanie WORLD CHALLENGE",tl:"🧩 Pamamahala ng WORLD CHALLENGE"},
