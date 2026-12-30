@@ -8360,11 +8360,13 @@ function renderSameTime() {
         const c = COUNTRY_MAP[p.target_country_code] || COUNTRIES[0];
         console.log('SAME TIME 국가 데이터:', c);
 
+        const sameTimeIcon = String(p.weather_info || '').trim().split(/\s+/)[0] || '🌍';
+
         return `
           <div class="same-time-item" style="display:grid;gap:6px;">
             <div class="badge badge-green" style="justify-content:space-between;">
               <span>
-  🕒 <img src="${c.flagImg}" alt="${c.code}" style="width:22px;height:16px;object-fit:cover;vertical-align:middle;border-radius:2px;">
+  ${sameTimeIcon} <img src="${c.flagImg}" alt="${c.code}" style="width:22px;height:16px;object-fit:cover;vertical-align:middle;border-radius:2px;">
   ${getLocalizedCountryName(c)}
 </span>
               <strong
