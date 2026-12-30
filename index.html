@@ -4447,6 +4447,29 @@ pl:{scorePersonalTitle:"Moje punkty dzisiaj",scoreEarnedToday:"Punkty zdobyte dz
 tl:{scorePersonalTitle:"Mga puntos ko ngayon",scoreEarnedToday:"Mga puntos na nakuha ngayon",scoreBoardPotential:"Karagdagang puntos na makukuha sa forum na ito",scoreRemainingToday:"Natitirang pangkalahatang puntos ngayon",scoreBoardDone:"Tapos na ang hamon ngayong araw",scoreCommentScope:"Pinagsasama ang bilang ng komento mula sa lahat ng forum."}
 };
 Object.entries(UI_PERSONAL_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
+const UI_PERSONAL_SCORE_SCOPE_I18N_20 = {
+ko:{scoreSharedScope:"글 작성과 댓글 횟수 제한은 해당 활동이 적용되는 게시판 전체에서 합산됩니다."},
+en:{scoreSharedScope:"Post and comment limits are shared across all eligible boards."},
+ja:{scoreSharedScope:"投稿とコメントの回数制限は、対象となるすべての掲示板で共通です。"},
+zh:{scoreSharedScope:"发帖和评论次数限制在所有适用的论坛之间共享。"},
+es:{scoreSharedScope:"Los límites de publicaciones y comentarios se comparten entre todos los foros aplicables."},
+vi:{scoreSharedScope:"Giới hạn đăng bài và bình luận được dùng chung trên tất cả diễn đàn áp dụng."},
+fr:{scoreSharedScope:"Les limites de publication et de commentaires sont communes à tous les forums concernés."},
+de:{scoreSharedScope:"Die Limits für Beiträge und Kommentare gelten gemeinsam für alle entsprechenden Foren."},
+pt:{scoreSharedScope:"Os limites de publicações e comentários são compartilhados entre todos os fóruns aplicáveis."},
+hi:{scoreSharedScope:"पोस्ट और टिप्पणी की सीमाएँ सभी लागू फ़ोरम में साझा होती हैं।"},
+ar:{scoreSharedScope:"تُشارك حدود المنشورات والتعليقات بين جميع المنتديات المؤهلة."},
+ru:{scoreSharedScope:"Лимиты публикаций и комментариев общие для всех подходящих форумов."},
+id:{scoreSharedScope:"Batas posting dan komentar berlaku bersama di semua forum yang memenuhi syarat."},
+bn:{scoreSharedScope:"পোস্ট ও মন্তব্যের সীমা সব প্রযোজ্য ফোরামে একসঙ্গে গণনা করা হয়।"},
+tr:{scoreSharedScope:"Gönderi ve yorum sınırları, uygun tüm forumlarda ortaktır."},
+th:{scoreSharedScope:"จำกัดจำนวนโพสต์และความคิดเห็นร่วมกันในทุกเว็บบอร์ดที่รองรับ"},
+it:{scoreSharedScope:"I limiti di post e commenti sono condivisi tra tutti i forum idonei."},
+nl:{scoreSharedScope:"De limieten voor berichten en reacties gelden gezamenlijk voor alle geschikte forums."},
+pl:{scoreSharedScope:"Limity postów i komentarzy są wspólne dla wszystkich odpowiednich forów."},
+tl:{scoreSharedScope:"Pinagsasaluhan ng lahat ng naaangkop na forum ang limitasyon sa post at komento."}
+};
+Object.entries(UI_PERSONAL_SCORE_SCOPE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
 
 
 function ui(key) {
@@ -9269,7 +9292,7 @@ async function renderPersonalBoardScore() {
   const view=document.getElementById('view-'+activeTab);
   if(!view)return;
   let panel=document.getElementById('personalBoardScorePanel');
-  if(!currentUser||!['talk','country','ask','vote','sametime','good'].includes(activeTab)){panel?.remove();return;}
+  if(!currentUser||!['talk','country','ask','vote','sametime','good','challenge'].includes(activeTab)){panel?.remove();return;}
   if(!panel){panel=document.createElement('div');panel.id='personalBoardScorePanel';panel.style.cssText='margin:0 0 14px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);display:grid;gap:8px;';}
   view.insertBefore(panel,view.firstElementChild);
   const label=k=>ui(k);
@@ -9280,14 +9303,14 @@ async function renderPersonalBoardScore() {
   if(!currentUser||!document.getElementById('view-'+activeTab)?.contains(panel))return;
   const rows=data||[], counts={post:0,comment:0,vote:0,answer:0};let total=0;
   rows.forEach(x=>{if(counts[x.activity_type]!==undefined)counts[x.activity_type]++;total+=Number(x.points)||0;});
-  const config=activeTab==='vote'?[{type:'vote',cap:3,pts:1}]:activeTab==='ask'?[{type:'answer',cap:2,pts:2}]:[{type:'post',cap:1,pts:2},{type:'comment',cap:3,pts:1}];
+  const config=activeTab==='vote'?[{type:'vote',cap:3,pts:1}]:activeTab==='ask'?[{type:'answer',cap:2,pts:2}]:activeTab==='challenge'?[{type:'post',cap:1,pts:2},{type:'comment',cap:3,pts:1},{type:'vote',cap:3,pts:1},{type:'answer',cap:2,pts:2}]:[{type:'post',cap:1,pts:2},{type:'comment',cap:3,pts:1}];
   const earned=rows.filter(x=>config.some(y=>y.type===x.activity_type)).reduce((s,x)=>s+(Number(x.points)||0),0);
   const remaining=Math.max(0,8-total), potential=Math.min(remaining,config.reduce((s,x)=>s+Math.max(0,x.cap-counts[x.type])*x.pts,0));
   const chips=config.map(x=>{const name=x.type==='post'?ui('scorePostHint'):x.type==='comment'?ui('scoreCommentHint'):x.type==='vote'?ui('scoreVoteHint'):ui('scoreAnswerHint');return '<span style="padding:4px 8px;border-radius:8px;background:var(--surface);font-size:.78rem;">'+escapeHtml(name)+' · '+Math.min(x.cap,counts[x.type])+'/'+x.cap+'</span>';}).join('');
   panel.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>⭐ '+escapeHtml(label('scorePersonalTitle'))+'</strong><span style="font-size:.8rem;color:var(--muted);">'+escapeHtml(label('scoreEarnedToday'))+': <b>'+total+' pt</b></span></div>'+
   '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;"><div style="padding:9px;border-radius:9px;background:var(--surface);"><div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreEarnedToday'))+'</div><strong style="font-size:1.15rem;">'+earned+' pt</strong></div><div style="padding:9px;border-radius:9px;background:var(--surface);"><div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreBoardPotential'))+'</div><strong style="font-size:1.15rem;">+'+potential+' pt</strong></div></div>'+
   '<div style="display:flex;gap:6px;flex-wrap:wrap;">'+chips+'</div><div style="font-size:.78rem;color:var(--muted);">'+escapeHtml(label('scoreRemainingToday'))+': '+remaining+' / 8 pt</div>'+
-  (config.some(x=>x.type==='comment')?'<div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreCommentScope'))+'</div>':'')+
+  (config.some(x=>x.type==='comment')?'<div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreCommentScope'))+'</div><div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreSharedScope'))+'</div>':'')+
   (potential===0?'<div style="font-size:.84rem;font-weight:800;color:var(--success,#16a34a);">✓ '+escapeHtml(label('scoreBoardDone'))+'</div>':'');
 }
 
