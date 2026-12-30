@@ -5473,8 +5473,32 @@ await openAdminPostLink();
         if (error) return toast(localizeBackendError(error));
         if (!data.session) toast(ui('toastSignedUp'));
       } else {
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return toast(localizeBackendError(error));
+        let signInResult;
+        try {
+          signInResult = await sb.auth.signInWithPassword({ email, password });
+        } catch (signInException) {
+          // Supabase 로그인 요청이 예외로 반환되는 경우에도 인증 오류를 구분합니다.
+          const msg = String(signInException?.message || '').toLowerCase();
+          if (msg.includes('invalid login credentials') || msg.includes('invalid password') || msg.includes('invalid email or password')) {
+            return toast(ui('authInvalid'));
+          }
+          return toast(localizeBackendError(signInException));
+        }
+        const error = signInResult?.error;
+        if (error) {
+          const message = String(error.message || '').toLowerCase();
+          const code = String(error.code || '').toLowerCase();
+          const name = String(error.name || '').toLowerCase();
+          if (
+            code === 'invalid_credentials' ||
+            code === 'invalid_grant' ||
+            message.includes('invalid login credentials') ||
+            message.includes('invalid password') ||
+            message.includes('invalid email or password') ||
+            (Number(error.status) === 400 && (name.includes('auth') || code.includes('auth')))
+          ) return toast(ui('authInvalid'));
+          return toast(localizeBackendError(error));
+        }
         // 로그인 성공 알림은 SIGNED_IN 이벤트에서 한 번만 표시합니다.
       }
       document.getElementById('authPassword').value = ''; document.getElementById('authPasswordConfirm').value = '';
