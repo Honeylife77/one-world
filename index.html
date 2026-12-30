@@ -8212,10 +8212,16 @@ async function queueWelcomeMessageTranslation(message, targetLang, cacheKey) {
       if (worldMessageState.peerId) await loadWorldConversation();
       return;
     }
+    if (!error && data?.isWelcome === false && message.body.length <= 500 && detectLang(message.body) !== targetLang) {
+      pendingTrans.delete(cacheKey);
+      queueTranslate(message.body, detectLang(message.body), targetLang, cacheKey);
+      return;
+    }
   } catch (error) {
     console.warn('[ONE WORLD] Welcome message translation:', error);
   }
   pendingTrans.delete(cacheKey);
+  dataStore.failedTransSet.add(cacheKey);
 }
 
 async function loadWorldConversation() {
@@ -8246,7 +8252,7 @@ async function loadWorldConversation() {
       if(!translated && !dataStore.failedTransSet.has(transKey) && !mine && peer?.nickname==='Honeylife') {
         queueWelcomeMessageTranslation(m,targetLang,transKey);
       }
-      if(!translated && !dataStore.failedTransSet.has(transKey) && m.body.length<=500 && detectLang(m.body)!==targetLang) queueTranslate(m.body,detectLang(m.body),targetLang,transKey);
+      if(!translated && !dataStore.failedTransSet.has(transKey) && peer?.nickname!=='Honeylife' && m.body.length<=500 && detectLang(m.body)!==targetLang) queueTranslate(m.body,detectLang(m.body),targetLang,transKey);
       return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget(\'message\',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
     }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
     list.scrollTop=list.scrollHeight;
