@@ -4221,7 +4221,7 @@ function ui(key) {
       // Normalize language tags and country/legacy aliases before looking up UI labels.
       const baseLang = selectedLang.split(/[-_]/)[0];
       const lang = baseLang === 'in' ? 'id' : baseLang === 'sa' ? 'ar' :
-        baseLang === 'russian' ? 'ru' : baseLang;
+        baseLang === 'bd' ? 'bn' : baseLang === 'russian' ? 'ru' : baseLang;
       return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
