@@ -550,44 +550,79 @@
   </div>
 </div>
 
-<!-- 관리자 발송 쪽지 및 수신확인 -->
+<!-- 관리자 쪽지 기능: 환영 / 경고 / 강퇴 / 공지 -->
 <div id="tab-messages" class="panel card">
   <div class="card" style="margin-bottom:18px;">
-    <h3 style="margin:0 0 8px;">📨 전체 회원에게 쪽지 보내기</h3>
-    <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">현재 로그인한 관리자 명의로 본인을 제외한 전체 회원에게 동일한 쪽지를 발송합니다. 발송 후 각 회원의 읽음 여부는 아래 수신확인 목록에서 확인할 수 있습니다.</p>
-    <label for="admBulkMessageBody" style="display:block;margin-bottom:6px;">쪽지 내용</label>
-    <textarea id="admBulkMessageBody" maxlength="5000" rows="6" style="width:100%;box-sizing:border-box;padding:12px;border-radius:8px;resize:vertical;" placeholder="전체 회원에게 전달할 내용을 입력하세요."></textarea>
+    <h3 style="margin:0 0 8px;">👋 1. 신규 회원 환영 쪽지</h3>
+    <p style="margin:0;color:var(--admin-muted,#94a3b8);font-size:.86rem;">신규 가입이 완료되면 운영자 Honeylife 명의로 회원의 가입 언어에 맞춰 자동 발송됩니다. 기존 회원에게는 소급 발송되지 않습니다.</p>
+    <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--admin-bg,#0f172a);font-size:.84rem;">
+      <strong style="color:#22c55e;">● 자동 발송 설정 적용됨</strong>
+      <span style="display:block;margin-top:5px;color:var(--admin-muted,#94a3b8);">현재 환영 문구와 20개 언어별 번역은 가입 자동 발송 SQL에 저장된 내용을 사용합니다.</span>
+    </div>
+  </div>
+
+  <div class="grid-2" style="align-items:start;">
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 8px;">⚠️ 2. 경고 쪽지 보내기</h3>
+      <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">대상 회원 한 명을 선택하고 경고 내용을 작성해 발송합니다.</p>
+      <label for="admWarningRecipient" style="display:block;margin-bottom:6px;">수신 회원</label>
+      <select id="admWarningRecipient" class="input" style="margin-bottom:10px;"><option value="">회원 목록을 불러오는 중...</option></select>
+      <label for="admWarningBody" style="display:block;margin-bottom:6px;">경고 쪽지 내용</label>
+      <textarea id="admWarningBody" class="textarea" maxlength="5000" rows="6" placeholder="회원에게 전달할 경고 내용을 입력하세요."></textarea>
+      <button id="admWarningSendBtn" class="btn btn-primary" type="button" style="margin-top:10px;width:100%;" onclick="admSendTargetedMessage('warning')">⚠️ 경고 쪽지 발송</button>
+      <p id="admWarningStatus" role="status" style="margin-top:8px;font-size:.82rem;color:var(--admin-muted,#94a3b8);"></p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 8px;">🚪 3. 강퇴 안내 쪽지 보내기</h3>
+      <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">강퇴 대상 회원에게 안내 쪽지를 먼저 보냅니다. 쪽지 발송만으로 회원이 자동 강퇴되지는 않습니다.</p>
+      <label for="admKickRecipient" style="display:block;margin-bottom:6px;">수신 회원</label>
+      <select id="admKickRecipient" class="input" style="margin-bottom:10px;"><option value="">회원 목록을 불러오는 중...</option></select>
+      <label for="admKickBody" style="display:block;margin-bottom:6px;">강퇴 안내 쪽지 내용</label>
+      <textarea id="admKickBody" class="textarea" maxlength="5000" rows="6" placeholder="강퇴 사유와 안내 내용을 입력하세요."></textarea>
+      <button id="admKickSendBtn" class="btn btn-danger" type="button" style="margin-top:10px;width:100%;" onclick="admSendTargetedMessage('kick')">🚪 강퇴 안내 쪽지 발송</button>
+      <p id="admKickStatus" role="status" style="margin-top:8px;font-size:.82rem;color:var(--admin-muted,#94a3b8);"></p>
+      <small style="display:block;margin-top:8px;color:var(--admin-muted,#94a3b8);">발송 후 수신확인 목록에서 ‘읽음’을 확인한 다음 회원 관리의 기존 강퇴/조치 기능을 직접 실행해 주세요.</small>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h3 style="margin:0 0 8px;">📢 4. 전체 회원 공지 쪽지</h3>
+    <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">현재 로그인한 관리자 본인을 제외한 모든 회원에게 동일한 공지 쪽지를 발송합니다.</p>
+    <label for="admNoticeBody" style="display:block;margin-bottom:6px;">공지 내용</label>
+    <textarea id="admNoticeBody" class="textarea" maxlength="5000" rows="6" placeholder="전체 회원에게 전달할 공지 내용을 입력하세요."></textarea>
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
-      <small id="admBulkMessageTargetCount" style="color:var(--admin-muted,#94a3b8);">발송 대상을 확인하려면 회원 수를 불러오세요.</small>
-      <button class="btn btn-outline" type="button" onclick="admCountBulkRecipients()">대상 회원 수 확인</button>
+      <small id="admNoticeTargetCount" style="color:var(--admin-muted,#94a3b8);">발송 대상을 확인하려면 회원 수를 불러오세요.</small>
+      <button class="btn btn-outline" type="button" onclick="admCountNoticeRecipients()">대상 회원 수 확인</button>
     </div>
-    <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-      <button id="admBulkMessageSendBtn" class="btn btn-primary" type="button" onclick="admSendBulkMessage()">📨 전체 회원에게 발송</button>
+    <button id="admNoticeSendBtn" class="btn btn-primary" type="button" style="margin-top:12px;width:100%;" onclick="admSendNoticeToAll()">📢 전체 회원에게 공지 발송</button>
+    <p id="admNoticeStatus" role="status" style="margin:10px 0 0;font-size:.85rem;color:var(--admin-muted,#94a3b8);"></p>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <h3 style="margin:0 0 4px;">✉️ 발송 쪽지 수신확인</h3>
+        <p style="margin:0;color:var(--admin-muted,#94a3b8);font-size:.82rem;">환영·경고·강퇴·공지 쪽지의 수신 회원과 읽음 여부를 확인합니다. 쪽지 내용은 한 줄 미리보기로 표시되며 누르면 전체 내용을 볼 수 있습니다.</p>
+      </div>
+      <button class="btn btn-outline" type="button" onclick="admLoadSentMessages()">🔄 새로고침</button>
     </div>
-    <p id="admBulkMessageStatus" role="status" style="margin:10px 0 0;font-size:.85rem;color:var(--admin-muted,#94a3b8);"></p>
-  </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-    <div>
-      <h3 style="margin:0 0 4px;">✉️ 관리자 발송 쪽지 수신확인</h3>
-      <p style="margin:0;color:var(--admin-muted,#94a3b8);font-size:.82rem;">관리자 계정으로 발송한 쪽지의 수신 회원과 읽음 여부를 확인합니다. 회원이 쪽지 대화를 열면 읽음으로 표시됩니다.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <input id="admMessageSearch" class="input" style="max-width:280px;" placeholder="회원 닉네임 또는 쪽지 내용 검색" oninput="admFilterSentMessages()">
+      <select id="admMessageReadFilter" class="input" style="max-width:160px;" onchange="admFilterSentMessages()">
+        <option value="all">전체 쪽지</option>
+        <option value="unread">읽지 않음</option>
+        <option value="read">읽음</option>
+      </select>
     </div>
-    <button class="btn btn-outline" type="button" onclick="admLoadSentMessages()">🔄 새로고침</button>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>발송일</th><th>받는 회원</th><th>쪽지 내용</th><th>수신확인</th></tr></thead>
+        <tbody id="admSentMessagesTbody"><tr><td colspan="4" style="text-align:center;">쪽지 관리 탭을 선택하면 발송 기록을 불러옵니다.</td></tr></tbody>
+      </table>
+    </div>
+    <p id="admSentMessagesCount" style="margin-top:10px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">최근 발송 쪽지 최대 500건 표시</p>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-    <input id="admMessageSearch" class="input" style="max-width:280px;" placeholder="회원 닉네임 또는 쪽지 내용 검색" oninput="admFilterSentMessages()">
-    <select id="admMessageReadFilter" class="input" style="max-width:160px;" onchange="admFilterSentMessages()">
-      <option value="all">전체 쪽지</option>
-      <option value="unread">읽지 않음</option>
-      <option value="read">읽음</option>
-    </select>
-  </div>
-  <div style="overflow-x:auto;">
-    <table>
-      <thead><tr><th>발송일</th><th>받는 회원</th><th>쪽지 내용</th><th>수신확인</th></tr></thead>
-      <tbody id="admSentMessagesTbody"><tr><td colspan="4" style="text-align:center;">쪽지 관리 탭을 선택하면 발송 기록을 불러옵니다.</td></tr></tbody>
-    </table>
-  </div>
-  <p id="admSentMessagesCount" style="margin-top:10px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">최근 발송 쪽지 최대 500건 표시</p>
 </div>
 </div>
 </div>
@@ -1490,83 +1525,128 @@ async function admDeleteVote(id) {
 }
 
 let admSentMessagesData = [];
+let admMessageRecipients = [];
 let admBulkSending = false;
 
-async function admCountBulkRecipients() {
-  const target = document.getElementById('admBulkMessageTargetCount');
+async function admLoadMessageRecipients() {
+  const selects = ['admWarningRecipient', 'admKickRecipient']
+    .map(id => document.getElementById(id)).filter(Boolean);
+  selects.forEach(el => { el.innerHTML = '<option value="">회원 목록을 불러오는 중...</option>'; });
+  const { data, error } = await sb.from('profiles')
+    .select('id,nickname,country_code,preferred_lang,is_admin')
+    .order('nickname', { ascending: true });
+  if (error) {
+    console.error('쪽지 수신 회원 조회 오류:', error);
+    selects.forEach(el => { el.innerHTML = '<option value="">회원 목록을 불러오지 못했습니다.</option>'; });
+    return;
+  }
+  admMessageRecipients = (data || []).filter(p => p.id && p.id !== currentAdminId && !p.is_admin);
+  selects.forEach(el => {
+    const previous = el.value;
+    el.innerHTML = '<option value="">회원 선택</option>' + admMessageRecipients.map(p =>
+      '<option value="' + admEscapeHtml(p.id) + '">' +
+      admEscapeHtml(p.nickname || '이름 없음') + ' (' + admEscapeHtml(p.country_code || '--') + ' · ' +
+      admEscapeHtml(p.preferred_lang || 'en') + ')</option>'
+    ).join('');
+    if (admMessageRecipients.some(p => p.id === previous)) el.value = previous;
+  });
+}
+
+async function admCountNoticeRecipients() {
+  const target = document.getElementById('admNoticeTargetCount');
   if (!target) return;
   target.textContent = '회원 수를 확인하는 중...';
-  const { count, error } = await sb.from('profiles').select('id', { count: 'exact', head: true }).neq('id', currentAdminId);
+  const { count, error } = await sb.from('profiles')
+    .select('id', { count: 'exact', head: true }).neq('id', currentAdminId);
   if (error) {
-    console.error('전체 발송 대상 수 조회 오류:', error);
+    console.error('공지 발송 대상 수 조회 오류:', error);
     target.textContent = '대상 회원 수를 확인하지 못했습니다.';
     return;
   }
   target.textContent = '발송 대상: ' + (count || 0) + '명 (현재 관리자 계정 제외)';
 }
 
-async function admSendBulkMessage() {
+async function admSendTargetedMessage(type) {
   if (admBulkSending) return;
-  const body = String(document.getElementById('admBulkMessageBody')?.value || '').trim();
-  const status = document.getElementById('admBulkMessageStatus');
-  const button = document.getElementById('admBulkMessageSendBtn');
+  const isKick = type === 'kick';
+  const recipientId = document.getElementById(isKick ? 'admKickRecipient' : 'admWarningRecipient')?.value;
+  const body = String(document.getElementById(isKick ? 'admKickBody' : 'admWarningBody')?.value || '').trim();
+  const status = document.getElementById(isKick ? 'admKickStatus' : 'admWarningStatus');
+  const button = document.getElementById(isKick ? 'admKickSendBtn' : 'admWarningSendBtn');
+  const recipient = admMessageRecipients.find(p => p.id === recipientId);
+  if (!recipientId || !recipient) return alert('쪽지를 받을 회원을 선택해 주세요.');
   if (!body) return alert('쪽지 내용을 입력해 주세요.');
   if (body.length > 5000) return alert('쪽지 내용은 5,000자 이내로 입력해 주세요.');
+  const label = isKick ? '강퇴 안내' : '경고';
+  if (!confirm(recipient.nickname + ' 회원에게 ' + label + ' 쪽지를 발송하시겠습니까?')) return;
+  admBulkSending = true;
+  if (button) { button.disabled = true; button.textContent = '발송 중...'; }
+  try {
+    const { error } = await sb.from('direct_messages').insert({
+      sender_id: currentAdminId, recipient_id: recipientId, body
+    });
+    if (error) throw error;
+    if (status) status.textContent = recipient.nickname + ' 회원에게 발송했습니다.';
+    document.getElementById(isKick ? 'admKickBody' : 'admWarningBody').value = '';
+    await admLoadSentMessages();
+    alert(label + ' 쪽지를 발송했습니다.');
+  } catch (error) {
+    console.error(label + ' 쪽지 발송 오류:', error);
+    if (status) status.textContent = '발송에 실패했습니다.';
+    alert(label + ' 쪽지 발송에 실패했습니다.\n' + (error.message || error));
+  } finally {
+    admBulkSending = false;
+    if (button) { button.disabled = false; button.textContent = isKick ? '🚪 강퇴 안내 쪽지 발송' : '⚠️ 경고 쪽지 발송'; }
+  }
+}
+
+async function admSendNoticeToAll() {
+  if (admBulkSending) return;
+  const body = String(document.getElementById('admNoticeBody')?.value || '').trim();
+  const status = document.getElementById('admNoticeStatus');
+  const button = document.getElementById('admNoticeSendBtn');
+  if (!body) return alert('공지 내용을 입력해 주세요.');
+  if (body.length > 5000) return alert('공지 내용은 5,000자 이내로 입력해 주세요.');
   const { data: recipients, error: recipientError } = await sb.from('profiles')
-    .select('id')
-    .neq('id', currentAdminId);
+    .select('id').neq('id', currentAdminId);
   if (recipientError) {
-    console.error('전체 발송 대상 조회 오류:', recipientError);
+    console.error('공지 발송 대상 조회 오류:', recipientError);
     return alert('회원 목록을 불러오지 못해 발송할 수 없습니다.');
   }
   const targets = (recipients || []).filter(p => p.id && p.id !== currentAdminId);
   if (!targets.length) return alert('발송할 회원이 없습니다.');
-  const confirmed = confirm(
-    '본인 계정을 제외한 전체 회원 ' + targets.length + '명에게 쪽지를 발송하시겠습니까?\n\n' +
-    '발송한 쪽지는 회원별 받은 쪽지함에 저장되며, 읽음 여부를 수신확인 목록에서 확인할 수 있습니다.\n\n' +
-    '발송 후에는 회수할 수 없습니다.'
-  );
-  if (!confirmed) return;
+  if (!confirm('관리자 본인을 제외한 전체 회원 ' + targets.length + '명에게 공지 쪽지를 발송하시겠습니까?\n\n발송 후에는 회수할 수 없습니다.')) return;
   admBulkSending = true;
-  if (button) { button.disabled = true; button.textContent = '발송 중...'; }
+  if (button) { button.disabled = true; button.textContent = '공지 발송 중...'; }
   if (status) status.textContent = '전체 ' + targets.length + '명에게 발송을 시작합니다.';
   let sent = 0, failed = 0;
-  const failedIds = [];
   try {
-    // 작은 묶음으로 먼저 전송하고, 정책에 의해 일부 수신자가 거부되면 해당 묶음만 개별 재시도합니다.
     for (let i = 0; i < targets.length; i += 40) {
-      const chunk = targets.slice(i, i + 40);
-      const rows = chunk.map(p => ({ sender_id: currentAdminId, recipient_id: p.id, body }));
+      const rows = targets.slice(i, i + 40).map(p => ({
+        sender_id: currentAdminId, recipient_id: p.id, body
+      }));
       const { error } = await sb.from('direct_messages').insert(rows);
-      if (!error) {
-        sent += rows.length;
-      } else {
-        console.warn('전체 쪽지 묶음 발송 실패, 개별 재시도:', error);
+      if (!error) sent += rows.length;
+      else {
+        console.warn('공지 묶음 발송 실패, 개별 재시도:', error);
         for (const row of rows) {
           const one = await sb.from('direct_messages').insert(row);
-          if (one.error) { failed++; failedIds.push(row.recipient_id); }
-          else sent++;
+          if (one.error) failed++; else sent++;
         }
       }
       if (status) status.textContent = '발송 진행 중: 성공 ' + sent + '명 · 실패 ' + failed + '명 / 전체 ' + targets.length + '명';
     }
-    if (status) status.textContent = '발송 완료: 성공 ' + sent + '명 · 실패 ' + failed + '명';
-    if (failed) {
-      console.error('쪽지 발송 실패 회원 ID:', failedIds);
-      alert('전체 쪽지 발송이 완료되었습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명\n\n실패한 회원은 메시지 차단 등 권한 정책의 영향을 받았을 수 있습니다. 콘솔에서 실패 회원 ID를 확인할 수 있습니다.');
-    } else {
-      alert('전체 회원 쪽지 발송이 완료되었습니다.\n성공: ' + sent + '명');
-    }
+    if (status) status.textContent = '공지 발송 완료: 성공 ' + sent + '명 · 실패 ' + failed + '명';
+    alert('전체 공지 발송이 완료되었습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명');
+    if (sent > 0) document.getElementById('admNoticeBody').value = '';
     await admLoadSentMessages();
-    const textarea = document.getElementById('admBulkMessageBody');
-    if (textarea && sent > 0) textarea.value = '';
   } catch (error) {
-    console.error('전체 회원 쪽지 발송 예외:', error);
-    if (status) status.textContent = '발송 도중 오류가 발생했습니다. 성공 ' + sent + '명 · 실패 ' + failed + '명';
-    alert('발송 도중 오류가 발생했습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명\n' + (error.message || ''));
+    console.error('전체 공지 발송 예외:', error);
+    if (status) status.textContent = '발송 도중 오류: 성공 ' + sent + '명 · 실패 ' + failed + '명';
+    alert('공지 발송 도중 오류가 발생했습니다.\n성공: ' + sent + '명\n실패: ' + failed + '명\n' + (error.message || ''));
   } finally {
     admBulkSending = false;
-    if (button) { button.disabled = false; button.textContent = '📨 전체 회원에게 발송'; }
+    if (button) { button.disabled = false; button.textContent = '📢 전체 회원에게 공지 발송'; }
   }
 }
 
@@ -1577,8 +1657,7 @@ async function admLoadSentMessages() {
   const { data, error } = await sb.from('direct_messages')
     .select('id, recipient_id, body, created_at, read_at')
     .eq('sender_id', currentAdminId)
-    .order('created_at', { ascending: false })
-    .limit(500);
+    .order('created_at', { ascending: false }).limit(500);
   if (error) {
     console.error('관리자 발송 쪽지 조회 오류:', error);
     tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#ef4444;">발송 기록을 불러오지 못했습니다. WORLD MESSAGE SQL 및 관리자 권한을 확인하세요.</td></tr>';
@@ -1594,6 +1673,17 @@ async function admLoadSentMessages() {
   admFilterSentMessages();
 }
 
+function admToggleSentMessageBody(messageId) {
+  const full = document.getElementById('admSentFull_' + messageId);
+  const preview = document.getElementById('admSentPreview_' + messageId);
+  const toggle = document.getElementById('admSentToggle_' + messageId);
+  if (!full || !preview || !toggle) return;
+  const expanded = full.style.display !== 'none';
+  full.style.display = expanded ? 'none' : 'block';
+  preview.style.display = expanded ? 'block' : 'none';
+  toggle.textContent = expanded ? '전체 내용 보기 ▾' : '접기 ▴';
+}
+
 function admFilterSentMessages() {
   const tbody = document.getElementById('admSentMessagesTbody');
   if (!tbody) return;
@@ -1606,12 +1696,19 @@ function admFilterSentMessages() {
   });
   tbody.innerHTML = rows.map(m => {
     const recipient = m.recipient;
+    const messageId = String(m.id).replace(/[^a-zA-Z0-9_-]/g, '');
+    const fullBody = admEscapeHtml(m.body || '');
+    const oneLine = admEscapeHtml(String(m.body || '').replace(/\s+/g, ' ').trim());
+    const preview = oneLine.length > 90 ? oneLine.slice(0, 90) + '…' : oneLine;
     const receipt = m.read_at
       ? '<span style="color:#22c55e;font-weight:700;">✓ 읽음</span><br><small>' + new Date(m.read_at).toLocaleString() + '</small>'
       : '<span style="color:#f59e0b;font-weight:700;">● 읽지 않음</span>';
     return '<tr><td style="white-space:nowrap;">' + new Date(m.created_at).toLocaleString() + '</td>' +
       '<td>' + admEscapeHtml(recipient?.nickname || '알 수 없는 회원') + '<br><small>' + admEscapeHtml(recipient?.country_code || '') + ' · ' + admEscapeHtml(recipient?.preferred_lang || '') + '</small></td>' +
-      '<td style="min-width:220px;white-space:pre-wrap;word-break:break-word;">' + admEscapeHtml(m.body) + '</td>' +
+      '<td style="min-width:220px;max-width:360px;word-break:break-word;">' +
+      '<div id="admSentPreview_' + messageId + '" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (preview || '(내용 없음)') + '</div>' +
+      '<div id="admSentFull_' + messageId + '" style="display:none;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;">' + fullBody + '</div>' +
+      '<button id="admSentToggle_' + messageId + '" type="button" class="btn btn-outline" style="margin-top:5px;padding:4px 8px;font-size:.72rem;" onclick="admToggleSentMessageBody(\'' + messageId + '\')">전체 내용 보기 ▾</button></td>' +
       '<td style="white-space:nowrap;">' + receipt + '</td></tr>';
   }).join('') || '<tr><td colspan="4" style="text-align:center;">조건에 맞는 발송 쪽지가 없습니다.</td></tr>';
   const readCount = admSentMessagesData.filter(m => !!m.read_at).length;
@@ -1630,7 +1727,9 @@ function openAdmTab(name, btn) {
     admLoadMembers();
   }
   if (name === 'messages') {
+    admLoadMessageRecipients();
     admLoadSentMessages();
+    admCountNoticeRecipients();
   }
 }
 
