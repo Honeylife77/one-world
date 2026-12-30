@@ -4191,6 +4191,12 @@ const UI_EDIT_DELETE_LABEL_I18N = {
 };
 for (const [language, values] of Object.entries(UI_EDIT_DELETE_LABEL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+// Turkish labels used specifically by the WORLD VOTE card action buttons.
+Object.assign(UI_EXTRA_I18N.tr ||= {}, {
+  voteEdit: 'Düzenle',
+  voteDelete: 'Sil'
+});
+
 
 const UI_NAV_LABELS_20 = {
 ko:{navChat:'채팅',navMessages:'메시지',navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'지금 이 순간',navGood:'오늘의 좋은 일',navChallenge:'도전'},
