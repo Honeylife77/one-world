@@ -4381,6 +4381,34 @@ Object.assign(UI_EXTRA_I18N.tl ||= {}, {
   voteEdit: 'I-edit',
   voteDelete: 'Burahin'
 });
+ 
+// WORLD VOTE 편집/삭제 버튼을 20개 언어에서 명시적으로 제공
+const UI_WORLD_VOTE_ACTION_I18N = {
+  ko:{voteEdit:'수정',voteDelete:'삭제'},
+  en:{voteEdit:'Edit',voteDelete:'Delete'},
+  ja:{voteEdit:'編集',voteDelete:'削除'},
+  zh:{voteEdit:'编辑',voteDelete:'删除'},
+  es:{voteEdit:'Editar',voteDelete:'Eliminar'},
+  vi:{voteEdit:'Chỉnh sửa',voteDelete:'Xóa'},
+  fr:{voteEdit:'Modifier',voteDelete:'Supprimer'},
+  de:{voteEdit:'Bearbeiten',voteDelete:'Löschen'},
+  pt:{voteEdit:'Editar',voteDelete:'Excluir'},
+  hi:{voteEdit:'संपादित करें',voteDelete:'हटाएं'},
+  ar:{voteEdit:'تعديل',voteDelete:'حذف'},
+  ru:{voteEdit:'Изменить',voteDelete:'Удалить'},
+  id:{voteEdit:'Edit',voteDelete:'Hapus'},
+  bn:{voteEdit:'সম্পাদনা',voteDelete:'মুছুন'},
+  tr:{voteEdit:'Düzenle',voteDelete:'Sil'},
+  th:{voteEdit:'แก้ไข',voteDelete:'ลบ'},
+  it:{voteEdit:'Modifica',voteDelete:'Elimina'},
+  nl:{voteEdit:'Bewerken',voteDelete:'Verwijderen'},
+  pl:{voteEdit:'Edytuj',voteDelete:'Usuń'},
+  tl:{voteEdit:'I-edit',voteDelete:'Burahin'}
+};
+for (const [language, values] of Object.entries(UI_WORLD_VOTE_ACTION_I18N)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, values);
+}
+
 
 
 // WORLD CHAT favorite button labels: provide explicit translations for all supported languages.
