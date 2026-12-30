@@ -94,7 +94,7 @@ begin
         when 'vote_records' then 'vote'
         when 'answers' then 'answer'
       end
-      and source_id = old.id::text;
+      and source_id = case when tg_table_name = 'vote_records' then old.vote_id::text || ':' || old.user_id::text else old.id::text end;
     return old;
   end if;
 
@@ -110,7 +110,7 @@ begin
       perform public.award_country_competition_points(new.author_id, 'comment', new.id::text, 1, 3);
     end if;
   elsif tg_table_name = 'vote_records' then
-    perform public.award_country_competition_points(new.user_id, 'vote', new.id::text, 1, 3);
+    perform public.award_country_competition_points(new.user_id, 'vote', new.vote_id::text || ':' || new.user_id::text, 1, 3);
   elsif tg_table_name = 'answers' then
     select author_id into v_question_author
     from public.questions where id = new.question_id;
