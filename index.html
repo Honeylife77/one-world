@@ -8198,7 +8198,7 @@ function restoreWorldMessageWindowColor() {
   applyWorldMessageWindowColor(color);
 }
 
-async async function queueWelcomeMessageTranslation(message, targetLang, cacheKey) {
+async function queueWelcomeMessageTranslation(message, targetLang, cacheKey) {
   if (!message?.id || !sb || pendingTrans.has(cacheKey)) return;
   pendingTrans.add(cacheKey);
   try {
