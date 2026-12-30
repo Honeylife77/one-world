@@ -2167,7 +2167,8 @@ function getLocalizedCountryName(countryOrCode) {
     let currentUser = null;
     let currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: initialLang, is_admin: false };
     let authMode = 'login';
-    let globalCountryFilter = 'ALL';
+    const savedCountryFilter = String(localStorage.getItem('ow_country_filter') || '').toUpperCase();
+    let globalCountryFilter = (savedCountryFilter === 'ALL' || COUNTRY_MAP[savedCountryFilter]) ? (savedCountryFilter || 'ALL') : 'ALL';
     let activeTab = 'home';
     let fontScale = parseFloat(localStorage.getItem('ow_font_scale') || '1') || 1;
 
@@ -4100,6 +4101,7 @@ function applyUiLanguage(lang) {
 
     function selectGlobalCountry(code) {
       globalCountryFilter = code || 'ALL';
+      try { localStorage.setItem('ow_country_filter', globalCountryFilter); } catch {}
       ['globalCountryPicker','talkCountryPicker','guideCountryPicker','askFilterPicker'].forEach(id => pickers[id]?.setValue(globalCountryFilter, true));
       updateSelectedCountryBox(); renderAll(); focusCountryOnGlobe(globalCountryFilter);
     }
@@ -8388,15 +8390,31 @@ function updateBoardViewButtons() {
     function toast(msg) { const w = document.getElementById('toastWrap'), d = document.createElement('div'); d.className='toast'; d.textContent=localizeRuntimeMessage(msg); w.appendChild(d); setTimeout(()=>d.remove(), 2800); }
 
     function initPickers() {
-      createCountryPicker({ id:'globalCountryPicker', allowAll:true, initialCode:'ALL', onChange: (_, code) => selectGlobalCountry(code) });
+      createCountryPicker({ id:'globalCountryPicker', allowAll:true, initialCode:globalCountryFilter, onChange: (_, code) => selectGlobalCountry(code) });
       createCountryPicker({ id:'talkCountryPicker', allowAll:true, initialCode:'ALL', onChange: () => renderTalk() });
       createCountryPicker({ id:'guideCountryPicker', allowAll:true, initialCode:'ALL', onChange: () => renderGuides() });
       createCountryPicker({ id:'askTargetPicker', allowAll:true, initialCode:'ALL' });
       createCountryPicker({ id:'askFilterPicker', allowAll:true, initialCode:'ALL', onChange: () => renderAsk() });
-      createCountryPicker({ id:'authCountryPicker', allowAll:false, initialCode:'KR' });
+      createCountryPicker({ id:'authCountryPicker', allowAll:false, initialCode:(COUNTRY_MAP[globalCountryFilter] ? globalCountryFilter : 'KR') });
       createCountryPicker({ id:'editCountryPicker', allowAll:false, initialCode:'KR' });
       createCountryPicker({ id:'compCountryPicker', allowAll:false, initialCode:'KR' });
       createCountryPicker({ id:'chatNewCountryPicker', allowAll:false, initialCode:'KR' });
+    }
+
+    // 첫 방문자의 국가를 IP 기반으로 추정합니다. 기존 사용자의 저장된 국가 선택은 덮어쓰지 않습니다.
+    async function applyFirstVisitCountryFromIp() {
+      if (currentUser || localStorage.getItem('ow_country_filter')) return;
+      try {
+        const response = await fetch('https://ipapi.co/json/', { headers: { Accept: 'application/json' } });
+        if (!response.ok) return;
+        const info = await response.json();
+        const code = String(info?.country_code || '').toUpperCase();
+        if (!COUNTRY_MAP[code] || currentUser || localStorage.getItem('ow_country_filter')) return;
+        selectGlobalCountry(code);
+        pickers.authCountryPicker?.setValue(code, true);
+      } catch (error) {
+        console.warn('[ONE WORLD] First-visit country detection unavailable:', error);
+      }
     }
 
     document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
@@ -8428,6 +8446,7 @@ function updateBoardViewButtons() {
     document.documentElement.style.fontSize = `${16 * fontScale}px`;
     try { initPickers(); } catch (e) { console.error(e); }
     try { applyUiLanguage(initialLang); } catch (e) { console.error(e); }
+    try { applyFirstVisitCountryFromIp(); } catch (e) { console.error(e); }
     try { initWorldMap(); } catch (e) { console.error(e); }
     try { recordAndRenderVisitors(); } catch (e) { console.error(e); }
     try { loadAllFromSupabase(); } catch (e) { console.error(e); }
