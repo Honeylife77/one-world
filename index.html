@@ -4424,6 +4424,29 @@ pl:{scorePostHint:'Post +2 pkt',scoreCommentHint:'Komentarz +1 pkt',scoreVoteHin
 tl:{scorePostHint:'Post +2 puntos',scoreCommentHint:'Komento +1 punto',scoreVoteHint:'Boto +1 punto',scoreAnswerHint:'Sagot +2 puntos',scoreGuideTitle:'🌍 Paano makakuha ng puntos para sa bansa',scoreGuidePost:'Gumawa ng post: +2 puntos, isang beses bawat araw',scoreGuideComment:'Magkomento: +1 punto, hanggang 3 beses bawat araw (hindi sa sariling post; isang beses bawat post)',scoreGuideVote:'Bumoto sa pandaigdigang poll: +1 punto, hanggang 3 beses bawat araw',scoreGuideAnswer:'Sagutin ang tanong ng ibang miyembro: +2 puntos, hanggang 2 beses bawat araw',scoreGuideDaily:'Hanggang 8 puntos bawat araw mula sa karaniwang aktibidad. Hiwalay ang +1 sa pangkatang misyon.',scoreGuideSafety:'Babawiin ang puntos kapag binura ang kaugnay na nilalaman o boto. Sa rehistradong bansa idaragdag ang puntos.',scoreRankWeek:'Ranggo ng mga bansa ngayong linggo',scoreRankMonth:'Ranggo ng mga bansa ngayong buwan',scoreRankAll:'Kabuuang ranggo ng mga bansa'}
 };
 Object.entries(UI_COUNTRY_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
+const UI_PERSONAL_SCORE_I18N_20 = {
+ko:{scorePersonalTitle:"오늘 나의 점수",scoreEarnedToday:"오늘 획득한 점수",scoreBoardPotential:"이 게시판에서 추가로 얻을 수 있는 점수",scoreRemainingToday:"오늘 남은 일반 활동 점수",scoreBoardDone:"오늘 도전 완료",scoreCommentScope:"댓글 횟수는 모든 게시판을 합산합니다."},
+en:{scorePersonalTitle:"My points today",scoreEarnedToday:"Points earned today",scoreBoardPotential:"More points available on this board",scoreRemainingToday:"General points remaining today",scoreBoardDone:"Today's challenge completed",scoreCommentScope:"Comment counts are combined across all boards."},
+ja:{scorePersonalTitle:"今日の自分のポイント",scoreEarnedToday:"今日獲得したポイント",scoreBoardPotential:"この掲示板で追加獲得できるポイント",scoreRemainingToday:"本日の通常活動ポイント残り",scoreBoardDone:"本日のチャレンジ完了",scoreCommentScope:"コメント回数は全掲示板の合計です。"},
+zh:{scorePersonalTitle:"我今天的积分",scoreEarnedToday:"今日获得的积分",scoreBoardPotential:"本论坛还可获得的积分",scoreRemainingToday:"今日剩余普通活动积分",scoreBoardDone:"今日挑战已完成",scoreCommentScope:"评论次数按所有论坛合并计算。"},
+es:{scorePersonalTitle:"Mis puntos de hoy",scoreEarnedToday:"Puntos obtenidos hoy",scoreBoardPotential:"Puntos adicionales disponibles en este foro",scoreRemainingToday:"Puntos generales restantes hoy",scoreBoardDone:"Desafío de hoy completado",scoreCommentScope:"Los comentarios se cuentan en todos los foros."},
+vi:{scorePersonalTitle:"Điểm của tôi hôm nay",scoreEarnedToday:"Điểm đã nhận hôm nay",scoreBoardPotential:"Điểm có thể nhận thêm trong diễn đàn này",scoreRemainingToday:"Điểm hoạt động còn lại hôm nay",scoreBoardDone:"Đã hoàn thành thử thách hôm nay",scoreCommentScope:"Lượt bình luận được tính chung trên tất cả diễn đàn."},
+fr:{scorePersonalTitle:"Mes points du jour",scoreEarnedToday:"Points obtenus aujourd’hui",scoreBoardPotential:"Points supplémentaires disponibles sur ce forum",scoreRemainingToday:"Points généraux restants aujourd’hui",scoreBoardDone:"Défi du jour terminé",scoreCommentScope:"Les commentaires sont comptabilisés sur tous les forums."},
+de:{scorePersonalTitle:"Meine Punkte heute",scoreEarnedToday:"Heute erzielte Punkte",scoreBoardPotential:"Weitere Punkte in diesem Forum möglich",scoreRemainingToday:"Verbleibende allgemeine Punkte heute",scoreBoardDone:"Heutige Herausforderung abgeschlossen",scoreCommentScope:"Kommentare werden über alle Foren hinweg gezählt."},
+pt:{scorePersonalTitle:"Meus pontos de hoje",scoreEarnedToday:"Pontos ganhos hoje",scoreBoardPotential:"Pontos adicionais disponíveis neste fórum",scoreRemainingToday:"Pontos gerais restantes hoje",scoreBoardDone:"Desafio de hoje concluído",scoreCommentScope:"Os comentários são contabilizados em todos os fóruns."},
+hi:{scorePersonalTitle:"आज के मेरे अंक",scoreEarnedToday:"आज अर्जित अंक",scoreBoardPotential:"इस फ़ोरम में और अर्जित किए जा सकने वाले अंक",scoreRemainingToday:"आज के शेष सामान्य अंक",scoreBoardDone:"आज की चुनौती पूरी हुई",scoreCommentScope:"टिप्पणियाँ सभी फ़ोरम में मिलाकर गिनी जाती हैं।"},
+ar:{scorePersonalTitle:"نقاطي اليوم",scoreEarnedToday:"النقاط المكتسبة اليوم",scoreBoardPotential:"نقاط إضافية متاحة في هذا المنتدى",scoreRemainingToday:"النقاط العامة المتبقية اليوم",scoreBoardDone:"اكتمل تحدي اليوم",scoreCommentScope:"تُحتسب التعليقات عبر جميع المنتديات."},
+ru:{scorePersonalTitle:"Мои очки сегодня",scoreEarnedToday:"Заработано сегодня",scoreBoardPotential:"Дополнительные очки на этом форуме",scoreRemainingToday:"Осталось обычных очков сегодня",scoreBoardDone:"Сегодняшнее задание выполнено",scoreCommentScope:"Комментарии учитываются на всех форумах вместе."},
+id:{scorePersonalTitle:"Poin saya hari ini",scoreEarnedToday:"Poin yang diperoleh hari ini",scoreBoardPotential:"Poin tambahan yang bisa diperoleh di forum ini",scoreRemainingToday:"Sisa poin umum hari ini",scoreBoardDone:"Tantangan hari ini selesai",scoreCommentScope:"Komentar dihitung dari semua forum."},
+bn:{scorePersonalTitle:"আজকের আমার পয়েন্ট",scoreEarnedToday:"আজ অর্জিত পয়েন্ট",scoreBoardPotential:"এই ফোরামে আরও অর্জনযোগ্য পয়েন্ট",scoreRemainingToday:"আজকের অবশিষ্ট সাধারণ পয়েন্ট",scoreBoardDone:"আজকের চ্যালেঞ্জ সম্পন্ন",scoreCommentScope:"সব ফোরামের মন্তব্য একসঙ্গে গণনা করা হয়।"},
+tr:{scorePersonalTitle:"Bugünkü puanlarım",scoreEarnedToday:"Bugün kazanılan puan",scoreBoardPotential:"Bu forumda kazanılabilecek ek puan",scoreRemainingToday:"Bugün kalan genel puan",scoreBoardDone:"Bugünün görevi tamamlandı",scoreCommentScope:"Yorum sayısı tüm forumlar genelinde hesaplanır."},
+th:{scorePersonalTitle:"คะแนนของฉันวันนี้",scoreEarnedToday:"คะแนนที่ได้รับวันนี้",scoreBoardPotential:"คะแนนเพิ่มเติมที่รับได้ในเว็บบอร์ดนี้",scoreRemainingToday:"คะแนนทั่วไปที่เหลือวันนี้",scoreBoardDone:"ทำภารกิจวันนี้สำเร็จแล้ว",scoreCommentScope:"นับจำนวนความคิดเห็นรวมจากทุกเว็บบอร์ด"},
+it:{scorePersonalTitle:"I miei punti di oggi",scoreEarnedToday:"Punti ottenuti oggi",scoreBoardPotential:"Altri punti disponibili in questo forum",scoreRemainingToday:"Punti generali rimanenti oggi",scoreBoardDone:"Sfida di oggi completata",scoreCommentScope:"I commenti vengono conteggiati su tutti i forum."},
+nl:{scorePersonalTitle:"Mijn punten vandaag",scoreEarnedToday:"Vandaag verdiende punten",scoreBoardPotential:"Extra punten beschikbaar op dit forum",scoreRemainingToday:"Resterende algemene punten vandaag",scoreBoardDone:"Uitdaging van vandaag voltooid",scoreCommentScope:"Reacties worden over alle forums samengeteld."},
+pl:{scorePersonalTitle:"Moje punkty dzisiaj",scoreEarnedToday:"Punkty zdobyte dzisiaj",scoreBoardPotential:"Dodatkowe punkty do zdobycia na tym forum",scoreRemainingToday:"Pozostałe zwykłe punkty dzisiaj",scoreBoardDone:"Dzisiejsze wyzwanie ukończone",scoreCommentScope:"Komentarze są zliczane ze wszystkich forów."},
+tl:{scorePersonalTitle:"Mga puntos ko ngayon",scoreEarnedToday:"Mga puntos na nakuha ngayon",scoreBoardPotential:"Karagdagang puntos na makukuha sa forum na ito",scoreRemainingToday:"Natitirang pangkalahatang puntos ngayon",scoreBoardDone:"Tapos na ang hamon ngayong araw",scoreCommentScope:"Pinagsasama ang bilang ng komento mula sa lahat ng forum."}
+};
+Object.entries(UI_PERSONAL_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
 
 
 function ui(key) {
@@ -9241,6 +9264,33 @@ async function loadWorldMessageFolder(folder) {
   }).join('')||'<div class="wm-empty">표시할 쪽지가 없습니다.</div>';
 }
 
+
+async function renderPersonalBoardScore() {
+  const view=document.getElementById('view-'+activeTab);
+  if(!view)return;
+  let panel=document.getElementById('personalBoardScorePanel');
+  if(!currentUser||!['talk','country','ask','vote','sametime','good'].includes(activeTab)){panel?.remove();return;}
+  if(!panel){panel=document.createElement('div');panel.id='personalBoardScorePanel';panel.style.cssText='margin:0 0 14px;padding:13px 15px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);display:grid;gap:8px;';}
+  view.insertBefore(panel,view.firstElementChild);
+  const label=k=>ui(k);
+  panel.innerHTML='<strong>⭐ '+escapeHtml(label('scorePersonalTitle'))+'</strong><span style="font-size:.8rem;color:var(--muted);">…</span>';
+  const n=new Date(), start=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())).toISOString(), end=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1)).toISOString();
+  const {data,error}=await sb.from('country_competition_points').select('activity_type,points,source_id,created_at').eq('user_id',currentUser.id).gte('created_at',start).lt('created_at',end);
+  if(error){console.warn('개인 점수 조회 실패:',error);return;}
+  if(!currentUser||!document.getElementById('view-'+activeTab)?.contains(panel))return;
+  const rows=data||[], counts={post:0,comment:0,vote:0,answer:0};let total=0;
+  rows.forEach(x=>{if(counts[x.activity_type]!==undefined)counts[x.activity_type]++;total+=Number(x.points)||0;});
+  const config=activeTab==='vote'?[{type:'vote',cap:3,pts:1}]:activeTab==='ask'?[{type:'answer',cap:2,pts:2}]:[{type:'post',cap:1,pts:2},{type:'comment',cap:3,pts:1}];
+  const earned=rows.filter(x=>config.some(y=>y.type===x.activity_type)).reduce((s,x)=>s+(Number(x.points)||0),0);
+  const remaining=Math.max(0,8-total), potential=Math.min(remaining,config.reduce((s,x)=>s+Math.max(0,x.cap-counts[x.type])*x.pts,0));
+  const chips=config.map(x=>{const name=x.type==='post'?ui('scorePostHint'):x.type==='comment'?ui('scoreCommentHint'):x.type==='vote'?ui('scoreVoteHint'):ui('scoreAnswerHint');return '<span style="padding:4px 8px;border-radius:8px;background:var(--surface);font-size:.78rem;">'+escapeHtml(name)+' · '+Math.min(x.cap,counts[x.type])+'/'+x.cap+'</span>';}).join('');
+  panel.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><strong>⭐ '+escapeHtml(label('scorePersonalTitle'))+'</strong><span style="font-size:.8rem;color:var(--muted);">'+escapeHtml(label('scoreEarnedToday'))+': <b>'+total+' pt</b></span></div>'+
+  '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;"><div style="padding:9px;border-radius:9px;background:var(--surface);"><div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreEarnedToday'))+'</div><strong style="font-size:1.15rem;">'+earned+' pt</strong></div><div style="padding:9px;border-radius:9px;background:var(--surface);"><div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreBoardPotential'))+'</div><strong style="font-size:1.15rem;">+'+potential+' pt</strong></div></div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;">'+chips+'</div><div style="font-size:.78rem;color:var(--muted);">'+escapeHtml(label('scoreRemainingToday'))+': '+remaining+' / 8 pt</div>'+
+  (config.some(x=>x.type==='comment')?'<div style="font-size:.74rem;color:var(--muted);">'+escapeHtml(label('scoreCommentScope'))+'</div>':'')+
+  (potential===0?'<div style="font-size:.84rem;font-weight:800;color:var(--success,#16a34a);">✓ '+escapeHtml(label('scoreBoardDone'))+'</div>':'');
+}
+
 function renderActiveView() {
   ({
     home: renderHome,
@@ -9256,6 +9306,7 @@ function renderActiveView() {
     error: renderErrorReports,
     mypage: renderMyPage
   })[activeTab]?.();
+  renderPersonalBoardScore();
 }
 function renderAll() {
   renderHome();
