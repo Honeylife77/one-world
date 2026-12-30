@@ -47,6 +47,8 @@
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
     .btn-outline { background: var(--surface-solid); border-color: var(--border); color: var(--text); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn.preview-toggle { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    .btn.preview-toggle.is-active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-danger { background: rgba(244, 63, 94, 0.16); color: var(--rose); }
     .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
     .mobile-toggle { display: none; }
@@ -1757,7 +1759,7 @@
         <h3 id="composerTitle" data-i18n="compNewTitle">✨ 새 글 작성</h3>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleRichTools()" data-i18n="btnRichTools">🎨 꾸미기 도구</button>
-          <button type="button" class="btn btn-soft btn-sm" onclick="toggleComposerPreview()" data-i18n="btnPreview">👁️ 미리보기</button>
+          <button type="button" id="composerPreviewToggle" class="btn btn-outline btn-sm preview-toggle" aria-pressed="false" onclick="toggleComposerPreview()" data-i18n="btnPreview">👁️ 미리보기</button>
           <button class="btn btn-sm" onclick="closeModal('composerModal')">✕</button>
         </div>
       </div>
@@ -5961,8 +5963,14 @@ async function deleteChatMessage(id) {
     }
     function toggleComposerPreview() {
       const ta = document.getElementById('compBody'), pv = document.getElementById('compPreviewBox');
-      if (pv.style.display === 'none') { pv.innerHTML = renderRichBody(ta.value); pv.style.display = 'block'; ta.style.display = 'none'; }
+      const btn = document.getElementById('composerPreviewToggle');
+      const isPreview = pv.style.display === 'none';
+      if (isPreview) { pv.innerHTML = renderRichBody(ta.value); pv.style.display = 'block'; ta.style.display = 'none'; }
       else { pv.style.display = 'none'; ta.style.display = 'block'; }
+      if (btn) {
+        btn.classList.toggle('is-active', isPreview);
+        btn.setAttribute('aria-pressed', isPreview ? 'true' : 'false');
+      }
     }
 
     const pickers = {};
@@ -6675,6 +6683,8 @@ renderComposerExistingImages();
 
 document.getElementById('compPreviewBox').style.display = 'none';
 document.getElementById('compBody').style.display = 'block';
+const previewToggle = document.getElementById('composerPreviewToggle');
+if (previewToggle) { previewToggle.classList.remove('is-active'); previewToggle.setAttribute('aria-pressed', 'false'); }
       pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' && serviceType !== 'error_report' ? globalCountryFilter : currentProfile.country_code), true);
       onComposerInput(); openModal('composerModal');
     }
