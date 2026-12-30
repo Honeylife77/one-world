@@ -1658,7 +1658,7 @@
     <section id="view-challenge" class="view">
       <div class="section-head" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
         <h3 style="margin:0;">🧩 <span data-i18n="navChallenge">도전</span></h3>
-        <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;">1인당 하루 한 번 참여할 수 있으며, ‘공동 미션 참여 (+1)’를 누르면 해당 국가에 1점이 추가됩니다.</span>
+        <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;">1인당 하루 한 번 참여</span>
         <button
   id="challengeJoinBtn"
   class="btn btn-primary btn-sm"
@@ -2239,35 +2239,35 @@ function setFont(fontId, silent = false) {
 
     // 현재 선택한 언어로 국가 이름 표시 (영어/한국어 병기 방지)
     const UI_CHALLENGE_I18N = {
-      ko: { btnJoinChallenge:'🧩 공동 미션 참여 (+1)', challengeJoinedToday:'✅ 오늘 참여 완료', challengeNoRecords:'아직 참여 기록이 없습니다.', chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록' },
-      en: { btnJoinChallenge:'🧩 Join Mission (+1)', challengeJoinedToday:'✅ Joined Today', challengeNoRecords:'No participation records yet.', chalRankTitle:'🏆 Country Leaderboard', chalMyTitle:'🙋 My Contributions' },
-      ja: { btnJoinChallenge:'🧩 共同ミッションに参加 (+1)', challengeJoinedToday:'✅ 本日の参加完了', challengeNoRecords:'まだ参加記録はありません。', chalRankTitle:'🏆 国別参加ランキング', chalMyTitle:'🙋 自分の参加記録' },
-      zh: { btnJoinChallenge:'🧩 参加共同任务 (+1)', challengeJoinedToday:'✅ 今日已参与', challengeNoRecords:'暂无参与记录。', chalRankTitle:'🏆 国家参与排行榜', chalMyTitle:'🙋 我的参与记录' },
-      es: { btnJoinChallenge:'🧩 Unirse a la misión (+1)', challengeJoinedToday:'✅ Participación completada hoy', challengeNoRecords:'Todavía no hay registros de participación.', chalRankTitle:'🏆 Clasificación por países', chalMyTitle:'🙋 Mis contribuciones' },
-      vi: { btnJoinChallenge:'🧩 Tham gia nhiệm vụ chung (+1)', challengeJoinedToday:'✅ Đã tham gia hôm nay', challengeNoRecords:'Chưa có bản ghi tham gia nào.', chalRankTitle:'🏆 Bảng xếp hạng quốc gia', chalMyTitle:'🙋 Đóng góp của tôi' },
-      fr: { btnJoinChallenge:'🧩 Rejoindre la mission (+1)', challengeJoinedToday:'✅ Participation effectuée aujourd’hui', challengeNoRecords:'Aucune participation pour le moment.', chalRankTitle:'🏆 Classement des pays', chalMyTitle:'🙋 Mes contributions' }
+      ko: { btnJoinChallenge:'🧩 공동 미션 참여 (+1pt)', challengeJoinedToday:'✅ 오늘 참여 완료', challengeNoRecords:'아직 참여 기록이 없습니다.', chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록' },
+      en: { btnJoinChallenge:'🧩 Join Mission (+1pt)', challengeJoinedToday:'✅ Joined Today', challengeNoRecords:'No participation records yet.', chalRankTitle:'🏆 Country Leaderboard', chalMyTitle:'🙋 My Contributions' },
+      ja: { btnJoinChallenge:'🧩 共同ミッションに参加 (+1pt)', challengeJoinedToday:'✅ 本日の参加完了', challengeNoRecords:'まだ参加記録はありません。', chalRankTitle:'🏆 国別参加ランキング', chalMyTitle:'🙋 自分の参加記録' },
+      zh: { btnJoinChallenge:'🧩 参加共同任务 (+1pt)', challengeJoinedToday:'✅ 今日已参与', challengeNoRecords:'暂无参与记录。', chalRankTitle:'🏆 国家参与排行榜', chalMyTitle:'🙋 我的参与记录' },
+      es: { btnJoinChallenge:'🧩 Unirse a la misión (+1pt)', challengeJoinedToday:'✅ Participación completada hoy', challengeNoRecords:'Todavía no hay registros de participación.', chalRankTitle:'🏆 Clasificación por países', chalMyTitle:'🙋 Mis contribuciones' },
+      vi: { btnJoinChallenge:'🧩 Tham gia nhiệm vụ chung (+1pt)', challengeJoinedToday:'✅ Đã tham gia hôm nay', challengeNoRecords:'Chưa có bản ghi tham gia nào.', chalRankTitle:'🏆 Bảng xếp hạng quốc gia', chalMyTitle:'🙋 Đóng góp của tôi' },
+      fr: { btnJoinChallenge:'🧩 Rejoindre la mission (+1pt)', challengeJoinedToday:'✅ Participation effectuée aujourd’hui', challengeNoRecords:'Aucune participation pour le moment.', chalRankTitle:'🏆 Classement des pays', chalMyTitle:'🙋 Mes contributions' }
     };
     const CHALLENGE_HOWTO_I18N = {
-      ko:'1인당 하루 한 번 참여할 수 있으며, ‘공동 미션 참여 (+1)’를 누르면 해당 국가에 1점이 추가됩니다.',
-      en:'Each person can participate once per day. Click “Join Mission (+1)” to add 1 point to your country.',
-      ja:'参加は1人につき1日1回です。「共同ミッションに参加 (+1)」を押すと、自分の国に1ポイント加算されます。',
-      zh:'每人每天可参与一次。点击“参加共同任务 (+1)”，即可为所在国家增加1分。',
-      es:'Cada persona puede participar una vez al día. Pulsa «Unirse a la misión (+1)» para sumar 1 punto a tu país.',
-      vi:'Mỗi người được tham gia một lần mỗi ngày. Nhấn “Tham gia nhiệm vụ chung (+1)” để cộng 1 điểm cho quốc gia của bạn.',
-      fr:'Chaque personne peut participer une fois par jour. Cliquez sur « Rejoindre la mission (+1) » pour ajouter 1 point à votre pays.',
-      de:'Jede Person kann einmal täglich teilnehmen. Klicke auf „Mission beitreten (+1)“, um deinem Land 1 Punkt hinzuzufügen.',
-      pt:'Cada pessoa pode participar uma vez por dia. Clique em “Participar da missão (+1)” para adicionar 1 ponto ao seu país.',
-      hi:'हर व्यक्ति दिन में एक बार भाग ले सकता है। “मिशन में शामिल हों (+1)” दबाने पर आपके देश को 1 अंक मिलेगा।',
-      ar:'يمكن لكل شخص المشاركة مرة واحدة يوميًا. اضغط على «انضم إلى المهمة (+1)» لإضافة نقطة واحدة إلى بلدك.',
-      ru:'Каждый человек может участвовать один раз в день. Нажмите «Присоединиться к миссии (+1)», чтобы добавить 1 балл своей стране.',
-      id:'Setiap orang dapat berpartisipasi sekali sehari. Klik “Ikut Misi (+1)” untuk menambahkan 1 poin ke negara Anda.',
-      bn:'প্রত্যেকে দিনে একবার অংশ নিতে পারবেন। “মিশনে যোগ দিন (+1)” চাপলে আপনার দেশের জন্য ১ পয়েন্ট যোগ হবে।',
-      tr:'Her kişi günde bir kez katılabilir. Ülkenize 1 puan eklemek için “Göreve Katıl (+1)” düğmesine basın.',
-      th:'แต่ละคนเข้าร่วมได้วันละครั้ง กด “เข้าร่วมภารกิจ (+1)” เพื่อเพิ่ม 1 คะแนนให้ประเทศของคุณ',
-      it:'Ogni persona può partecipare una volta al giorno. Premi “Partecipa alla missione (+1)” per aggiungere 1 punto al tuo Paese.',
-      nl:'Iedereen kan één keer per dag deelnemen. Klik op ‘Deelnemen aan missie (+1)’ om 1 punt aan je land toe te voegen.',
-      pl:'Każda osoba może uczestniczyć raz dziennie. Kliknij „Dołącz do misji (+1)”, aby dodać 1 punkt swojemu krajowi.',
-      tl:'Bawat tao ay maaaring sumali isang beses bawat araw. Pindutin ang “Sumali sa Misyon (+1)” upang magdagdag ng 1 puntos sa iyong bansa.'
+      ko:'1인당 하루 한 번 참여',
+      en:'One participation per person per day',
+      ja:'参加は1人につき1日1回',
+      zh:'每人每天可参与一次',
+      es:'Una participación por persona al día',
+      vi:'Mỗi người tham gia một lần mỗi ngày',
+      fr:'Une participation par personne et par jour',
+      de:'Eine Teilnahme pro Person und Tag',
+      pt:'Uma participação por pessoa por dia',
+      hi:'प्रति व्यक्ति प्रतिदिन एक बार भागीदारी',
+      ar:'مشاركة واحدة لكل شخص يوميًا',
+      ru:'Одна попытка на человека в день',
+      id:'Satu kali partisipasi per orang per hari',
+      bn:'প্রতি ব্যক্তি দিনে একবার অংশগ্রহণ',
+      tr:'Kişi başına günde bir katılım',
+      th:'เข้าร่วมได้คนละหนึ่งครั้งต่อวัน',
+      it:'Una partecipazione a persona al giorno',
+      nl:'Eén deelname per persoon per dag',
+      pl:'Jeden udział na osobę dziennie',
+      tl:'Isang pagsali bawat tao bawat araw'
     };
 function getLocalizedCountryName(countryOrCode) {
       const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
@@ -2398,7 +2398,7 @@ async function setBoardViewMode(boardKey, mode) {
         svcVoteDesc:'세계인과 함께하는 실시간 투표', svcTimeDesc:'각 나라 현재 시각·날씨·일상', svcGoodDesc:'세계의 따뜻하고 긍정적인 소식', svcChalDesc:'세계인이 함께 달성하는 공동 미션',
         ctaTitle:'세계의 사람들과 연결되세요.', ctaDesc:'실시간 채팅은 WORLD CHAT에서, 문화 교류 장기 토론은 Disqus 글로벌 라운지에서 자유롭게 이어갈 수 있습니다.', ctaBtn:'💬 Culture 토론방 열기',
         emptyPosts:'아직 등록된 이야기가 없습니다. 첫 번째 이야기를 작성해 보세요.', emptyQ:'첫 번째 질문을 등록해 보세요.', emptyV:'첫 번째 세계 투표를 만들어 보세요.',
-        btnWritePost:'✏️ 새 글 작성', btnAskQ:'질문하기', btnMakeVote:'+ 새 투표 만들기', btnAddCountry:'+ 우리나라 소개하기', btnAddSameTime:'+ 지금 내 일상 공유', btnAddGood:'+ 따뜻한 소식 쓰기', btnJoinChallenge:'🧩 공동 미션 참여 (+1)',
+        btnWritePost:'✏️ 새 글 작성', btnAskQ:'질문하기', btnMakeVote:'+ 새 투표 만들기', btnAddCountry:'+ 우리나라 소개하기', btnAddSameTime:'+ 지금 내 일상 공유', btnAddGood:'+ 따뜻한 소식 쓰기', btnJoinChallenge:'🧩 공동 미션 참여 (+1pt)',
         optAll:'전체', catDaily:'일상 이야기', catTravel:'여행 · 문화', catHobby:'취미 · 관심사', catLocal:'현지 생활정보', catFree:'자유게시판',
         lblBookmark:'북마크', lblFollowShort:'팔로우', chkLocalOnly:'실제 현지인 글만', phSearchTag:'검색 / #해시태그...', phAskTitle:'전 세계 또는 특정 국가에 궁금한 점을 질문하세요...',
         chalRankTitle:'🏆 국가별 참여 기록', chalMyTitle:'🙋 나의 개인 참여 기록', footerCopy:'세상은 하나, 우리는 모두 연결되어 있습니다 · 모든 기본 소통 기능은 무료입니다', adminLink:'관리자 콘솔', myPage:'👤 마이페이지', myPageTitle:'👤 마이페이지',
@@ -2448,7 +2448,7 @@ async function setBoardViewMode(boardKey, mode) {
         svcVoteDesc:'Real-time global polls', svcTimeDesc:'Live local time, weather & life', svcGoodDesc:'Warm & uplifting stories', svcChalDesc:'Global missions together',
         ctaTitle:'Connect with people around the world.', ctaDesc:'Chat live in WORLD CHAT, or join our open Culture discussion in the Disqus Global Lounge.', ctaBtn:'💬 Open Culture Lounge',
         emptyPosts:'No stories yet. Be the first to share your story!', emptyQ:'Ask the very first question!', emptyV:'Create the first global poll!',
-        btnWritePost:'✏️ New Post', btnAskQ:'Ask Question', btnMakeVote:'+ Create Vote', btnAddCountry:'+ Introduce Country', btnAddSameTime:'+ Share Now', btnAddGood:'+ Share Good News', btnJoinChallenge:'🧩 Join Mission (+1)',
+        btnWritePost:'✏️ New Post', btnAskQ:'Ask Question', btnMakeVote:'+ Create Vote', btnAddCountry:'+ Introduce Country', btnAddSameTime:'+ Share Now', btnAddGood:'+ Share Good News', btnJoinChallenge:'🧩 Join Mission (+1pt)',
         optAll:'All', catDaily:'Daily Life', catTravel:'Travel · Culture', catHobby:'Hobby', catLocal:'Local Info', catFree:'Free Talk',
         lblBookmark:'Bookmarks', lblFollowShort:'Following', chkLocalOnly:'Verified Locals Only', phSearchTag:'Search / #hashtag...', phAskTitle:'Ask anything to the world or a specific country...',
         chalRankTitle:'🏆 Country Leaderboard', chalMyTitle:'🙋 My Contributions', footerCopy:'One Planet. Many People. One World. · All core communication features are free.', adminLink:'Admin Console',
