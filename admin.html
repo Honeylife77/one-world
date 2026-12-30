@@ -1643,7 +1643,11 @@ function admDetectLang(text) {
       if (!confirm('이 항목을 번역 캐시에서 삭제할까요? 게시물이나 메시지 원문은 삭제되지 않습니다.')) return;
       const { error } = await sb.from('translation_cache').delete().eq('cache_key', item.cache_key);
       if (error) return alert('캐시 삭제 실패: ' + error.message);
-      cacheScanResults.splice(index, 1);
+      cacheScanOffset = 0;
+      cacheScanResults = [];
+      cacheScanCalls = 0;
+      cacheScanChars = 0;
+      document.getElementById('admCacheScanStatus').textContent = '캐시가 삭제되어 검사 진행 위치를 초기화했습니다. 남은 캐시를 처음부터 다시 검사할 수 있습니다.';
       await admLoadCacheStats();
       admRenderCacheScan();
       await loadAdminData();
@@ -1656,8 +1660,11 @@ function admDetectLang(text) {
       const keys = suspects.map(r => r.cache_key);
       const { error } = await sb.from('translation_cache').delete().in('cache_key', keys);
       if (error) return alert('오역 의심 캐시 삭제 실패: ' + error.message);
-      const keySet = new Set(keys);
-      cacheScanResults = cacheScanResults.filter(r => !keySet.has(r.cache_key));
+      cacheScanOffset = 0;
+      cacheScanResults = [];
+      cacheScanCalls = 0;
+      cacheScanChars = 0;
+      document.getElementById('admCacheScanStatus').textContent = '캐시가 삭제되어 검사 진행 위치를 초기화했습니다. 남은 캐시를 처음부터 다시 검사할 수 있습니다.';
       await loadAdminData();
       admRenderCacheScan();
       alert(suspects.length + '개 오역 의심 캐시를 삭제했습니다.');
