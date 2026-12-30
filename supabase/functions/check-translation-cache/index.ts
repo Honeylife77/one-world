@@ -183,7 +183,7 @@ serve(async (req) => {
           roundtrip_text: "",
           score: null,
           classification: "review",
-          reason: "역번역 오류: " + String(error?.message || error),
+          reason: "역번역 오류: " + (error instanceof Error ? error.message : String(error)),
         });
       }
     }
@@ -199,7 +199,7 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: String(error?.message || error) }), {
+    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
