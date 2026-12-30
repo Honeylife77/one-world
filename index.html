@@ -4228,6 +4228,34 @@ Object.assign(UI_EXTRA_I18N.tl ||= {}, {
 });
 
 
+// WORLD CHAT favorite button labels: provide explicit translations for all supported languages.
+const UI_CHAT_FAVORITE_LABELS_20 = {
+  ko:{chatFav:'☆ 즐겨찾기',chatFavOn:'★ 즐겨찾기 등록됨'},
+  en:{chatFav:'☆ Favorite',chatFavOn:'★ Favorited'},
+  ja:{chatFav:'☆ お気に入り',chatFavOn:'★ お気に入り登録済み'},
+  zh:{chatFav:'☆ 收藏',chatFavOn:'★ 已收藏'},
+  es:{chatFav:'☆ Favorito',chatFavOn:'★ En favoritos'},
+  vi:{chatFav:'☆ Yêu thích',chatFavOn:'★ Đã yêu thích'},
+  fr:{chatFav:'☆ Favori',chatFavOn:'★ Dans les favoris'},
+  de:{chatFav:'☆ Favorit',chatFavOn:'★ Zu Favoriten hinzugefügt'},
+  pt:{chatFav:'☆ Favorito',chatFavOn:'★ Adicionado aos favoritos'},
+  hi:{chatFav:'☆ पसंदीदा',chatFavOn:'★ पसंदीदा में जोड़ा गया'},
+  ar:{chatFav:'☆ المفضلة',chatFavOn:'★ تمت الإضافة إلى المفضلة'},
+  ru:{chatFav:'☆ В избранное',chatFavOn:'★ В избранном'},
+  id:{chatFav:'☆ Favorit',chatFavOn:'★ Ditambahkan ke favorit'},
+  bn:{chatFav:'☆ পছন্দের তালিকা',chatFavOn:'★ পছন্দের তালিকায় যোগ করা হয়েছে'},
+  tr:{chatFav:'☆ Favorilere ekle',chatFavOn:'★ Favorilere eklendi'},
+  th:{chatFav:'☆ รายการโปรด',chatFavOn:'★ เพิ่มในรายการโปรดแล้ว'},
+  it:{chatFav:'☆ Preferito',chatFavOn:'★ Aggiunto ai preferiti'},
+  nl:{chatFav:'☆ Favoriet',chatFavOn:'★ Toegevoegd aan favorieten'},
+  pl:{chatFav:'☆ Ulubione',chatFavOn:'★ Dodano do ulubionych'},
+  tl:{chatFav:'☆ Paborito',chatFavOn:'★ Idinagdag sa mga paborito'}
+};
+Object.entries(UI_CHAT_FAVORITE_LABELS_20).forEach(([language, values]) => {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, values);
+});
+
+
 const UI_NAV_LABELS_20 = {
 ko:{navChat:'채팅',navMessages:'메시지',navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'지금 이 순간',navGood:'오늘의 좋은 일',navChallenge:'도전'},
 en:{navChat:'Chat',navMessages:'Messages',navTalk:'Free Board',navCountry:'My Country',navAsk:'Ask',navVote:'Vote',navSameTime:'This Moment',navGood:'Good Thing Today',navChallenge:'Challenge'},
