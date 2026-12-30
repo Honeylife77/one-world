@@ -58,8 +58,13 @@
     .pop-wrap { position: relative; }
     .pop-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 28px); max-height: 380px; overflow-y: auto; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 10px; box-shadow: 0 18px 42px rgba(0,0,0,0.28); display: none; z-index: 999; }
     .pop-menu.open { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .pop-opt { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.77rem; font-weight: 600; text-align: left; }
+    .pop-opt { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 8px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.77rem; font-weight: 600; text-align: left; }
     .pop-opt.active { border: 1px solid var(--primary); box-shadow: inset 0 0 0 2px var(--primary); background: var(--primary-soft); color: var(--primary); }
+    /* 긴 다국어 글꼴·테마 이름이 메뉴 폭을 밀어 가로 스크롤을 만드는 현상 방지 */
+    #fontMenu, #themeMenu { grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-x: hidden; }
+    #fontMenu .pop-opt, #themeMenu .pop-opt { width: 100%; min-width: 0; overflow: hidden; padding: 7px 6px; gap: 4px; font-size: 0.70rem; line-height: 1.25; }
+    #fontMenu .pop-opt > span:first-child, #themeMenu .pop-opt > span:first-child { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    #fontMenu .pop-opt > span:last-child { flex: 0 0 auto; white-space: nowrap; font-size: 0.62rem !important; }
     .theme-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
 
     .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); }
