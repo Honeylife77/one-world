@@ -886,7 +886,24 @@
     .chat-room-flag { flex: 0 0 22px; width: 22px; height: 16px; object-fit: cover; border-radius: 2px; vertical-align: middle; }
     .chat-online-badge { display: inline-flex; align-items: center; gap: 6px; }
     .chat-online-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle; border-radius: 50%; background: #22c55e; }
-    .chat-room-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-weight: 800; }
+    .chat-room-name { min-width: 0; overflow: hidden; white-space: nowrap; flex: 1; font-weight: 800; }
+    .chat-room-name-text { display: inline-block; min-width: 0; white-space: nowrap; }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .chat-room-name.is-scrolling .chat-room-name-text {
+        animation: chatRoomNameMarquee var(--chat-room-scroll-duration, 3s) linear forwards;
+      }
+      @keyframes chatRoomNameMarquee {
+        0%, 12% { transform: translateX(0); }
+        100% { transform: translateX(calc(-1 * var(--chat-room-scroll-distance, 0px))); }
+      }
+      body.lang-ar .chat-room-name.is-scrolling .chat-room-name-text {
+        animation-name: chatRoomNameMarqueeRtl;
+      }
+      @keyframes chatRoomNameMarqueeRtl {
+        0%, 12% { transform: translateX(0); }
+        100% { transform: translateX(var(--chat-room-scroll-distance, 0px)); }
+      }
+    }
     .chat-room-count { flex: 0 0 auto; color: var(--text); font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
     .chat-room-item.active .chat-room-count { color: var(--primary); }
     .chat-room-item.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
@@ -5277,12 +5294,48 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         return `
         <button type="button" class="chat-room-item ${r.id === chatState.currentRoomId ? 'active' : ''}" onclick="joinChatRoom('${escapeHtml(r.id)}')">
           ${roomFlag ? `<img class="chat-room-flag" src="${escapeHtml(roomFlag)}" alt="${escapeHtml(code)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}
-          <span class="chat-room-name" title="${escapeHtml(roomTitle)}">${escapeHtml(roomTitle)}</span>
+          <span class="chat-room-name" title="${escapeHtml(roomTitle)}"><span class="chat-room-name-text">${escapeHtml(roomTitle)}</span></span>
           <span class="chat-room-count">(${online})</span>
           ${chatState.favRooms.has(r.id) ? '<span aria-label="favorite">★</span>' : ''}
         </button>`;
       }).join('');
     }
+
+    // 데스크톱에서 실제로 잘리는 채팅방 이름만 포인터 오버 시 자동 스크롤합니다.
+    // 터치 기기와 모션 감소 설정에서는 실행하지 않습니다.
+    (() => {
+      const list = document.getElementById('chatRoomList');
+      const canHover = window.matchMedia?.('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+      if (!list || !canHover?.matches) return;
+
+      const stopScroll = item => {
+        const name = item?.querySelector('.chat-room-name');
+        if (!name) return;
+        name.classList.remove('is-scrolling');
+        name.style.removeProperty('--chat-room-scroll-distance');
+        name.style.removeProperty('--chat-room-scroll-duration');
+      };
+
+      list.addEventListener('pointerover', event => {
+        const item = event.target.closest('.chat-room-item');
+        if (!item || !list.contains(item) || item.contains(event.relatedTarget)) return;
+        const name = item.querySelector('.chat-room-name');
+        const text = name?.querySelector('.chat-room-name-text');
+        if (!name || !text) return;
+        stopScroll(item);
+        const distance = Math.ceil(text.scrollWidth - name.clientWidth);
+        if (distance <= 3) return;
+        name.style.setProperty('--chat-room-scroll-distance', distance + 'px');
+        name.style.setProperty('--chat-room-scroll-duration', (0.7 + distance / 42) + 's');
+        name.classList.add('is-scrolling');
+      });
+
+      list.addEventListener('pointerout', event => {
+        const item = event.target.closest('.chat-room-item');
+        if (!item || item.contains(event.relatedTarget)) return;
+        stopScroll(item);
+      });
+    })();
 
     async function joinChatRoom(roomId) {
       const room = chatState.rooms.find(r => r.id === roomId);
