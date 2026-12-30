@@ -78,7 +78,7 @@ begin
     return new;
   end if;
 
-  v_lang := lower(coalesce(nullif(new.preferred_lang, ''), 'en'));
+  v_lang := lower(coalesce(nullif(new.preferred_lang, ''), nullif((select u.raw_user_meta_data ->> 'preferred_lang' from auth.users u where u.id = new.id), ''), 'en'));
   if not (v_translations ? v_lang) then v_lang := 'en'; end if;
   v_body := v_translations ->> v_lang;
 
