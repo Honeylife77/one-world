@@ -5469,7 +5469,7 @@ await openAdminPostLink();
         if (password !== document.getElementById('authPasswordConfirm').value) { checkPasswordMatch(); return toast(ui('pwMatchErr')); }
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code }, emailRedirectTo: SITE_URL } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code, preferred_lang: initialLang || 'en' }, emailRedirectTo: SITE_URL } });
         if (error) return toast(localizeBackendError(error));
         if (!data.session) toast(ui('toastSignedUp'));
       } else {
