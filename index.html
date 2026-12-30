@@ -8593,7 +8593,7 @@ async function openAdminPostLink() {
         error: 'Error Report',
         mypage: 'My Page'
       };
-      document.title = pageTitleByTab[tab] || 'Home';
+      document.title = `${pageTitleByTab[tab] || 'Home'} - ONE WORLD`;
       if (tab === 'chat') {
         loadChatRooms().then(() => {
           if (chatState.currentRoomId) joinChatRoom(chatState.currentRoomId);
