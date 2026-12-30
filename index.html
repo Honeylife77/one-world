@@ -5495,8 +5495,14 @@ await openAdminPostLink();
             message.includes('invalid login credentials') ||
             message.includes('invalid password') ||
             message.includes('invalid email or password') ||
-            (Number(error.status) === 400 && (name.includes('auth') || code.includes('auth')))
-          ) return toast(ui('authInvalid'));
+            Number(error.status) === 400 ||
+            Number(error.status) === 401
+          ) {
+            console.warn('[ONE WORLD login] Authentication rejected:', {
+              status: error.status, code: error.code, name: error.name
+            });
+            return toast(ui('authInvalid'));
+          }
           return toast(localizeBackendError(error));
         }
         // 로그인 성공 알림은 SIGNED_IN 이벤트에서 한 번만 표시합니다.
