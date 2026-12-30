@@ -1267,8 +1267,11 @@
           <div style="font-size:0.74rem;color:var(--muted);font-weight:700;" data-i18n="chatRoomListTitle">채팅방 목록 (★ 즐겨찾기 / 최근)</div>
           <div class="chat-room-list" id="chatRoomList"></div>
           <div style="border-top:1px solid var(--border);padding-top:10px;">
-            <div style="font-size:0.76rem;font-weight:700;margin-bottom:6px;"><span class="chat-online-dot" aria-hidden="true"></span><span data-i18n="chatOnlineTitle">현재 접속자</span> (<span id="chatOnlineCount">0</span>)</div>
-            <div id="chatOnlineList" style="display:flex;flex-wrap:wrap;gap:4px;font-size:0.74rem;"></div>
+            <button type="button" id="chatOnlineSummary" class="btn btn-outline btn-sm" onclick="openChatOnlineModal()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;">
+              <span class="chat-online-dot" aria-hidden="true"></span>
+              <span data-i18n="chatOnlineTitle">현재 접속자</span>
+              <strong id="chatOnlineCount">0</strong><span data-i18n="chatOnlineUnit">명</span>
+            </button>
           </div>
         </aside>
 
@@ -1635,6 +1638,16 @@
   </footer>
 
   <!-- Modals -->
+  <div class="modal-bg" id="chatOnlineModal" onclick="if(event.target===this)closeModal('chatOnlineModal')">
+    <div class="modal-box" style="max-width:440px;width:calc(100% - 28px);max-height: min( min(78vh, 680px), 680px);display:flex;flex-direction:column;">
+      <div class="modal-head">
+        <h3><span class="chat-online-dot" aria-hidden="true"></span> <span data-i18n="chatOnlineTitle">현재 접속자</span> (<span id="chatOnlineModalCount">0</span>)</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('chatOnlineModal')" aria-label="Close">✕</button>
+      </div>
+      <div id="chatOnlineModalList" style="overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;padding:4px 2px 10px;"></div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="addCountryChatModal">
     <div class="modal-box chat-country-modal">
       <div class="modal-head"><h3>🏳️ 국가별 채팅방 추가</h3><button class="btn btn-sm" onclick="closeModal('addCountryChatModal')">✕</button></div>
@@ -5346,11 +5359,9 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         const st = ch.presenceState();
         const users = Object.values(st).flat();
         chatState.onlineUsers = users;
-        document.getElementById('chatOnlineCount').textContent = users.length;
-        document.getElementById('chatOnlineList').innerHTML = users.slice(0, 18).map(u => {
-          const c = COUNTRY_MAP[u.country];
-          return `<span class="badge">${c?.flag || '🌍'} ${escapeHtml(u.nickname || '방문자')}</span>`;
-        }).join('');
+        const count = document.getElementById('chatOnlineCount');
+        if (count) count.textContent = users.length.toLocaleString(currentProfile?.preferred_lang || 'ko');
+        renderChatOnlineModalList();
       });
 
       ch.subscribe(async (status) => {
@@ -5359,6 +5370,30 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
         }
       });
       chatState.channel = ch;
+    }
+
+    function openChatOnlineModal() {
+      renderChatOnlineModalList();
+      openModal('chatOnlineModal');
+    }
+
+    function renderChatOnlineModalList() {
+      const list = document.getElementById('chatOnlineModalList');
+      const countEl = document.getElementById('chatOnlineModalCount');
+      if (!list) return;
+      const users = Array.isArray(chatState.onlineUsers) ? chatState.onlineUsers : [];
+      const lang = currentProfile?.preferred_lang || 'ko';
+      const countText = users.length.toLocaleString(lang);
+      if (countEl) countEl.textContent = countText;
+      const count = document.getElementById('chatOnlineCount');
+      if (count) count.textContent = countText;
+      list.innerHTML = users.map(user => {
+        const country = COUNTRY_MAP[user.country];
+        return `<div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;min-width:0;">
+          <span style="font-size:1.15rem;flex:none;">${country?.flag || '🌍'}</span>
+          <span style="font-size:0.86rem;font-weight:600;overflow-wrap:anywhere;">${escapeHtml(user.nickname || '방문자')}</span>
+        </div>`;
+      }).join('');
     }
 
     function startChatRulesRotation() {
