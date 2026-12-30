@@ -4809,6 +4809,27 @@ async function getCountryPopulation(code) {
   return latest ? Number(latest.value) : null;
 }
 
+async function translateCountryCurrencyName(data, lang) {
+  if (!data?.currencyName || !lang || lang === 'en' || lang === 'ko') return data?.currencyName || '';
+  if (!data.currencyNameTranslations) data.currencyNameTranslations = {};
+  if (data.currencyNameTranslations[lang]) return data.currencyNameTranslations[lang];
+  if (!sb?.functions?.invoke) return data.currencyName;
+  try {
+    const { data: result, error } = await sb.functions.invoke('translate', {
+      body: { text: data.currencyName, from: 'en', to: lang }
+    });
+    if (error) throw error;
+    const translated = result?.translatedText;
+    if (translated && translated !== data.currencyName) {
+      data.currencyNameTranslations[lang] = translated;
+      return translated;
+    }
+  } catch (error) {
+    console.warn('통화명 번역 실패:', data.currencyCode, lang, error);
+  }
+  return data.currencyName;
+}
+
 function renderSelectedCountryFacts(code, elements) {
   const data = selectedCountryInfoCache[code] || {};
   const { areaEl, populationEl, currencyEl } = elements;
@@ -4819,8 +4840,10 @@ function renderSelectedCountryFacts(code, elements) {
   populationEl.textContent = data.population != null
     ? formatCountryFactNumber(data.population)
     : data.populationLoaded ? ui('countryInfoUnavailable') : ui('countryInfoLoading');
+  const lang = String(currentProfile?.preferred_lang || initialLang || 'ko').toLowerCase().split(/[-_]/)[0];
+  const currencyName = data.currencyNameTranslations?.[lang] || data.currencyName || '';
   currencyEl.textContent = data.currencyCode
-    ? `${data.currencyName} (${data.currencyCode})${data.currencySymbol ? ' · ' + data.currencySymbol : ''}`
+    ? `${currencyName} (${data.currencyCode})${data.currencySymbol ? ' · ' + data.currencySymbol : ''}`
     : data.staticLoaded ? ui('countryInfoUnavailable') : ui('countryInfoLoading');
 }
 
@@ -4876,6 +4899,11 @@ async function loadSelectedCountryFacts(country) {
 
   // 조회 도중 다른 국가로 이동했다면 현재 화면을 덮어쓰지 않습니다.
   if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+  const targetLang = String(currentProfile?.preferred_lang || initialLang || 'ko').toLowerCase().split(/[-_]/)[0];
+  if (data.currencyName && targetLang !== 'en' && targetLang !== 'ko') {
+    await translateCountryCurrencyName(data, targetLang);
+    if (requestId !== selectedCountryInfoRequest || globalCountryFilter !== code) return;
+  }
   renderSelectedCountryFacts(code, elements);
 }
 
