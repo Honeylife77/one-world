@@ -8218,7 +8218,7 @@ async function queueWelcomeMessageTranslation(message, targetLang, cacheKey) {
   pendingTrans.delete(cacheKey);
 }
 
-function loadWorldConversation() {
+async function loadWorldConversation() {
   if(!sb||!currentUser||!worldMessageState.peerId)return;
   const peer=worldMessageState.peer;
   const pid=worldMessageState.peerId;
