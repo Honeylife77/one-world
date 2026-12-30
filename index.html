@@ -1628,7 +1628,10 @@
     </section>
 
     <section id="view-challenge" class="view">
-      <div class="section-head"><h3>🧩 <span data-i18n="navChallenge">세계 도전</span></h3><button
+      <div class="section-head" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <h3 style="margin:0;">🧩 <span data-i18n="navChallenge">세계 도전</span></h3>
+        <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;">1인당 하루 한 번 참여할 수 있으며, ‘공동 미션 참여 (+1)’를 누르면 해당 국가에 1점이 추가됩니다.</span>
+        <button
   id="challengeJoinBtn"
   class="btn btn-primary btn-sm"
   onclick="joinChallenge()"
@@ -2212,6 +2215,31 @@ function setFont(fontId, silent = false) {
       vi: { btnJoinChallenge:'🧩 Tham gia nhiệm vụ chung (+1)', challengeJoinedToday:'✅ Đã tham gia hôm nay', challengeNoRecords:'Chưa có bản ghi tham gia nào.', chalRankTitle:'🏆 Bảng xếp hạng quốc gia', chalMyTitle:'🙋 Đóng góp của tôi' },
       fr: { btnJoinChallenge:'🧩 Rejoindre la mission (+1)', challengeJoinedToday:'✅ Participation effectuée aujourd’hui', challengeNoRecords:'Aucune participation pour le moment.', chalRankTitle:'🏆 Classement des pays', chalMyTitle:'🙋 Mes contributions' }
     };
+    const CHALLENGE_HOWTO_I18N = {
+      ko:'1인당 하루 한 번 참여할 수 있으며, ‘공동 미션 참여 (+1)’를 누르면 해당 국가에 1점이 추가됩니다.',
+      en:'Each person can participate once per day. Click “Join Mission (+1)” to add 1 point to your country.',
+      ja:'参加は1人につき1日1回です。「共同ミッションに参加 (+1)」を押すと、自分の国に1ポイント加算されます。',
+      zh:'每人每天可参与一次。点击“参加共同任务 (+1)”，即可为所在国家增加1分。',
+      es:'Cada persona puede participar una vez al día. Pulsa «Unirse a la misión (+1)» para sumar 1 punto a tu país.',
+      vi:'Mỗi người được tham gia một lần mỗi ngày. Nhấn “Tham gia nhiệm vụ chung (+1)” để cộng 1 điểm cho quốc gia của bạn.',
+      fr:'Chaque personne peut participer une fois par jour. Cliquez sur « Rejoindre la mission (+1) » pour ajouter 1 point à votre pays.',
+      de:'Jede Person kann einmal täglich teilnehmen. Klicke auf „Mission beitreten (+1)“, um deinem Land 1 Punkt hinzuzufügen.',
+      pt:'Cada pessoa pode participar uma vez por dia. Clique em “Participar da missão (+1)” para adicionar 1 ponto ao seu país.',
+      hi:'हर व्यक्ति दिन में एक बार भाग ले सकता है। “मिशन में शामिल हों (+1)” दबाने पर आपके देश को 1 अंक मिलेगा।',
+      ar:'يمكن لكل شخص المشاركة مرة واحدة يوميًا. اضغط على «انضم إلى المهمة (+1)» لإضافة نقطة واحدة إلى بلدك.',
+      ru:'Каждый человек может участвовать один раз в день. Нажмите «Присоединиться к миссии (+1)», чтобы добавить 1 балл своей стране.',
+      id:'Setiap orang dapat berpartisipasi sekali sehari. Klik “Ikut Misi (+1)” untuk menambahkan 1 poin ke negara Anda.',
+      bn:'প্রত্যেকে দিনে একবার অংশ নিতে পারবেন। “মিশনে যোগ দিন (+1)” চাপলে আপনার দেশের জন্য ১ পয়েন্ট যোগ হবে।',
+      tr:'Her kişi günde bir kez katılabilir. Ülkenize 1 puan eklemek için “Göreve Katıl (+1)” düğmesine basın.',
+      th:'แต่ละคนเข้าร่วมได้วันละครั้ง กด “เข้าร่วมภารกิจ (+1)” เพื่อเพิ่ม 1 คะแนนให้ประเทศของคุณ',
+      it:'Ogni persona può partecipare una volta al giorno. Premi “Partecipa alla missione (+1)” per aggiungere 1 punto al tuo Paese.',
+      nl:'Iedereen kan één keer per dag deelnemen. Klik op ‘Deelnemen aan missie (+1)’ om 1 punt aan je land toe te voegen.',
+      pl:'Każda osoba może uczestniczyć raz dziennie. Kliknij „Dołącz do misji (+1)”, aby dodać 1 punkt swojemu krajowi.',
+      tl:'Bawat tao ay maaaring sumali isang beses bawat araw. Pindutin ang “Sumali sa Misyon (+1)” upang magdagdag ng 1 puntos sa iyong bansa.'
+    };
+    for (const [language, description] of Object.entries(CHALLENGE_HOWTO_I18N)) {
+      Object.assign(UI_EXTRA_I18N[language] ||= {}, { chalHowTo: description });
+    }
 function getLocalizedCountryName(countryOrCode) {
       const c = typeof countryOrCode === 'string' ? COUNTRY_MAP[countryOrCode] : countryOrCode;
       if (!c) return typeof countryOrCode === 'string' ? countryOrCode : '';
