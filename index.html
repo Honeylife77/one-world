@@ -1658,15 +1658,18 @@
     <section id="view-challenge" class="view">
       <div class="section-head" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
         <h3 style="margin:0;">🧩 <span data-i18n="navChallenge">도전</span></h3>
-        <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;">1인당 하루 한 번 참여</span>
-        <button
-  id="challengeJoinBtn"
-  class="btn btn-primary btn-sm"
-  onclick="joinChallenge()"
-  data-i18n="btnJoinChallenge"
->
-  🧩 공동 미션 참여 (+1)
-</button></div>
+        <div style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex-wrap:nowrap;">
+          <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;white-space:nowrap;">1인당 하루 한 번 참여</span>
+          <button
+    id="challengeJoinBtn"
+    class="btn btn-primary btn-sm"
+    style="white-space:nowrap;flex-shrink:0;"
+    onclick="joinChallenge()"
+    data-i18n="btnJoinChallenge"
+  >
+    🧩 공동 미션 참여 (+1pt)
+  </button>
+        </div></div>
       <div class="card" style="margin-bottom:14px;"><h4 data-i18n="scoreGuideTitle">🌍 국가 점수 획득 안내</h4><div style="display:grid;gap:7px;font-size:.86rem;line-height:1.55;"><div data-i18n="scoreGuidePost">게시글 작성: 하루 1회, +2점</div><div data-i18n="scoreGuideComment">댓글 작성: 하루 최대 3회, +1점씩</div><div data-i18n="scoreGuideVote">세계 투표 참여: 하루 최대 3회, +1점씩</div><div data-i18n="scoreGuideAnswer">다른 회원의 질문에 답변: 하루 최대 2회, +2점씩</div><div data-i18n="scoreGuideDaily" style="font-weight:700;color:var(--primary);">일반 활동 점수는 하루 최대 8점이며, 공동 미션 +1점은 별도입니다.</div><div data-i18n="scoreGuideSafety" style="color:var(--muted);">삭제된 콘텐츠의 점수는 회수되며 가입 국가 기준으로 적립됩니다.</div></div></div><div class="grid-2"><div class="card"><h4 data-i18n="chalRankTitle">🏆 국가별 참여 기록</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div><div class="card"><h4 data-i18n="chalMyTitle">🙋 나의 개인 참여 기록</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div></div>
     </section>
   </main>
