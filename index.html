@@ -1420,7 +1420,7 @@
     <section id="view-talk" class="view">
 
 <div class="section-head">
-  <h3>📝 <span data-i18n="navTalk">자유 게시판</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">📝 <span data-i18n="navTalk">자유 게시판</span><span class="badge badge-blue score-rule-badge" data-i18n="scorePostHint">글 작성 +2점</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreCommentHint">댓글 +1점</span></h3>
   
 <div class="board-view-controls">
   <button type="button" class="board-view-btn" data-board="talk" data-mode="card" onclick="setBoardViewMode('talk','card')" data-i18n-title="viewCard">
@@ -1446,7 +1446,7 @@
 
     <section id="view-vote" class="view">
       <div class="section-head">
-  <h3>📊 <span data-i18n="navVote">세계 투표</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">📊 <span data-i18n="navVote">세계 투표</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreVoteHint">투표 참여 +1점</span></h3>
 
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="vote" data-mode="card" onclick="setBoardViewMode('vote','card')" data-i18n-title="viewCard">
@@ -1471,7 +1471,7 @@
     <section id="view-country" class="view">
       
 <div class="section-head">
-  <h3>🏯 <span data-i18n="navCountry">우리나라</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">🏯 <span data-i18n="navCountry">우리나라</span><span class="badge badge-blue score-rule-badge" data-i18n="scorePostHint">글 작성 +2점</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreCommentHint">댓글 +1점</span></h3>
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="my_country" data-mode="card" onclick="setBoardViewMode('my_country','card')" data-i18n-title="viewCard">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
@@ -1495,7 +1495,7 @@
 
     <section id="view-ask" class="view">
 <div class="section-head">
-  <h3>❓ <span data-i18n="navAsk">세계에 질문</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">세계에 질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="ask" data-mode="card" onclick="setBoardViewMode('ask','card')" data-i18n-title="viewCard">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
@@ -1568,7 +1568,7 @@
 
     <section id="view-sametime" class="view">
       <div class="section-head">
-  <h3>⏰ <span data-i18n="navSameTime">지금 이 순간</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">⏰ <span data-i18n="navSameTime">지금 이 순간</span><span class="badge badge-blue score-rule-badge" data-i18n="scorePostHint">글 작성 +2점</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreCommentHint">댓글 +1점</span></h3>
 
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="same_time" data-mode="card" onclick="setBoardViewMode('same_time','card')" data-i18n-title="viewCard">
@@ -1593,7 +1593,7 @@
 
     <section id="view-good" class="view">
 <div class="section-head">
-  <h3>💖 <span data-i18n="navGood">오늘의 좋은 일</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">💖 <span data-i18n="navGood">오늘의 좋은 일</span><span class="badge badge-blue score-rule-badge" data-i18n="scorePostHint">글 작성 +2점</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreCommentHint">댓글 +1점</span></h3>
 
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="good_thing" data-mode="card" onclick="setBoardViewMode('good_thing','card')" data-i18n-title="viewCard">
@@ -1639,7 +1639,7 @@
 >
   🧩 공동 미션 참여 (+1)
 </button></div>
-      <div class="grid-2"><div class="card"><h4 data-i18n="chalRankTitle">🏆 국가별 참여 기록</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div><div class="card"><h4 data-i18n="chalMyTitle">🙋 나의 개인 참여 기록</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div></div>
+      <div class="card" style="margin-bottom:14px;"><h4 data-i18n="scoreGuideTitle">🌍 국가 점수 획득 안내</h4><div style="display:grid;gap:7px;font-size:.86rem;line-height:1.55;"><div data-i18n="scoreGuidePost">게시글 작성: 하루 1회, +2점</div><div data-i18n="scoreGuideComment">댓글 작성: 하루 최대 3회, +1점씩</div><div data-i18n="scoreGuideVote">세계 투표 참여: 하루 최대 3회, +1점씩</div><div data-i18n="scoreGuideAnswer">다른 회원의 질문에 답변: 하루 최대 2회, +2점씩</div><div data-i18n="scoreGuideDaily" style="font-weight:700;color:var(--primary);">일반 활동 점수는 하루 최대 8점이며, 공동 미션 +1점은 별도입니다.</div><div data-i18n="scoreGuideSafety" style="color:var(--muted);">삭제된 콘텐츠의 점수는 회수되며 가입 국가 기준으로 적립됩니다.</div></div></div><div class="grid-2"><div class="card"><h4 data-i18n="chalRankTitle">🏆 국가별 참여 기록</h4><div id="challengeCountryRank" style="display:grid;gap:8px;"></div></div><div class="card"><h4 data-i18n="chalMyTitle">🙋 나의 개인 참여 기록</h4><div id="challengeMyLogs" style="display:grid;gap:8px;"></div></div></div>
     </section>
   </main>
   
@@ -2266,7 +2266,7 @@ function getLocalizedCountryName(countryOrCode) {
       followedCountries: new Set(safeJson('ow_follow_countries', [])),
       followedUsers: new Set(safeJson('ow_follow_users', [])),
       blockedUsers: new Set(safeJson('ow_blocked_users', [])),
-      votes: [], myVoteRecords: {}, questions: [], challengeLogs: [],
+      votes: [], myVoteRecords: {}, questions: [], challengeLogs: [], countryCompetitionPoints: [],
       transCache: safeJson('ow_tcache', {}),
       failedTransSet: new Set(), showOriginSet: new Set(), countryActivity: {}
     };
@@ -4400,6 +4400,32 @@ tl:{navChat:'Chat',navMessages:'Mga Mensahe',navTalk:'Libreng Forum',navCountry:
 };
 Object.keys(UI_NAV_LABELS_20).forEach(lang => Object.assign(UI_EXTRA_I18N[lang] ||= {}, UI_NAV_LABELS_20[lang]));
 
+// Translated labels and rules for the country competition.
+const UI_COUNTRY_SCORE_I18N_20 = {
+ko:{scorePostHint:'글 작성 +2점',scoreCommentHint:'댓글 +1점',scoreVoteHint:'투표 참여 +1점',scoreAnswerHint:'답변 작성 +2점',scoreGuideTitle:'🌍 국가 점수 획득 안내',scoreGuidePost:'게시글 작성: 하루 1회, +2점',scoreGuideComment:'댓글 작성: 하루 최대 3회, +1점씩 (본인 게시글 제외, 게시물당 1회)',scoreGuideVote:'세계 투표 참여: 하루 최대 3회, +1점씩',scoreGuideAnswer:'다른 회원의 질문에 답변: 하루 최대 2회, +2점씩',scoreGuideDaily:'일반 활동 점수는 하루 최대 8점이며, 공동 미션 +1점은 별도입니다.',scoreGuideSafety:'삭제된 게시글·댓글·답변·투표 기록의 점수는 회수됩니다. 가입 국가 기준으로 적립됩니다.',scoreRankWeek:'이번 주 국가 순위',scoreRankMonth:'이번 달 국가 순위',scoreRankAll:'누적 국가 순위'},
+en:{scorePostHint:'Post +2 pts',scoreCommentHint:'Comment +1 pt',scoreVoteHint:'Vote +1 pt',scoreAnswerHint:'Answer +2 pts',scoreGuideTitle:'🌍 How to earn country points',scoreGuidePost:'Create a post: +2 pts, once per day',scoreGuideComment:'Comment: +1 pt, up to 3 times daily (not on your own post; once per post)',scoreGuideVote:'Vote in a world poll: +1 pt, up to 3 times daily',scoreGuideAnswer:'Answer another member’s question: +2 pts, up to 2 times daily',scoreGuideDaily:'General activities are capped at 8 points per day. The +1 daily team mission is separate.',scoreGuideSafety:'Points are revoked if the related content or vote is deleted. Points use your registered country.',scoreRankWeek:'This week',scoreRankMonth:'This month',scoreRankAll:'All-time'},
+ja:{scorePostHint:'投稿 +2点',scoreCommentHint:'コメント +1点',scoreVoteHint:'投票 +1点',scoreAnswerHint:'回答 +2点',scoreGuideTitle:'🌍 国別ポイントの獲得方法',scoreGuidePost:'投稿：1日1回、+2点',scoreGuideComment:'コメント：1日最大3回、各+1点（自分の投稿を除き、1投稿につき1回）',scoreGuideVote:'世界投票への参加：1日最大3回、各+1点',scoreGuideAnswer:'他のメンバーの質問に回答：1日最大2回、各+2点',scoreGuideDaily:'通常活動は1日最大8点。共同ミッションの+1点は別枠です。',scoreGuideSafety:'関連コンテンツや投票を削除するとポイントも取り消されます。登録国に加算されます。',scoreRankWeek:'今週の国別順位',scoreRankMonth:'今月の国別順位',scoreRankAll:'累計国別順位'},
+zh:{scorePostHint:'发帖 +2分',scoreCommentHint:'评论 +1分',scoreVoteHint:'投票 +1分',scoreAnswerHint:'回答 +2分',scoreGuideTitle:'🌍 国家积分获取说明',scoreGuidePost:'发布帖子：每天1次，+2分',scoreGuideComment:'发表评论：每天最多3次，每次+1分（不包括自己的帖子，每篇帖子限1次）',scoreGuideVote:'参与世界投票：每天最多3次，每次+1分',scoreGuideAnswer:'回答其他会员的问题：每天最多2次，每次+2分',scoreGuideDaily:'普通活动每天最多8分；共同任务+1分另计。',scoreGuideSafety:'删除相关内容或投票后，将收回对应积分。积分按注册国家累计。',scoreRankWeek:'本周国家排名',scoreRankMonth:'本月国家排名',scoreRankAll:'累计国家排名'},
+es:{scorePostHint:'Publicar +2 pts',scoreCommentHint:'Comentar +1 pt',scoreVoteHint:'Votar +1 pt',scoreAnswerHint:'Responder +2 pts',scoreGuideTitle:'🌍 Cómo ganar puntos para tu país',scoreGuidePost:'Crear una publicación: +2 pts, una vez al día',scoreGuideComment:'Comentar: +1 pt, hasta 3 veces al día (no en publicaciones propias; una vez por publicación)',scoreGuideVote:'Votar en una encuesta mundial: +1 pt, hasta 3 veces al día',scoreGuideAnswer:'Responder a la pregunta de otro miembro: +2 pts, hasta 2 veces al día',scoreGuideDaily:'Las actividades generales tienen un límite de 8 puntos diarios. La misión conjunta de +1 es independiente.',scoreGuideSafety:'Los puntos se retiran si se elimina el contenido o voto correspondiente. Se suman al país registrado.',scoreRankWeek:'Clasificación de esta semana',scoreRankMonth:'Clasificación de este mes',scoreRankAll:'Clasificación acumulada'},
+vi:{scorePostHint:'Đăng bài +2 điểm',scoreCommentHint:'Bình luận +1 điểm',scoreVoteHint:'Bình chọn +1 điểm',scoreAnswerHint:'Trả lời +2 điểm',scoreGuideTitle:'🌍 Cách nhận điểm cho quốc gia',scoreGuidePost:'Đăng bài: +2 điểm, 1 lần mỗi ngày',scoreGuideComment:'Bình luận: +1 điểm, tối đa 3 lần/ngày (không tính bài của mình; mỗi bài chỉ 1 lần)',scoreGuideVote:'Tham gia bình chọn thế giới: +1 điểm, tối đa 3 lần/ngày',scoreGuideAnswer:'Trả lời câu hỏi của thành viên khác: +2 điểm, tối đa 2 lần/ngày',scoreGuideDaily:'Hoạt động thông thường tối đa 8 điểm/ngày. Nhiệm vụ chung +1 điểm được tính riêng.',scoreGuideSafety:'Điểm bị thu hồi nếu nội dung hoặc lượt bình chọn liên quan bị xóa. Điểm tính theo quốc gia đã đăng ký.',scoreRankWeek:'Xếp hạng quốc gia tuần này',scoreRankMonth:'Xếp hạng quốc gia tháng này',scoreRankAll:'Xếp hạng tích lũy'},
+fr:{scorePostHint:'Publication +2 pts',scoreCommentHint:'Commentaire +1 pt',scoreVoteHint:'Vote +1 pt',scoreAnswerHint:'Réponse +2 pts',scoreGuideTitle:'🌍 Comment gagner des points pour son pays',scoreGuidePost:'Créer une publication : +2 pts, une fois par jour',scoreGuideComment:'Commenter : +1 pt, jusqu’à 3 fois par jour (hors ses propres publications ; une fois par publication)',scoreGuideVote:'Participer à un vote mondial : +1 pt, jusqu’à 3 fois par jour',scoreGuideAnswer:'Répondre à la question d’un autre membre : +2 pts, jusqu’à 2 fois par jour',scoreGuideDaily:'Les activités générales sont limitées à 8 points par jour. La mission commune de +1 point est séparée.',scoreGuideSafety:'Les points sont retirés si le contenu ou le vote associé est supprimé. Ils sont attribués au pays enregistré.',scoreRankWeek:'Classement de la semaine',scoreRankMonth:'Classement du mois',scoreRankAll:'Classement cumulé'},
+de:{scorePostHint:'Beitrag +2 Pkt.',scoreCommentHint:'Kommentar +1 Pkt.',scoreVoteHint:'Abstimmung +1 Pkt.',scoreAnswerHint:'Antwort +2 Pkt.',scoreGuideTitle:'🌍 So sammelst du Länderpunkte',scoreGuidePost:'Beitrag erstellen: +2 Punkte, einmal täglich',scoreGuideComment:'Kommentieren: +1 Punkt, bis zu 3-mal täglich (nicht unter eigenen Beiträgen; einmal pro Beitrag)',scoreGuideVote:'An einer weltweiten Abstimmung teilnehmen: +1 Punkt, bis zu 3-mal täglich',scoreGuideAnswer:'Die Frage eines anderen Mitglieds beantworten: +2 Punkte, bis zu 2-mal täglich',scoreGuideDaily:'Allgemeine Aktivitäten sind auf 8 Punkte pro Tag begrenzt. Die gemeinsame Mission (+1) zählt separat.',scoreGuideSafety:'Punkte werden abgezogen, wenn der zugehörige Inhalt oder die Stimme gelöscht wird. Sie zählen für dein registriertes Land.',scoreRankWeek:'Länderrangliste dieser Woche',scoreRankMonth:'Länderrangliste dieses Monats',scoreRankAll:'Gesamtrangliste'},
+pt:{scorePostHint:'Publicação +2 pts',scoreCommentHint:'Comentário +1 pt',scoreVoteHint:'Voto +1 pt',scoreAnswerHint:'Resposta +2 pts',scoreGuideTitle:'🌍 Como ganhar pontos para seu país',scoreGuidePost:'Criar publicação: +2 pts, uma vez por dia',scoreGuideComment:'Comentar: +1 pt, até 3 vezes por dia (não vale em publicação própria; uma vez por publicação)',scoreGuideVote:'Participar de votação mundial: +1 pt, até 3 vezes por dia',scoreGuideAnswer:'Responder à pergunta de outro membro: +2 pts, até 2 vezes por dia',scoreGuideDaily:'As atividades gerais têm limite de 8 pontos por dia. A missão conjunta de +1 é separada.',scoreGuideSafety:'Os pontos são retirados se o conteúdo ou voto relacionado for excluído. A pontuação usa o país cadastrado.',scoreRankWeek:'Ranking dos países desta semana',scoreRankMonth:'Ranking dos países deste mês',scoreRankAll:'Ranking acumulado'},
+hi:{scorePostHint:'पोस्ट +2 अंक',scoreCommentHint:'टिप्पणी +1 अंक',scoreVoteHint:'वोट +1 अंक',scoreAnswerHint:'जवाब +2 अंक',scoreGuideTitle:'🌍 अपने देश के लिए अंक कैसे पाएं',scoreGuidePost:'पोस्ट बनाएं: दिन में एक बार, +2 अंक',scoreGuideComment:'टिप्पणी: दिन में अधिकतम 3 बार, हर बार +1 (अपनी पोस्ट पर नहीं; प्रति पोस्ट एक बार)',scoreGuideVote:'विश्व मतदान में भाग लें: दिन में अधिकतम 3 बार, हर बार +1',scoreGuideAnswer:'किसी अन्य सदस्य के प्रश्न का जवाब दें: दिन में अधिकतम 2 बार, हर बार +2',scoreGuideDaily:'सामान्य गतिविधियों से प्रतिदिन अधिकतम 8 अंक। संयुक्त मिशन का +1 अंक अलग है।',scoreGuideSafety:'संबंधित सामग्री या वोट हटाने पर अंक वापस ले लिए जाएंगे। अंक पंजीकृत देश को मिलेंगे।',scoreRankWeek:'इस सप्ताह देश रैंकिंग',scoreRankMonth:'इस महीने देश रैंकिंग',scoreRankAll:'कुल देश रैंकिंग'},
+ar:{scorePostHint:'منشور +2 نقطة',scoreCommentHint:'تعليق +1 نقطة',scoreVoteHint:'تصويت +1 نقطة',scoreAnswerHint:'إجابة +2 نقطة',scoreGuideTitle:'🌍 كيفية كسب نقاط لبلدك',scoreGuidePost:'إنشاء منشور: +2 نقطة، مرة واحدة يومياً',scoreGuideComment:'التعليق: +1 نقطة، حتى 3 مرات يومياً (ليس على منشورك؛ مرة واحدة لكل منشور)',scoreGuideVote:'المشاركة في تصويت عالمي: +1 نقطة، حتى 3 مرات يومياً',scoreGuideAnswer:'الإجابة عن سؤال عضو آخر: +2 نقطة، حتى مرتين يومياً',scoreGuideDaily:'الأنشطة العامة بحد أقصى 8 نقاط يومياً. المهمة المشتركة +1 نقطة منفصلة.',scoreGuideSafety:'تُسحب النقاط إذا حُذف المحتوى أو التصويت المرتبط. تُحتسب النقاط لبلدك المسجل.',scoreRankWeek:'ترتيب البلدان هذا الأسبوع',scoreRankMonth:'ترتيب البلدان هذا الشهر',scoreRankAll:'الترتيب الإجمالي'},
+ru:{scorePostHint:'Пост +2',scoreCommentHint:'Комментарий +1',scoreVoteHint:'Голос +1',scoreAnswerHint:'Ответ +2',scoreGuideTitle:'🌍 Как получать очки для своей страны',scoreGuidePost:'Публикация: +2 очка, один раз в день',scoreGuideComment:'Комментарий: +1 очко, до 3 раз в день (не к собственной публикации; один раз на публикацию)',scoreGuideVote:'Участие в мировом голосовании: +1 очко, до 3 раз в день',scoreGuideAnswer:'Ответ на вопрос другого участника: +2 очка, до 2 раз в день',scoreGuideDaily:'За обычные действия можно получить не более 8 очков в день. Совместная миссия (+1) считается отдельно.',scoreGuideSafety:'Очки аннулируются при удалении связанного контента или голоса. Они начисляются стране из профиля.',scoreRankWeek:'Рейтинг стран за неделю',scoreRankMonth:'Рейтинг стран за месяц',scoreRankAll:'Общий рейтинг стран'},
+id:{scorePostHint:'Posting +2 poin',scoreCommentHint:'Komentar +1 poin',scoreVoteHint:'Voting +1 poin',scoreAnswerHint:'Jawaban +2 poin',scoreGuideTitle:'🌍 Cara mendapatkan poin untuk negara',scoreGuidePost:'Buat postingan: +2 poin, sekali sehari',scoreGuideComment:'Komentar: +1 poin, maksimal 3 kali sehari (bukan pada postingan sendiri; sekali per postingan)',scoreGuideVote:'Ikut pemungutan suara dunia: +1 poin, maksimal 3 kali sehari',scoreGuideAnswer:'Jawab pertanyaan anggota lain: +2 poin, maksimal 2 kali sehari',scoreGuideDaily:'Aktivitas umum dibatasi 8 poin per hari. Misi bersama +1 dihitung terpisah.',scoreGuideSafety:'Poin dibatalkan jika konten atau suara terkait dihapus. Poin masuk ke negara yang terdaftar.',scoreRankWeek:'Peringkat negara minggu ini',scoreRankMonth:'Peringkat negara bulan ini',scoreRankAll:'Peringkat keseluruhan'},
+bn:{scorePostHint:'পোস্ট +২ পয়েন্ট',scoreCommentHint:'মন্তব্য +১ পয়েন্ট',scoreVoteHint:'ভোট +১ পয়েন্ট',scoreAnswerHint:'উত্তর +২ পয়েন্ট',scoreGuideTitle:'🌍 দেশের জন্য পয়েন্ট অর্জনের নিয়ম',scoreGuidePost:'পোস্ট তৈরি: দিনে ১ বার, +২ পয়েন্ট',scoreGuideComment:'মন্তব্য: দিনে সর্বোচ্চ ৩ বার, প্রতিবার +১ (নিজের পোস্টে নয়; প্রতি পোস্টে একবার)',scoreGuideVote:'বিশ্ব ভোটে অংশগ্রহণ: দিনে সর্বোচ্চ ৩ বার, প্রতিবার +১',scoreGuideAnswer:'অন্য সদস্যের প্রশ্নের উত্তর: দিনে সর্বোচ্চ ২ বার, প্রতিবার +২',scoreGuideDaily:'সাধারণ কার্যক্রমে দিনে সর্বোচ্চ ৮ পয়েন্ট। যৌথ মিশনের +১ আলাদা।',scoreGuideSafety:'সম্পর্কিত কনটেন্ট বা ভোট মুছে ফেললে পয়েন্ট ফেরত নেওয়া হবে। নিবন্ধিত দেশের হিসাবে পয়েন্ট যোগ হবে।',scoreRankWeek:'এই সপ্তাহের দেশভিত্তিক র‍্যাঙ্কিং',scoreRankMonth:'এই মাসের দেশভিত্তিক র‍্যাঙ্কিং',scoreRankAll:'সর্বমোট দেশভিত্তিক র‍্যাঙ্কিং'},
+tr:{scorePostHint:'Gönderi +2 puan',scoreCommentHint:'Yorum +1 puan',scoreVoteHint:'Oy +1 puan',scoreAnswerHint:'Yanıt +2 puan',scoreGuideTitle:'🌍 Ülken için nasıl puan kazanırsın?',scoreGuidePost:'Gönderi oluştur: günde 1 kez, +2 puan',scoreGuideComment:'Yorum: günde en fazla 3 kez, her biri +1 (kendi gönderin hariç; gönderi başına bir kez)',scoreGuideVote:'Dünya oylamasına katıl: günde en fazla 3 kez, her biri +1',scoreGuideAnswer:'Başka bir üyenin sorusunu yanıtla: günde en fazla 2 kez, her biri +2',scoreGuideDaily:'Genel etkinliklerden günde en fazla 8 puan alınır. Ortak görevdeki +1 puan ayrıdır.',scoreGuideSafety:'İlgili içerik veya oy silinirse puan geri alınır. Puanlar kayıtlı ülkeye eklenir.',scoreRankWeek:'Bu haftanın ülke sıralaması',scoreRankMonth:'Bu ayın ülke sıralaması',scoreRankAll:'Genel ülke sıralaması'},
+th:{scorePostHint:'โพสต์ +2 คะแนน',scoreCommentHint:'ความคิดเห็น +1 คะแนน',scoreVoteHint:'โหวต +1 คะแนน',scoreAnswerHint:'คำตอบ +2 คะแนน',scoreGuideTitle:'🌍 วิธีรับคะแนนให้ประเทศของคุณ',scoreGuidePost:'สร้างโพสต์: วันละ 1 ครั้ง ได้ +2 คะแนน',scoreGuideComment:'แสดงความคิดเห็น: สูงสุด 3 ครั้งต่อวัน ครั้งละ +1 (ไม่รวมโพสต์ของตนเอง และได้ครั้งเดียวต่อโพสต์)',scoreGuideVote:'ร่วมโหวตระดับโลก: สูงสุด 3 ครั้งต่อวัน ครั้งละ +1',scoreGuideAnswer:'ตอบคำถามของสมาชิกคนอื่น: สูงสุด 2 ครั้งต่อวัน ครั้งละ +2',scoreGuideDaily:'กิจกรรมทั่วไปได้สูงสุด 8 คะแนนต่อวัน ส่วนภารกิจร่วม +1 คะแนนนับแยกต่างหาก',scoreGuideSafety:'เรียกคืนคะแนนเมื่อลบเนื้อหาหรือการโหวตที่เกี่ยวข้อง คะแนนนับตามประเทศที่ลงทะเบียน',scoreRankWeek:'อันดับประเทศประจำสัปดาห์',scoreRankMonth:'อันดับประเทศประจำเดือน',scoreRankAll:'อันดับประเทศสะสม'},
+it:{scorePostHint:'Post +2 pt',scoreCommentHint:'Commento +1 pt',scoreVoteHint:'Voto +1 pt',scoreAnswerHint:'Risposta +2 pt',scoreGuideTitle:'🌍 Come guadagnare punti per il proprio Paese',scoreGuidePost:'Crea un post: +2 pt, una volta al giorno',scoreGuideComment:'Commenta: +1 pt, fino a 3 volte al giorno (non sui propri post; una volta per post)',scoreGuideVote:'Partecipa a un sondaggio mondiale: +1 pt, fino a 3 volte al giorno',scoreGuideAnswer:'Rispondi alla domanda di un altro membro: +2 pt, fino a 2 volte al giorno',scoreGuideDaily:'Le attività generali hanno un limite di 8 punti al giorno. La missione comune da +1 è separata.',scoreGuideSafety:'I punti vengono revocati se il contenuto o il voto collegato viene eliminato. Sono assegnati al Paese registrato.',scoreRankWeek:'Classifica dei Paesi di questa settimana',scoreRankMonth:'Classifica dei Paesi di questo mese',scoreRankAll:'Classifica complessiva'},
+nl:{scorePostHint:'Bericht +2 pt',scoreCommentHint:'Reactie +1 pt',scoreVoteHint:'Stem +1 pt',scoreAnswerHint:'Antwoord +2 pt',scoreGuideTitle:'🌍 Zo verdien je punten voor je land',scoreGuidePost:'Bericht plaatsen: +2 pt, eenmaal per dag',scoreGuideComment:'Reageren: +1 pt, maximaal 3 keer per dag (niet op eigen berichten; eenmaal per bericht)',scoreGuideVote:'Meedoen aan een wereldwijde stemming: +1 pt, maximaal 3 keer per dag',scoreGuideAnswer:'De vraag van een ander lid beantwoorden: +2 pt, maximaal 2 keer per dag',scoreGuideDaily:'Algemene activiteiten leveren maximaal 8 punten per dag op. De gezamenlijke missie van +1 telt apart.',scoreGuideSafety:'Punten worden ingetrokken als de bijbehorende inhoud of stem wordt verwijderd. Punten tellen mee voor je geregistreerde land.',scoreRankWeek:'Landenranglijst deze week',scoreRankMonth:'Landenranglijst deze maand',scoreRankAll:'Totale landenranglijst'},
+pl:{scorePostHint:'Post +2 pkt',scoreCommentHint:'Komentarz +1 pkt',scoreVoteHint:'Głos +1 pkt',scoreAnswerHint:'Odpowiedź +2 pkt',scoreGuideTitle:'🌍 Jak zdobywać punkty dla swojego kraju',scoreGuidePost:'Utwórz post: +2 pkt, raz dziennie',scoreGuideComment:'Komentarz: +1 pkt, maks. 3 razy dziennie (nie pod własnym postem; raz na post)',scoreGuideVote:'Weź udział w głosowaniu światowym: +1 pkt, maks. 3 razy dziennie',scoreGuideAnswer:'Odpowiedz na pytanie innego członka: +2 pkt, maks. 2 razy dziennie',scoreGuideDaily:'Za zwykłe aktywności można zdobyć maksymalnie 8 punktów dziennie. Wspólna misja +1 jest liczona osobno.',scoreGuideSafety:'Punkty są cofane po usunięciu powiązanej treści lub głosu. Są przypisywane do zarejestrowanego kraju.',scoreRankWeek:'Ranking krajów w tym tygodniu',scoreRankMonth:'Ranking krajów w tym miesiącu',scoreRankAll:'Ranking łączny'},
+tl:{scorePostHint:'Post +2 puntos',scoreCommentHint:'Komento +1 punto',scoreVoteHint:'Boto +1 punto',scoreAnswerHint:'Sagot +2 puntos',scoreGuideTitle:'🌍 Paano makakuha ng puntos para sa bansa',scoreGuidePost:'Gumawa ng post: +2 puntos, isang beses bawat araw',scoreGuideComment:'Magkomento: +1 punto, hanggang 3 beses bawat araw (hindi sa sariling post; isang beses bawat post)',scoreGuideVote:'Bumoto sa pandaigdigang poll: +1 punto, hanggang 3 beses bawat araw',scoreGuideAnswer:'Sagutin ang tanong ng ibang miyembro: +2 puntos, hanggang 2 beses bawat araw',scoreGuideDaily:'Hanggang 8 puntos bawat araw mula sa karaniwang aktibidad. Hiwalay ang +1 sa pangkatang misyon.',scoreGuideSafety:'Babawiin ang puntos kapag binura ang kaugnay na nilalaman o boto. Sa rehistradong bansa idaragdag ang puntos.',scoreRankWeek:'Ranggo ng mga bansa ngayong linggo',scoreRankMonth:'Ranggo ng mga bansa ngayong buwan',scoreRankAll:'Kabuuang ranggo ng mga bansa'}
+};
+Object.entries(UI_COUNTRY_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
+
+
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
@@ -6119,12 +6145,13 @@ if (currentUser) {
   }
 }
 
-        const [pRes, cRes, vRes, qRes, chRes] = await Promise.all([
+        const [pRes, cRes, vRes, qRes, chRes, cpRes] = await Promise.all([
           sb.from('posts').select('*, profiles!author_id(nickname, country_code)').neq('service_type', 'news').order('created_at', { ascending: false }).limit(80),
           sb.from('comments').select('*, profiles!author_id(nickname, country_code)').order('created_at', { ascending: true }).limit(250),
           sb.from('votes').select('*, profiles!author_id(nickname, country_code), vote_options(*)').order('created_at', { ascending: false }).limit(20),
           sb.from('questions').select('*, profiles!author_id(nickname, country_code), answers(*, profiles!author_id(nickname, country_code))').order('created_at', { ascending: false }).limit(40),
-          sb.from('challenge_logs').select('*').order('created_at', { ascending: false }).limit(200)
+          sb.from('challenge_logs').select('*').order('created_at', { ascending: false }).limit(5000),
+          sb.from('country_competition_points').select('*').order('created_at', { ascending: false }).limit(5000)
         ]);
         if (pRes.error) throw pRes.error;
 
@@ -6134,6 +6161,8 @@ if (currentUser) {
         dataStore.votes = vRes.data || [];
         dataStore.questions = qRes.data || [];
         dataStore.challengeLogs = chRes.data || [];
+        if (cpRes.error && !/does not exist|schema cache/i.test(cpRes.error.message || '')) console.warn('국가 경쟁 점수 불러오기 실패:', cpRes.error);
+        dataStore.countryCompetitionPoints = cpRes.data || [];
 
         await loadPublicLocalVerification();
 
@@ -8448,13 +8477,28 @@ function renderGood() {
   applyBoardViewMode('good_thing', 'goodGrid');
 }
     function renderChallenge() {
-      const byC = {};
-      dataStore.challengeLogs.forEach(l => { byC[l.country_code] = (byC[l.country_code]||0) + l.points; });
-      const sorted = Object.entries(byC).sort((a,b)=>b[1]-a[1]).slice(0,10);
-      document.getElementById('challengeCountryRank').innerHTML = sorted.length ? sorted.map(([code,pts],i) => `<div style="display:flex;justify-content:space-between;padding:8px;border-radius:10px;background:var(--surface-2);"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${getLocalizedCountryName(code)}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:0.84rem;color:var(--muted);">' + escapeHtml(ui('challengeNoRecords')) + '</div>';
-      const my = currentUser ? dataStore.challengeLogs.filter(l => l.user_id === currentUser.id) : [];
-      document.getElementById('challengeMyLogs').innerHTML = my.slice(0,10).map(l => `<div style="font-size:0.84rem;padding:6px 0;border-bottom:1px solid var(--border);">${COUNTRY_MAP[l.country_code]?.flag||''} +${l.points} pt</div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">' + escapeHtml(ui('challengeNoRecords')) + '</div>';
-    }
+  const missionRows = (dataStore.challengeLogs || []).map(row => ({country_code:row.country_code,user_id:row.user_id,points:Number(row.points)||0,created_at:row.created_at,activity_type:'mission'}));
+  const activityRows = (dataStore.countryCompetitionPoints || []).map(row => ({country_code:row.country_code,user_id:row.user_id,points:Number(row.points)||0,created_at:row.created_at,activity_type:row.activity_type}));
+  const rows = [...missionRows, ...activityRows];
+  const now = new Date();
+  const weekStart = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+  const weekday = weekStart.getUTCDay() || 7;
+  weekStart.setUTCDate(weekStart.getUTCDate()-weekday+1);
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),1));
+  const sumByCountry = list => {
+    const totals = {};
+    list.forEach(row => { if(row.country_code) totals[row.country_code]=(totals[row.country_code]||0)+row.points; });
+    return Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  };
+  const renderRank = (key, ranking) => `<div style="margin-bottom:10px;"><div style="font-size:.82rem;font-weight:800;margin:2px 0 7px;" data-i18n="${key}">${escapeHtml(ui(key))}</div>${ranking.length ? ranking.map(([code,pts],i)=>`<div style="display:flex;justify-content:space-between;padding:7px 8px;margin-bottom:5px;border-radius:9px;background:var(--surface-2);font-size:.84rem;"><span>#${i+1} · ${COUNTRY_MAP[code]?.flag||''} ${escapeHtml(getLocalizedCountryName(code))}</span><strong>${pts.toLocaleString()} pt</strong></div>`).join('') : '<div style="font-size:.8rem;color:var(--muted);padding:4px 0;">'+escapeHtml(ui('challengeNoRecords'))+'</div>'}</div>`;
+  document.getElementById('challengeCountryRank').innerHTML =
+    renderRank('scoreRankWeek',sumByCountry(rows.filter(r=>new Date(r.created_at)>=weekStart))) +
+    renderRank('scoreRankMonth',sumByCountry(rows.filter(r=>new Date(r.created_at)>=monthStart))) +
+    renderRank('scoreRankAll',sumByCountry(rows));
+  const activityNames = {mission:ui('btnJoinChallenge'),post:ui('scorePostHint'),comment:ui('scoreCommentHint'),vote:ui('scoreVoteHint'),answer:ui('scoreAnswerHint')};
+  const mine=rows.filter(row=>currentUser&&row.user_id===currentUser.id).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,12);
+  document.getElementById('challengeMyLogs').innerHTML=mine.map(row=>`<div style="font-size:.82rem;padding:7px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;"><span>${COUNTRY_MAP[row.country_code]?.flag||''} ${escapeHtml(activityNames[row.activity_type]||row.activity_type)}</span><strong>+${row.points} pt</strong></div>`).join('') || '<div style="font-size:0.84rem;color:var(--muted);">'+escapeHtml(ui('challengeNoRecords'))+'</div>';
+}
     
 // WORLD CHALLENGE 오늘 참여 상태 확인
 async function updateChallengeButton() {
