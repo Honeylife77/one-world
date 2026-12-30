@@ -664,6 +664,16 @@
     .card-mood-ocean { background: linear-gradient(145deg, var(--surface-solid), var(--primary-soft)); border-color: var(--primary); }
     .card-mood-highlight { border: 2px solid var(--primary); }
     .card-mood-glass, .card-mood-paper, .card-mood-mint, .card-mood-midnight { position: relative; isolation: isolate; overflow: hidden; }
+    .card-mood-solid-blue { background:#dbeafe; color:#1e3a8a; border-color:#93c5fd; }
+    .card-mood-solid-purple { background:#ede9fe; color:#4c1d95; border-color:#c4b5fd; }
+    .card-mood-solid-green { background:#dcfce7; color:#14532d; border-color:#86efac; }
+    .card-mood-solid-rose { background:#ffe4e6; color:#881337; border-color:#fda4af; }
+    .card-mood-solid-charcoal { background:#30343b; color:#f8fafc; border-color:#596273; }
+    .card-mood-solid-charcoal .muted, .card-mood-solid-charcoal .post-meta { color:#cbd5e1; }
+    .card-mood-solid-blue .muted, .card-mood-solid-blue .post-meta { color:#1d4ed8; }
+    .card-mood-solid-purple .muted, .card-mood-solid-purple .post-meta { color:#6d28d9; }
+    .card-mood-solid-green .muted, .card-mood-solid-green .post-meta { color:#166534; }
+    .card-mood-solid-rose .muted, .card-mood-solid-rose .post-meta { color:#9f1239; }
     .card-mood-glass { background: linear-gradient(135deg, rgba(255,255,255,.78), var(--surface-solid) 48%, rgba(125,211,252,.16)); border-color: rgba(148,163,184,.48); }
     .card-mood-glass::before { content:""; position:absolute; inset:-35%; z-index:0; pointer-events:none; background: repeating-linear-gradient(135deg, transparent 0 25px, rgba(255,255,255,.22) 26px 29px, transparent 30px 58px); transform:rotate(-4deg); opacity:.9; }
     .card-mood-paper { background: linear-gradient(145deg, var(--surface-solid), rgba(180,150,105,.13)); border-color: rgba(180,150,105,.38); }
@@ -1793,10 +1803,10 @@
 </div>
         <input id="compTitle" class="input" data-i18n-ph="phCompTitle" placeholder="제목을 입력하세요..." oninput="onComposerInput()" required />
         <div id="richToolsWrap" style="display:none;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;"><label style="font-size:0.75rem;font-weight:700;white-space:nowrap;" data-i18n="lblCardMood">카드 분위기:</label><select id="compMood" class="select"><option value="default" data-i18n="moodDefault">기본 깔끔 카드</option><option value="warm" data-i18n="moodWarm">따뜻한 감성 카드</option><option value="ocean" data-i18n="moodOcean">시원한 오션 카드</option><option value="highlight" data-i18n="moodHighlight">강조 테두리 카드</option><option value="glass" data-i18n="moodGlass">투명한 유리 사선 카드</option><option value="paper" data-i18n="moodPaper">차분한 종이 질감 카드</option><option value="mint" data-i18n="moodMint">산뜻한 민트 카드</option><option value="midnight" data-i18n="moodMidnight">미드나이트 카드</option></select></div>
+          <div style="display:flex;align-items:center;gap:8px;"><label style="font-size:0.75rem;font-weight:700;white-space:nowrap;" data-i18n="lblCardMood">카드 분위기:</label><select id="compMood" class="select"><option value="default" data-i18n="moodDefault">기본 깔끔 카드</option><option value="warm" data-i18n="moodWarm">따뜻한 감성 카드</option><option value="ocean" data-i18n="moodOcean">시원한 오션 카드</option><option value="highlight" data-i18n="moodHighlight">강조 테두리 카드</option><option value="glass" data-i18n="moodGlass">투명한 유리 사선 카드</option><option value="paper" data-i18n="moodPaper">차분한 종이 질감 카드</option><option value="mint" data-i18n="moodMint">산뜻한 민트 카드</option><option value="midnight" data-i18n="moodMidnight">미드나이트 카드</option><option value="solid-blue" data-i18n="moodSolidBlue">단색 블루 카드</option><option value="solid-purple" data-i18n="moodSolidPurple">단색 퍼플 카드</option><option value="solid-green" data-i18n="moodSolidGreen">단색 그린 카드</option><option value="solid-rose" data-i18n="moodSolidRose">단색 로즈 카드</option><option value="solid-charcoal" data-i18n="moodSolidCharcoal">단색 차콜 카드</option></select></div>
           <div class="rt-toolbar" aria-label="게시글 꾸미기 도구">
           <div class="rt-tool-group" aria-label="글자 서식"><button type="button" class="rt-btn" title="굵게" onclick="wrapSelection('**','**')"><b>B</b></button><button type="button" class="rt-btn" title="기울임" onclick="wrapSelection('*','*')"><i>I</i></button><button type="button" class="rt-btn" title="밑줄" onclick="wrapSelection('__','__')"><u>U</u></button><button type="button" class="rt-btn" title="취소선" onclick="wrapSelection('~~','~~')"><s>S</s></button><button type="button" class="rt-btn" title="형광펜" onclick="wrapSelection('==','==')">🖍️</button><button type="button" class="rt-btn" title="파란 글자" onclick="wrapSelection('[color=#2563eb]','[/color]')" style="color:#2563eb;">🔵</button><button type="button" class="rt-btn" title="빨간 글자" onclick="wrapSelection('[color=#e11d48]','[/color]')" style="color:#e11d48;">🔴</button></div>
-          <div class="rt-tool-group" aria-label="문단 꾸미기"><button type="button" class="rt-btn" title="인용문" data-i18n-title="rtQuote" onclick="wrapSelection('\n> ','\n')">❝ <span data-i18n="rtQuote">인용</span></button><button type="button" class="rt-btn" title="강조 상자" data-i18n-title="rtBox" onclick="wrapSelection('[box]\n','\n[/box]')">📦 <span data-i18n="rtBox">상자</span></button><button type="button" class="rt-btn" title="글머리 기호" data-i18n-title="rtBullet" onclick="insertComposerLine('• ')">• <span data-i18n="rtBullet">목록</span></button><button type="button" class="rt-btn" title="번호 목록" data-i18n-title="rtNumbered" onclick="insertComposerLine('1. ')">1. <span data-i18n="rtNumbered">목록</span></button><button type="button" class="rt-btn" title="구분선" data-i18n-title="rtDivider" onclick="insertComposerLine('\n────────────\n')">➖ <span data-i18n="rtDivider">구분선</span></button><button type="button" class="rt-btn" title="줄 바꿈" data-i18n-title="rtLineBreak" onclick="insertComposerLine('\n')">↵ <span data-i18n="rtLineBreak">줄바꿈</span></button></div>
+          <div class="rt-tool-group" aria-label="문단 꾸미기"><button type="button" class="rt-btn" title="인용문" data-i18n-title="rtQuote" onclick="wrapSelection('\n> ','\n')">❝ <span data-i18n="rtQuote">인용</span></button><button type="button" class="rt-btn" title="강조 상자" data-i18n-title="rtBox" onclick="wrapSelection('[box]\n','\n[/box]')">📦 <span data-i18n="rtBox">상자</span></button><button type="button" class="rt-btn" title="글머리 기호" data-i18n-title="rtBullet" onclick="insertComposerLine('• ')">• <span data-i18n="rtBullet">목록</span></button><button type="button" class="rt-btn" title="번호 목록" data-i18n-title="rtNumbered" onclick="insertComposerLine('1. ')">1. <span data-i18n="rtNumbered">목록</span></button><button type="button" class="rt-btn" title="구분선" data-i18n-title="rtDivider" onclick="insertComposerLine('\n────────────\n')">➖ <span data-i18n="rtDivider">구분선</span></button></div>
           <div class="rt-emoji-heading">😊 <span data-i18n="rtEmoji">이모티콘</span></div><div class="rt-emoji-grid"><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('👋')" aria-label="이모티콘 👋" title="👋">👋</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😊')" aria-label="이모티콘 😊" title="😊">😊</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😂')" aria-label="이모티콘 😂" title="😂">😂</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🤣')" aria-label="이모티콘 🤣" title="🤣">🤣</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🥰')" aria-label="이모티콘 🥰" title="🥰">🥰</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😍')" aria-label="이모티콘 😍" title="😍">😍</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('❤️')" aria-label="이모티콘 ❤️" title="❤️">❤️</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('💕')" aria-label="이모티콘 💕" title="💕">💕</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😭')" aria-label="이모티콘 😭" title="😭">😭</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('👍')" aria-label="이모티콘 👍" title="👍">👍</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🙏')" aria-label="이모티콘 🙏" title="🙏">🙏</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('👏')" aria-label="이모티콘 👏" title="👏">👏</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🙌')" aria-label="이모티콘 🙌" title="🙌">🙌</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🎉')" aria-label="이모티콘 🎉" title="🎉">🎉</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🔥')" aria-label="이모티콘 🔥" title="🔥">🔥</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('💯')" aria-label="이모티콘 💯" title="💯">💯</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😎')" aria-label="이모티콘 😎" title="😎">😎</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('😘')" aria-label="이모티콘 😘" title="😘">😘</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('💪')" aria-label="이모티콘 💪" title="💪">💪</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🤔')" aria-label="이모티콘 🤔" title="🤔">🤔</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('🌍')" aria-label="이모티콘 🌍" title="🌍">🌍</button><button type="button" class="rt-btn rt-emoji-btn" onclick="insertEmoji('✈️')" aria-label="이모티콘 ✈️" title="✈️">✈️</button></div>
         </div>
         </div>
@@ -4501,12 +4511,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "목록",
     "rtNumbered": "번호 목록",
     "rtDivider": "구분선",
-    "rtLineBreak": "줄바꿈",
     "rtEmoji": "이모티콘",
     "moodGlass": "투명한 유리 사선 카드",
     "moodPaper": "차분한 종이 질감 카드",
     "moodMint": "산뜻한 민트 카드",
-    "moodMidnight": "미드나이트 카드"
+    "moodMidnight": "미드나이트 카드",
+    "moodSolidBlue": "단색 블루 카드",
+    "moodSolidPurple": "단색 퍼플 카드",
+    "moodSolidGreen": "단색 그린 카드",
+    "moodSolidRose": "단색 로즈 카드",
+    "moodSolidCharcoal": "단색 차콜 카드"
   },
   "en": {
     "rtQuote": "Quote",
@@ -4514,12 +4528,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Bullets",
     "rtNumbered": "Numbered list",
     "rtDivider": "Divider",
-    "rtLineBreak": "Line break",
     "rtEmoji": "Emoji",
     "moodGlass": "Glass diagonal",
     "moodPaper": "Paper texture",
     "moodMint": "Fresh mint",
-    "moodMidnight": "Midnight"
+    "moodMidnight": "Midnight",
+    "moodSolidBlue": "Solid blue card",
+    "moodSolidPurple": "Solid purple card",
+    "moodSolidGreen": "Solid green card",
+    "moodSolidRose": "Solid rose card",
+    "moodSolidCharcoal": "Solid charcoal card"
   },
   "ja": {
     "rtQuote": "引用",
@@ -4527,12 +4545,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "箇条書き",
     "rtNumbered": "番号付きリスト",
     "rtDivider": "区切り線",
-    "rtLineBreak": "改行",
     "rtEmoji": "絵文字",
     "moodGlass": "透明ガラス斜線カード",
     "moodPaper": "落ち着いた紙質カード",
     "moodMint": "爽やかミントカード",
-    "moodMidnight": "ミッドナイトカード"
+    "moodMidnight": "ミッドナイトカード",
+    "moodSolidBlue": "ブルー単色カード",
+    "moodSolidPurple": "パープル単色カード",
+    "moodSolidGreen": "グリーン単色カード",
+    "moodSolidRose": "ローズ単色カード",
+    "moodSolidCharcoal": "チャコール単色カード"
   },
   "zh": {
     "rtQuote": "引用",
@@ -4540,12 +4562,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "项目符号",
     "rtNumbered": "编号列表",
     "rtDivider": "分隔线",
-    "rtLineBreak": "换行",
     "rtEmoji": "表情符号",
     "moodGlass": "透明玻璃斜纹卡片",
     "moodPaper": "纸质纹理卡片",
     "moodMint": "清新薄荷卡片",
-    "moodMidnight": "午夜卡片"
+    "moodMidnight": "午夜卡片",
+    "moodSolidBlue": "纯蓝色卡片",
+    "moodSolidPurple": "纯紫色卡片",
+    "moodSolidGreen": "纯绿色卡片",
+    "moodSolidRose": "纯玫瑰色卡片",
+    "moodSolidCharcoal": "纯炭灰色卡片"
   },
   "es": {
     "rtQuote": "Cita",
@@ -4553,12 +4579,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Viñetas",
     "rtNumbered": "Lista numerada",
     "rtDivider": "Separador",
-    "rtLineBreak": "Salto de línea",
     "rtEmoji": "Emojis",
     "moodGlass": "Cristal diagonal",
     "moodPaper": "Textura de papel",
     "moodMint": "Menta fresca",
-    "moodMidnight": "Medianoche"
+    "moodMidnight": "Medianoche",
+    "moodSolidBlue": "Tarjeta azul sólido",
+    "moodSolidPurple": "Tarjeta morada sólida",
+    "moodSolidGreen": "Tarjeta verde sólida",
+    "moodSolidRose": "Tarjeta rosa sólida",
+    "moodSolidCharcoal": "Tarjeta carbón sólida"
   },
   "vi": {
     "rtQuote": "Trích dẫn",
@@ -4566,12 +4596,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Danh sách dấu đầu dòng",
     "rtNumbered": "Danh sách đánh số",
     "rtDivider": "Đường phân cách",
-    "rtLineBreak": "Xuống dòng",
     "rtEmoji": "Biểu tượng cảm xúc",
     "moodGlass": "Thẻ kính trong suốt",
     "moodPaper": "Thẻ vân giấy",
     "moodMint": "Thẻ bạc hà tươi mát",
-    "moodMidnight": "Thẻ nửa đêm"
+    "moodMidnight": "Thẻ nửa đêm",
+    "moodSolidBlue": "Thẻ xanh dương đơn sắc",
+    "moodSolidPurple": "Thẻ tím đơn sắc",
+    "moodSolidGreen": "Thẻ xanh lá đơn sắc",
+    "moodSolidRose": "Thẻ hồng đơn sắc",
+    "moodSolidCharcoal": "Thẻ xám than đơn sắc"
   },
   "fr": {
     "rtQuote": "Citation",
@@ -4579,12 +4613,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Liste à puces",
     "rtNumbered": "Liste numérotée",
     "rtDivider": "Séparateur",
-    "rtLineBreak": "Saut de ligne",
     "rtEmoji": "Émojis",
     "moodGlass": "Verre diagonal",
     "moodPaper": "Texture papier",
     "moodMint": "Menthe fraîche",
-    "moodMidnight": "Minuit"
+    "moodMidnight": "Minuit",
+    "moodSolidBlue": "Carte bleu uni",
+    "moodSolidPurple": "Carte violet uni",
+    "moodSolidGreen": "Carte vert uni",
+    "moodSolidRose": "Carte rose uni",
+    "moodSolidCharcoal": "Carte charbon uni"
   },
   "de": {
     "rtQuote": "Zitat",
@@ -4592,12 +4630,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Aufzählung",
     "rtNumbered": "Nummerierte Liste",
     "rtDivider": "Trennlinie",
-    "rtLineBreak": "Zeilenumbruch",
     "rtEmoji": "Emojis",
     "moodGlass": "Transparentes Glas diagonal",
     "moodPaper": "Papierstruktur",
     "moodMint": "Frisches Mint",
-    "moodMidnight": "Mitternacht"
+    "moodMidnight": "Mitternacht",
+    "moodSolidBlue": "Einfarbige blaue Karte",
+    "moodSolidPurple": "Einfarbige violette Karte",
+    "moodSolidGreen": "Einfarbige grüne Karte",
+    "moodSolidRose": "Einfarbige rosafarbene Karte",
+    "moodSolidCharcoal": "Einfarbige anthrazitfarbene Karte"
   },
   "pt": {
     "rtQuote": "Citação",
@@ -4605,12 +4647,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Lista com marcadores",
     "rtNumbered": "Lista numerada",
     "rtDivider": "Divisor",
-    "rtLineBreak": "Quebra de linha",
     "rtEmoji": "Emojis",
     "moodGlass": "Vidro diagonal",
     "moodPaper": "Textura de papel",
     "moodMint": "Menta fresca",
-    "moodMidnight": "Meia-noite"
+    "moodMidnight": "Meia-noite",
+    "moodSolidBlue": "Cartão azul sólido",
+    "moodSolidPurple": "Cartão roxo sólido",
+    "moodSolidGreen": "Cartão verde sólido",
+    "moodSolidRose": "Cartão rosa sólido",
+    "moodSolidCharcoal": "Cartão carvão sólido"
   },
   "hi": {
     "rtQuote": "उद्धरण",
@@ -4618,12 +4664,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "बुलेट सूची",
     "rtNumbered": "क्रमांकित सूची",
     "rtDivider": "विभाजक",
-    "rtLineBreak": "पंक्ति बदलें",
     "rtEmoji": "इमोजी",
     "moodGlass": "पारदर्शी तिरछा ग्लास",
     "moodPaper": "कागज़ बनावट",
     "moodMint": "ताज़ा मिंट",
-    "moodMidnight": "मिडनाइट"
+    "moodMidnight": "मिडनाइट",
+    "moodSolidBlue": "सॉलिड नीला कार्ड",
+    "moodSolidPurple": "सॉलिड बैंगनी कार्ड",
+    "moodSolidGreen": "सॉलिड हरा कार्ड",
+    "moodSolidRose": "सॉलिड गुलाबी कार्ड",
+    "moodSolidCharcoal": "सॉलिड चारकोल कार्ड"
   },
   "ar": {
     "rtQuote": "اقتباس",
@@ -4631,12 +4681,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "قائمة نقطية",
     "rtNumbered": "قائمة مرقمة",
     "rtDivider": "فاصل",
-    "rtLineBreak": "سطر جديد",
     "rtEmoji": "رموز تعبيرية",
     "moodGlass": "زجاج شفاف مائل",
     "moodPaper": "ملمس ورقي",
     "moodMint": "نعناع منعش",
-    "moodMidnight": "منتصف الليل"
+    "moodMidnight": "منتصف الليل",
+    "moodSolidBlue": "بطاقة زرقاء موحدة",
+    "moodSolidPurple": "بطاقة بنفسجية موحدة",
+    "moodSolidGreen": "بطاقة خضراء موحدة",
+    "moodSolidRose": "بطاقة وردية موحدة",
+    "moodSolidCharcoal": "بطاقة فحمية موحدة"
   },
   "ru": {
     "rtQuote": "Цитата",
@@ -4644,12 +4698,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Маркированный список",
     "rtNumbered": "Нумерованный список",
     "rtDivider": "Разделитель",
-    "rtLineBreak": "Перенос строки",
     "rtEmoji": "Эмодзи",
     "moodGlass": "Прозрачное стекло с диагональю",
     "moodPaper": "Текстура бумаги",
     "moodMint": "Свежая мята",
-    "moodMidnight": "Полночь"
+    "moodMidnight": "Полночь",
+    "moodSolidBlue": "Однотонная синяя карточка",
+    "moodSolidPurple": "Однотонная фиолетовая карточка",
+    "moodSolidGreen": "Однотонная зелёная карточка",
+    "moodSolidRose": "Однотонная розовая карточка",
+    "moodSolidCharcoal": "Однотонная угольная карточка"
   },
   "id": {
     "rtQuote": "Kutipan",
@@ -4657,12 +4715,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Daftar berpoin",
     "rtNumbered": "Daftar bernomor",
     "rtDivider": "Pemisah",
-    "rtLineBreak": "Baris baru",
     "rtEmoji": "Emoji",
     "moodGlass": "Kaca diagonal transparan",
     "moodPaper": "Tekstur kertas",
     "moodMint": "Mint segar",
-    "moodMidnight": "Tengah malam"
+    "moodMidnight": "Tengah malam",
+    "moodSolidBlue": "Kartu biru polos",
+    "moodSolidPurple": "Kartu ungu polos",
+    "moodSolidGreen": "Kartu hijau polos",
+    "moodSolidRose": "Kartu merah muda polos",
+    "moodSolidCharcoal": "Kartu abu arang polos"
   },
   "bn": {
     "rtQuote": "উদ্ধৃতি",
@@ -4670,12 +4732,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "বুলেট তালিকা",
     "rtNumbered": "নম্বরযুক্ত তালিকা",
     "rtDivider": "বিভাজক",
-    "rtLineBreak": "লাইন বিরতি",
     "rtEmoji": "ইমোজি",
     "moodGlass": "স্বচ্ছ তির্যক কাচ",
     "moodPaper": "কাগজের টেক্সচার",
     "moodMint": "সতেজ মিন্ট",
-    "moodMidnight": "মিডনাইট"
+    "moodMidnight": "মিডনাইট",
+    "moodSolidBlue": "এক রঙা নীল কার্ড",
+    "moodSolidPurple": "এক রঙা বেগুনি কার্ড",
+    "moodSolidGreen": "এক রঙা সবুজ কার্ড",
+    "moodSolidRose": "এক রঙা গোলাপি কার্ড",
+    "moodSolidCharcoal": "এক রঙা চারকোল কার্ড"
   },
   "tr": {
     "rtQuote": "Alıntı",
@@ -4683,12 +4749,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Madde işaretli liste",
     "rtNumbered": "Numaralı liste",
     "rtDivider": "Ayırıcı",
-    "rtLineBreak": "Satır sonu",
     "rtEmoji": "Emojiler",
     "moodGlass": "Şeffaf çapraz cam",
     "moodPaper": "Kağıt dokusu",
     "moodMint": "Ferah nane",
-    "moodMidnight": "Gece yarısı"
+    "moodMidnight": "Gece yarısı",
+    "moodSolidBlue": "Düz mavi kart",
+    "moodSolidPurple": "Düz mor kart",
+    "moodSolidGreen": "Düz yeşil kart",
+    "moodSolidRose": "Düz gül kurusu kart",
+    "moodSolidCharcoal": "Düz antrasit kart"
   },
   "th": {
     "rtQuote": "คำอ้างอิง",
@@ -4696,12 +4766,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "รายการหัวข้อย่อย",
     "rtNumbered": "รายการลำดับเลข",
     "rtDivider": "เส้นคั่น",
-    "rtLineBreak": "ขึ้นบรรทัดใหม่",
     "rtEmoji": "อีโมจิ",
     "moodGlass": "การ์ดกระจกใสลายเฉียง",
     "moodPaper": "การ์ดพื้นผิวกระดาษ",
     "moodMint": "การ์ดมิ้นต์สดชื่น",
-    "moodMidnight": "การ์ดมิดไนท์"
+    "moodMidnight": "การ์ดมิดไนท์",
+    "moodSolidBlue": "การ์ดสีน้ำเงินพื้นเรียบ",
+    "moodSolidPurple": "การ์ดสีม่วงพื้นเรียบ",
+    "moodSolidGreen": "การ์ดสีเขียวพื้นเรียบ",
+    "moodSolidRose": "การ์ดสีชมพูพื้นเรียบ",
+    "moodSolidCharcoal": "การ์ดสีเทาถ่านพื้นเรียบ"
   },
   "it": {
     "rtQuote": "Citazione",
@@ -4709,12 +4783,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Elenco puntato",
     "rtNumbered": "Elenco numerato",
     "rtDivider": "Separatore",
-    "rtLineBreak": "Interruzione di riga",
     "rtEmoji": "Emoji",
     "moodGlass": "Vetro diagonale",
     "moodPaper": "Texture carta",
     "moodMint": "Menta fresca",
-    "moodMidnight": "Mezzanotte"
+    "moodMidnight": "Mezzanotte",
+    "moodSolidBlue": "Scheda blu tinta unita",
+    "moodSolidPurple": "Scheda viola tinta unita",
+    "moodSolidGreen": "Scheda verde tinta unita",
+    "moodSolidRose": "Scheda rosa tinta unita",
+    "moodSolidCharcoal": "Scheda antracite tinta unita"
   },
   "nl": {
     "rtQuote": "Citaat",
@@ -4722,12 +4800,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Opsomming",
     "rtNumbered": "Genummerde lijst",
     "rtDivider": "Scheiding",
-    "rtLineBreak": "Regeleinde",
     "rtEmoji": "Emoji",
     "moodGlass": "Transparant diagonaal glas",
     "moodPaper": "Papierstructuur",
     "moodMint": "Frisse munt",
-    "moodMidnight": "Middernacht"
+    "moodMidnight": "Middernacht",
+    "moodSolidBlue": "Effen blauwe kaart",
+    "moodSolidPurple": "Effen paarse kaart",
+    "moodSolidGreen": "Effen groene kaart",
+    "moodSolidRose": "Effen roze kaart",
+    "moodSolidCharcoal": "Effen antracietkaart"
   },
   "pl": {
     "rtQuote": "Cytat",
@@ -4735,12 +4817,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Lista punktowana",
     "rtNumbered": "Lista numerowana",
     "rtDivider": "Separator",
-    "rtLineBreak": "Podział wiersza",
     "rtEmoji": "Emoji",
     "moodGlass": "Przezroczyste ukośne szkło",
     "moodPaper": "Tekstura papieru",
     "moodMint": "Świeża mięta",
-    "moodMidnight": "Północ"
+    "moodMidnight": "Północ",
+    "moodSolidBlue": "Jednolita niebieska karta",
+    "moodSolidPurple": "Jednolita fioletowa karta",
+    "moodSolidGreen": "Jednolita zielona karta",
+    "moodSolidRose": "Jednolita różowa karta",
+    "moodSolidCharcoal": "Jednolita grafitowa karta"
   },
   "tl": {
     "rtQuote": "Sipi",
@@ -4748,12 +4834,16 @@ const POST_COMPOSER_TOOL_I18N = {
     "rtBullet": "Listahang may bala",
     "rtNumbered": "Naka-number na listahan",
     "rtDivider": "Panghiwalay",
-    "rtLineBreak": "Bagong linya",
     "rtEmoji": "Emoji",
     "moodGlass": "Transparenteng pahilis na salamin",
     "moodPaper": "Tekstura ng papel",
     "moodMint": "Preskong mint",
-    "moodMidnight": "Hatinggabi"
+    "moodMidnight": "Hatinggabi",
+    "moodSolidBlue": "Solid na asul na card",
+    "moodSolidPurple": "Solid na lila na card",
+    "moodSolidGreen": "Solid na berdeng card",
+    "moodSolidRose": "Solid na rosas na card",
+    "moodSolidCharcoal": "Solid na charcoal na card"
   }
 };
 Object.entries(POST_COMPOSER_TOOL_I18N).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
