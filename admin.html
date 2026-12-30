@@ -3091,26 +3091,39 @@ async function admRestoreWorldChallenge() {
   window.alert=(message)=>nativeAdminAlert(localizeAdminMessage(message));
   window.confirm=(message)=>nativeAdminConfirm(localizeAdminMessage(message));
   window.prompt=(message,defaultValue)=>nativeAdminPrompt(localizeAdminMessage(message),defaultValue);
-  function translate(root=document){
-    if(busy)return; busy=true;
-    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-    let n;
-    while(n=walker.nextNode()){
-      if(!originals.has(n)) originals.set(n,n.nodeValue);
-      const original=originals.get(n).trim();
-      if(!original)continue;
-      const entry=adminText[original];
-      if(entry) n.nodeValue=originals.get(n).replace(original,active==="ko"?original:(entry[active]||original));
-    }
-    root.querySelectorAll?.("input[placeholder],input[aria-label],button[aria-label]").forEach(el=>{
-      for(const attr of ["placeholder","aria-label"]){
-        const original=el.dataset["adminOriginal"+attr] ?? el.getAttribute(attr);
-        if(original){el.dataset["adminOriginal"+attr]=original;const entry=adminText[original];if(entry)el.setAttribute(attr,active==="ko"?original:(entry[active]||original));}
+  function translate(root=document,force=false){
+    if(busy&&!force)return;
+    busy=true;
+    try{
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      let n;
+      while(n=walker.nextNode()){
+        if(!originals.has(n)) originals.set(n,n.nodeValue);
+        const source=originals.get(n);
+        const original=source.trim();
+        if(!original)continue;
+        const entry=adminText[original];
+        if(entry) n.nodeValue=source.replace(original,active==="ko"?original:(entry[active]||original));
       }
-    });
-    busy=false;
+      root.querySelectorAll?.("input[placeholder],input[aria-label],button[aria-label]").forEach(el=>{
+        for(const attr of ["placeholder","aria-label"]){
+          const original=el.dataset["adminOriginal"+attr] ?? el.getAttribute(attr);
+          if(original){
+            el.dataset["adminOriginal"+attr]=original;
+            const entry=adminText[original];
+            if(entry)el.setAttribute(attr,active==="ko"?original:(entry[active]||original));
+          }
+        }
+      });
+    }finally{busy=false;}
   }
-  window.setAdminLanguage=function(lang){active=langs.includes(lang)?lang:"ko";localStorage.setItem("oneWorldAdminLang",active);translate();};
+  window.setAdminLanguage=function(lang){
+    active=langs.includes(lang)?lang:"ko";
+    localStorage.setItem("oneWorldAdminLang",active);
+    translate(document,true);
+    document.documentElement.lang=active;
+    if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>translate(document,true));
+  };
   document.addEventListener("DOMContentLoaded",()=>{
     const select=document.getElementById("adminLanguageSelect");
     active=langs.includes(localStorage.getItem("oneWorldAdminLang"))?localStorage.getItem("oneWorldAdminLang"):"ko";
