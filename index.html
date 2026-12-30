@@ -4425,26 +4425,26 @@ tl:{scorePostHint:'Post +2 puntos',scoreCommentHint:'Komento +1 punto',scoreVote
 };
 Object.entries(UI_COUNTRY_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
 const UI_PERSONAL_SCORE_I18N_20 = {
-ko:{scorePersonalTitle:"오늘 나의 도전 점수",scoreEarnedToday:"획득",scoreBoardPotential:"추가 가능",scoreRemainingToday:"남은 활동",scoreBoardDone:"오늘 도전 완료",scoreCommentScope:"댓글 횟수는 모든 게시판을 합산합니다."},
-en:{scorePersonalTitle:"My Challenge Points Today",scoreEarnedToday:"Earned",scoreBoardPotential:"More possible",scoreRemainingToday:"Left today",scoreBoardDone:"Challenge complete",scoreCommentScope:"Comment counts are combined across all boards."},
-ja:{scorePersonalTitle:"今日のチャレンジポイント",scoreEarnedToday:"獲得",scoreBoardPotential:"追加可能",scoreRemainingToday:"残り",scoreBoardDone:"本日の挑戦完了",scoreCommentScope:"コメント回数は全掲示板の合計です。"},
-zh:{scorePersonalTitle:"我今天的挑战积分",scoreEarnedToday:"已得",scoreBoardPotential:"还可获得",scoreRemainingToday:"今日剩余",scoreBoardDone:"今日挑战完成",scoreCommentScope:"评论次数按所有论坛合并计算。"},
-es:{scorePersonalTitle:"Puntos de mi desafío de hoy",scoreEarnedToday:"Obtenidos",scoreBoardPotential:"Adicionales",scoreRemainingToday:"Restantes",scoreBoardDone:"Desafío completado",scoreCommentScope:"Los comentarios se cuentan en todos los foros."},
-vi:{scorePersonalTitle:"Điểm thử thách hôm nay của tôi",scoreEarnedToday:"Đã nhận",scoreBoardPotential:"Có thể thêm",scoreRemainingToday:"Còn lại",scoreBoardDone:"Đã xong thử thách",scoreCommentScope:"Lượt bình luận được tính chung trên tất cả diễn đàn."},
-fr:{scorePersonalTitle:"Mes points de défi du jour",scoreEarnedToday:"Gagnés",scoreBoardPotential:"En plus",scoreRemainingToday:"Restants",scoreBoardDone:"Défi terminé",scoreCommentScope:"Les commentaires sont comptabilisés sur tous les forums."},
-de:{scorePersonalTitle:"Meine Herausforderungspunkte heute",scoreEarnedToday:"Erhalten",scoreBoardPotential:"Zusätzlich",scoreRemainingToday:"Übrig",scoreBoardDone:"Herausforderung erledigt",scoreCommentScope:"Kommentare werden über alle Foren hinweg gezählt."},
-pt:{scorePersonalTitle:"Meus pontos de desafio hoje",scoreEarnedToday:"Ganhos",scoreBoardPotential:"Mais possíveis",scoreRemainingToday:"Restantes",scoreBoardDone:"Desafio concluído",scoreCommentScope:"Os comentários são contabilizados em todos os fóruns."},
-hi:{scorePersonalTitle:"आज के मेरे चुनौती अंक",scoreEarnedToday:"अर्जित",scoreBoardPotential:"अतिरिक्त संभव",scoreRemainingToday:"शेष",scoreBoardDone:"चुनौती पूरी",scoreCommentScope:"टिप्पणियाँ सभी फ़ोरम में मिलाकर गिनी जाती हैं।"},
-ar:{scorePersonalTitle:"نقاط التحدي الخاصة بي اليوم",scoreEarnedToday:"المكتسبة",scoreBoardPotential:"إضافية ممكنة",scoreRemainingToday:"المتبقي",scoreBoardDone:"اكتمل التحدي",scoreCommentScope:"تُحتسب التعليقات عبر جميع المنتديات."},
-ru:{scorePersonalTitle:"Мои очки за испытания сегодня",scoreEarnedToday:"Получено",scoreBoardPotential:"Можно ещё",scoreRemainingToday:"Осталось",scoreBoardDone:"Испытание завершено",scoreCommentScope:"Комментарии учитываются на всех форумах вместе."},
-id:{scorePersonalTitle:"Poin tantangan saya hari ini",scoreEarnedToday:"Didapat",scoreBoardPotential:"Tambahan",scoreRemainingToday:"Tersisa",scoreBoardDone:"Tantangan selesai",scoreCommentScope:"Komentar dihitung dari semua forum."},
-bn:{scorePersonalTitle:"আজকের আমার চ্যালেঞ্জ পয়েন্ট",scoreEarnedToday:"অর্জিত",scoreBoardPotential:"আরও সম্ভব",scoreRemainingToday:"অবশিষ্ট",scoreBoardDone:"চ্যালেঞ্জ সম্পন্ন",scoreCommentScope:"সব ফোরামের মন্তব্য একসঙ্গে গণনা করা হয়।"},
-tr:{scorePersonalTitle:"Bugünkü meydan okuma puanlarım",scoreEarnedToday:"Kazanılan",scoreBoardPotential:"Ek kazanılabilir",scoreRemainingToday:"Kalan",scoreBoardDone:"Meydan okuma tamamlandı",scoreCommentScope:"Yorum sayısı tüm forumlar genelinde hesaplanır."},
-th:{scorePersonalTitle:"คะแนนความท้าทายของฉันวันนี้",scoreEarnedToday:"ได้รับ",scoreBoardPotential:"เพิ่มได้",scoreRemainingToday:"คงเหลือ",scoreBoardDone:"ทำภารกิจสำเร็จ",scoreCommentScope:"นับจำนวนความคิดเห็นรวมจากทุกเว็บบอร์ด"},
-it:{scorePersonalTitle:"I miei punti sfida di oggi",scoreEarnedToday:"Ottenuti",scoreBoardPotential:"Ancora ottenibili",scoreRemainingToday:"Rimanenti",scoreBoardDone:"Sfida completata",scoreCommentScope:"I commenti vengono conteggiati su tutti i forum."},
-nl:{scorePersonalTitle:"Mijn uitdagingpunten vandaag",scoreEarnedToday:"Behaald",scoreBoardPotential:"Extra mogelijk",scoreRemainingToday:"Resterend",scoreBoardDone:"Uitdaging voltooid",scoreCommentScope:"Reacties worden over alle forums samengeteld."},
-pl:{scorePersonalTitle:"Moje punkty wyzwań dzisiaj",scoreEarnedToday:"Zdobyte",scoreBoardPotential:"Możliwe dodatkowe",scoreRemainingToday:"Pozostało",scoreBoardDone:"Wyzwanie ukończone",scoreCommentScope:"Komentarze są zliczane ze wszystkich forów."},
-tl:{scorePersonalTitle:"Mga puntos ko sa hamon ngayon",scoreEarnedToday:"Nakuha",scoreBoardPotential:"Posibleng dagdag",scoreRemainingToday:"Natitira",scoreBoardDone:"Tapos na ang hamon",scoreCommentScope:"Pinagsasama ang bilang ng komento mula sa lahat ng forum."}
+ko:{scorePersonalTitle:"오늘 나의 도전 점수",scoreEarnedToday:"획득",scoreBoardPotential:"추가 가능",scoreRemainingToday:"남은 점수",scoreBoardDone:"오늘 도전 완료",scoreCommentScope:"댓글 횟수는 모든 게시판을 합산합니다."},
+en:{scorePersonalTitle:"My Challenge Points Today",scoreEarnedToday:"Earned",scoreBoardPotential:"More possible",scoreRemainingToday:"Points left",scoreBoardDone:"Challenge complete",scoreCommentScope:"Comment counts are combined across all boards."},
+ja:{scorePersonalTitle:"今日のチャレンジポイント",scoreEarnedToday:"獲得",scoreBoardPotential:"追加可能",scoreRemainingToday:"残りポイント",scoreBoardDone:"本日の挑戦完了",scoreCommentScope:"コメント回数は全掲示板の合計です。"},
+zh:{scorePersonalTitle:"我今天的挑战积分",scoreEarnedToday:"已得",scoreBoardPotential:"还可获得",scoreRemainingToday:"剩余积分",scoreBoardDone:"今日挑战完成",scoreCommentScope:"评论次数按所有论坛合并计算。"},
+es:{scorePersonalTitle:"Puntos de mi desafío de hoy",scoreEarnedToday:"Obtenidos",scoreBoardPotential:"Adicionales",scoreRemainingToday:"Puntos restantes",scoreBoardDone:"Desafío completado",scoreCommentScope:"Los comentarios se cuentan en todos los foros."},
+vi:{scorePersonalTitle:"Điểm thử thách hôm nay của tôi",scoreEarnedToday:"Đã nhận",scoreBoardPotential:"Có thể thêm",scoreRemainingToday:"Điểm còn lại",scoreBoardDone:"Đã xong thử thách",scoreCommentScope:"Lượt bình luận được tính chung trên tất cả diễn đàn."},
+fr:{scorePersonalTitle:"Mes points de défi du jour",scoreEarnedToday:"Gagnés",scoreBoardPotential:"En plus",scoreRemainingToday:"Points restants",scoreBoardDone:"Défi terminé",scoreCommentScope:"Les commentaires sont comptabilisés sur tous les forums."},
+de:{scorePersonalTitle:"Meine Herausforderungspunkte heute",scoreEarnedToday:"Erhalten",scoreBoardPotential:"Zusätzlich",scoreRemainingToday:"Verbleibende Punkte",scoreBoardDone:"Herausforderung erledigt",scoreCommentScope:"Kommentare werden über alle Foren hinweg gezählt."},
+pt:{scorePersonalTitle:"Meus pontos de desafio hoje",scoreEarnedToday:"Ganhos",scoreBoardPotential:"Mais possíveis",scoreRemainingToday:"Pontos restantes",scoreBoardDone:"Desafio concluído",scoreCommentScope:"Os comentários são contabilizados em todos os fóruns."},
+hi:{scorePersonalTitle:"आज के मेरे चुनौती अंक",scoreEarnedToday:"अर्जित",scoreBoardPotential:"अतिरिक्त संभव",scoreRemainingToday:"शेष अंक",scoreBoardDone:"चुनौती पूरी",scoreCommentScope:"टिप्पणियाँ सभी फ़ोरम में मिलाकर गिनी जाती हैं।"},
+ar:{scorePersonalTitle:"نقاط التحدي الخاصة بي اليوم",scoreEarnedToday:"المكتسبة",scoreBoardPotential:"إضافية ممكنة",scoreRemainingToday:"النقاط المتبقية",scoreBoardDone:"اكتمل التحدي",scoreCommentScope:"تُحتسب التعليقات عبر جميع المنتديات."},
+ru:{scorePersonalTitle:"Мои очки за испытания сегодня",scoreEarnedToday:"Получено",scoreBoardPotential:"Можно ещё",scoreRemainingToday:"Осталось очков",scoreBoardDone:"Испытание завершено",scoreCommentScope:"Комментарии учитываются на всех форумах вместе."},
+id:{scorePersonalTitle:"Poin tantangan saya hari ini",scoreEarnedToday:"Didapat",scoreBoardPotential:"Tambahan",scoreRemainingToday:"Sisa poin",scoreBoardDone:"Tantangan selesai",scoreCommentScope:"Komentar dihitung dari semua forum."},
+bn:{scorePersonalTitle:"আজকের আমার চ্যালেঞ্জ পয়েন্ট",scoreEarnedToday:"অর্জিত",scoreBoardPotential:"আরও সম্ভব",scoreRemainingToday:"অবশিষ্ট পয়েন্ট",scoreBoardDone:"চ্যালেঞ্জ সম্পন্ন",scoreCommentScope:"সব ফোরামের মন্তব্য একসঙ্গে গণনা করা হয়।"},
+tr:{scorePersonalTitle:"Bugünkü meydan okuma puanlarım",scoreEarnedToday:"Kazanılan",scoreBoardPotential:"Ek kazanılabilir",scoreRemainingToday:"Kalan puan",scoreBoardDone:"Meydan okuma tamamlandı",scoreCommentScope:"Yorum sayısı tüm forumlar genelinde hesaplanır."},
+th:{scorePersonalTitle:"คะแนนความท้าทายของฉันวันนี้",scoreEarnedToday:"ได้รับ",scoreBoardPotential:"เพิ่มได้",scoreRemainingToday:"คะแนนคงเหลือ",scoreBoardDone:"ทำภารกิจสำเร็จ",scoreCommentScope:"นับจำนวนความคิดเห็นรวมจากทุกเว็บบอร์ด"},
+it:{scorePersonalTitle:"I miei punti sfida di oggi",scoreEarnedToday:"Ottenuti",scoreBoardPotential:"Ancora ottenibili",scoreRemainingToday:"Punti rimanenti",scoreBoardDone:"Sfida completata",scoreCommentScope:"I commenti vengono conteggiati su tutti i forum."},
+nl:{scorePersonalTitle:"Mijn uitdagingpunten vandaag",scoreEarnedToday:"Behaald",scoreBoardPotential:"Extra mogelijk",scoreRemainingToday:"Resterende punten",scoreBoardDone:"Uitdaging voltooid",scoreCommentScope:"Reacties worden over alle forums samengeteld."},
+pl:{scorePersonalTitle:"Moje punkty wyzwań dzisiaj",scoreEarnedToday:"Zdobyte",scoreBoardPotential:"Możliwe dodatkowe",scoreRemainingToday:"Pozostałe punkty",scoreBoardDone:"Wyzwanie ukończone",scoreCommentScope:"Komentarze są zliczane ze wszystkich forów."},
+tl:{scorePersonalTitle:"Mga puntos ko sa hamon ngayon",scoreEarnedToday:"Nakuha",scoreBoardPotential:"Posibleng dagdag",scoreRemainingToday:"Natitirang puntos",scoreBoardDone:"Tapos na ang hamon",scoreCommentScope:"Pinagsasama ang bilang ng komento mula sa lahat ng forum."}
 };
 Object.entries(UI_PERSONAL_SCORE_I18N_20).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
 const UI_PERSONAL_SCORE_SCOPE_I18N_20 = {
@@ -9311,7 +9311,7 @@ async function renderPersonalBoardScore() {
   '<span style="flex:0 0 auto;">'+escapeHtml(label('scoreEarnedToday'))+' <b>'+earned+'pt</b></span>'+
   '<span style="flex:0 0 auto;">'+escapeHtml(label('scoreBoardPotential'))+' <b>+'+potential+'pt</b></span>'+
   '<span style="flex:0 0 auto;color:var(--muted);">'+chips+'</span>'+
-  '<span style="flex:0 0 auto;color:var(--muted);">'+escapeHtml(label('scoreRemainingToday'))+' '+remaining+'/8</span>'+
+  '<span style="flex:0 0 auto;color:var(--muted);">'+escapeHtml(label('scoreRemainingToday'))+' <b>'+remaining+'pt</b></span>'+
   (potential===0?'<strong style="flex:0 0 auto;color:var(--success,#16a34a);">✓ '+escapeHtml(label('scoreBoardDone'))+'</strong>':'');
 }
 
