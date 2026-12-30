@@ -168,6 +168,10 @@
     body[data-admin-theme="light"] th, body[data-admin-theme="light"] td { border-color:#e2e8f0; }
     body[data-admin-theme="light"] .admin-user-badge { color:#1d4ed8 !important; }
     body[data-admin-theme="light"] #adminLoginBox { color:#172033; }
+    .adm-recipient-results { display:none; max-height:190px; overflow-y:auto; margin:0 0 8px; border:1px solid var(--admin-border,#475569); border-radius:8px; background:var(--admin-bg,#0f172a); }
+    .adm-recipient-results button { display:block; width:100%; padding:9px 11px; border:0; border-bottom:1px solid var(--admin-border,#334155); background:transparent; color:var(--admin-text,#f1f5f9); text-align:left; cursor:pointer; }
+    .adm-recipient-results button:hover { background:var(--admin-panel,#172235); }
+    .adm-recipient-selected { min-height:0; margin:0 0 10px; color:#22c55e; font-size:.82rem; }
     @media (max-width:700px) {
       .container { padding:12px; }
       header { align-items:flex-start; }
@@ -554,19 +558,23 @@
 <div id="tab-messages" class="panel card">
   <div class="card" style="margin-bottom:18px;">
     <h3 style="margin:0 0 8px;">👋 1. 신규 회원 환영 쪽지</h3>
-    <p style="margin:0;color:var(--admin-muted,#94a3b8);font-size:.86rem;">신규 가입이 완료되면 운영자 Honeylife 명의로 회원의 가입 언어에 맞춰 자동 발송됩니다. 기존 회원에게는 소급 발송되지 않습니다.</p>
-    <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--admin-bg,#0f172a);font-size:.84rem;">
-      <strong style="color:#22c55e;">● 자동 발송 설정 적용됨</strong>
-      <span style="display:block;margin-top:5px;color:var(--admin-muted,#94a3b8);">현재 환영 문구와 20개 언어별 번역은 가입 자동 발송 SQL에 저장된 내용을 사용합니다.</span>
+    <p style="margin:0 0 10px;color:var(--admin-muted,#94a3b8);font-size:.86rem;">신규 가입 회원에게 Honeylife 명의로 자동 발송되는 환영 쪽지입니다. 아래에서 한국어 기본 문구를 수정하고 저장할 수 있습니다.</p>
+    <label for="admWelcomeBody" style="display:block;margin-bottom:6px;">환영 쪽지 내용 (한국어)</label>
+    <textarea id="admWelcomeBody" class="textarea" maxlength="5000" rows="9" placeholder="신규 회원에게 보낼 환영 쪽지를 입력하세요."></textarea>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <button id="admWelcomeSaveBtn" class="btn btn-primary" type="button" onclick="admSaveWelcomeMessage()">💾 환영 쪽지 저장</button>
+      <button class="btn btn-outline" type="button" onclick="admLoadWelcomeMessage()">불러오기</button>
+      <span id="admWelcomeStatus" role="status" style="font-size:.82rem;color:var(--admin-muted,#94a3b8);"></span>
     </div>
+    <p style="margin:9px 0 0;color:var(--admin-muted,#94a3b8);font-size:.78rem;">현재 편집 화면은 한국어 문구를 저장합니다. 다른 19개 언어는 기존 번역문을 유지합니다. 한국어 수정 내용을 다른 언어로 자동 번역하려면 별도의 번역 API 연결이 필요합니다.</p>
   </div>
 
-  <div class="grid-2" style="align-items:start;">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:0;">
     <div class="card" style="margin-bottom:18px;">
-      <h3 style="margin:0 0 8px;">⚠️ 2. 경고 쪽지 보내기</h3>
+      <h3 style="margin:0 0 8px;">⚠️ 2. 경고 안내 쪽지 보내</h3>
       <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">대상 회원 한 명을 선택하고 경고 내용을 작성해 발송합니다.</p>
       <label for="admWarningRecipient" style="display:block;margin-bottom:6px;">수신 회원</label>
-      <select id="admWarningRecipient" class="input" style="margin-bottom:10px;"><option value="">회원 목록을 불러오는 중...</option></select>
+      <input id="admWarningRecipientSearch" class="input" type="search" autocomplete="off" placeholder="회원 닉네임 검색" oninput="admSearchMessageRecipient('warning',this.value)" style="margin-bottom:6px;"><input type="hidden" id="admWarningRecipient"><div id="admWarningRecipientResults" class="adm-recipient-results"></div><div id="admWarningRecipientSelected" class="adm-recipient-selected"></div>
       <label for="admWarningBody" style="display:block;margin-bottom:6px;">경고 쪽지 내용</label>
       <textarea id="admWarningBody" class="textarea" maxlength="5000" rows="6" placeholder="회원에게 전달할 경고 내용을 입력하세요."></textarea>
       <button id="admWarningSendBtn" class="btn btn-primary" type="button" style="margin-top:10px;width:100%;" onclick="admSendTargetedMessage('warning')">⚠️ 경고 쪽지 발송</button>
@@ -577,7 +585,7 @@
       <h3 style="margin:0 0 8px;">🚪 3. 강퇴 안내 쪽지 보내기</h3>
       <p style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.84rem;">강퇴 대상 회원에게 안내 쪽지를 먼저 보냅니다. 쪽지 발송만으로 회원이 자동 강퇴되지는 않습니다.</p>
       <label for="admKickRecipient" style="display:block;margin-bottom:6px;">수신 회원</label>
-      <select id="admKickRecipient" class="input" style="margin-bottom:10px;"><option value="">회원 목록을 불러오는 중...</option></select>
+      <input id="admKickRecipientSearch" class="input" type="search" autocomplete="off" placeholder="회원 닉네임 검색" oninput="admSearchMessageRecipient('kick',this.value)" style="margin-bottom:6px;"><input type="hidden" id="admKickRecipient"><div id="admKickRecipientResults" class="adm-recipient-results"></div><div id="admKickRecipientSelected" class="adm-recipient-selected"></div>
       <label for="admKickBody" style="display:block;margin-bottom:6px;">강퇴 안내 쪽지 내용</label>
       <textarea id="admKickBody" class="textarea" maxlength="5000" rows="6" placeholder="강퇴 사유와 안내 내용을 입력하세요."></textarea>
       <button id="admKickSendBtn" class="btn btn-danger" type="button" style="margin-top:10px;width:100%;" onclick="admSendTargetedMessage('kick')">🚪 강퇴 안내 쪽지 발송</button>
@@ -1529,27 +1537,58 @@ let admMessageRecipients = [];
 let admBulkSending = false;
 
 async function admLoadMessageRecipients() {
-  const selects = ['admWarningRecipient', 'admKickRecipient']
-    .map(id => document.getElementById(id)).filter(Boolean);
-  selects.forEach(el => { el.innerHTML = '<option value="">회원 목록을 불러오는 중...</option>'; });
-  const { data, error } = await sb.from('profiles')
-    .select('id,nickname,country_code,preferred_lang,is_admin')
-    .order('nickname', { ascending: true });
-  if (error) {
-    console.error('쪽지 수신 회원 조회 오류:', error);
-    selects.forEach(el => { el.innerHTML = '<option value="">회원 목록을 불러오지 못했습니다.</option>'; });
-    return;
-  }
+  const { data, error } = await sb.from('profiles').select('id,nickname,country_code,preferred_lang,is_admin').order('nickname', { ascending: true });
+  if (error) { console.error('쪽지 수신 회원 조회 오류:', error); return; }
   admMessageRecipients = (data || []).filter(p => p.id && p.id !== currentAdminId && !p.is_admin);
-  selects.forEach(el => {
-    const previous = el.value;
-    el.innerHTML = '<option value="">회원 선택</option>' + admMessageRecipients.map(p =>
-      '<option value="' + admEscapeHtml(p.id) + '">' +
-      admEscapeHtml(p.nickname || '이름 없음') + ' (' + admEscapeHtml(p.country_code || '--') + ' · ' +
-      admEscapeHtml(p.preferred_lang || 'en') + ')</option>'
-    ).join('');
-    if (admMessageRecipients.some(p => p.id === previous)) el.value = previous;
-  });
+}
+function admSearchMessageRecipient(type, query) {
+  const prefix = type === 'kick' ? 'admKick' : 'admWarning';
+  const hidden = document.getElementById(prefix + 'Recipient');
+  const results = document.getElementById(prefix + 'RecipientResults');
+  const selected = document.getElementById(prefix + 'RecipientSelected');
+  if (!results || !hidden) return;
+  hidden.value = ''; if (selected) selected.textContent = '';
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) { results.style.display = 'none'; results.innerHTML = ''; return; }
+  const matches = admMessageRecipients.filter(p => String(p.nickname || '').toLowerCase().includes(q)).slice(0,12);
+  if (!matches.length) { results.innerHTML = '<div style="padding:10px;color:var(--admin-muted,#94a3b8);">검색 결과가 없습니다.</div>'; results.style.display = 'block'; return; }
+  results.innerHTML = matches.map(p => '<button type="button" data-user-id="' + admEscapeHtml(p.id) + '"><strong>' + admEscapeHtml(p.nickname || '이름 없음') + '</strong> <small style="opacity:.75;">' + admEscapeHtml(p.country_code || '--') + ' · ' + admEscapeHtml(p.preferred_lang || 'en') + '</small></button>').join('');
+  results.querySelectorAll('button[data-user-id]').forEach(btn => btn.addEventListener('click', () => admChooseMessageRecipient(type, btn.dataset.userId)));
+  results.style.display = 'block';
+}
+function admChooseMessageRecipient(type, userId) {
+  const prefix = type === 'kick' ? 'admKick' : 'admWarning';
+  const person = admMessageRecipients.find(p => p.id === userId); if (!person) return;
+  document.getElementById(prefix + 'Recipient').value = person.id;
+  document.getElementById(prefix + 'RecipientSearch').value = person.nickname || '';
+  document.getElementById(prefix + 'RecipientResults').style.display = 'none';
+  document.getElementById(prefix + 'RecipientResults').innerHTML = '';
+  document.getElementById(prefix + 'RecipientSelected').textContent = '선택된 회원: ' + (person.nickname || '이름 없음') + ' (' + (person.country_code || '--') + ')';
+}
+async function admLoadWelcomeMessage() {
+  const textarea = document.getElementById('admWelcomeBody'), status = document.getElementById('admWelcomeStatus');
+  if (!textarea) return; if (status) status.textContent = '환영 쪽지를 불러오는 중...';
+  const { data, error } = await sb.from('welcome_message_settings').select('body_ko').eq('id', true).maybeSingle();
+  if (error) { console.error('환영 쪽지 조회 오류:', error); if (status) status.textContent = '저장 설정을 불러오지 못했습니다. Supabase SQL 적용 여부를 확인하세요.'; return; }
+  textarea.value = data?.body_ko || ''; if (status) status.textContent = '저장된 환영 쪽지를 불러왔습니다.';
+}
+async function admSaveWelcomeMessage() {
+  const textarea = document.getElementById('admWelcomeBody'), status = document.getElementById('admWelcomeStatus'), button = document.getElementById('admWelcomeSaveBtn');
+  const body = String(textarea?.value || '').trim();
+  if (!body) return alert('환영 쪽지 내용을 입력해 주세요.');
+  if (body.length > 5000) return alert('환영 쪽지는 5,000자 이내로 입력해 주세요.');
+  if (!confirm('수정한 환영 쪽지 내용을 저장하시겠습니까?')) return;
+  if (button) { button.disabled = true; button.textContent = '저장 중...'; }
+  try {
+    const { error } = await sb.from('welcome_message_settings').update({ body_ko: body }).eq('id', true);
+    if (error) throw error;
+    if (status) status.textContent = '저장 완료. 이후 가입하는 회원부터 적용됩니다.';
+    alert('환영 쪽지를 저장했습니다. 이후 신규 가입 회원부터 적용됩니다.');
+  } catch (error) {
+    console.error('환영 쪽지 저장 오류:', error);
+    if (status) status.textContent = '저장 실패: ' + (error.message || error);
+    alert('환영 쪽지 저장에 실패했습니다. Supabase SQL 적용 및 관리자 권한을 확인해 주세요. ' + (error.message || error));
+  } finally { if (button) { button.disabled = false; button.textContent = '💾 환영 쪽지 저장'; } }
 }
 
 async function admCountNoticeRecipients() {
@@ -1728,6 +1767,7 @@ function openAdmTab(name, btn) {
   }
   if (name === 'messages') {
     admLoadMessageRecipients();
+    admLoadWelcomeMessage();
     admLoadSentMessages();
     admCountNoticeRecipients();
   }
