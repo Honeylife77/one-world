@@ -197,8 +197,6 @@
       </div>
       <div class="admin-header-actions">
         <span id="adminUserBadge" class="admin-user-badge"></span>
-        <label class="theme-picker-label" for="adminLanguageSelect">🌐 언어</label>
-        <select id="adminLanguageSelect" class="select admin-theme-select" onchange="setAdminLanguage(this.value)" aria-label="관리자 화면 언어"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option><option value="es">Español</option><option value="vi">Tiếng Việt</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="bn">বাংলা</option><option value="tr">Türkçe</option><option value="th">ไทย</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="tl">Filipino</option></select>
         <label class="theme-picker-label" for="adminThemeSelect">🎨 관리자 테마</label>
         <select id="adminThemeSelect" class="select admin-theme-select" onchange="setAdminTheme(this.value)">
           <option value="midnight">Midnight</option>
@@ -236,7 +234,7 @@
         <button class="tab active" onclick="openAdmTab('reports', this)">🚨 신고 관리</button>
         <button class="tab" onclick="openAdmTab('chat', this)">🗨️ WORLD CHAT 관리</button>
         <button class="tab" onclick="openAdmTab('posts', this)">📝 게시물 관리</button>
-        <button class="tab" onclick="openAdmTab('comments', this)">🗨️ 댓글 관리</button>
+        <button class="tab" onclick="openAdmTab('comments', this)">🧾 댓글 관리</button>
         <button class="tab" onclick="openAdmTab('votes', this)">📊 WORLD VOTE 관리</button>
         <button class="tab" onclick="openAdmTab('cache', this)">🌐 번역 캐시 관리</button>
         <button class="tab" onclick="openAdmTab('challenge', this)">🧩 WORLD CHALLENGE 관리</button>
@@ -340,7 +338,7 @@
 <div id="tab-comments" class="panel card" style="overflow-x:auto;">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
     <div>
-      <h3>🗨️ 전체 댓글 관리 (최신 300건)</h3>
+      <h3>🧾 전체 댓글 관리 (최신 300건)</h3>
       <p style="margin-top:4px;color:var(--admin-muted,#94a3b8);font-size:.82rem;">댓글과 답글을 확인하고 내용을 수정하거나 삭제할 수 있습니다.</p>
     </div>
     <input id="admCommentSearch" class="input" style="max-width:280px;" placeholder="댓글 내용/작성자/게시물 검색..." oninput="renderAdmComments()" />
@@ -386,6 +384,33 @@
     </div>
   </div>
   <p id="admCacheStatsNote" style="margin:0 0 12px;color:var(--admin-muted,#94a3b8);font-size:.78rem;">최근 저장된 캐시 최대 100개를 표시합니다. 전체 통계는 모든 캐시를 기준으로 계산합니다.</p>
+  <div class="card" style="margin:14px 0;padding:14px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div>
+        <strong>🔎 번역 오역 자동 검사</strong>
+        <p style="font-size:.82rem;color:var(--admin-muted,#94a3b8);margin-top:5px;">캐시를 20개씩 검사합니다. 번역문을 원래 언어로 역번역해 원문과 비교하며, 검사 결과는 삭제하지 않고 분류만 합니다.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnScanTranslationCache" type="button" class="btn btn-primary" onclick="admScanTranslationCache()">다음 20개 검사</button>
+        <button id="btnDeleteSuspectCache" type="button" class="btn btn-danger" onclick="admDeleteSuspectCache()" disabled>오역 의심 항목 삭제</button>
+        <button type="button" class="btn btn-outline" onclick="admResetCacheScan()">검사 처음부터</button>
+      </div>
+    </div>
+    <div id="admCacheScanStatus" style="margin:10px 0;font-size:.84rem;color:var(--admin-muted,#94a3b8);">검사 전입니다. 버튼을 눌러 최근 캐시부터 검사하세요.</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;margin-bottom:10px;">
+      <span>Google API 요청: <strong id="admCacheScanCalls">0회</strong></span>
+      <span>역번역 입력 문자: <strong id="admCacheScanChars">0자</strong></span>
+      <span>오역 의심: <strong id="admCacheScanSuspects">0개</strong></span>
+      <span>확인 필요: <strong id="admCacheScanReview">0개</strong></span>
+    </div>
+    <p style="font-size:.76rem;color:var(--admin-muted,#94a3b8);margin-bottom:10px;">※ 역번역 유사도는 참고 지표입니다. 자연스러운 의역도 낮게 나올 수 있고, 의미가 달라져도 높게 나올 수 있습니다. 자동 삭제하지 않으며, 삭제 전 목록을 확인해야 합니다. 검사할 때 Google Cloud Translation 사용량이 발생합니다.</p>
+    <div style="overflow-x:auto;">
+      <table style="min-width:850px;table-layout:fixed;">
+        <thead><tr><th style="width:90px;">판정</th><th style="width:75px;">유사도</th><th>원문</th><th>기존 번역</th><th>역번역 결과</th><th style="width:90px;">관리</th></tr></thead>
+        <tbody id="admCacheScanTbody"><tr><td colspan="6" style="text-align:center;padding:16px;">검사 결과가 여기에 표시됩니다.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
   <div style="overflow-x:auto;">
     <table style="min-width:620px;table-layout:fixed;">
       <thead><tr><th style="width:105px;">언어쌍</th><th>원문</th><th>번역문</th><th style="width:100px;">관리</th></tr></thead>
@@ -1542,7 +1567,103 @@ function admDetectLang(text) {
       if (clearBtn) clearBtn.disabled = !!cacheStatsError || cacheTotalCount === 0;
     }
 
-    function renderCache() {
+    let cacheScanOffset = 0;
+    let cacheScanResults = [];
+    let cacheScanCalls = 0;
+    let cacheScanChars = 0;
+    let cacheScanBusy = false;
+
+    function admRenderCacheScan() {
+      const tbody = document.getElementById('admCacheScanTbody');
+      if (!tbody) return;
+      const badge = {suspect:'<span style="color:#fb7185;font-weight:700;">오역 의심</span>', review:'<span style="color:#fbbf24;font-weight:700;">확인 필요</span>', ok:'<span style="color:#34d399;font-weight:700;">정상</span>', error:'<span style="color:#fbbf24;font-weight:700;">검사 실패</span>'};
+      tbody.innerHTML = cacheScanResults.map((r, i) => `
+        <tr>
+          <td>${badge[r.classification] || badge.review}</td>
+          <td>${Number.isFinite(r.score) ? (r.score * 100).toFixed(1) + '%' : '-'}</td>
+          <td style="white-space:pre-wrap;word-break:break-word;">${esc(r.source_text || '')}</td>
+          <td style="white-space:pre-wrap;word-break:break-word;">${esc(r.translated_text || '')}</td>
+          <td style="white-space:pre-wrap;word-break:break-word;">${esc(r.roundtrip_text || r.reason || '')}</td>
+          <td>${r.cache_key ? `<button type="button" class="btn btn-danger cache-action-btn" onclick="admDeleteOneScannedCache(${i})">캐시 삭제</button>` : '-'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:16px;">검사 결과가 없습니다.</td></tr>';
+      const suspects = cacheScanResults.filter(r => r.classification === 'suspect' && r.cache_key);
+      const reviews = cacheScanResults.filter(r => r.classification === 'review');
+      const delBtn = document.getElementById('btnDeleteSuspectCache');
+      if (delBtn) delBtn.disabled = cacheScanBusy || suspects.length === 0;
+      document.getElementById('admCacheScanCalls').textContent = cacheScanCalls.toLocaleString('ko-KR') + '회';
+      document.getElementById('admCacheScanChars').textContent = cacheScanChars.toLocaleString('ko-KR') + '자';
+      document.getElementById('admCacheScanSuspects').textContent = suspects.length.toLocaleString('ko-KR') + '개';
+      document.getElementById('admCacheScanReview').textContent = reviews.length.toLocaleString('ko-KR') + '개';
+    }
+
+    async function admScanTranslationCache() {
+      if (cacheScanBusy) return;
+      const button = document.getElementById('btnScanTranslationCache');
+      cacheScanBusy = true;
+      if (button) { button.disabled = true; button.textContent = '검사 중...'; }
+      document.getElementById('admCacheScanStatus').textContent = '번역문을 원래 언어로 역번역하고 있습니다. 잠시 기다려 주세요.';
+      admRenderCacheScan();
+      try {
+        const { data, error } = await sb.functions.invoke('check-translation-cache', {
+          body: { offset: cacheScanOffset, limit: 20 }
+        });
+        if (error) throw error;
+        if (!data || !Array.isArray(data.results)) throw new Error(data?.error || '검사 결과를 받지 못했습니다.');
+        cacheScanResults = cacheScanResults.concat(data.results);
+        cacheScanOffset += data.scanned || data.results.length;
+        cacheScanCalls += data.api_calls || 0;
+        cacheScanChars += data.input_characters || 0;
+        document.getElementById('admCacheScanStatus').textContent =
+          (data.scanned || 0) + '개 검사 완료 · 누적 ' + cacheScanOffset.toLocaleString('ko-KR') +
+          '개 확인' + (data.has_more ? ' · 다음 20개를 이어서 검사할 수 있습니다.' : ' · 현재 캐시 전체 검사를 마쳤습니다.');
+      } catch (error) {
+        console.error('번역 캐시 오역 검사 오류:', error);
+        document.getElementById('admCacheScanStatus').textContent = '검사 실패: ' + (error.message || error);
+      } finally {
+        cacheScanBusy = false;
+        if (button) { button.disabled = false; button.textContent = '다음 20개 검사'; }
+        admRenderCacheScan();
+      }
+    }
+
+    function admResetCacheScan() {
+      if (cacheScanBusy) return;
+      if (!confirm('검사 결과와 진행 위치를 초기화하고 처음부터 다시 검사할까요? 이미 삭제된 캐시는 복구되지 않습니다.')) return;
+      cacheScanOffset = 0;
+      cacheScanResults = [];
+      cacheScanCalls = 0;
+      cacheScanChars = 0;
+      document.getElementById('admCacheScanStatus').textContent = '초기화했습니다. 최근 캐시부터 다시 검사할 수 있습니다.';
+      admRenderCacheScan();
+    }
+
+    async function admDeleteOneScannedCache(index) {
+      const item = cacheScanResults[index];
+      if (!item?.cache_key) return;
+      if (!confirm('이 항목을 번역 캐시에서 삭제할까요? 게시물이나 메시지 원문은 삭제되지 않습니다.')) return;
+      const { error } = await sb.from('translation_cache').delete().eq('cache_key', item.cache_key);
+      if (error) return alert('캐시 삭제 실패: ' + error.message);
+      cacheScanResults.splice(index, 1);
+      await admLoadCacheStats();
+      admRenderCacheScan();
+      await loadAdminData();
+    }
+
+    async function admDeleteSuspectCache() {
+      const suspects = cacheScanResults.filter(r => r.classification === 'suspect' && r.cache_key);
+      if (!suspects.length) return alert('삭제할 오역 의심 항목이 없습니다.');
+      if (!confirm('검사 결과에서 “오역 의심”으로 분류된 ' + suspects.length + '개 캐시만 삭제할까요?\n\n원문 게시물과 메시지는 삭제되지 않습니다. 삭제 후 같은 문장을 다시 번역하면 Google API 사용량이 발생합니다.')) return;
+      const keys = suspects.map(r => r.cache_key);
+      const { error } = await sb.from('translation_cache').delete().in('cache_key', keys);
+      if (error) return alert('오역 의심 캐시 삭제 실패: ' + error.message);
+      const keySet = new Set(keys);
+      cacheScanResults = cacheScanResults.filter(r => !keySet.has(r.cache_key));
+      await loadAdminData();
+      admRenderCacheScan();
+      alert(suspects.length + '개 오역 의심 캐시를 삭제했습니다.');
+    }
+
+        function renderCache() {
       const tbody = document.getElementById('cacheTbody');
       if (!tbody) return;
       tbody.innerHTML = allCache.map(c => `
@@ -2596,993 +2717,7 @@ async function admRestoreWorldChallenge() {
     bootAdmin();
   </script>
 
-<script>
-(function(){
-  const adminText={
-    "전체 가입 회원":{en:"Total Members",ja:"登録会員数",zh:"注册会员总数",es:"Miembros registrados",vi:"Tổng thành viên",fr:"Membres inscrits",de:"Registrierte Mitglieder",pt:"Total de membros",hi:"कुल सदस्य",ar:"إجمالي الأعضاء",ru:"Всего участников",id:"Total Anggota",bn:"মোট সদস্য",tr:"Toplam Üye",th:"สมาชิกทั้งหมด",it:"Membri totali",nl:"Totaal leden",pl:"Łączna liczba członków",tl:"Kabuuang Miyembro"},
-    "전체 게시물":{en:"Total Posts",ja:"全投稿",zh:"全部帖子",es:"Publicaciones totales",vi:"Tổng bài đăng",fr:"Publications totales",de:"Beiträge insgesamt",pt:"Total de publicações",hi:"कुल पोस्ट",ar:"إجمالي المنشورات",ru:"Всего публикаций",id:"Total Postingan",bn:"মোট পোস্ট",tr:"Toplam Gönderi",th:"โพสต์ทั้งหมด",it:"Post totali",nl:"Totaal berichten",pl:"Łączna liczba wpisów",tl:"Kabuuang Post"},
-    "미처리 신고":{en:"Pending Reports",ja:"未対応の報告",zh:"待处理举报",es:"Denuncias pendientes",vi:"Báo cáo chưa xử lý",fr:"Signalements en attente",de:"Offene Meldungen",pt:"Denúncias pendentes",hi:"लंबित रिपोर्ट",ar:"البلاغات المعلقة",ru:"Необработанные жалобы",id:"Laporan Tertunda",bn:"অমীমাংসিত রিপোর্ট",tr:"Bekleyen Bildirimler",th:"รายงานที่รอดำเนินการ",it:"Segnalazioni in sospeso",nl:"Openstaande meldingen",pl:"Oczekujące zgłoszenia",tl:"Mga Nakabinbing Ulat"},
-    "채팅 메시지":{en:"Chat Messages",ja:"チャットメッセージ",zh:"聊天消息",es:"Mensajes de chat",vi:"Tin nhắn trò chuyện",fr:"Messages du chat",de:"Chatnachrichten",pt:"Mensagens do chat",hi:"चैट संदेश",ar:"رسائل الدردشة",ru:"Сообщения чата",id:"Pesan Chat",bn:"চ্যাট বার্তা",tr:"Sohbet Mesajları",th:"ข้อความแชต",it:"Messaggi chat",nl:"Chatberichten",pl:"Wiadomości czatu",tl:"Mga Mensahe sa Chat"},
-    "번역 캐시 문장":{en:"Translation Cache Entries",ja:"翻訳キャッシュ",zh:"翻译缓存条目",es:"Entradas de caché de traducción",vi:"Mục bộ nhớ đệm dịch",fr:"Entrées du cache de traduction",de:"Übersetzungscache-Einträge",pt:"Itens do cache de tradução",hi:"अनुवाद कैश प्रविष्टियाँ",ar:"عناصر ذاكرة الترجمة",ru:"Записи кэша переводов",id:"Entri Cache Terjemahan",bn:"অনুবাদ ক্যাশ এন্ট্রি",tr:"Çeviri Önbelleği Kayıtları",th:"รายการแคชคำแปล",it:"Voci cache traduzioni",nl:"Vertaalcache-items",pl:"Wpisy pamięci tłumaczeń",tl:"Mga Entry ng Translation Cache"},
-    "🚨 신고 관리":{en:"🚨 Reports",ja:"🚨 通報管理",zh:"🚨 举报管理",es:"🚨 Denuncias",vi:"🚨 Quản lý báo cáo",fr:"🚨 Signalements",de:"🚨 Meldungen",pt:"🚨 Denúncias",hi:"🚨 रिपोर्ट प्रबंधन",ar:"🚨 إدارة البلاغات",ru:"🚨 Жалобы",id:"🚨 Laporan",bn:"🚨 রিপোর্ট ব্যবস্থাপনা",tr:"🚨 Bildirimler",th:"🚨 รายงาน",it:"🚨 Segnalazioni",nl:"🚨 Meldingen",pl:"🚨 Zgłoszenia",tl:"🚨 Mga Ulat"},
-    "🗨️ WORLD CHAT 관리":{en:"🗨️ WORLD CHAT",ja:"🗨️ WORLD CHAT 管理",zh:"🗨️ WORLD CHAT 管理",es:"🗨️ Gestión de WORLD CHAT",vi:"🗨️ Quản lý WORLD CHAT",fr:"🗨️ Gestion WORLD CHAT",de:"🗨️ WORLD CHAT verwalten",pt:"🗨️ Gerenciar WORLD CHAT",hi:"🗨️ WORLD CHAT प्रबंधन",ar:"🗨️ إدارة WORLD CHAT",ru:"🗨️ Управление WORLD CHAT",id:"🗨️ Kelola WORLD CHAT",bn:"🗨️ WORLD CHAT ব্যবস্থাপনা",tr:"🗨️ WORLD CHAT yönetimi",th:"🗨️ จัดการ WORLD CHAT",it:"🗨️ Gestione WORLD CHAT",nl:"🗨️ WORLD CHAT beheren",pl:"🗨️ Zarządzanie WORLD CHAT",tl:"🗨️ Pamamahala ng WORLD CHAT"},
-    "📝 게시물 관리":{en:"📝 Posts",ja:"📝 投稿管理",zh:"📝 帖子管理",es:"📝 Publicaciones",vi:"📝 Quản lý bài đăng",fr:"📝 Publications",de:"📝 Beiträge",pt:"📝 Publicações",hi:"📝 पोस्ट प्रबंधन",ar:"📝 إدارة المنشورات",ru:"📝 Публикации",id:"📝 Postingan",bn:"📝 পোস্ট ব্যবস্থাপনা",tr:"📝 Gönderiler",th:"📝 จัดการโพสต์",it:"📝 Post",nl:"📝 Berichten",pl:"📝 Wpisy",tl:"📝 Mga Post"},
-    "🗨️ 댓글 관리":{en:"💬 Comments",ja:"💬 コメント管理",zh:"💬 评论管理",es:"💬 Comentarios",vi:"💬 Quản lý bình luận",fr:"💬 Commentaires",de:"💬 Kommentare",pt:"💬 Comentários",hi:"💬 टिप्पणी प्रबंधन",ar:"💬 إدارة التعليقات",ru:"💬 Комментарии",id:"💬 Komentar",bn:"💬 মন্তব্য ব্যবস্থাপনা",tr:"💬 Yorumlar",th:"💬 จัดการความคิดเห็น",it:"💬 Commenti",nl:"💬 Reacties",pl:"💬 Komentarze",tl:"💬 Mga Komento"},
-    "📊 WORLD VOTE 관리":{en:"📊 WORLD VOTE",ja:"📊 WORLD VOTE 管理",zh:"📊 WORLD VOTE 管理",es:"📊 Gestión de WORLD VOTE",vi:"📊 Quản lý WORLD VOTE",fr:"📊 Gestion WORLD VOTE",de:"📊 WORLD VOTE verwalten",pt:"📊 Gerenciar WORLD VOTE",hi:"📊 WORLD VOTE प्रबंधन",ar:"📊 إدارة WORLD VOTE",ru:"📊 Управление WORLD VOTE",id:"📊 Kelola WORLD VOTE",bn:"📊 WORLD VOTE ব্যবস্থাপনা",tr:"📊 WORLD VOTE yönetimi",th:"📊 จัดการ WORLD VOTE",it:"📊 Gestione WORLD VOTE",nl:"📊 WORLD VOTE beheren",pl:"📊 Zarządzanie WORLD VOTE",tl:"📊 Pamamahala ng WORLD VOTE"},
-    "🌐 번역 캐시 관리":{en:"🌐 Translation Cache",ja:"🌐 翻訳キャッシュ管理",zh:"🌐 翻译缓存管理",es:"🌐 Caché de traducción",vi:"🌐 Quản lý bộ nhớ đệm dịch",fr:"🌐 Cache de traduction",de:"🌐 Übersetzungscache",pt:"🌐 Cache de tradução",hi:"🌐 अनुवाद कैश प्रबंधन",ar:"🌐 إدارة ذاكرة الترجمة",ru:"🌐 Кэш переводов",id:"🌐 Cache Terjemahan",bn:"🌐 অনুবাদ ক্যাশ",tr:"🌐 Çeviri önbelleği",th:"🌐 แคชคำแปล",it:"🌐 Cache traduzioni",nl:"🌐 Vertaalcache",pl:"🌐 Pamięć tłumaczeń",tl:"🌐 Translation Cache"},
-    "🧩 WORLD CHALLENGE 관리":{en:"🧩 WORLD CHALLENGE",ja:"🧩 WORLD CHALLENGE 管理",zh:"🧩 WORLD CHALLENGE 管理",es:"🧩 Gestión de WORLD CHALLENGE",vi:"🧩 Quản lý WORLD CHALLENGE",fr:"🧩 Gestion WORLD CHALLENGE",de:"🧩 WORLD CHALLENGE verwalten",pt:"🧩 Gerenciar WORLD CHALLENGE",hi:"🧩 WORLD CHALLENGE प्रबंधन",ar:"🧩 إدارة WORLD CHALLENGE",ru:"🧩 Управление WORLD CHALLENGE",id:"🧩 Kelola WORLD CHALLENGE",bn:"🧩 WORLD CHALLENGE ব্যবস্থাপনা",tr:"🧩 WORLD CHALLENGE yönetimi",th:"🧩 จัดการ WORLD CHALLENGE",it:"🧩 Gestione WORLD CHALLENGE",nl:"🧩 WORLD CHALLENGE beheren",pl:"🧩 Zarządzanie WORLD CHALLENGE",tl:"🧩 Pamamahala ng WORLD CHALLENGE"},
-    "👥 회원 관리":{en:"👥 Members",ja:"👥 会員管理",zh:"👥 会员管理",es:"👥 Miembros",vi:"👥 Quản lý thành viên",fr:"👥 Membres",de:"👥 Mitglieder",pt:"👥 Membros",hi:"👥 सदस्य प्रबंधन",ar:"👥 إدارة الأعضاء",ru:"👥 Участники",id:"👥 Anggota",bn:"👥 সদস্য ব্যবস্থাপনা",tr:"👥 Üyeler",th:"👥 จัดการสมาชิก",it:"👥 Membri",nl:"👥 Leden",pl:"👥 Członkowie",tl:"👥 Mga Miyembro"},
-    "전체 회원":{en:"All Members",ja:"全会員",zh:"全部会员",es:"Todos los miembros",vi:"Tất cả thành viên",fr:"Tous les membres",de:"Alle Mitglieder",pt:"Todos os membros",hi:"सभी सदस्य",ar:"جميع الأعضاء",ru:"Все участники",id:"Semua Anggota",bn:"সকল সদস্য",tr:"Tüm Üyeler",th:"สมาชิกทั้งหมด",it:"Tutti i membri",nl:"Alle leden",pl:"Wszyscy członkowie",tl:"Lahat ng Miyembro"},
-    "관리자":{en:"Administrator",ja:"管理者",zh:"管理员",es:"Administrador",vi:"Quản trị viên",fr:"Administrateur",de:"Administrator",pt:"Administrador",hi:"प्रशासक",ar:"المسؤول",ru:"Администратор",id:"Administrator",bn:"প্রশাসক",tr:"Yönetici",th:"ผู้ดูแลระบบ",it:"Amministratore",nl:"Beheerder",pl:"Administrator",tl:"Admin"},
-    "닉네임":{en:"Nickname",ja:"ニックネーム",zh:"昵称",es:"Apodo",vi:"Biệt danh",fr:"Pseudo",de:"Spitzname",pt:"Apelido",hi:"उपनाम",ar:"الاسم المستعار",ru:"Псевдоним",id:"Nama panggilan",bn:"ডাকনাম",tr:"Takma ad",th:"ชื่อเล่น",it:"Nickname",nl:"Bijnaam",pl:"Pseudonim",tl:"Palayaw"},
-    "국가":{en:"Country",ja:"国",zh:"国家",es:"País",vi:"Quốc gia",fr:"Pays",de:"Land",pt:"País",hi:"देश",ar:"البلد",ru:"Страна",id:"Negara",bn:"দেশ",tr:"Ülke",th:"ประเทศ",it:"Paese",nl:"Land",pl:"Kraj",tl:"Bansa"},
-    "언어":{en:"Language",ja:"言語",zh:"语言",es:"Idioma",vi:"Ngôn ngữ",fr:"Langue",de:"Sprache",pt:"Idioma",hi:"भाषा",ar:"اللغة",ru:"Язык",id:"Bahasa",bn:"ভাষা",tr:"Dil",th:"ภาษา",it:"Lingua",nl:"Taal",pl:"Język",tl:"Wika"},
-    "가입일":{en:"Joined",ja:"登録日",zh:"注册日期",es:"Fecha de registro",vi:"Ngày tham gia",fr:"Date d’inscription",de:"Beitrittsdatum",pt:"Data de inscrição",hi:"जुड़ने की तारीख",ar:"تاريخ الانضمام",ru:"Дата регистрации",id:"Tanggal bergabung",bn:"যোগদানের তারিখ",tr:"Kayıt tarihi",th:"วันที่สมัคร",it:"Data di iscrizione",nl:"Aanmelddatum",pl:"Data dołączenia",tl:"Petsa ng Pagsali"},
-    "최근 접속 IP":{en:"Last Login IP",ja:"最終接続IP",zh:"最近登录 IP",es:"Última IP",vi:"IP truy cập gần nhất",fr:"Dernière IP",de:"Letzte Login-IP",pt:"Último IP de acesso",hi:"अंतिम लॉगिन IP",ar:"آخر عنوان IP",ru:"Последний IP входа",id:"IP Login Terakhir",bn:"সর্বশেষ লগইন IP",tr:"Son Giriş IP'si",th:"IP เข้าสู่ระบบล่าสุด",it:"Ultimo IP di accesso",nl:"Laatste login-IP",pl:"Ostatni adres IP",tl:"Huling Login IP"},
-    "IP 국가":{en:"IP Country",ja:"IP国",zh:"IP 国家",es:"País de IP",vi:"Quốc gia IP",fr:"Pays de l’IP",de:"IP-Land",pt:"País do IP",hi:"IP देश",ar:"بلد IP",ru:"Страна IP",id:"Negara IP",bn:"IP দেশ",tr:"IP Ülkesi",th:"ประเทศของ IP",it:"Paese IP",nl:"IP-land",pl:"Kraj IP",tl:"Bansa ng IP"},
-    "국가 인증":{en:"Country Verification",ja:"国の確認",zh:"国家验证",es:"Verificación del país",vi:"Xác minh quốc gia",fr:"Vérification du pays",de:"Länderprüfung",pt:"Verificação do país",hi:"देश सत्यापन",ar:"التحقق من البلد",ru:"Проверка страны",id:"Verifikasi Negara",bn:"দেশ যাচাই",tr:"Ülke doğrulaması",th:"การยืนยันประเทศ",it:"Verifica del paese",nl:"Landverificatie",pl:"Weryfikacja kraju",tl:"Pag-verify ng Bansa"},
-    "구분":{en:"Role",ja:"区分",zh:"类别",es:"Tipo",vi:"Phân loại",fr:"Rôle",de:"Rolle",pt:"Tipo",hi:"भूमिका",ar:"الدور",ru:"Роль",id:"Peran",bn:"ভূমিকা",tr:"Rol",th:"บทบาท",it:"Ruolo",nl:"Rol",pl:"Rola",tl:"Papel"},
-    "로그아웃":{en:"Sign out",ja:"ログアウト",zh:"退出登录",es:"Cerrar sesión",vi:"Đăng xuất",fr:"Déconnexion",de:"Abmelden",pt:"Sair",hi:"लॉग आउट",ar:"تسجيل الخروج",ru:"Выйти",id:"Keluar",bn:"লগ আউট",tr:"Çıkış yap",th:"ออกจากระบบ",it:"Esci",nl:"Uitloggen",pl:"Wyloguj się",tl:"Mag-log out"},
-    "← 서비스 홈":{en:"← Home",ja:"← サービスホーム",zh:"← 网站首页",es:"← Inicio",vi:"← Trang chủ",fr:"← Accueil",de:"← Startseite",pt:"← Início",hi:"← होम",ar:"← الرئيسية",ru:"← Главная",id:"← Beranda",bn:"← হোম",tr:"← Ana sayfa",th:"← หน้าแรก",it:"← Home",nl:"← Startpagina",pl:"← Strona główna",tl:"← Home"},
-    "관리자 로그인":{en:"Admin Login",ja:"管理者ログイン",zh:"管理员登录",es:"Inicio de sesión de administrador",vi:"Đăng nhập quản trị",fr:"Connexion administrateur",de:"Administrator-Anmeldung",pt:"Login do administrador",hi:"व्यवस्थापक लॉगिन",ar:"تسجيل دخول المسؤول",ru:"Вход администратора",id:"Login Admin",bn:"অ্যাডমিন লগইন",tr:"Yönetici girişi",th:"เข้าสู่ระบบผู้ดูแล",it:"Accesso amministratore",nl:"Beheerder-login",pl:"Logowanie administratora",tl:"Admin Login"},
-    "관리자 이메일":{en:"Admin email",ja:"管理者メール",zh:"管理员邮箱",es:"Correo del administrador",vi:"Email quản trị",fr:"E-mail administrateur",de:"Admin-E-Mail",pt:"E-mail do administrador",hi:"व्यवस्थापक ईमेल",ar:"بريد المسؤول",ru:"Эл. почта администратора",id:"Email Admin",bn:"অ্যাডমিন ইমেইল",tr:"Yönetici e-postası",th:"อีเมลผู้ดูแล",it:"E-mail amministratore",nl:"Beheerders-e-mail",pl:"E-mail administratora",tl:"Admin email"},
-    "비밀번호":{en:"Password",ja:"パスワード",zh:"密码",es:"Contraseña",vi:"Mật khẩu",fr:"Mot de passe",de:"Passwort",pt:"Senha",hi:"पासवर्ड",ar:"كلمة المرور",ru:"Пароль",id:"Kata sandi",bn:"পাসওয়ার্ড",tr:"Şifre",th:"รหัสผ่าน",it:"Password",nl:"Wachtwoord",pl:"Hasło",tl:"Password"},
-    "로그인":{en:"Sign in",ja:"ログイン",zh:"登录",es:"Iniciar sesión",vi:"Đăng nhập",fr:"Connexion",de:"Anmelden",pt:"Entrar",hi:"लॉग इन",ar:"تسجيل الدخول",ru:"Войти",id:"Masuk",bn:"লগ ইন",tr:"Giriş yap",th:"เข้าสู่ระบบ",it:"Accedi",nl:"Inloggen",pl:"Zaloguj się",tl:"Mag-log in"}
-  };
-  Object.assign(adminText, {
-    "접수된 신고 목록 (게시물 · 댓글 · 채팅)": {en:"Submitted Reports (Posts · Comments · Chat)",ja:"受信した通報一覧（投稿・コメント・チャット）",zh:"已收到的举报（帖子·评论·聊天）",es:"Lista de denuncias recibidas (publicaciones · comentarios · chat)",vi:"Danh sách báo cáo đã nhận (bài viết · bình luận · trò chuyện)",fr:"Liste des signalements reçus (publications · commentaires · chat)",de:"Eingegangene Meldungen (Beiträge · Kommentare · Chat)",pt:"Lista de denúncias recebidas (publicações · comentários · chat)",hi:"प्राप्त रिपोर्ट की सूची (पोस्ट · टिप्पणियाँ · चैट)",ar:"قائمة البلاغات المستلمة (المنشورات · التعليقات · الدردشة)",ru:"Список полученных жалоб (публикации · комментарии · чат)",id:"Daftar laporan masuk (postingan · komentar · chat)",bn:"জমা পড়া রিপোর্টের তালিকা (পোস্ট · মন্তব্য · চ্যাট)",tr:"Alınan bildirimler (gönderiler · yorumlar · sohbet)",th:"รายการรายงานที่ได้รับ (โพสต์ · ความคิดเห็น · แชต)",it:"Elenco delle segnalazioni ricevute (post · commenti · chat)",nl:"Ontvangen meldingen (berichten · reacties · chat)",pl:"Lista otrzymanych zgłoszeń (wpisy · komentarze · czat)",tl:"Listahan ng mga natanggap na ulat (post · komento · chat)"},
-    "유형": {en:"Type",ja:"種類",zh:"类型",es:"Tipo",vi:"Loại",fr:"Type",de:"Typ",pt:"Tipo",hi:"प्रकार",ar:"النوع",ru:"Тип",id:"Jenis",bn:"ধরন",tr:"Tür",th:"ประเภท",it:"Tipo",nl:"Type",pl:"Typ",tl:"Uri"},
-    "신고 사유": {en:"Report Reason",ja:"通報理由",zh:"举报原因",es:"Motivo de la denuncia",vi:"Lý do báo cáo",fr:"Motif du signalement",de:"Meldegrund",pt:"Motivo da denúncia",hi:"रिपोर्ट का कारण",ar:"سبب البلاغ",ru:"Причина жалобы",id:"Alasan laporan",bn:"রিপোর্টের কারণ",tr:"Bildirim nedeni",th:"เหตุผลในการรายงาน",it:"Motivo della segnalazione",nl:"Reden van melding",pl:"Powód zgłoszenia",tl:"Dahilan ng ulat"},
-    "상태": {en:"Status",ja:"ステータス",zh:"状态",es:"Estado",vi:"Trạng thái",fr:"Statut",de:"Status",pt:"Status",hi:"स्थिति",ar:"الحالة",ru:"Статус",id:"Status",bn:"অবস্থা",tr:"Durum",th:"สถานะ",it:"Stato",nl:"Status",pl:"Status",tl:"Katayuan"},
-    "접수일": {en:"Date Received",ja:"受付日",zh:"接收日期",es:"Fecha de recepción",vi:"Ngày tiếp nhận",fr:"Date de réception",de:"Eingangsdatum",pt:"Data de recebimento",hi:"प्राप्ति तिथि",ar:"تاريخ الاستلام",ru:"Дата получения",id:"Tanggal diterima",bn:"গ্রহণের তারিখ",tr:"Alınma tarihi",th:"วันที่รับเรื่อง",it:"Data di ricezione",nl:"Ontvangstdatum",pl:"Data otrzymania",tl:"Petsa ng Pagtanggap"},
-    "조치": {en:"Action",ja:"対応",zh:"处理",es:"Acción",vi:"Hành động",fr:"Action",de:"Maßnahme",pt:"Ação",hi:"कार्रवाई",ar:"الإجراء",ru:"Действие",id:"Tindakan",bn:"পদক্ষেপ",tr:"İşlem",th:"การดำเนินการ",it:"Azione",nl:"Actie",pl:"Działanie",tl:"Aksyon"},
-    "새로고침": {en:"Refresh",ja:"更新",zh:"刷新",es:"Actualizar",vi:"Làm mới",fr:"Actualiser",de:"Aktualisieren",pt:"Atualizar",hi:"रीफ़्रेश करें",ar:"تحديث",ru:"Обновить",id:"Segarkan",bn:"রিফ্রেশ",tr:"Yenile",th:"รีเฟรช",it:"Aggiorna",nl:"Vernieuwen",pl:"Odśwież",tl:"I-refresh"},
-    "작성자": {en:"Author",ja:"投稿者",zh:"作者",es:"Autor",vi:"Tác giả",fr:"Auteur",de:"Autor",pt:"Autor",hi:"लेखक",ar:"الكاتب",ru:"Автор",id:"Penulis",bn:"লেখক",tr:"Yazar",th:"ผู้เขียน",it:"Autore",nl:"Auteur",pl:"Autor",tl:"May-akda"},
-    "메시지 내용": {en:"Message Content",ja:"メッセージ内容",zh:"消息内容",es:"Contenido del mensaje",vi:"Nội dung tin nhắn",fr:"Contenu du message",de:"Nachrichteninhalt",pt:"Conteúdo da mensagem",hi:"संदेश की सामग्री",ar:"محتوى الرسالة",ru:"Содержание сообщения",id:"Isi pesan",bn:"বার্তার বিষয়বস্তু",tr:"Mesaj içeriği",th:"เนื้อหาข้อความ",it:"Contenuto del messaggio",nl:"Berichtinhoud",pl:"Treść wiadomości",tl:"Nilalaman ng mensahe"},
-    "시각": {en:"Time",ja:"時刻",zh:"时间",es:"Hora",vi:"Thời gian",fr:"Heure",de:"Uhrzeit",pt:"Horário",hi:"समय",ar:"الوقت",ru:"Время",id:"Waktu",bn:"সময়",tr:"Saat",th:"เวลา",it:"Ora",nl:"Tijd",pl:"Godzina",tl:"Oras"},
-    "관리": {en:"Manage",ja:"管理",zh:"管理",es:"Administrar",vi:"Quản lý",fr:"Gérer",de:"Verwalten",pt:"Gerenciar",hi:"प्रबंधन",ar:"إدارة",ru:"Управление",id:"Kelola",bn:"পরিচালনা",tr:"Yönet",th:"จัดการ",it:"Gestisci",nl:"Beheren",pl:"Zarządzaj",tl:"Pamahalaan"},
-    "삭제": {en:"Delete",ja:"削除",zh:"删除",es:"Eliminar",vi:"Xóa",fr:"Supprimer",de:"Löschen",pt:"Excluir",hi:"हटाएं",ar:"حذف",ru:"Удалить",id:"Hapus",bn:"মুছুন",tr:"Sil",th:"ลบ",it:"Elimina",nl:"Verwijderen",pl:"Usuń",tl:"Burahin"},
-    "수정": {en:"Edit",ja:"編集",zh:"编辑",es:"Editar",vi:"Chỉnh sửa",fr:"Modifier",de:"Bearbeiten",pt:"Editar",hi:"संपादित करें",ar:"تعديل",ru:"Изменить",id:"Edit",bn:"সম্পাদনা",tr:"Düzenle",th:"แก้ไข",it:"Modifica",nl:"Bewerken",pl:"Edytuj",tl:"I-edit"},
-    "취소": {en:"Cancel",ja:"キャンセル",zh:"取消",es:"Cancelar",vi:"Hủy",fr:"Annuler",de:"Abbrechen",pt:"Cancelar",hi:"रद्द करें",ar:"إلغاء",ru:"Отмена",id:"Batal",bn:"বাতিল",tr:"İptal",th:"ยกเลิก",it:"Annulla",nl:"Annuleren",pl:"Anuluj",tl:"Kanselahin"},
-    "저장": {en:"Save",ja:"保存",zh:"保存",es:"Guardar",vi:"Lưu",fr:"Enregistrer",de:"Speichern",pt:"Salvar",hi:"सहेजें",ar:"حفظ",ru:"Сохранить",id:"Simpan",bn:"সংরক্ষণ",tr:"Kaydet",th:"บันทึก",it:"Salva",nl:"Opslaan",pl:"Zapisz",tl:"I-save"},
-    "닫기": {en:"Close",ja:"閉じる",zh:"关闭",es:"Cerrar",vi:"Đóng",fr:"Fermer",de:"Schließen",pt:"Fechar",hi:"बंद करें",ar:"إغلاق",ru:"Закрыть",id:"Tutup",bn:"বন্ধ করুন",tr:"Kapat",th:"ปิด",it:"Chiudi",nl:"Sluiten",pl:"Zamknij",tl:"Isara"},
-    "회원 상세 정보": {en:"Member Details",ja:"会員詳細",zh:"会员详情",es:"Detalles del miembro",vi:"Chi tiết thành viên",fr:"Détails du membre",de:"Mitgliederdetails",pt:"Detalhes do membro",hi:"सदस्य विवरण",ar:"تفاصيل العضو",ru:"Данные участника",id:"Detail Anggota",bn:"সদস্যের বিবরণ",tr:"Üye ayrıntıları",th:"รายละเอียดสมาชิก",it:"Dettagli membro",nl:"Lidgegevens",pl:"Szczegóły członka",tl:"Mga Detalye ng Miyembro"},
-    "회원 정보 수정": {en:"Edit Member Information",ja:"会員情報を編集",zh:"编辑会员信息",es:"Editar información del miembro",vi:"Chỉnh sửa thông tin thành viên",fr:"Modifier les informations du membre",de:"Mitgliederdaten bearbeiten",pt:"Editar informações do membro",hi:"सदस्य जानकारी संपादित करें",ar:"تعديل معلومات العضو",ru:"Изменить данные участника",id:"Edit Informasi Anggota",bn:"সদস্যের তথ্য সম্পাদনা",tr:"Üye bilgilerini düzenle",th:"แก้ไขข้อมูลสมาชิก",it:"Modifica dati membro",nl:"Lidgegevens bewerken",pl:"Edytuj dane członka",tl:"I-edit ang Impormasyon ng Miyembro"},
-    "정상": {en:"Active",ja:"正常",zh:"正常",es:"Activo",vi:"Hoạt động bình thường",fr:"Actif",de:"Aktiv",pt:"Ativo",hi:"सक्रिय",ar:"نشط",ru:"Активен",id:"Aktif",bn:"সক্রিয়",tr:"Etkin",th:"ปกติ",it:"Attivo",nl:"Actief",pl:"Aktywny",tl:"Aktibo"},
-    "전체 다운로드": {en:"Download All",ja:"すべてダウンロード",zh:"全部下载",es:"Descargar todo",vi:"Tải xuống tất cả",fr:"Tout télécharger",de:"Alles herunterladen",pt:"Baixar tudo",hi:"सभी डाउनलोड करें",ar:"تنزيل الكل",ru:"Скачать всё",id:"Unduh Semua",bn:"সব ডাউনলোড করুন",tr:"Tümünü indir",th:"ดาวน์โหลดทั้งหมด",it:"Scarica tutto",nl:"Alles downloaden",pl:"Pobierz wszystko",tl:"I-download lahat"},
-    "선택일 다운로드": {en:"Download Selected Date",ja:"選択日のダウンロード",zh:"下载所选日期",es:"Descargar fecha seleccionada",vi:"Tải ngày đã chọn",fr:"Télécharger la date sélectionnée",de:"Ausgewähltes Datum herunterladen",pt:"Baixar data selecionada",hi:"चुनी गई तारीख डाउनलोड करें",ar:"تنزيل التاريخ المحدد",ru:"Скачать выбранную дату",id:"Unduh Tanggal Terpilih",bn:"নির্বাচিত তারিখ ডাউনলোড",tr:"Seçilen tarihi indir",th:"ดาวน์โหลดวันที่เลือก",it:"Scarica data selezionata",nl:"Geselecteerde datum downloaden",pl:"Pobierz wybraną datę",tl:"I-download ang Napiling Petsa"},
-    "신고 내역이 없습니다.": {en:"No reports found.",ja:"通報はありません。",zh:"没有举报记录。",es:"No hay denuncias.",vi:"Không có báo cáo nào.",fr:"Aucun signalement.",de:"Keine Meldungen vorhanden.",pt:"Não há denúncias.",hi:"कोई रिपोर्ट नहीं मिली।",ar:"لا توجد بلاغات.",ru:"Жалоб нет.",id:"Tidak ada laporan.",bn:"কোনো রিপোর্ট নেই।",tr:"Bildirim bulunamadı.",th:"ไม่พบรายงาน",it:"Nessuna segnalazione.",nl:"Geen meldingen gevonden.",pl:"Brak zgłoszeń.",tl:"Walang nahanap na ulat."}
-  });
-  Object.assign(adminText, {
-    "채팅방 현황 및 통계":{en:"Chat Room Overview & Statistics",ja:"チャットルームの状況と統計",zh:"聊天室概况与统计",es:"Estado y estadísticas de salas de chat",vi:"Tổng quan và thống kê phòng chat",fr:"Aperçu et statistiques des salons",de:"Chatraumübersicht und Statistiken",pt:"Visão geral e estatísticas das salas",hi:"चैट रूम स्थिति और आँकड़े",ar:"نظرة عامة وإحصاءات غرف الدردشة",ru:"Обзор и статистика чатов",id:"Ringkasan & Statistik Ruang Chat",bn:"চ্যাট রুমের অবস্থা ও পরিসংখ্যান",tr:"Sohbet Odaları Genel Bakış ve İstatistikler",th:"ภาพรวมและสถิติห้องแชต",it:"Panoramica e statistiche delle chat",nl:"Overzicht en statistieken chatruimtes",pl:"Przegląd i statystyki czatów",tl:"Pangkalahatang-ideya at Estadistika ng Chat Room"},
-    "날짜별 다운로드":{en:"Download by Date",ja:"日付別ダウンロード",zh:"按日期下载",es:"Descargar por fecha",vi:"Tải xuống theo ngày",fr:"Télécharger par date",de:"Nach Datum herunterladen",pt:"Baixar por data",hi:"तारीख के अनुसार डाउनलोड",ar:"التنزيل حسب التاريخ",ru:"Скачать по дате",id:"Unduh Berdasarkan Tanggal",bn:"তারিখ অনুযায়ী ডাউনলোড",tr:"Tarihe göre indir",th:"ดาวน์โหลดตามวันที่",it:"Scarica per data",nl:"Downloaden op datum",pl:"Pobierz według daty",tl:"I-download ayon sa Petsa"},
-    "날짜 선택":{en:"Select Date",ja:"日付を選択",zh:"选择日期",es:"Seleccionar fecha",vi:"Chọn ngày",fr:"Choisir une date",de:"Datum auswählen",pt:"Selecionar data",hi:"तारीख चुनें",ar:"اختر التاريخ",ru:"Выберите дату",id:"Pilih Tanggal",bn:"তারিখ নির্বাচন করুন",tr:"Tarih seç",th:"เลือกวันที่",it:"Seleziona data",nl:"Datum selecteren",pl:"Wybierz datę",tl:"Pumili ng Petsa"},
-    "선택된 날짜 없음":{en:"No date selected",ja:"日付が選択されていません",zh:"未选择日期",es:"Ninguna fecha seleccionada",vi:"Chưa chọn ngày",fr:"Aucune date sélectionnée",de:"Kein Datum ausgewählt",pt:"Nenhuma data selecionada",hi:"कोई तारीख नहीं चुनी गई",ar:"لم يتم تحديد تاريخ",ru:"Дата не выбрана",id:"Belum ada tanggal dipilih",bn:"কোনো তারিখ নির্বাচন করা হয়নি",tr:"Tarih seçilmedi",th:"ยังไม่ได้เลือกวันที่",it:"Nessuna data selezionata",nl:"Geen datum geselecteerd",pl:"Nie wybrano daty",tl:"Walang napiling petsa"},
-    "이전 달":{en:"Previous Month",ja:"前月",zh:"上个月",es:"Mes anterior",vi:"Tháng trước",fr:"Mois précédent",de:"Vorheriger Monat",pt:"Mês anterior",hi:"पिछला महीना",ar:"الشهر السابق",ru:"Предыдущий месяц",id:"Bulan Sebelumnya",bn:"আগের মাস",tr:"Önceki ay",th:"เดือนก่อนหน้า",it:"Mese precedente",nl:"Vorige maand",pl:"Poprzedni miesiąc",tl:"Nakaraang Buwan"},
-    "다음 달":{en:"Next Month",ja:"翌月",zh:"下个月",es:"Mes siguiente",vi:"Tháng sau",fr:"Mois suivant",de:"Nächster Monat",pt:"Próximo mês",hi:"अगला महीना",ar:"الشهر التالي",ru:"Следующий месяц",id:"Bulan Berikutnya",bn:"পরের মাস",tr:"Sonraki ay",th:"เดือนถัดไป",it:"Mese successivo",nl:"Volgende maand",pl:"Następny miesiąc",tl:"Susunod na Buwan"},
-    "최근 채팅 메시지":{en:"Recent Chat Messages",ja:"最近のチャットメッセージ",zh:"最近聊天消息",es:"Mensajes de chat recientes",vi:"Tin nhắn chat gần đây",fr:"Messages récents du chat",de:"Neueste Chatnachrichten",pt:"Mensagens recentes do chat",hi:"हाल के चैट संदेश",ar:"رسائل الدردشة الأخيرة",ru:"Последние сообщения чата",id:"Pesan Chat Terbaru",bn:"সাম্প্রতিক চ্যাট বার্তা",tr:"Son sohbet mesajları",th:"ข้อความแชตล่าสุด",it:"Messaggi chat recenti",nl:"Recente chatberichten",pl:"Ostatnie wiadomości czatu",tl:"Mga Kamakailang Mensahe sa Chat"},
-    "채팅 메시지 전송 제한":{en:"Chat Messaging Restriction",ja:"チャットメッセージ送信制限",zh:"聊天消息发送限制",es:"Restricción de envío de mensajes",vi:"Hạn chế gửi tin nhắn chat",fr:"Restriction d’envoi de messages",de:"Einschränkung des Chatversands",pt:"Restrição de envio de mensagens",hi:"चैट संदेश भेजने पर प्रतिबंध",ar:"تقييد إرسال رسائل الدردشة",ru:"Ограничение отправки сообщений",id:"Pembatasan Pengiriman Pesan Chat",bn:"চ্যাট বার্তা পাঠানোর সীমাবদ্ধতা",tr:"Sohbet mesajı gönderme kısıtlaması",th:"จำกัดการส่งข้อความแชต",it:"Limitazione invio messaggi chat",nl:"Beperking chatberichten verzenden",pl:"Ograniczenie wysyłania wiadomości",tl:"Paghihigpit sa Pagpapadala ng Chat"},
-    "제한 해제":{en:"Remove Restriction",ja:"制限を解除",zh:"解除限制",es:"Quitar restricción",vi:"Gỡ hạn chế",fr:"Lever la restriction",de:"Einschränkung aufheben",pt:"Remover restrição",hi:"प्रतिबंध हटाएँ",ar:"إزالة التقييد",ru:"Снять ограничение",id:"Hapus Pembatasan",bn:"সীমাবদ্ধতা তুলে নিন",tr:"Kısıtlamayı kaldır",th:"ยกเลิกข้อจำกัด",it:"Rimuovi limitazione",nl:"Beperking opheffen",pl:"Usuń ograniczenie",tl:"Alisin ang Restriksyon"},
-    "이용 제한된 사용자가 없습니다.":{en:"There are no restricted users.",ja:"利用制限中のユーザーはいません。",zh:"没有受到限制的用户。",es:"No hay usuarios restringidos.",vi:"Không có người dùng bị hạn chế.",fr:"Aucun utilisateur soumis à une restriction.",de:"Es gibt keine eingeschränkten Benutzer.",pt:"Não há usuários com restrições.",hi:"कोई प्रतिबंधित उपयोगकर्ता नहीं है।",ar:"لا يوجد مستخدمون مقيّدون.",ru:"Нет пользователей с ограничениями.",id:"Tidak ada pengguna yang dibatasi.",bn:"কোনো সীমাবদ্ধ ব্যবহারকারী নেই।",tr:"Kısıtlanmış kullanıcı yok.",th:"ไม่มีผู้ใช้ที่ถูกจำกัด",it:"Non ci sono utenti con restrizioni.",nl:"Er zijn geen beperkte gebruikers.",pl:"Brak użytkowników z ograniczeniami.",tl:"Walang pinaghigpitang user."},
-    "검색 결과가 없습니다.":{en:"No search results.",ja:"検索結果がありません。",zh:"没有搜索结果。",es:"No hay resultados de búsqueda.",vi:"Không có kết quả tìm kiếm.",fr:"Aucun résultat de recherche.",de:"Keine Suchergebnisse.",pt:"Nenhum resultado de pesquisa.",hi:"कोई खोज परिणाम नहीं मिला।",ar:"لا توجد نتائج بحث.",ru:"Результаты поиска отсутствуют.",id:"Tidak ada hasil pencarian.",bn:"কোনো অনুসন্ধান ফলাফল নেই।",tr:"Arama sonucu bulunamadı.",th:"ไม่พบผลการค้นหา",it:"Nessun risultato di ricerca.",nl:"Geen zoekresultaten.",pl:"Brak wyników wyszukiwania.",tl:"Walang resulta ng paghahanap."},
-    "채팅방 정보를 찾을 수 없습니다.":{en:"Chat room information could not be found.",ja:"チャットルーム情報が見つかりません。",zh:"找不到聊天室信息。",es:"No se encontró la información de la sala de chat.",vi:"Không tìm thấy thông tin phòng chat.",fr:"Informations sur le salon introuvables.",de:"Chatrauminformationen nicht gefunden.",pt:"Não foi possível encontrar as informações da sala.",hi:"चैट रूम की जानकारी नहीं मिली।",ar:"تعذّر العثور على معلومات غرفة الدردشة.",ru:"Не удалось найти сведения о чате.",id:"Informasi ruang chat tidak ditemukan.",bn:"চ্যাট রুমের তথ্য পাওয়া যায়নি।",tr:"Sohbet odası bilgisi bulunamadı.",th:"ไม่พบข้อมูลห้องแชต",it:"Impossibile trovare le informazioni della chat.",nl:"Chatruimtegegevens niet gevonden.",pl:"Nie znaleziono informacji o czacie.",tl:"Hindi mahanap ang impormasyon ng chat room."},
-    "다운로드할 날짜를 먼저 선택해 주세요.":{en:"Please select a date to download first.",ja:"先にダウンロードする日付を選択してください。",zh:"请先选择要下载的日期。",es:"Seleccione primero una fecha para descargar.",vi:"Vui lòng chọn ngày cần tải xuống trước.",fr:"Veuillez d’abord sélectionner une date à télécharger.",de:"Bitte wählen Sie zuerst ein Datum zum Herunterladen aus.",pt:"Selecione primeiro uma data para baixar.",hi:"कृपया पहले डाउनलोड करने के लिए तारीख चुनें।",ar:"يرجى تحديد تاريخ للتنزيل أولاً.",ru:"Сначала выберите дату для скачивания.",id:"Pilih tanggal yang akan diunduh terlebih dahulu.",bn:"ডাউনলোডের জন্য আগে একটি তারিখ নির্বাচন করুন।",tr:"Lütfen önce indirilecek tarihi seçin.",th:"โปรดเลือกวันที่ต้องการดาวน์โหลดก่อน",it:"Seleziona prima una data da scaricare.",nl:"Selecteer eerst een datum om te downloaden.",pl:"Najpierw wybierz datę do pobrania.",tl:"Pumili muna ng petsa na ida-download."},
-    "선택한 조건에 다운로드할 대화 기록이 없습니다.":{en:"No chat history matches the selected criteria.",ja:"選択した条件に一致するチャット履歴はありません。",zh:"没有符合所选条件的聊天记录。",es:"No hay historial de chat que coincida con los criterios seleccionados.",vi:"Không có lịch sử trò chuyện phù hợp với điều kiện đã chọn.",fr:"Aucun historique de chat ne correspond aux critères sélectionnés.",de:"Keine Chatverläufe entsprechen den ausgewählten Kriterien.",pt:"Não há histórico de chat correspondente aos critérios selecionados.",hi:"चुने गए मानदंडों से मेल खाने वाला चैट इतिहास नहीं है।",ar:"لا يوجد سجل دردشة يطابق المعايير المحددة.",ru:"Нет истории чата, соответствующей выбранным условиям.",id:"Tidak ada riwayat chat yang sesuai dengan kriteria yang dipilih.",bn:"নির্বাচিত শর্তের সঙ্গে মেলে এমন চ্যাট ইতিহাস নেই।",tr:"Seçilen ölçütlere uyan sohbet geçmişi yok.",th:"ไม่มีประวัติแชตที่ตรงกับเงื่อนไขที่เลือก",it:"Nessuna cronologia chat corrisponde ai criteri selezionati.",nl:"Geen chatgeschiedenis gevonden die aan de gekozen criteria voldoet.",pl:"Brak historii czatu spełniającej wybrane kryteria.",tl:"Walang kasaysayan ng chat na tumutugma sa napiling pamantayan."}
-  });
-  Object.assign(adminText, {
-    "현지인 인증":{en:"Local Verification",ja:"現地確認",zh:"当地认证",es:"Verificación local",vi:"Xác minh địa phương",fr:"Vérification locale",de:"Lokale Verifizierung",pt:"Verificação local",hi:"स्थानीय सत्यापन",ar:"التحقق المحلي",ru:"Местное подтверждение",id:"Verifikasi Lokal",bn:"স্থানীয় যাচাইকরণ",tr:"Yerel doğrulama",th:"การยืนยันคนในพื้นที่",it:"Verifica locale",nl:"Lokale verificatie",pl:"Weryfikacja lokalna",tl:"Lokal na Pagpapatunay"},
-    "불일치":{en:"Mismatch",ja:"不一致",zh:"不一致",es:"No coincide",vi:"Không khớp",fr:"Non concordant",de:"Abweichung",pt:"Divergência",hi:"मेल नहीं",ar:"عدم تطابق",ru:"Несовпадение",id:"Tidak Cocok",bn:"অমিল",tr:"Uyuşmazlık",th:"ไม่ตรงกัน",it:"Non corrisponde",nl:"Komt niet overeen",pl:"Niezgodność",tl:"Hindi Tugma"},
-    "전체 정지":{en:"Suspend All",ja:"全体を停止",zh:"全部停用",es:"Suspender a todos",vi:"Tạm ngưng tất cả",fr:"Tout suspendre",de:"Alle sperren",pt:"Suspender todos",hi:"सभी को निलंबित करें",ar:"تعليق الكل",ru:"Приостановить всех",id:"Tangguhkan Semua",bn:"সব স্থগিত করুন",tr:"Tümünü askıya al",th:"ระงับทั้งหมด",it:"Sospendi tutti",nl:"Alles opschorten",pl:"Zawieś wszystkich",tl:"I-suspinde Lahat"},
-    "상세 보기":{en:"View Details",ja:"詳細を見る",zh:"查看详情",es:"Ver detalles",vi:"Xem chi tiết",fr:"Voir les détails",de:"Details anzeigen",pt:"Ver detalhes",hi:"विवरण देखें",ar:"عرض التفاصيل",ru:"Подробнее",id:"Lihat Detail",bn:"বিস্তারিত দেখুন",tr:"Ayrıntıları görüntüle",th:"ดูรายละเอียด",it:"Visualizza dettagli",nl:"Details bekijken",pl:"Zobacz szczegóły",tl:"Tingnan ang Detalye"},
-    "정지 해제":{en:"Lift Suspension",ja:"停止を解除",zh:"解除停用",es:"Levantar suspensión",vi:"Gỡ đình chỉ",fr:"Lever la suspension",de:"Sperre aufheben",pt:"Remover suspensão",hi:"निलंबन हटाएँ",ar:"رفع التعليق",ru:"Снять блокировку",id:"Cabut Penangguhan",bn:"স্থগিতাদেশ প্রত্যাহার",tr:"Askıya almayı kaldır",th:"ยกเลิกการระงับ",it:"Revoca sospensione",nl:"Opschorting opheffen",pl:"Cofnij zawieszenie",tl:"Alisin ang Suspensyon"},
-    "일반 회원":{en:"Regular Member",ja:"一般会員",zh:"普通会员",es:"Miembro estándar",vi:"Thành viên thường",fr:"Membre standard",de:"Normales Mitglied",pt:"Membro comum",hi:"सामान्य सदस्य",ar:"عضو عادي",ru:"Обычный участник",id:"Anggota Biasa",bn:"সাধারণ সদস্য",tr:"Standart üye",th:"สมาชิกทั่วไป",it:"Membro standard",nl:"Gewoon lid",pl:"Zwykły członek",tl:"Karaniwang Miyembro"},
-    "회원 정보를 불러오는 중...":{en:"Loading member information...",ja:"会員情報を読み込み中...",zh:"正在加载会员信息...",es:"Cargando información del miembro...",vi:"Đang tải thông tin thành viên...",fr:"Chargement des informations du membre...",de:"Mitgliedsinformationen werden geladen...",pt:"Carregando informações do membro...",hi:"सदस्य की जानकारी लोड हो रही है...",ar:"جارٍ تحميل معلومات العضو...",ru:"Загрузка данных участника...",id:"Memuat informasi anggota...",bn:"সদস্যের তথ্য লোড হচ্ছে...",tr:"Üye bilgileri yükleniyor...",th:"กำลังโหลดข้อมูลสมาชิก...",it:"Caricamento informazioni membro...",nl:"Lidgegevens laden...",pl:"Ładowanie danych członka...",tl:"Nilo-load ang impormasyon ng miyembro..."},
-    "회원 정보를 불러오지 못했습니다.":{en:"Could not load member information.",ja:"会員情報を読み込めませんでした。",zh:"无法加载会员信息。",es:"No se pudo cargar la información del miembro.",vi:"Không thể tải thông tin thành viên.",fr:"Impossible de charger les informations du membre.",de:"Mitgliedsinformationen konnten nicht geladen werden.",pt:"Não foi possível carregar as informações do membro.",hi:"सदस्य की जानकारी लोड नहीं हो सकी।",ar:"تعذّر تحميل معلومات العضو.",ru:"Не удалось загрузить данные участника.",id:"Gagal memuat informasi anggota.",bn:"সদস্যের তথ্য লোড করা যায়নি।",tr:"Üye bilgileri yüklenemedi.",th:"ไม่สามารถโหลดข้อมูลสมาชิกได้",it:"Impossibile caricare le informazioni del membro.",nl:"Lidgegevens konden niet worden geladen.",pl:"Nie udało się wczytać danych członka.",tl:"Hindi ma-load ang impormasyon ng miyembro."},
-    "정지 회원 정보를 불러오지 못했습니다.":{en:"Could not load suspended-member information.",ja:"停止中の会員情報を読み込めませんでした。",zh:"无法加载停用会员信息。",es:"No se pudo cargar la información de miembros suspendidos.",vi:"Không thể tải thông tin thành viên bị đình chỉ.",fr:"Impossible de charger les informations des membres suspendus.",de:"Informationen gesperrter Mitglieder konnten nicht geladen werden.",pt:"Não foi possível carregar os dados de membros suspensos.",hi:"निलंबित सदस्यों की जानकारी लोड नहीं हो सकी।",ar:"تعذّر تحميل معلومات الأعضاء المعلّقين.",ru:"Не удалось загрузить данные заблокированных участников.",id:"Gagal memuat informasi anggota yang ditangguhkan.",bn:"স্থগিত সদস্যদের তথ্য লোড করা যায়নি।",tr:"Askıya alınan üyelerin bilgileri yüklenemedi.",th:"ไม่สามารถโหลดข้อมูลสมาชิกที่ถูกระงับได้",it:"Impossibile caricare i dati dei membri sospesi.",nl:"Gegevens van geschorste leden konden niet worden geladen.",pl:"Nie udało się wczytać danych zawieszonych członków.",tl:"Hindi ma-load ang impormasyon ng mga sinuspindeng miyembro."},
-    "회원 정보를 찾을 수 없습니다.":{en:"Member not found.",ja:"会員が見つかりません。",zh:"找不到会员。",es:"No se encontró al miembro.",vi:"Không tìm thấy thành viên.",fr:"Membre introuvable.",de:"Mitglied nicht gefunden.",pt:"Membro não encontrado.",hi:"सदस्य नहीं मिला।",ar:"لم يتم العثور على العضو.",ru:"Участник не найден.",id:"Anggota tidak ditemukan.",bn:"সদস্য পাওয়া যায়নি।",tr:"Üye bulunamadı.",th:"ไม่พบสมาชิก",it:"Membro non trovato.",nl:"Lid niet gevonden.",pl:"Nie znaleziono członka.",tl:"Hindi makita ang miyembro."},
-    "관리자 계정은 정지할 수 없습니다.":{en:"Administrator accounts cannot be suspended.",ja:"管理者アカウントは停止できません。",zh:"无法停用管理员账号。",es:"Las cuentas de administrador no se pueden suspender.",vi:"Không thể đình chỉ tài khoản quản trị viên.",fr:"Les comptes administrateur ne peuvent pas être suspendus.",de:"Administratorkonten können nicht gesperrt werden.",pt:"Contas de administrador não podem ser suspensas.",hi:"व्यवस्थापक खातों को निलंबित नहीं किया जा सकता।",ar:"لا يمكن تعليق حسابات المسؤولين.",ru:"Учетные записи администраторов нельзя заблокировать.",id:"Akun administrator tidak dapat ditangguhkan.",bn:"প্রশাসক অ্যাকাউন্ট স্থগিত করা যায় না।",tr:"Yönetici hesapları askıya alınamaz.",th:"ไม่สามารถระงับบัญชีผู้ดูแลระบบได้",it:"Gli account amministratore non possono essere sospesi.",nl:"Beheerdersaccounts kunnen niet worden geschorst.",pl:"Nie można zawiesić kont administratorów.",tl:"Hindi maaaring suspindihin ang mga admin account."},
-    "회원 정지 사유를 입력하세요.":{en:"Enter a reason for suspending this member.",ja:"会員の停止理由を入力してください。",zh:"请输入停用该会员的原因。",es:"Ingrese el motivo de la suspensión del miembro.",vi:"Nhập lý do đình chỉ thành viên.",fr:"Saisissez le motif de suspension du membre.",de:"Geben Sie einen Grund für die Sperrung des Mitglieds ein.",pt:"Informe o motivo da suspensão do membro.",hi:"सदस्य को निलंबित करने का कारण दर्ज करें।",ar:"أدخل سبب تعليق العضو.",ru:"Укажите причину блокировки участника.",id:"Masukkan alasan penangguhan anggota.",bn:"সদস্য স্থগিত করার কারণ লিখুন।",tr:"Üyeyi askıya alma nedenini girin.",th:"กรุณาระบุเหตุผลในการระงับสมาชิก",it:"Inserisci il motivo della sospensione del membro.",nl:"Geef een reden op om dit lid te schorsen.",pl:"Podaj powód zawieszenia członka.",tl:"Ilagay ang dahilan ng pagsuspinde sa miyembro."},
-    "정지 사유를 입력해야 합니다.":{en:"A suspension reason is required.",ja:"停止理由を入力する必要があります。",zh:"必须填写停用原因。",es:"Debe indicar un motivo de suspensión.",vi:"Cần nhập lý do đình chỉ.",fr:"Un motif de suspension est requis.",de:"Ein Sperrgrund ist erforderlich.",pt:"É necessário informar um motivo para a suspensão.",hi:"निलंबन का कारण आवश्यक है।",ar:"يجب إدخال سبب التعليق.",ru:"Необходимо указать причину блокировки.",id:"Alasan penangguhan wajib diisi.",bn:"স্থগিত করার কারণ দিতে হবে।",tr:"Askıya alma nedeni gereklidir.",th:"จำเป็นต้องระบุเหตุผลในการระงับ",it:"È necessario indicare un motivo di sospensione.",nl:"Een schorsingsreden is verplicht.",pl:"Wymagany jest powód zawieszenia.",tl:"Kailangan ang dahilan ng pagsuspinde."},
-    "처리가 완료되었습니다.":{en:"The operation was completed.",ja:"処理が完了しました。",zh:"处理已完成。",es:"La operación se completó.",vi:"Đã hoàn tất xử lý.",fr:"L’opération est terminée.",de:"Der Vorgang wurde abgeschlossen.",pt:"A operação foi concluída.",hi:"कार्रवाई पूरी हुई।",ar:"اكتملت العملية.",ru:"Операция завершена.",id:"Tindakan berhasil diselesaikan.",bn:"প্রক্রিয়া সম্পন্ন হয়েছে।",tr:"İşlem tamamlandı.",th:"ดำเนินการเสร็จสิ้น",it:"Operazione completata.",nl:"De bewerking is voltooid.",pl:"Operacja została zakończona.",tl:"Nakumpleto ang operasyon."},
-    "회원이 완전히 삭제되었습니다.":{en:"The member has been permanently deleted.",ja:"会員を完全に削除しました。",zh:"会员已被彻底删除。",es:"El miembro se eliminó permanentemente.",vi:"Thành viên đã được xóa hoàn toàn.",fr:"Le membre a été définitivement supprimé.",de:"Das Mitglied wurde endgültig gelöscht.",pt:"O membro foi excluído permanentemente.",hi:"सदस्य को स्थायी रूप से हटा दिया गया है।",ar:"تم حذف العضو نهائيًا.",ru:"Участник полностью удален.",id:"Anggota telah dihapus secara permanen.",bn:"সদস্যকে স্থায়ীভাবে মুছে ফেলা হয়েছে।",tr:"Üye kalıcı olarak silindi.",th:"ลบสมาชิกอย่างถาวรแล้ว",it:"Il membro è stato eliminato definitivamente.",nl:"Het lid is permanent verwijderd.",pl:"Członek został trwale usunięty.",tl:"Permanenteng nabura ang miyembro."},
-    "회원 정보가 수정되었습니다.":{en:"Member information has been updated.",ja:"会員情報を更新しました。",zh:"会员信息已更新。",es:"La información del miembro se actualizó.",vi:"Thông tin thành viên đã được cập nhật.",fr:"Les informations du membre ont été mises à jour.",de:"Mitgliedsinformationen wurden aktualisiert.",pt:"As informações do membro foram atualizadas.",hi:"सदस्य की जानकारी अपडेट कर दी गई है।",ar:"تم تحديث معلومات العضو.",ru:"Данные участника обновлены.",id:"Informasi anggota telah diperbarui.",bn:"সদস্যের তথ্য আপডেট করা হয়েছে।",tr:"Üye bilgileri güncellendi.",th:"อัปเดตข้อมูลสมาชิกแล้ว",it:"Le informazioni del membro sono state aggiornate.",nl:"Lidgegevens zijn bijgewerkt.",pl:"Dane członka zostały zaktualizowane.",tl:"Na-update na ang impormasyon ng miyembro."}
-  });
-  Object.assign(adminText, {
-    "댓글을 찾을 수 없습니다.":{en:"Comment not found.",ja:"コメントが見つかりません。",zh:"找不到评论。",es:"No se encontró el comentario.",vi:"Không tìm thấy bình luận.",fr:"Commentaire introuvable.",de:"Kommentar nicht gefunden.",pt:"Comentário não encontrado.",hi:"टिप्पणी नहीं मिली।",ar:"لم يتم العثور على التعليق.",ru:"Комментарий не найден.",id:"Komentar tidak ditemukan.",bn:"মন্তব্য পাওয়া যায়নি।",tr:"Yorum bulunamadı.",th:"ไม่พบความคิดเห็น",it:"Commento non trovato.",nl:"Reactie niet gevonden.",pl:"Nie znaleziono komentarza.",tl:"Hindi makita ang komento."},
-    "댓글 내용을 입력해 주세요.":{en:"Please enter the comment content.",ja:"コメント内容を入力してください。",zh:"请输入评论内容。",es:"Ingrese el contenido del comentario.",vi:"Vui lòng nhập nội dung bình luận.",fr:"Veuillez saisir le contenu du commentaire.",de:"Bitte geben Sie den Kommentartext ein.",pt:"Insira o conteúdo do comentário.",hi:"कृपया टिप्पणी की सामग्री दर्ज करें।",ar:"يرجى إدخال محتوى التعليق.",ru:"Введите текст комментария.",id:"Masukkan isi komentar.",bn:"অনুগ্রহ করে মন্তব্যের বিষয়বস্তু লিখুন।",tr:"Lütfen yorum içeriğini girin.",th:"กรุณาป้อนเนื้อหาความคิดเห็น",it:"Inserisci il contenuto del commento.",nl:"Voer de inhoud van de reactie in.",pl:"Wpisz treść komentarza.",tl:"Pakilagay ang nilalaman ng komento."},
-    "댓글을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.":{en:"Could not edit the comment. Please check administrator permissions.",ja:"コメントを編集できませんでした。管理者権限を確認してください。",zh:"无法修改评论，请检查管理员权限。",es:"No se pudo editar el comentario. Compruebe los permisos de administrador.",vi:"Không thể sửa bình luận. Vui lòng kiểm tra quyền quản trị.",fr:"Impossible de modifier le commentaire. Vérifiez les autorisations administrateur.",de:"Kommentar konnte nicht bearbeitet werden. Bitte Administratorrechte prüfen.",pt:"Não foi possível editar o comentário. Verifique as permissões de administrador.",hi:"टिप्पणी संपादित नहीं हो सकी। व्यवस्थापक अनुमतियाँ जाँचें।",ar:"تعذّر تعديل التعليق. يُرجى التحقق من صلاحيات المسؤول.",ru:"Не удалось изменить комментарий. Проверьте права администратора.",id:"Komentar tidak dapat diedit. Periksa izin administrator.",bn:"মন্তব্য সম্পাদনা করা যায়নি। প্রশাসকের অনুমতি পরীক্ষা করুন।",tr:"Yorum düzenlenemedi. Yönetici izinlerini kontrol edin.",th:"แก้ไขความคิดเห็นไม่สำเร็จ โปรดตรวจสอบสิทธิ์ผู้ดูแลระบบ",it:"Impossibile modificare il commento. Verifica i permessi di amministratore.",nl:"De reactie kan niet worden bewerkt. Controleer de beheerdersrechten.",pl:"Nie udało się edytować komentarza. Sprawdź uprawnienia administratora.",tl:"Hindi na-edit ang komento. Suriin ang pahintulot ng admin."},
-    "댓글이 수정되었습니다.":{en:"Comment updated.",ja:"コメントを更新しました。",zh:"评论已修改。",es:"Comentario actualizado.",vi:"Đã cập nhật bình luận.",fr:"Commentaire modifié.",de:"Kommentar aktualisiert.",pt:"Comentário atualizado.",hi:"टिप्पणी अपडेट की गई।",ar:"تم تحديث التعليق.",ru:"Комментарий обновлен.",id:"Komentar diperbarui.",bn:"মন্তব্য আপডেট হয়েছে।",tr:"Yorum güncellendi.",th:"อัปเดตความคิดเห็นแล้ว",it:"Commento aggiornato.",nl:"Reactie bijgewerkt.",pl:"Komentarz został zaktualizowany.",tl:"Na-update ang komento."},
-    "이 댓글을 삭제하시겠습니까? 답글이 연결되어 있다면 함께 삭제될 수 있습니다.":{en:"Delete this comment? Any replies linked to it may also be deleted.",ja:"このコメントを削除しますか？紐づく返信も削除される場合があります。",zh:"确定删除此评论吗？与其关联的回复也可能一并删除。",es:"¿Eliminar este comentario? También podrían eliminarse las respuestas vinculadas.",vi:"Bạn có muốn xóa bình luận này không? Các câu trả lời liên kết cũng có thể bị xóa.",fr:"Supprimer ce commentaire ? Les réponses associées peuvent également être supprimées.",de:"Diesen Kommentar löschen? Zugehörige Antworten können ebenfalls gelöscht werden.",pt:"Excluir este comentário? As respostas vinculadas também podem ser excluídas.",hi:"क्या यह टिप्पणी हटाएँ? इससे जुड़े उत्तर भी हटाए जा सकते हैं।",ar:"هل تريد حذف هذا التعليق؟ قد تُحذف الردود المرتبطة به أيضًا.",ru:"Удалить этот комментарий? Связанные ответы также могут быть удалены.",id:"Hapus komentar ini? Balasan yang terkait juga dapat ikut terhapus.",bn:"এই মন্তব্যটি মুছবেন? এর সঙ্গে যুক্ত উত্তরগুলিও মুছে যেতে পারে।",tr:"Bu yorum silinsin mi? Bağlı yanıtlar da silinebilir.",th:"ลบความคิดเห็นนี้หรือไม่ คำตอบที่เชื่อมโยงอยู่อาจถูกลบด้วย",it:"Eliminare questo commento? Anche le risposte collegate potrebbero essere eliminate.",nl:"Deze reactie verwijderen? Gekoppelde antwoorden kunnen ook worden verwijderd.",pl:"Usunąć ten komentarz? Powiązane odpowiedzi również mogą zostać usunięte.",tl:"Burahin ang komentong ito? Maaari ring mabura ang mga kaugnay na tugon."},
-    "댓글이 아직 남아 있습니다. 관리자 삭제 권한을 확인해 주세요.":{en:"The comment is still present. Please check administrator deletion permissions.",ja:"コメントがまだ残っています。管理者の削除権限を確認してください。",zh:"评论仍然存在，请检查管理员删除权限。",es:"El comentario sigue presente. Compruebe los permisos de eliminación del administrador.",vi:"Bình luận vẫn còn. Vui lòng kiểm tra quyền xóa của quản trị viên.",fr:"Le commentaire est toujours présent. Vérifiez les droits de suppression de l’administrateur.",de:"Der Kommentar ist noch vorhanden. Bitte Löschrechte des Administrators prüfen.",pt:"O comentário ainda existe. Verifique as permissões de exclusão do administrador.",hi:"टिप्पणी अभी भी मौजूद है। व्यवस्थापक की हटाने की अनुमति जाँचें।",ar:"لا يزال التعليق موجودًا. يُرجى التحقق من صلاحيات الحذف للمسؤول.",ru:"Комментарий всё еще существует. Проверьте права администратора на удаление.",id:"Komentar masih ada. Periksa izin penghapusan administrator.",bn:"মন্তব্যটি এখনও রয়েছে। প্রশাসকের মুছে ফেলার অনুমতি পরীক্ষা করুন।",tr:"Yorum hâlâ mevcut. Yönetici silme izinlerini kontrol edin.",th:"ความคิดเห็นยังคงอยู่ โปรดตรวจสอบสิทธิ์การลบของผู้ดูแลระบบ",it:"Il commento è ancora presente. Verifica i permessi di eliminazione dell’amministratore.",nl:"De reactie staat er nog. Controleer de verwijderrechten van de beheerder.",pl:"Komentarz nadal istnieje. Sprawdź uprawnienia administratora do usuwania.",tl:"Nandoon pa rin ang komento. Suriin ang pahintulot ng admin na magtanggal."},
-    "댓글이 삭제되었습니다.":{en:"Comment deleted.",ja:"コメントを削除しました。",zh:"评论已删除。",es:"Comentario eliminado.",vi:"Đã xóa bình luận.",fr:"Commentaire supprimé.",de:"Kommentar gelöscht.",pt:"Comentário excluído.",hi:"टिप्पणी हटा दी गई।",ar:"تم حذف التعليق.",ru:"Комментарий удален.",id:"Komentar dihapus.",bn:"মন্তব্য মুছে ফেলা হয়েছে।",tr:"Yorum silindi.",th:"ลบความคิดเห็นแล้ว",it:"Commento eliminato.",nl:"Reactie verwijderd.",pl:"Komentarz został usunięty.",tl:"Nabura ang komento."},
-    "질문을 찾을 수 없습니다.":{en:"Question not found.",ja:"質問が見つかりません。",zh:"找不到问题。",es:"No se encontró la pregunta.",vi:"Không tìm thấy câu hỏi.",fr:"Question introuvable.",de:"Frage nicht gefunden.",pt:"Pergunta não encontrada.",hi:"प्रश्न नहीं मिला।",ar:"لم يتم العثور على السؤال.",ru:"Вопрос не найден.",id:"Pertanyaan tidak ditemukan.",bn:"প্রশ্ন পাওয়া যায়নি।",tr:"Soru bulunamadı.",th:"ไม่พบคำถาม",it:"Domanda non trovata.",nl:"Vraag niet gevonden.",pl:"Nie znaleziono pytania.",tl:"Hindi makita ang tanong."},
-    "질문 제목을 입력해 주세요.":{en:"Please enter a question title.",ja:"質問タイトルを入力してください。",zh:"请输入问题标题。",es:"Ingrese el título de la pregunta.",vi:"Vui lòng nhập tiêu đề câu hỏi.",fr:"Veuillez saisir le titre de la question.",de:"Bitte geben Sie einen Fragentitel ein.",pt:"Insira o título da pergunta.",hi:"कृपया प्रश्न का शीर्षक दर्ज करें।",ar:"يرجى إدخال عنوان السؤال.",ru:"Введите заголовок вопроса.",id:"Masukkan judul pertanyaan.",bn:"অনুগ্রহ করে প্রশ্নের শিরোনাম লিখুন।",tr:"Lütfen soru başlığını girin.",th:"กรุณาป้อนชื่อคำถาม",it:"Inserisci il titolo della domanda.",nl:"Voer een vraagtitel in.",pl:"Wpisz tytuł pytania.",tl:"Pakilagay ang pamagat ng tanong."},
-    "질문을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.":{en:"Could not edit the question. Please check administrator permissions.",ja:"質問を編集できませんでした。管理者権限を確認してください。",zh:"无法修改问题，请检查管理员权限。",es:"No se pudo editar la pregunta. Compruebe los permisos de administrador.",vi:"Không thể sửa câu hỏi. Vui lòng kiểm tra quyền quản trị.",fr:"Impossible de modifier la question. Vérifiez les autorisations administrateur.",de:"Frage konnte nicht bearbeitet werden. Bitte Administratorrechte prüfen.",pt:"Não foi possível editar a pergunta. Verifique as permissões de administrador.",hi:"प्रश्न संपादित नहीं हो सका। व्यवस्थापक अनुमतियाँ जाँचें।",ar:"تعذّر تعديل السؤال. يُرجى التحقق من صلاحيات المسؤول.",ru:"Не удалось изменить вопрос. Проверьте права администратора.",id:"Pertanyaan tidak dapat diedit. Periksa izin administrator.",bn:"প্রশ্ন সম্পাদনা করা যায়নি। প্রশাসকের অনুমতি পরীক্ষা করুন।",tr:"Soru düzenlenemedi. Yönetici izinlerini kontrol edin.",th:"แก้ไขคำถามไม่สำเร็จ โปรดตรวจสอบสิทธิ์ผู้ดูแลระบบ",it:"Impossibile modificare la domanda. Verifica i permessi di amministratore.",nl:"De vraag kan niet worden bewerkt. Controleer de beheerdersrechten.",pl:"Nie udało się edytować pytania. Sprawdź uprawnienia administratora.",tl:"Hindi na-edit ang tanong. Suriin ang pahintulot ng admin."},
-    "ASK THE WORLD 질문이 수정되었습니다.":{en:"ASK THE WORLD question updated.",ja:"ASK THE WORLD の質問を更新しました。",zh:"ASK THE WORLD 问题已修改。",es:"Pregunta de ASK THE WORLD actualizada.",vi:"Đã cập nhật câu hỏi ASK THE WORLD.",fr:"Question ASK THE WORLD mise à jour.",de:"ASK THE WORLD-Frage aktualisiert.",pt:"Pergunta do ASK THE WORLD atualizada.",hi:"ASK THE WORLD प्रश्न अपडेट किया गया।",ar:"تم تحديث سؤال ASK THE WORLD.",ru:"Вопрос ASK THE WORLD обновлен.",id:"Pertanyaan ASK THE WORLD diperbarui.",bn:"ASK THE WORLD প্রশ্ন আপডেট হয়েছে।",tr:"ASK THE WORLD sorusu güncellendi.",th:"อัปเดตคำถาม ASK THE WORLD แล้ว",it:"Domanda ASK THE WORLD aggiornata.",nl:"ASK THE WORLD-vraag bijgewerkt.",pl:"Pytanie ASK THE WORLD zostało zaktualizowane.",tl:"Na-update ang tanong sa ASK THE WORLD."},
-    "ASK THE WORLD 질문을 삭제하시겠습니까?":{en:"Delete this ASK THE WORLD question?",ja:"この ASK THE WORLD の質問を削除しますか？",zh:"确定删除此 ASK THE WORLD 问题吗？",es:"¿Eliminar esta pregunta de ASK THE WORLD?",vi:"Bạn có muốn xóa câu hỏi ASK THE WORLD này không?",fr:"Supprimer cette question ASK THE WORLD ?",de:"Diese ASK THE WORLD-Frage löschen?",pt:"Excluir esta pergunta do ASK THE WORLD?",hi:"क्या यह ASK THE WORLD प्रश्न हटाएँ?",ar:"هل تريد حذف سؤال ASK THE WORLD هذا؟",ru:"Удалить этот вопрос ASK THE WORLD?",id:"Hapus pertanyaan ASK THE WORLD ini?",bn:"এই ASK THE WORLD প্রশ্নটি মুছবেন?",tr:"Bu ASK THE WORLD sorusu silinsin mi?",th:"ลบคำถาม ASK THE WORLD นี้หรือไม่",it:"Eliminare questa domanda ASK THE WORLD?",nl:"Deze ASK THE WORLD-vraag verwijderen?",pl:"Usunąć to pytanie ASK THE WORLD?",tl:"Burahin ang tanong na ito sa ASK THE WORLD?"},
-    "ASK THE WORLD 질문이 삭제되었습니다.":{en:"ASK THE WORLD question deleted.",ja:"ASK THE WORLD の質問を削除しました。",zh:"ASK THE WORLD 问题已删除。",es:"Pregunta de ASK THE WORLD eliminada.",vi:"Đã xóa câu hỏi ASK THE WORLD.",fr:"Question ASK THE WORLD supprimée.",de:"ASK THE WORLD-Frage gelöscht.",pt:"Pergunta do ASK THE WORLD excluída.",hi:"ASK THE WORLD प्रश्न हटा दिया गया।",ar:"تم حذف سؤال ASK THE WORLD.",ru:"Вопрос ASK THE WORLD удален.",id:"Pertanyaan ASK THE WORLD dihapus.",bn:"ASK THE WORLD প্রশ্ন মুছে ফেলা হয়েছে।",tr:"ASK THE WORLD sorusu silindi.",th:"ลบคำถาม ASK THE WORLD แล้ว",it:"Domanda ASK THE WORLD eliminata.",nl:"ASK THE WORLD-vraag verwijderd.",pl:"Pytanie ASK THE WORLD zostało usunięte.",tl:"Nabura ang tanong sa ASK THE WORLD."},
-    "게시물을 찾을 수 없습니다.":{en:"Post not found.",ja:"投稿が見つかりません。",zh:"找不到帖子。",es:"No se encontró la publicación.",vi:"Không tìm thấy bài đăng.",fr:"Publication introuvable.",de:"Beitrag nicht gefunden.",pt:"Publicação não encontrada.",hi:"पोस्ट नहीं मिली।",ar:"لم يتم العثور على المنشور.",ru:"Публикация не найдена.",id:"Postingan tidak ditemukan.",bn:"পোস্ট পাওয়া যায়নি।",tr:"Gönderi bulunamadı.",th:"ไม่พบโพสต์",it:"Post non trovato.",nl:"Bericht niet gevonden.",pl:"Nie znaleziono wpisu.",tl:"Hindi makita ang post."},
-    "게시물 내용을 입력해 주세요.":{en:"Please enter the post content.",ja:"投稿内容を入力してください。",zh:"请输入帖子内容。",es:"Ingrese el contenido de la publicación.",vi:"Vui lòng nhập nội dung bài đăng.",fr:"Veuillez saisir le contenu de la publication.",de:"Bitte geben Sie den Beitragsinhalt ein.",pt:"Insira o conteúdo da publicação.",hi:"कृपया पोस्ट की सामग्री दर्ज करें।",ar:"يرجى إدخال محتوى المنشور.",ru:"Введите текст публикации.",id:"Masukkan isi postingan.",bn:"অনুগ্রহ করে পোস্টের বিষয়বস্তু লিখুন।",tr:"Lütfen gönderi içeriğini girin.",th:"กรุณาป้อนเนื้อหาโพสต์",it:"Inserisci il contenuto del post.",nl:"Voer de berichtinhoud in.",pl:"Wpisz treść wpisu.",tl:"Pakilagay ang nilalaman ng post."},
-    "게시물을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.":{en:"Could not edit the post. Please check administrator permissions.",ja:"投稿を編集できませんでした。管理者権限を確認してください。",zh:"无法修改帖子，请检查管理员权限。",es:"No se pudo editar la publicación. Compruebe los permisos de administrador.",vi:"Không thể sửa bài đăng. Vui lòng kiểm tra quyền quản trị.",fr:"Impossible de modifier la publication. Vérifiez les autorisations administrateur.",de:"Beitrag konnte nicht bearbeitet werden. Bitte Administratorrechte prüfen.",pt:"Não foi possível editar a publicação. Verifique as permissões de administrador.",hi:"पोस्ट संपादित नहीं हो सकी। व्यवस्थापक अनुमतियाँ जाँचें।",ar:"تعذّر تعديل المنشور. يُرجى التحقق من صلاحيات المسؤول.",ru:"Не удалось изменить публикацию. Проверьте права администратора.",id:"Postingan tidak dapat diedit. Periksa izin administrator.",bn:"পোস্ট সম্পাদনা করা যায়নি। প্রশাসকের অনুমতি পরীক্ষা করুন।",tr:"Gönderi düzenlenemedi. Yönetici izinlerini kontrol edin.",th:"แก้ไขโพสต์ไม่สำเร็จ โปรดตรวจสอบสิทธิ์ผู้ดูแลระบบ",it:"Impossibile modificare il post. Verifica i permessi di amministratore.",nl:"Het bericht kan niet worden bewerkt. Controleer de beheerdersrechten.",pl:"Nie udało się edytować wpisu. Sprawdź uprawnienia administratora.",tl:"Hindi na-edit ang post. Suriin ang pahintulot ng admin."},
-    "게시물이 수정되었습니다.":{en:"Post updated.",ja:"投稿を更新しました。",zh:"帖子已修改。",es:"Publicación actualizada.",vi:"Đã cập nhật bài đăng.",fr:"Publication modifiée.",de:"Beitrag aktualisiert.",pt:"Publicação atualizada.",hi:"पोस्ट अपडेट की गई।",ar:"تم تحديث المنشور.",ru:"Публикация обновлена.",id:"Postingan diperbarui.",bn:"পোস্ট আপডেট হয়েছে।",tr:"Gönderi güncellendi.",th:"อัปเดตโพสต์แล้ว",it:"Post aggiornato.",nl:"Bericht bijgewerkt.",pl:"Wpis został zaktualizowany.",tl:"Na-update ang post."},
-    "게시물이 아직 남아 있습니다. 삭제 권한을 확인해 주세요.":{en:"The post is still present. Please check deletion permissions.",ja:"投稿がまだ残っています。削除権限を確認してください。",zh:"帖子仍然存在，请检查删除权限。",es:"La publicación sigue presente. Compruebe los permisos de eliminación.",vi:"Bài đăng vẫn còn. Vui lòng kiểm tra quyền xóa.",fr:"La publication est toujours présente. Vérifiez les droits de suppression.",de:"Der Beitrag ist noch vorhanden. Bitte Löschrechte prüfen.",pt:"A publicação ainda existe. Verifique as permissões de exclusão.",hi:"पोस्ट अभी भी मौजूद है। हटाने की अनुमति जाँचें।",ar:"لا يزال المنشور موجودًا. يُرجى التحقق من صلاحيات الحذف.",ru:"Публикация всё еще существует. Проверьте права на удаление.",id:"Postingan masih ada. Periksa izin penghapusan.",bn:"পোস্টটি এখনও রয়েছে। মুছে ফেলার অনুমতি পরীক্ষা করুন।",tr:"Gönderi hâlâ mevcut. Silme izinlerini kontrol edin.",th:"โพสต์ยังคงอยู่ โปรดตรวจสอบสิทธิ์การลบ",it:"Il post è ancora presente. Verifica i permessi di eliminazione.",nl:"Het bericht staat er nog. Controleer de verwijderrechten.",pl:"Wpis nadal istnieje. Sprawdź uprawnienia do usuwania.",tl:"Nandoon pa rin ang post. Suriin ang pahintulot sa pagtanggal."},
-    "게시물이 삭제되었습니다.":{en:"Post deleted.",ja:"投稿を削除しました。",zh:"帖子已删除。",es:"Publicación eliminada.",vi:"Đã xóa bài đăng.",fr:"Publication supprimée.",de:"Beitrag gelöscht.",pt:"Publicação excluída.",hi:"पोस्ट हटा दी गई।",ar:"تم حذف المنشور.",ru:"Публикация удалена.",id:"Postingan dihapus.",bn:"পোস্ট মুছে ফেলা হয়েছে।",tr:"Gönderi silindi.",th:"ลบโพสต์แล้ว",it:"Post eliminato.",nl:"Bericht verwijderd.",pl:"Wpis został usunięty.",tl:"Nabura ang post."},
-    "등록된 투표가 없습니다.":{en:"No polls have been created.",ja:"登録された投票はありません。",zh:"暂无已创建的投票。",es:"No hay encuestas registradas.",vi:"Chưa có cuộc bình chọn nào.",fr:"Aucun sondage n’a été créé.",de:"Es wurden keine Umfragen erstellt.",pt:"Não há votações cadastradas.",hi:"कोई मतदान उपलब्ध नहीं है।",ar:"لا توجد استطلاعات مسجلة.",ru:"Нет созданных опросов.",id:"Belum ada jajak pendapat.",bn:"কোনো ভোট তৈরি করা হয়নি।",tr:"Kayıtlı anket yok.",th:"ยังไม่มีแบบสำรวจ",it:"Non sono stati creati sondaggi.",nl:"Er zijn geen peilingen aangemaakt.",pl:"Nie utworzono żadnych ankiet.",tl:"Wala pang ginawang poll."},
-    "투표를 찾을 수 없습니다.":{en:"Poll not found.",ja:"投票が見つかりません。",zh:"找不到投票。",es:"No se encontró la votación.",vi:"Không tìm thấy cuộc bình chọn.",fr:"Sondage introuvable.",de:"Umfrage nicht gefunden.",pt:"Votação não encontrada.",hi:"मतदान नहीं मिला।",ar:"لم يتم العثور على الاستطلاع.",ru:"Опрос не найден.",id:"Jajak pendapat tidak ditemukan.",bn:"ভোট পাওয়া যায়নি।",tr:"Anket bulunamadı.",th:"ไม่พบแบบสำรวจ",it:"Sondaggio non trovato.",nl:"Peiling niet gevonden.",pl:"Nie znaleziono ankiety.",tl:"Hindi makita ang poll."},
-    "투표가 아직 남아 있습니다. 삭제 권한을 확인해 주세요.":{en:"The poll is still present. Please check deletion permissions.",ja:"投票がまだ残っています。削除権限を確認してください。",zh:"投票仍然存在，请检查删除权限。",es:"La votación sigue presente. Compruebe los permisos de eliminación.",vi:"Cuộc bình chọn vẫn còn. Vui lòng kiểm tra quyền xóa.",fr:"Le sondage est toujours présent. Vérifiez les droits de suppression.",de:"Die Umfrage ist noch vorhanden. Bitte Löschrechte prüfen.",pt:"A votação ainda existe. Verifique as permissões de exclusão.",hi:"मतदान अभी भी मौजूद है। हटाने की अनुमति जाँचें।",ar:"لا يزال الاستطلاع موجودًا. يُرجى التحقق من صلاحيات الحذف.",ru:"Опрос всё еще существует. Проверьте права на удаление.",id:"Jajak pendapat masih ada. Periksa izin penghapusan.",bn:"ভোটটি এখনও রয়েছে। মুছে ফেলার অনুমতি পরীক্ষা করুন।",tr:"Anket hâlâ mevcut. Silme izinlerini kontrol edin.",th:"แบบสำรวจยังคงอยู่ โปรดตรวจสอบสิทธิ์การลบ",it:"Il sondaggio è ancora presente. Verifica i permessi di eliminazione.",nl:"De peiling staat er nog. Controleer de verwijderrechten.",pl:"Ankieta nadal istnieje. Sprawdź uprawnienia do usuwania.",tl:"Nandoon pa rin ang poll. Suriin ang pahintulot sa pagtanggal."},
-    "투표가 삭제되었습니다.":{en:"Poll deleted.",ja:"投票を削除しました。",zh:"投票已删除。",es:"Votación eliminada.",vi:"Đã xóa cuộc bình chọn.",fr:"Sondage supprimé.",de:"Umfrage gelöscht.",pt:"Votação excluída.",hi:"मतदान हटा दिया गया।",ar:"تم حذف الاستطلاع.",ru:"Опрос удален.",id:"Jajak pendapat dihapus.",bn:"ভোট মুছে ফেলা হয়েছে।",tr:"Anket silindi.",th:"ลบแบบสำรวจแล้ว",it:"Sondaggio eliminato.",nl:"Peiling verwijderd.",pl:"Ankieta została usunięta.",tl:"Nabura ang poll."}
-  });
-  Object.assign(adminText, {
-    "백업 기록 없음": {"en":"No backup records","ja":"バックアップ記録なし","zh":"没有备份记录","es":"No hay registros de copia de seguridad","vi":"Không có bản sao lưu","fr":"Aucun enregistrement de sauvegarde","de":"Keine Sicherungseinträge","pt":"Nenhum registro de backup","hi":"कोई बैकअप रिकॉर्ड नहीं","ar":"لا توجد سجلات نسخ احتياطي","ru":"Нет резервных копий","id":"Tidak ada catatan cadangan","bn":"কোনো ব্যাকআপ রেকর্ড নেই","tr":"Yedek kaydı yok","th":"ไม่มีบันทึกสำรอง","it":"Nessun record di backup","nl":"Geen back-uprecords","pl":"Brak kopii zapasowych","tl":"Walang backup record"},
-    "백업 목록 조회 중...": {"en":"Loading backup list...","ja":"バックアップ一覧を読み込み中...","zh":"正在加载备份列表...","es":"Cargando la lista de copias...","vi":"Đang tải danh sách sao lưu...","fr":"Chargement de la liste des sauvegardes...","de":"Sicherungsliste wird geladen...","pt":"Carregando lista de backups...","hi":"बैकअप सूची लोड हो रही है...","ar":"جارٍ تحميل قائمة النسخ الاحتياطي...","ru":"Загрузка списка резервных копий...","id":"Memuat daftar cadangan...","bn":"ব্যাকআপ তালিকা লোড হচ্ছে...","tr":"Yedek listesi yükleniyor...","th":"กำลังโหลดรายการสำรอง...","it":"Caricamento elenco backup...","nl":"Back-uplijst wordt geladen...","pl":"Ładowanie listy kopii...","tl":"Nilo-load ang backup list..."},
-    "백업 목록을 불러오고 있습니다.": {"en":"Loading the backup list.","ja":"バックアップ一覧を読み込んでいます。","zh":"正在加载备份列表。","es":"Cargando la lista de copias de seguridad.","vi":"Đang tải danh sách sao lưu.","fr":"Chargement de la liste des sauvegardes.","de":"Die Sicherungsliste wird geladen.","pt":"Carregando a lista de backups.","hi":"बैकअप सूची लोड की जा रही है।","ar":"جارٍ تحميل قائمة النسخ الاحتياطي.","ru":"Загружается список резервных копий.","id":"Sedang memuat daftar cadangan.","bn":"ব্যাকআপ তালিকা লোড করা হচ্ছে।","tr":"Yedek listesi yükleniyor.","th":"กำลังโหลดรายการสำรอง","it":"Caricamento dell'elenco dei backup.","nl":"De back-uplijst wordt geladen.","pl":"Trwa wczytywanie listy kopii zapasowych.","tl":"Nilo-load ang listahan ng backup."},
-    "백업 목록을 불러오지 못했습니다.": {"en":"Could not load the backup list.","ja":"バックアップ一覧を読み込めませんでした。","zh":"无法加载备份列表。","es":"No se pudo cargar la lista de copias.","vi":"Không thể tải danh sách sao lưu.","fr":"Impossible de charger la liste des sauvegardes.","de":"Die Sicherungsliste konnte nicht geladen werden.","pt":"Não foi possível carregar a lista de backups.","hi":"बैकअप सूची लोड नहीं की जा सकी।","ar":"تعذر تحميل قائمة النسخ الاحتياطي.","ru":"Не удалось загрузить список резервных копий.","id":"Gagal memuat daftar cadangan.","bn":"ব্যাকআপ তালিকা লোড করা যায়নি।","tr":"Yedek listesi yüklenemedi.","th":"ไม่สามารถโหลดรายการสำรองได้","it":"Impossibile caricare l'elenco dei backup.","nl":"De back-uplijst kon niet worden geladen.","pl":"Nie udało się wczytać listy kopii zapasowych.","tl":"Hindi ma-load ang listahan ng backup."},
-    "보관된 백업이 없습니다.": {"en":"No archived backups.","ja":"保存されたバックアップはありません。","zh":"没有已存档的备份。","es":"No hay copias archivadas.","vi":"Không có bản sao lưu được lưu trữ.","fr":"Aucune sauvegarde archivée.","de":"Keine archivierten Sicherungen.","pt":"Não há backups arquivados.","hi":"कोई संग्रहीत बैकअप नहीं है।","ar":"لا توجد نسخ احتياطية مؤرشفة.","ru":"Нет сохраненных резервных копий.","id":"Tidak ada cadangan yang diarsipkan.","bn":"কোনো সংরক্ষিত ব্যাকআপ নেই।","tr":"Arşivlenmiş yedek yok.","th":"ไม่มีข้อมูลสำรองที่เก็บถาวร","it":"Nessun backup archiviato.","nl":"Geen gearchiveerde back-ups.","pl":"Brak zarchiwizowanych kopii.","tl":"Walang naka-archive na backup."},
-    "복원할 백업이 없습니다.": {"en":"No backup available to restore.","ja":"復元できるバックアップがありません。","zh":"没有可恢复的备份。","es":"No hay copias para restaurar.","vi":"Không có bản sao lưu để khôi phục.","fr":"Aucune sauvegarde à restaurer.","de":"Keine Sicherung zum Wiederherstellen vorhanden.","pt":"Não há backup para restaurar.","hi":"पुनर्स्थापित करने के लिए कोई बैकअप नहीं है।","ar":"لا توجد نسخة احتياطية للاستعادة.","ru":"Нет резервной копии для восстановления.","id":"Tidak ada cadangan untuk dipulihkan.","bn":"পুনরুদ্ধারের জন্য কোনো ব্যাকআপ নেই।","tr":"Geri yüklenecek yedek yok.","th":"ไม่มีข้อมูลสำรองให้กู้คืน","it":"Nessun backup da ripristinare.","nl":"Geen back-up om te herstellen.","pl":"Brak kopii do przywrócenia.","tl":"Walang backup na maibabalik."},
-    "복원할 백업을 선택하세요.": {"en":"Select a backup to restore.","ja":"復元するバックアップを選択してください。","zh":"请选择要恢复的备份。","es":"Seleccione una copia para restaurar.","vi":"Chọn bản sao lưu để khôi phục.","fr":"Sélectionnez une sauvegarde à restaurer.","de":"Wählen Sie eine Sicherung zur Wiederherstellung aus.","pt":"Selecione um backup para restaurar.","hi":"पुनर्स्थापित करने के लिए बैकअप चुनें।","ar":"اختر نسخة احتياطية لاستعادتها.","ru":"Выберите резервную копию для восстановления.","id":"Pilih cadangan untuk dipulihkan.","bn":"পুনরুদ্ধারের জন্য একটি ব্যাকআপ নির্বাচন করুন।","tr":"Geri yüklenecek bir yedek seçin.","th":"เลือกข้อมูลสำรองที่จะกู้คืน","it":"Seleziona un backup da ripristinare.","nl":"Selecteer een back-up om te herstellen.","pl":"Wybierz kopię do przywrócenia.","tl":"Pumili ng backup na ibabalik."},
-    "복원할 백업을 먼저 선택해 주세요.": {"en":"Please select a backup first.","ja":"先に復元するバックアップを選択してください。","zh":"请先选择要恢复的备份。","es":"Seleccione primero una copia de seguridad.","vi":"Vui lòng chọn bản sao lưu trước.","fr":"Veuillez d'abord sélectionner une sauvegarde.","de":"Bitte wählen Sie zuerst eine Sicherung aus.","pt":"Selecione primeiro um backup.","hi":"कृपया पहले बैकअप चुनें।","ar":"يرجى اختيار نسخة احتياطية أولاً.","ru":"Сначала выберите резервную копию.","id":"Silakan pilih cadangan terlebih dahulu.","bn":"অনুগ্রহ করে আগে একটি ব্যাকআপ নির্বাচন করুন।","tr":"Lütfen önce bir yedek seçin.","th":"โปรดเลือกข้อมูลสำรองก่อน","it":"Seleziona prima un backup.","nl":"Selecteer eerst een back-up.","pl":"Najpierw wybierz kopię zapasową.","tl":"Pumili muna ng backup."},
-    "복원 진행 중...": {"en":"Restoring...","ja":"復元中...","zh":"正在恢复...","es":"Restaurando...","vi":"Đang khôi phục...","fr":"Restauration en cours...","de":"Wiederherstellung läuft...","pt":"Restaurando...","hi":"पुनर्स्थापित किया जा रहा है...","ar":"جارٍ الاستعادة...","ru":"Восстановление...","id":"Memulihkan...","bn":"পুনরুদ্ধার করা হচ্ছে...","tr":"Geri yükleniyor...","th":"กำลังกู้คืน...","it":"Ripristino in corso...","nl":"Herstellen...","pl":"Przywracanie...","tl":"Ibinabalik..."},
-    "복원이 완료되었습니다.": {"en":"Restoration completed.","ja":"復元が完了しました。","zh":"恢复完成。","es":"Restauración completada.","vi":"Đã khôi phục xong.","fr":"Restauration terminée.","de":"Wiederherstellung abgeschlossen.","pt":"Restauração concluída.","hi":"पुनर्स्थापना पूरी हुई।","ar":"اكتملت الاستعادة.","ru":"Восстановление завершено.","id":"Pemulihan selesai.","bn":"পুনরুদ্ধার সম্পন্ন হয়েছে।","tr":"Geri yükleme tamamlandı.","th":"กู้คืนเสร็จสมบูรณ์","it":"Ripristino completato.","nl":"Herstel voltooid.","pl":"Przywracanie zakończone.","tl":"Kumpleto na ang pagbabalik."},
-    "복원 실패. 기존 기록을 확인해 주세요.": {"en":"Restoration failed. Please check the existing records.","ja":"復元に失敗しました。既存の記録を確認してください。","zh":"恢复失败。请检查现有记录。","es":"Error al restaurar. Compruebe los registros existentes.","vi":"Khôi phục thất bại. Vui lòng kiểm tra dữ liệu hiện có.","fr":"Échec de la restauration. Vérifiez les enregistrements existants.","de":"Wiederherstellung fehlgeschlagen. Bitte prüfen Sie die vorhandenen Einträge.","pt":"Falha na restauração. Verifique os registros existentes.","hi":"पुनर्स्थापना विफल। कृपया मौजूदा रिकॉर्ड जांचें।","ar":"فشلت الاستعادة. يرجى التحقق من السجلات الحالية.","ru":"Не удалось восстановить. Проверьте существующие записи.","id":"Pemulihan gagal. Periksa catatan yang ada.","bn":"পুনরুদ্ধার ব্যর্থ হয়েছে। বিদ্যমান রেকর্ড পরীক্ষা করুন।","tr":"Geri yükleme başarısız. Mevcut kayıtları kontrol edin.","th":"กู้คืนไม่สำเร็จ โปรดตรวจสอบข้อมูลเดิม","it":"Ripristino non riuscito. Controlla i record esistenti.","nl":"Herstel mislukt. Controleer de bestaande gegevens.","pl":"Przywracanie nie powiodło się. Sprawdź istniejące dane.","tl":"Nabigo ang pagbabalik. Suriin ang mga kasalukuyang tala."},
-    "복원 중 오류가 발생했습니다.": {"en":"An error occurred during restoration.","ja":"復元中にエラーが発生しました。","zh":"恢复过程中发生错误。","es":"Se produjo un error durante la restauración.","vi":"Đã xảy ra lỗi trong quá trình khôi phục.","fr":"Une erreur s'est produite pendant la restauration.","de":"Bei der Wiederherstellung ist ein Fehler aufgetreten.","pt":"Ocorreu um erro durante a restauração.","hi":"पुनर्स्थापना के दौरान त्रुटि हुई।","ar":"حدث خطأ أثناء الاستعادة.","ru":"Во время восстановления произошла ошибка.","id":"Terjadi kesalahan saat pemulihan.","bn":"পুনরুদ্ধারের সময় একটি ত্রুটি ঘটেছে।","tr":"Geri yükleme sırasında bir hata oluştu.","th":"เกิดข้อผิดพลาดระหว่างการกู้คืน","it":"Si è verificato un errore durante il ripristino.","nl":"Er is een fout opgetreden tijdens het herstellen.","pl":"Wystąpił błąd podczas przywracania.","tl":"Nagkaroon ng error habang ibinabalik."},
-    "선택한 백업 복원": {"en":"Restore Selected Backup","ja":"選択したバックアップを復元","zh":"恢复所选备份","es":"Restaurar copia seleccionada","vi":"Khôi phục bản sao lưu đã chọn","fr":"Restaurer la sauvegarde sélectionnée","de":"Ausgewählte Sicherung wiederherstellen","pt":"Restaurar backup selecionado","hi":"चयनित बैकअप पुनर्स्थापित करें","ar":"استعادة النسخة الاحتياطية المحددة","ru":"Восстановить выбранную копию","id":"Pulihkan Cadangan Terpilih","bn":"নির্বাচিত ব্যাকআপ পুনরুদ্ধার করুন","tr":"Seçili yedeği geri yükle","th":"กู้คืนข้อมูลสำรองที่เลือก","it":"Ripristina il backup selezionato","nl":"Geselecteerde back-up herstellen","pl":"Przywróć wybraną kopię","tl":"Ibalik ang napiling backup"},
-    "초기화 진행 중...": {"en":"Resetting...","ja":"初期化中...","zh":"正在重置...","es":"Restableciendo...","vi":"Đang đặt lại...","fr":"Réinitialisation en cours...","de":"Zurücksetzen...","pt":"Redefinindo...","hi":"रीसेट किया जा रहा है...","ar":"جارٍ إعادة التعيين...","ru":"Сброс...","id":"Mengatur ulang...","bn":"রিসেট করা হচ্ছে...","tr":"Sıfırlanıyor...","th":"กำลังรีเซ็ต...","it":"Azzeramento in corso...","nl":"Bezig met resetten...","pl":"Resetowanie...","tl":"Nire-reset..."},
-    "전체 초기화": {"en":"Reset All","ja":"すべて初期化","zh":"全部重置","es":"Restablecer todo","vi":"Đặt lại tất cả","fr":"Tout réinitialiser","de":"Alles zurücksetzen","pt":"Redefinir tudo","hi":"सभी रीसेट करें","ar":"إعادة تعيين الكل","ru":"Сбросить все","id":"Atur Ulang Semua","bn":"সব রিসেট করুন","tr":"Tümünü sıfırla","th":"รีเซ็ตทั้งหมด","it":"Reimposta tutto","nl":"Alles resetten","pl":"Resetuj wszystko","tl":"I-reset ang lahat"},
-    "초기화가 취소되었습니다.": {"en":"Reset cancelled.","ja":"初期化はキャンセルされました。","zh":"重置已取消。","es":"Se canceló el restablecimiento.","vi":"Đã hủy thao tác đặt lại.","fr":"La réinitialisation a été annulée.","de":"Zurücksetzen abgebrochen.","pt":"A redefinição foi cancelada.","hi":"रीसेट रद्द कर दिया गया।","ar":"تم إلغاء إعادة التعيين.","ru":"Сброс отменен.","id":"Pengaturan ulang dibatalkan.","bn":"রিসেট বাতিল করা হয়েছে।","tr":"Sıfırlama iptal edildi.","th":"ยกเลิกการรีเซ็ตแล้ว","it":"Reimpostazione annullata.","nl":"Resetten geannuleerd.","pl":"Resetowanie anulowane.","tl":"Kinansela ang pag-reset."},
-    "백업 삭제가 취소되었습니다.": {"en":"Backup deletion cancelled.","ja":"バックアップの削除はキャンセルされました。","zh":"备份删除已取消。","es":"Se canceló la eliminación de la copia.","vi":"Đã hủy xóa bản sao lưu.","fr":"La suppression de la sauvegarde a été annulée.","de":"Löschen der Sicherung abgebrochen.","pt":"A exclusão do backup foi cancelada.","hi":"बैकअप हटाना रद्द किया गया।","ar":"تم إلغاء حذف النسخة الاحتياطية.","ru":"Удаление резервной копии отменено.","id":"Penghapusan cadangan dibatalkan.","bn":"ব্যাকআপ মুছে ফেলা বাতিল হয়েছে।","tr":"Yedek silme işlemi iptal edildi.","th":"ยกเลิกการลบข้อมูลสำรองแล้ว","it":"Eliminazione del backup annullata.","nl":"Verwijderen van back-up geannuleerd.","pl":"Usuwanie kopii anulowano.","tl":"Kinansela ang pagtanggal ng backup."},
-    "백업 현황을 불러오지 못했습니다: ": {"en":"Could not load backup status: ","ja":"バックアップ状況を読み込めませんでした: ","zh":"无法加载备份状态：","es":"No se pudo cargar el estado de la copia: ","vi":"Không thể tải trạng thái sao lưu: ","fr":"Impossible de charger l'état de la sauvegarde : ","de":"Sicherungsstatus konnte nicht geladen werden: ","pt":"Não foi possível carregar o status do backup: ","hi":"बैकअप स्थिति लोड नहीं हो सकी: ","ar":"تعذر تحميل حالة النسخ الاحتياطي: ","ru":"Не удалось загрузить статус резервной копии: ","id":"Gagal memuat status cadangan: ","bn":"ব্যাকআপের অবস্থা লোড করা যায়নি: ","tr":"Yedek durumu yüklenemedi: ","th":"ไม่สามารถโหลดสถานะข้อมูลสำรองได้: ","it":"Impossibile caricare lo stato del backup: ","nl":"Kan back-upstatus niet laden: ","pl":"Nie udało się wczytać stanu kopii: ","tl":"Hindi ma-load ang status ng backup: "},
-    "복원에 실패했습니다: ": {"en":"Restoration failed: ","ja":"復元に失敗しました: ","zh":"恢复失败：","es":"Error al restaurar: ","vi":"Khôi phục thất bại: ","fr":"Échec de la restauration : ","de":"Wiederherstellung fehlgeschlagen: ","pt":"Falha na restauração: ","hi":"पुनर्स्थापना विफल: ","ar":"فشلت الاستعادة: ","ru":"Ошибка восстановления: ","id":"Pemulihan gagal: ","bn":"পুনরুদ্ধার ব্যর্থ: ","tr":"Geri yükleme başarısız: ","th":"กู้คืนไม่สำเร็จ: ","it":"Ripristino non riuscito: ","nl":"Herstel mislukt: ","pl":"Przywracanie nie powiodło się: ","tl":"Nabigo ang pagbabalik: "},
-  });
-  Object.assign(adminText, {
-    "🎨 관리자 테마": {"en":"🎨 Admin Theme","ja":"🎨 管理者テーマ","zh":"🎨 管理员主题","es":"🎨 Tema de administrador","vi":"🎨 Giao diện quản trị","fr":"🎨 Thème administrateur","de":"🎨 Admin-Design","pt":"🎨 Tema do administrador","hi":"🎨 व्यवस्थापक थीम","ar":"🎨 سمة المسؤول","ru":"🎨 Тема администратора","id":"🎨 Tema Admin","bn":"🎨 অ্যাডমিন থিম","tr":"🎨 Yönetici teması","th":"🎨 ธีมผู้ดูแลระบบ","it":"🎨 Tema amministratore","nl":"🎨 Beheerders-thema","pl":"🎨 Motyw administratora","tl":"🎨 Tema ng Admin"},
-    "관리자 화면 언어": {"en":"Admin interface language","ja":"管理画面の言語","zh":"管理员界面语言","es":"Idioma de la interfaz de administración","vi":"Ngôn ngữ giao diện quản trị","fr":"Langue de l’interface d’administration","de":"Sprache der Admin-Oberfläche","pt":"Idioma da interface administrativa","hi":"व्यवस्थापक इंटरफ़ेस भाषा","ar":"لغة واجهة المسؤول","ru":"Язык интерфейса администратора","id":"Bahasa antarmuka admin","bn":"অ্যাডমিন ইন্টারফেসের ভাষা","tr":"Yönetici arayüzü dili","th":"ภาษาหน้าจอผู้ดูแลระบบ","it":"Lingua dell'interfaccia amministratore","nl":"Taal van de beheerinterface","pl":"Język interfejsu administratora","tl":"Wika ng interface ng admin"},
-    "백업 목록을 불러와 주세요.": {"en":"Please load the backup list.","ja":"バックアップ一覧を読み込んでください。","zh":"请加载备份列表。","es":"Cargue la lista de copias de seguridad.","vi":"Vui lòng tải danh sách sao lưu.","fr":"Veuillez charger la liste des sauvegardes.","de":"Bitte laden Sie die Sicherungsliste.","pt":"Carregue a lista de backups.","hi":"कृपया बैकअप सूची लोड करें।","ar":"يرجى تحميل قائمة النسخ الاحتياطي.","ru":"Загрузите список резервных копий.","id":"Silakan muat daftar cadangan.","bn":"অনুগ্রহ করে ব্যাকআপ তালিকা লোড করুন।","tr":"Lütfen yedek listesini yükleyin.","th":"โปรดโหลดรายการสำรอง","it":"Carica l'elenco dei backup.","nl":"Laad de back-uplijst.","pl":"Wczytaj listę kopii zapasowych.","tl":"I-load ang listahan ng backup."},
-    "전체 국가": {"en":"All Countries","ja":"すべての国","zh":"所有国家","es":"Todos los países","vi":"Tất cả quốc gia","fr":"Tous les pays","de":"Alle Länder","pt":"Todos os países","hi":"सभी देश","ar":"كل البلدان","ru":"Все страны","id":"Semua Negara","bn":"সকল দেশ","tr":"Tüm Ülkeler","th":"ทุกประเทศ","it":"Tutti i paesi","nl":"Alle landen","pl":"Wszystkie kraje","tl":"Lahat ng Bansa"},
-    "닉네임 검색": {"en":"Search nickname","ja":"ニックネームを検索","zh":"搜索昵称","es":"Buscar apodo","vi":"Tìm biệt danh","fr":"Rechercher un pseudo","de":"Spitznamen suchen","pt":"Buscar apelido","hi":"उपनाम खोजें","ar":"البحث عن الاسم المستعار","ru":"Поиск псевдонима","id":"Cari nama panggilan","bn":"ডাকনাম খুঁজুন","tr":"Takma ad ara","th":"ค้นหาชื่อเล่น","it":"Cerca nickname","nl":"Bijnaam zoeken","pl":"Szukaj pseudonimu","tl":"Maghanap ng palayaw"},
-    "국가명 또는 국가 코드 검색 (예: 한국, Japan, KR)": {"en":"Search country name or code (e.g. Korea, Japan, KR)","ja":"国名または国コードで検索（例：韓国、Japan、KR）","zh":"搜索国家名称或代码（例如：韩国、Japan、KR）","es":"Buscar país o código (p. ej., Corea, Japón, KR)","vi":"Tìm tên hoặc mã quốc gia (vd: Hàn Quốc, Japan, KR)","fr":"Rechercher un pays ou un code (ex. Corée, Japan, KR)","de":"Land oder Ländercode suchen (z. B. Korea, Japan, KR)","pt":"Pesquisar país ou código (ex.: Coreia, Japão, KR)","hi":"देश का नाम या कोड खोजें (जैसे Korea, Japan, KR)","ar":"ابحث عن اسم البلد أو رمزه (مثل Korea أو Japan أو KR)","ru":"Поиск страны или кода (например, Korea, Japan, KR)","id":"Cari nama atau kode negara (mis. Korea, Japan, KR)","bn":"দেশের নাম বা কোড খুঁজুন (যেমন Korea, Japan, KR)","tr":"Ülke adı veya kodu ara (örn. Korea, Japan, KR)","th":"ค้นหาชื่อประเทศหรือรหัส (เช่น Korea, Japan, KR)","it":"Cerca nome o codice paese (es. Corea, Japan, KR)","nl":"Zoek landnaam of code (bijv. Korea, Japan, KR)","pl":"Szukaj nazwy lub kodu kraju (np. Korea, Japan, KR)","tl":"Hanapin ang pangalan o code ng bansa (hal. Korea, Japan, KR)"},
-    "제목/내용 검색...": {"en":"Search title/content...","ja":"タイトル・内容を検索...","zh":"搜索标题/内容...","es":"Buscar título/contenido...","vi":"Tìm tiêu đề/nội dung...","fr":"Rechercher titre/contenu...","de":"Titel/Inhalt suchen...","pt":"Pesquisar título/conteúdo...","hi":"शीर्षक/सामग्री खोजें...","ar":"ابحث في العنوان/المحتوى...","ru":"Поиск по заголовку/содержанию...","id":"Cari judul/isi...","bn":"শিরোনাম/বিষয়বস্তু খুঁজুন...","tr":"Başlık/içerik ara...","th":"ค้นหาชื่อเรื่อง/เนื้อหา...","it":"Cerca titolo/contenuto...","nl":"Zoek titel/inhoud...","pl":"Szukaj tytułu/treści...","tl":"Hanapin ang pamagat/nilalaman..."},
-    "질문/작성자/국가 검색...": {"en":"Search question/author/country...","ja":"質問・投稿者・国を検索...","zh":"搜索问题/作者/国家...","es":"Buscar pregunta/autor/país...","vi":"Tìm câu hỏi/tác giả/quốc gia...","fr":"Rechercher question/auteur/pays...","de":"Frage/Autor/Land suchen...","pt":"Pesquisar pergunta/autor/país...","hi":"प्रश्न/लेखक/देश खोजें...","ar":"ابحث عن السؤال/الكاتب/البلد...","ru":"Поиск вопроса/автора/страны...","id":"Cari pertanyaan/penulis/negara...","bn":"প্রশ্ন/লেখক/দেশ খুঁজুন...","tr":"Soru/yazar/ülke ara...","th":"ค้นหาคำถาม/ผู้เขียน/ประเทศ...","it":"Cerca domanda/autore/paese...","nl":"Zoek vraag/auteur/land...","pl":"Szukaj pytania/autora/kraju...","tl":"Hanapin ang tanong/may-akda/bansa..."},
-    "댓글 내용/작성자/게시물 검색...": {"en":"Search comment/author/post...","ja":"コメント・投稿者・投稿を検索...","zh":"搜索评论/作者/帖子...","es":"Buscar comentario/autor/publicación...","vi":"Tìm bình luận/tác giả/bài đăng...","fr":"Rechercher commentaire/auteur/publication...","de":"Kommentar/Autor/Beitrag suchen...","pt":"Pesquisar comentário/autor/publicação...","hi":"टिप्पणी/लेखक/पोस्ट खोजें...","ar":"ابحث عن التعليق/الكاتب/المنشور...","ru":"Поиск комментария/автора/публикации...","id":"Cari komentar/penulis/postingan...","bn":"মন্তব্য/লেখক/পোস্ট খুঁজুন...","tr":"Yorum/yazar/gönderi ara...","th":"ค้นหาความคิดเห็น/ผู้เขียน/โพสต์...","it":"Cerca commento/autore/post...","nl":"Zoek reactie/auteur/bericht...","pl":"Szukaj komentarza/autora/wpisu...","tl":"Hanapin ang komento/may-akda/post..."},
-    "투표 질문 검색...": {"en":"Search poll question...","ja":"投票の質問を検索...","zh":"搜索投票问题...","es":"Buscar pregunta de votación...","vi":"Tìm câu hỏi bình chọn...","fr":"Rechercher une question de sondage...","de":"Umfragefrage suchen...","pt":"Pesquisar pergunta da votação...","hi":"मतदान प्रश्न खोजें...","ar":"ابحث عن سؤال الاستطلاع...","ru":"Поиск вопроса опроса...","id":"Cari pertanyaan jajak pendapat...","bn":"ভোটের প্রশ্ন খুঁজুন...","tr":"Anket sorusunu ara...","th":"ค้นหาคำถามแบบสำรวจ...","it":"Cerca domanda del sondaggio...","nl":"Zoek peilingsvraag...","pl":"Szukaj pytania ankiety...","tl":"Hanapin ang tanong sa poll..."},
-    "공용 번역 캐시 (오역 삭제 가능)": {"en":"Shared translation cache (incorrect translations can be deleted)","ja":"共通翻訳キャッシュ（誤訳を削除できます）","zh":"公共翻译缓存（可删除错误翻译）","es":"Caché de traducción compartida (se pueden eliminar traducciones incorrectas)","vi":"Bộ nhớ đệm dịch chung (có thể xóa bản dịch sai)","fr":"Cache de traduction partagé (les traductions incorrectes peuvent être supprimées)","de":"Gemeinsamer Übersetzungscache (falsche Übersetzungen können gelöscht werden)","pt":"Cache de tradução compartilhado (traduções incorretas podem ser excluídas)","hi":"साझा अनुवाद कैश (गलत अनुवाद हटाए जा सकते हैं)","ar":"ذاكرة ترجمة مشتركة (يمكن حذف الترجمات الخاطئة)","ru":"Общий кэш переводов (ошибочные переводы можно удалить)","id":"Cache terjemahan bersama (terjemahan yang salah dapat dihapus)","bn":"শেয়ার করা অনুবাদ ক্যাশ (ভুল অনুবাদ মুছে ফেলা যায়)","tr":"Ortak çeviri önbelleği (hatalı çeviriler silinebilir)","th":"แคชคำแปลส่วนกลาง (ลบคำแปลที่ผิดได้)","it":"Cache traduzioni condivisa (è possibile eliminare le traduzioni errate)","nl":"Gedeelde vertaalcache (onjuiste vertalingen kunnen worden verwijderd)","pl":"Wspólna pamięć tłumaczeń (błędne tłumaczenia można usunąć)","tl":"Shared translation cache (maaaring burahin ang maling salin)"},
-    "회원 목록 새로고침": {"en":"Refresh Member List","ja":"会員一覧を更新","zh":"刷新会员列表","es":"Actualizar lista de miembros","vi":"Làm mới danh sách thành viên","fr":"Actualiser la liste des membres","de":"Mitgliederliste aktualisieren","pt":"Atualizar lista de membros","hi":"सदस्य सूची रीफ़्रेश करें","ar":"تحديث قائمة الأعضاء","ru":"Обновить список участников","id":"Segarkan Daftar Anggota","bn":"সদস্য তালিকা রিফ্রেশ করুন","tr":"Üye listesini yenile","th":"รีเฟรชรายชื่อสมาชิก","it":"Aggiorna elenco membri","nl":"Ledenlijst vernieuwen","pl":"Odśwież listę członków","tl":"I-refresh ang listahan ng miyembro"},
-    "회원 목록 조회 오류": {"en":"Member list loading error","ja":"会員一覧の読み込みエラー","zh":"会员列表加载错误","es":"Error al cargar la lista de miembros","vi":"Lỗi tải danh sách thành viên","fr":"Erreur de chargement de la liste des membres","de":"Fehler beim Laden der Mitgliederliste","pt":"Erro ao carregar a lista de membros","hi":"सदस्य सूची लोड करने में त्रुटि","ar":"خطأ في تحميل قائمة الأعضاء","ru":"Ошибка загрузки списка участников","id":"Kesalahan memuat daftar anggota","bn":"সদস্য তালিকা লোডে ত্রুটি","tr":"Üye listesi yükleme hatası","th":"เกิดข้อผิดพลาดในการโหลดรายชื่อสมาชิก","it":"Errore nel caricamento dell'elenco membri","nl":"Fout bij laden van ledenlijst","pl":"Błąd ładowania listy członków","tl":"Error sa pag-load ng listahan ng miyembro"},
-    "채팅방 정보를 찾을 수 없습니다.": {"en":"Chat room not found.","ja":"チャットルームが見つかりません。","zh":"找不到聊天室。","es":"No se encontró la sala de chat.","vi":"Không tìm thấy phòng trò chuyện.","fr":"Salon de discussion introuvable.","de":"Chatraum nicht gefunden.","pt":"Sala de chat não encontrada.","hi":"चैट रूम नहीं मिला।","ar":"لم يتم العثور على غرفة الدردشة.","ru":"Комната чата не найдена.","id":"Ruang chat tidak ditemukan.","bn":"চ্যাট রুম পাওয়া যায়নি।","tr":"Sohbet odası bulunamadı.","th":"ไม่พบห้องแชต","it":"Stanza chat non trovata.","nl":"Chatruimte niet gevonden.","pl":"Nie znaleziono pokoju czatu.","tl":"Hindi makita ang chat room."},
-    "검색 결과가 없습니다.": {"en":"No search results.","ja":"検索結果がありません。","zh":"没有搜索结果。","es":"No hay resultados de búsqueda.","vi":"Không có kết quả tìm kiếm.","fr":"Aucun résultat de recherche.","de":"Keine Suchergebnisse.","pt":"Nenhum resultado de pesquisa.","hi":"कोई खोज परिणाम नहीं।","ar":"لا توجد نتائج بحث.","ru":"Результатов поиска нет.","id":"Tidak ada hasil pencarian.","bn":"কোনো অনুসন্ধান ফলাফল নেই।","tr":"Arama sonucu yok.","th":"ไม่พบผลการค้นหา","it":"Nessun risultato di ricerca.","nl":"Geen zoekresultaten.","pl":"Brak wyników wyszukiwania.","tl":"Walang resulta ng paghahanap."},
-    "엑셀 파일 생성 라이브러리를 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.": {"en":"Could not load the Excel file generation library. Refresh the page and try again.","ja":"Excelファイル生成ライブラリを読み込めませんでした。ページを更新して再試行してください。","zh":"无法加载 Excel 文件生成库。请刷新页面后重试。","es":"No se pudo cargar la biblioteca para crear archivos Excel. Actualice la página e inténtelo de nuevo.","vi":"Không thể tải thư viện tạo tệp Excel. Vui lòng tải lại trang và thử lại.","fr":"Impossible de charger la bibliothèque de création de fichiers Excel. Actualisez la page et réessayez.","de":"Die Bibliothek zur Excel-Dateierstellung konnte nicht geladen werden. Bitte aktualisieren Sie die Seite und versuchen Sie es erneut.","pt":"Não foi possível carregar a biblioteca de criação de arquivos Excel. Atualize a página e tente novamente.","hi":"Excel फ़ाइल बनाने की लाइब्रेरी लोड नहीं हो सकी। पेज रीफ़्रेश करके फिर प्रयास करें।","ar":"تعذر تحميل مكتبة إنشاء ملفات Excel. يرجى تحديث الصفحة والمحاولة مرة أخرى.","ru":"Не удалось загрузить библиотеку создания файлов Excel. Обновите страницу и повторите попытку.","id":"Gagal memuat pustaka pembuatan file Excel. Muat ulang halaman lalu coba lagi.","bn":"এক্সেল ফাইল তৈরির লাইব্রেরি লোড করা যায়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।","tr":"Excel dosyası oluşturma kitaplığı yüklenemedi. Sayfayı yenileyip tekrar deneyin.","th":"ไม่สามารถโหลดไลบรารีสร้างไฟล์ Excel ได้ โปรดรีเฟรชหน้าแล้วลองอีกครั้ง","it":"Impossibile caricare la libreria per creare file Excel. Aggiorna la pagina e riprova.","nl":"De bibliotheek voor het maken van Excel-bestanden kon niet worden geladen. Vernieuw de pagina en probeer het opnieuw.","pl":"Nie udało się załadować biblioteki tworzenia plików Excel. Odśwież stronę i spróbuj ponownie.","tl":"Hindi ma-load ang library para gumawa ng Excel file. I-refresh ang page at subukan muli."},
-  });
-  Object.assign(adminText, {
-    "로그인이 필요합니다.": {"en":"Login required.","ja":"ログインが必要です。","zh":"需要登录。","es":"Se requiere iniciar sesión.","vi":"Bạn cần đăng nhập.","fr":"Connexion requise.","de":"Anmeldung erforderlich.","pt":"É necessário fazer login.","hi":"लॉगिन आवश्यक है।","ar":"يلزم تسجيل الدخول.","ru":"Требуется вход в систему.","id":"Login diperlukan.","bn":"লগইন প্রয়োজন।","tr":"Giriş yapmanız gerekiyor.","th":"ต้องเข้าสู่ระบบ","it":"È necessario accedere.","nl":"Inloggen vereist.","pl":"Wymagane logowanie.","tl":"Kailangan mag-log in."},
-    "관리자 계정은 삭제할 수 없습니다.": {"en":"Administrator accounts cannot be deleted.","ja":"管理者アカウントは削除できません。","zh":"管理员账户无法删除。","es":"Las cuentas de administrador no se pueden eliminar.","vi":"Không thể xóa tài khoản quản trị viên.","fr":"Les comptes administrateur ne peuvent pas être supprimés.","de":"Administratorkonten können nicht gelöscht werden.","pt":"Contas de administrador não podem ser excluídas.","hi":"व्यवस्थापक खाते हटाए नहीं जा सकते।","ar":"لا يمكن حذف حسابات المسؤولين.","ru":"Учетные записи администраторов нельзя удалить.","id":"Akun administrator tidak dapat dihapus.","bn":"প্রশাসক অ্যাকাউন্ট মুছে ফেলা যায় না।","tr":"Yönetici hesapları silinemez.","th":"ไม่สามารถลบบัญชีผู้ดูแลระบบได้","it":"Gli account amministratore non possono essere eliminati.","nl":"Beheerdersaccounts kunnen niet worden verwijderd.","pl":"Konta administratora nie mogą być usuwane.","tl":"Hindi maaaring burahin ang mga account ng admin."},
-    "닉네임은 1~30자로 입력해 주세요.": {"en":"Nickname must be 1–30 characters.","ja":"ニックネームは1～30文字で入力してください。","zh":"昵称长度必须为1至30个字符。","es":"El apodo debe tener entre 1 y 30 caracteres.","vi":"Biệt danh phải có từ 1 đến 30 ký tự.","fr":"Le pseudo doit comporter entre 1 et 30 caractères.","de":"Der Spitzname muss 1 bis 30 Zeichen lang sein.","pt":"O apelido deve ter de 1 a 30 caracteres.","hi":"उपनाम 1–30 अक्षरों का होना चाहिए।","ar":"يجب أن يتراوح الاسم المستعار بين حرف واحد و30 حرفًا.","ru":"Псевдоним должен содержать от 1 до 30 символов.","id":"Nama panggilan harus terdiri dari 1–30 karakter.","bn":"ডাকনাম ১–৩০ অক্ষরের হতে হবে।","tr":"Takma ad 1–30 karakter olmalıdır.","th":"ชื่อเล่นต้องมีความยาว 1–30 ตัวอักษร","it":"Il nickname deve contenere da 1 a 30 caratteri.","nl":"De bijnaam moet 1–30 tekens bevatten.","pl":"Pseudonim musi mieć od 1 do 30 znaków.","tl":"Dapat 1–30 character ang palayaw."},
-    "국가 코드는 영문 대문자 2자리로 입력해 주세요.": {"en":"Enter a two-letter uppercase country code.","ja":"国コードは英大文字2文字で入力してください。","zh":"请输入两个大写英文字母的国家代码。","es":"Introduzca un código de país de dos letras mayúsculas.","vi":"Vui lòng nhập mã quốc gia gồm 2 chữ cái in hoa.","fr":"Saisissez un code pays de deux lettres majuscules.","de":"Geben Sie einen zweistelligen Ländercode in Großbuchstaben ein.","pt":"Digite um código de país com duas letras maiúsculas.","hi":"देश का कोड दो बड़े अंग्रेज़ी अक्षरों में दर्ज करें।","ar":"أدخل رمز البلد المكوّن من حرفين إنجليزيين كبيرين.","ru":"Введите двухбуквенный код страны заглавными латинскими буквами.","id":"Masukkan kode negara dua huruf kapital.","bn":"দুটি বড় হাতের ইংরেজি অক্ষরের দেশের কোড লিখুন।","tr":"İki büyük harfli ülke kodu girin.","th":"ป้อนรหัสประเทศเป็นตัวอักษรภาษาอังกฤษตัวพิมพ์ใหญ่ 2 ตัว","it":"Inserisci un codice paese di due lettere maiuscole.","nl":"Voer een landcode van twee hoofdletters in.","pl":"Wpisz dwuliterowy kod kraju wielkimi literami.","tl":"Ilagay ang country code na dalawang malaking titik."},
-    "이 회원의 채팅 메시지 전송 제한을 해제하시겠습니까?": {"en":"Remove this member's chat messaging restriction?","ja":"このメンバーのチャット送信制限を解除しますか？","zh":"要解除此会员的聊天消息发送限制吗？","es":"¿Desea levantar la restricción de mensajes de este miembro?","vi":"Bạn có muốn gỡ giới hạn gửi tin nhắn của thành viên này không?","fr":"Voulez-vous lever la restriction d’envoi de messages de ce membre ?","de":"Möchten Sie die Nachrichtensperre dieses Mitglieds aufheben?","pt":"Deseja remover a restrição de mensagens deste membro?","hi":"क्या आप इस सदस्य की चैट संदेश भेजने की पाबंदी हटाना चाहते हैं?","ar":"هل تريد إلغاء تقييد إرسال الرسائل لهذا العضو؟","ru":"Снять ограничение на отправку сообщений для этого участника?","id":"Apakah Anda ingin mencabut pembatasan pesan anggota ini?","bn":"আপনি কি এই সদস্যের বার্তা পাঠানোর সীমাবদ্ধতা তুলে নিতে চান?","tr":"Bu üyenin mesaj gönderme kısıtlamasını kaldırmak istiyor musunuz?","th":"คุณต้องการยกเลิกข้อจำกัดการส่งข้อความของสมาชิกนี้หรือไม่?","it":"Vuoi rimuovere la limitazione all'invio di messaggi per questo membro?","nl":"Wilt u de beperking op chatberichten van dit lid opheffen?","pl":"Czy chcesz usunąć ograniczenie wysyłania wiadomości dla tego członka?","tl":"Gusto mo bang alisin ang limitasyon sa pagpapadala ng mensahe ng miyembrong ito?"},
-  });
-  Object.assign(adminText, {
-    "댓글을 찾을 수 없습니다.": {"en":"Comment not found.","ja":"コメントが見つかりません。","zh":"未找到评论。","es":"No se encontró el comentario.","vi":"Không tìm thấy bình luận.","fr":"Commentaire introuvable.","de":"Kommentar nicht gefunden.","pt":"Comentário não encontrado.","hi":"टिप्पणी नहीं मिली।","ar":"لم يتم العثور على التعليق.","ru":"Комментарий не найден.","id":"Komentar tidak ditemukan.","bn":"মন্তব্য পাওয়া যায়নি।","tr":"Yorum bulunamadı.","th":"ไม่พบความคิดเห็น","it":"Commento non trovato.","nl":"Reactie niet gevonden.","pl":"Nie znaleziono komentarza.","tl":"Hindi nahanap ang komento."},
-    "댓글 내용을 수정하세요:": {"en":"Edit the comment:","ja":"コメントを編集してください:","zh":"请编辑评论：","es":"Edite el comentario:","vi":"Chỉnh sửa bình luận:","fr":"Modifiez le commentaire :","de":"Kommentar bearbeiten:","pt":"Edite o comentário:","hi":"टिप्पणी संपादित करें:","ar":"عدّل التعليق:","ru":"Измените комментарий:","id":"Edit komentar:","bn":"মন্তব্য সম্পাদনা করুন:","tr":"Yorumu düzenleyin:","th":"แก้ไขความคิดเห็น:","it":"Modifica il commento:","nl":"Bewerk de reactie:","pl":"Edytuj komentarz:","tl":"I-edit ang komento:"},
-    "댓글 수정 실패: ": {"en":"Failed to edit comment: ","ja":"コメントの編集に失敗しました: ","zh":"评论修改失败：","es":"Error al editar el comentario: ","vi":"Sửa bình luận thất bại: ","fr":"Échec de la modification du commentaire : ","de":"Kommentar konnte nicht bearbeitet werden: ","pt":"Falha ao editar comentário: ","hi":"टिप्पणी संपादित करने में विफल: ","ar":"فشل تعديل التعليق: ","ru":"Не удалось изменить комментарий: ","id":"Gagal mengedit komentar: ","bn":"মন্তব্য সম্পাদনা ব্যর্থ: ","tr":"Yorum düzenlenemedi: ","th":"แก้ไขความคิดเห็นไม่สำเร็จ: ","it":"Modifica del commento non riuscita: ","nl":"Reactie bewerken mislukt: ","pl":"Nie udało się edytować komentarza: ","tl":"Nabigong i-edit ang komento: "},
-    "댓글을 수정하지 못했습니다. 관리자 권한을 확인해 주세요.": {"en":"Could not edit the comment. Check administrator permissions.","ja":"コメントを編集できませんでした。管理者権限を確認してください。","zh":"无法修改评论。请检查管理员权限。","es":"No se pudo editar el comentario. Compruebe los permisos de administrador.","vi":"Không thể sửa bình luận. Vui lòng kiểm tra quyền quản trị.","fr":"Impossible de modifier le commentaire. Vérifiez les droits administrateur.","de":"Kommentar konnte nicht bearbeitet werden. Prüfen Sie die Administratorrechte.","pt":"Não foi possível editar o comentário. Verifique as permissões de administrador.","hi":"टिप्पणी संपादित नहीं हो सकी। व्यवस्थापक अनुमतियाँ जाँचें।","ar":"تعذر تعديل التعليق. تحقق من صلاحيات المسؤول.","ru":"Не удалось изменить комментарий. Проверьте права администратора.","id":"Komentar tidak dapat diedit. Periksa izin administrator.","bn":"মন্তব্য সম্পাদনা করা যায়নি। প্রশাসকের অনুমতি পরীক্ষা করুন।","tr":"Yorum düzenlenemedi. Yönetici izinlerini kontrol edin.","th":"แก้ไขความคิดเห็นไม่ได้ โปรดตรวจสอบสิทธิ์ผู้ดูแลระบบ","it":"Impossibile modificare il commento. Verifica i permessi di amministratore.","nl":"De reactie kon niet worden bewerkt. Controleer de beheerdersrechten.","pl":"Nie można edytować komentarza. Sprawdź uprawnienia administratora.","tl":"Hindi ma-edit ang komento. Suriin ang pahintulot ng administrator."},
-    "이 댓글을 삭제하시겠습니까? 답글이 연결되어 있다면 함께 삭제될 수 있습니다.": {"en":"Delete this comment? Any linked replies may also be deleted.","ja":"このコメントを削除しますか？関連する返信も削除される場合があります。","zh":"确定删除此评论吗？关联的回复也可能一并删除。","es":"¿Eliminar este comentario? Las respuestas vinculadas también podrían eliminarse.","vi":"Bạn có muốn xóa bình luận này không? Các câu trả lời liên kết cũng có thể bị xóa.","fr":"Supprimer ce commentaire ? Les réponses associées peuvent également être supprimées.","de":"Diesen Kommentar löschen? Zugehörige Antworten können ebenfalls gelöscht werden.","pt":"Excluir este comentário? As respostas vinculadas também poderão ser excluídas.","hi":"क्या यह टिप्पणी हटाएँ? इससे जुड़े उत्तर भी हटाए जा सकते हैं।","ar":"هل تريد حذف هذا التعليق؟ قد تُحذف الردود المرتبطة به أيضًا.","ru":"Удалить этот комментарий? Связанные ответы также могут быть удалены.","id":"Hapus komentar ini? Balasan yang terkait juga dapat ikut terhapus.","bn":"এই মন্তব্যটি মুছবেন? এর সঙ্গে যুক্ত উত্তরও মুছে যেতে পারে।","tr":"Bu yorum silinsin mi? Bağlı yanıtlar da silinebilir.","th":"ลบความคิดเห็นนี้หรือไม่? คำตอบที่เชื่อมโยงอาจถูกลบด้วย","it":"Eliminare questo commento? Anche le risposte collegate potrebbero essere eliminate.","nl":"Deze reactie verwijderen? Gekoppelde antwoorden kunnen ook worden verwijderd.","pl":"Usunąć ten komentarz? Powiązane odpowiedzi również mogą zostać usunięte.","tl":"Burahin ang komentong ito? Maaari ring mabura ang mga kaugnay na tugon."},
-    "댓글 삭제 실패: ": {"en":"Failed to delete comment: ","ja":"コメントの削除に失敗しました: ","zh":"评论删除失败：","es":"Error al eliminar el comentario: ","vi":"Xóa bình luận thất bại: ","fr":"Échec de la suppression du commentaire : ","de":"Kommentar konnte nicht gelöscht werden: ","pt":"Falha ao excluir comentário: ","hi":"टिप्पणी हटाने में विफल: ","ar":"فشل حذف التعليق: ","ru":"Не удалось удалить комментарий: ","id":"Gagal menghapus komentar: ","bn":"মন্তব্য মুছে ফেলা ব্যর্থ: ","tr":"Yorum silinemedi: ","th":"ลบความคิดเห็นไม่สำเร็จ: ","it":"Eliminazione del commento non riuscita: ","nl":"Reactie verwijderen mislukt: ","pl":"Nie udało się usunąć komentarza: ","tl":"Nabigong burahin ang komento: "},
-    "삭제 여부 확인 실패: ": {"en":"Failed to verify deletion: ","ja":"削除の確認に失敗しました: ","zh":"删除状态确认失败：","es":"No se pudo verificar la eliminación: ","vi":"Không thể xác minh việc xóa: ","fr":"Échec de la vérification de la suppression : ","de":"Löschen konnte nicht überprüft werden: ","pt":"Falha ao verificar a exclusão: ","hi":"हटाने की पुष्टि विफल: ","ar":"فشل التحقق من الحذف: ","ru":"Не удалось проверить удаление: ","id":"Gagal memverifikasi penghapusan: ","bn":"মুছে ফেলার বিষয়টি যাচাই করা যায়নি: ","tr":"Silme doğrulanamadı: ","th":"ตรวจสอบการลบไม่สำเร็จ: ","it":"Verifica dell'eliminazione non riuscita: ","nl":"Verwijderen kon niet worden gecontroleerd: ","pl":"Nie udało się zweryfikować usunięcia: ","tl":"Nabigong beripika ang pagtanggal: "},
-    "댓글이 아직 남아 있습니다. 관리자 삭제 권한을 확인해 주세요.": {"en":"The comment is still present. Check administrator deletion permissions.","ja":"コメントがまだ残っています。管理者の削除権限を確認してください。","zh":"评论仍然存在。请检查管理员删除权限。","es":"El comentario sigue presente. Compruebe los permisos de eliminación del administrador.","vi":"Bình luận vẫn còn. Vui lòng kiểm tra quyền xóa của quản trị viên.","fr":"Le commentaire est toujours présent. Vérifiez les droits de suppression de l’administrateur.","de":"Der Kommentar ist noch vorhanden. Prüfen Sie die Löschberechtigungen des Administrators.","pt":"O comentário ainda existe. Verifique as permissões de exclusão do administrador.","hi":"टिप्पणी अभी भी मौजूद है। व्यवस्थापक के हटाने के अधिकार जाँचें।","ar":"لا يزال التعليق موجودًا. تحقق من صلاحيات الحذف للمسؤول.","ru":"Комментарий все еще существует. Проверьте права администратора на удаление.","id":"Komentar masih ada. Periksa izin penghapusan administrator.","bn":"মন্তব্যটি এখনও রয়েছে। প্রশাসকের মুছে ফেলার অনুমতি পরীক্ষা করুন।","tr":"Yorum hâlâ mevcut. Yönetici silme izinlerini kontrol edin.","th":"ความคิดเห็นยังคงอยู่ โปรดตรวจสอบสิทธิ์การลบของผู้ดูแลระบบ","it":"Il commento è ancora presente. Verifica i permessi di eliminazione dell'amministratore.","nl":"De reactie is nog aanwezig. Controleer de verwijderrechten van de beheerder.","pl":"Komentarz nadal istnieje. Sprawdź uprawnienia administratora do usuwania.","tl":"Nandoon pa rin ang komento. Suriin ang pahintulot ng administrator na magtanggal."},
-    "질문을 찾을 수 없습니다.": {"en":"Question not found.","ja":"質問が見つかりません。","zh":"未找到问题。","es":"No se encontró la pregunta.","vi":"Không tìm thấy câu hỏi.","fr":"Question introuvable.","de":"Frage nicht gefunden.","pt":"Pergunta não encontrada.","hi":"प्रश्न नहीं मिला।","ar":"لم يتم العثور على السؤال.","ru":"Вопрос не найден.","id":"Pertanyaan tidak ditemukan.","bn":"প্রশ্ন পাওয়া যায়নি।","tr":"Soru bulunamadı.","th":"ไม่พบคำถาม","it":"Domanda non trovata.","nl":"Vraag niet gevonden.","pl":"Nie znaleziono pytania.","tl":"Hindi nahanap ang tanong."},
-    "질문 제목을 수정하세요:": {"en":"Edit the question title:","ja":"質問のタイトルを編集してください:","zh":"请编辑问题标题：","es":"Edite el título de la pregunta:","vi":"Chỉnh sửa tiêu đề câu hỏi:","fr":"Modifiez le titre de la question :","de":"Fragentitel bearbeiten:","pt":"Edite o título da pergunta:","hi":"प्रश्न का शीर्षक संपादित करें:","ar":"عدّل عنوان السؤال:","ru":"Измените заголовок вопроса:","id":"Edit judul pertanyaan:","bn":"প্রশ্নের শিরোনাম সম্পাদনা করুন:","tr":"Soru başlığını düzenleyin:","th":"แก้ไขชื่อคำถาม:","it":"Modifica il titolo della domanda:","nl":"Bewerk de vraagtitel:","pl":"Edytuj tytuł pytania:","tl":"I-edit ang pamagat ng tanong:"},
-    "질문 제목을 입력해 주세요.": {"en":"Please enter a question title.","ja":"質問のタイトルを入力してください。","zh":"请输入问题标题。","es":"Introduzca el título de la pregunta.","vi":"Vui lòng nhập tiêu đề câu hỏi.","fr":"Veuillez saisir le titre de la question.","de":"Bitte geben Sie einen Fragentitel ein.","pt":"Digite o título da pergunta.","hi":"कृपया प्रश्न का शीर्षक दर्ज करें।","ar":"يرجى إدخال عنوان السؤال.","ru":"Введите заголовок вопроса.","id":"Silakan masukkan judul pertanyaan.","bn":"অনুগ্রহ করে প্রশ্নের শিরোনাম লিখুন।","tr":"Lütfen soru başlığını girin.","th":"โปรดป้อนชื่อคำถาม","it":"Inserisci il titolo della domanda.","nl":"Voer een vraagtitel in.","pl":"Wpisz tytuł pytania.","tl":"Ilagay ang pamagat ng tanong."},
-    "게시물이 삭제되었습니다.": {"en":"Post deleted.","ja":"投稿を削除しました。","zh":"帖子已删除。","es":"Publicación eliminada.","vi":"Đã xóa bài viết.","fr":"Publication supprimée.","de":"Beitrag gelöscht.","pt":"Publicação excluída.","hi":"पोस्ट हटा दी गई।","ar":"تم حذف المنشور.","ru":"Публикация удалена.","id":"Postingan dihapus.","bn":"পোস্ট মুছে ফেলা হয়েছে।","tr":"Gönderi silindi.","th":"ลบโพสต์แล้ว","it":"Post eliminato.","nl":"Bericht verwijderd.","pl":"Post usunięty.","tl":"Nabura ang post."},
-    "게시물이 수정되었습니다.": {"en":"Post updated.","ja":"投稿を更新しました。","zh":"帖子已修改。","es":"Publicación actualizada.","vi":"Đã cập nhật bài viết.","fr":"Publication mise à jour.","de":"Beitrag aktualisiert.","pt":"Publicação atualizada.","hi":"पोस्ट अपडेट की गई।","ar":"تم تحديث المنشور.","ru":"Публикация обновлена.","id":"Postingan diperbarui.","bn":"পোস্ট আপডেট হয়েছে।","tr":"Gönderi güncellendi.","th":"แก้ไขโพสต์แล้ว","it":"Post aggiornato.","nl":"Bericht bijgewerkt.","pl":"Post zaktualizowany.","tl":"Na-update ang post."},
-    "투표가 삭제되었습니다.": {"en":"Poll deleted.","ja":"投票を削除しました。","zh":"投票已删除。","es":"Encuesta eliminada.","vi":"Đã xóa cuộc bình chọn.","fr":"Sondage supprimé.","de":"Umfrage gelöscht.","pt":"Enquete excluída.","hi":"मतदान हटा दिया गया।","ar":"تم حذف التصويت.","ru":"Опрос удален.","id":"Jajak pendapat dihapus.","bn":"ভোট মুছে ফেলা হয়েছে।","tr":"Anket silindi.","th":"ลบแบบสำรวจแล้ว","it":"Sondaggio eliminato.","nl":"Peiling verwijderd.","pl":"Ankieta usunięta.","tl":"Nabura ang poll."},
-    "투표 삭제 실패: ": {"en":"Failed to delete poll: ","ja":"投票の削除に失敗しました: ","zh":"删除投票失败：","es":"Error al eliminar la encuesta: ","vi":"Xóa cuộc bình chọn thất bại: ","fr":"Échec de la suppression du sondage : ","de":"Umfrage konnte nicht gelöscht werden: ","pt":"Falha ao excluir enquete: ","hi":"मतदान हटाने में विफल: ","ar":"فشل حذف التصويت: ","ru":"Не удалось удалить опрос: ","id":"Gagal menghapus jajak pendapat: ","bn":"ভোট মুছে ফেলা ব্যর্থ: ","tr":"Anket silinemedi: ","th":"ลบแบบสำรวจไม่สำเร็จ: ","it":"Eliminazione del sondaggio non riuscita: ","nl":"Peiling verwijderen mislukt: ","pl":"Nie udało się usunąć ankiety: ","tl":"Nabigong burahin ang poll: "},
-  });
-  Object.assign(adminText, {
-    "회원 정보를 찾을 수 없습니다.": {
-      "en": "Member information could not be found.",
-      "ja": "会員情報が見つかりません。",
-      "zh": "找不到会员信息。",
-      "es": "No se pudo encontrar la información del miembro.",
-      "vi": "Không tìm thấy thông tin thành viên.",
-      "fr": "Les informations du membre sont introuvables.",
-      "de": "Mitgliedsinformationen wurden nicht gefunden.",
-      "pt": "As informações do membro não foram encontradas.",
-      "hi": "सदस्य की जानकारी नहीं मिली।",
-      "ar": "لم يتم العثور على معلومات العضو.",
-      "ru": "Информация об участнике не найдена.",
-      "id": "Informasi anggota tidak ditemukan.",
-      "bn": "সদস্যের তথ্য পাওয়া যায়নি।",
-      "tr": "Üye bilgileri bulunamadı.",
-      "th": "ไม่พบข้อมูลสมาชิก",
-      "it": "Impossibile trovare le informazioni del membro.",
-      "nl": "Ledeninformatie niet gevonden.",
-      "pl": "Nie znaleziono informacji o członku.",
-      "tl": "Hindi makita ang impormasyon ng miyembro."
-    },
-    "관리자 계정은 정지할 수 없습니다.": {
-      "en": "Administrator accounts cannot be suspended.",
-      "ja": "管理者アカウントは停止できません。",
-      "zh": "管理员账户不能被停用。",
-      "es": "Las cuentas de administrador no se pueden suspender.",
-      "vi": "Không thể đình chỉ tài khoản quản trị viên.",
-      "fr": "Les comptes administrateur ne peuvent pas être suspendus.",
-      "de": "Administratorkonten können nicht gesperrt werden.",
-      "pt": "Contas de administrador não podem ser suspensas.",
-      "hi": "एडमिन खाते को निलंबित नहीं किया जा सकता।",
-      "ar": "لا يمكن إيقاف حسابات المسؤولين.",
-      "ru": "Учетные записи администратора нельзя заблокировать.",
-      "id": "Akun administrator tidak dapat ditangguhkan.",
-      "bn": "অ্যাডমিন অ্যাকাউন্ট স্থগিত করা যাবে না।",
-      "tr": "Yönetici hesapları askıya alınamaz.",
-      "th": "ไม่สามารถระงับบัญชีผู้ดูแลระบบได้",
-      "it": "Gli account amministratore non possono essere sospesi.",
-      "nl": "Beheerdersaccounts kunnen niet worden geschorst.",
-      "pl": "Nie można zawiesić kont administratora.",
-      "tl": "Hindi maaaring suspindihin ang mga administrator account."
-    },
-    "회원 정지 사유를 입력하세요.": {
-      "en": "Enter a reason for suspending the member.",
-      "ja": "会員を停止する理由を入力してください。",
-      "zh": "请输入停用该会员的原因。",
-      "es": "Introduce un motivo para suspender al miembro.",
-      "vi": "Nhập lý do đình chỉ thành viên.",
-      "fr": "Saisissez un motif de suspension du membre.",
-      "de": "Geben Sie einen Grund für die Sperrung des Mitglieds ein.",
-      "pt": "Insira um motivo para suspender o membro.",
-      "hi": "सदस्य को निलंबित करने का कारण दर्ज करें।",
-      "ar": "أدخل سبب إيقاف العضو.",
-      "ru": "Укажите причину блокировки участника.",
-      "id": "Masukkan alasan penangguhan anggota.",
-      "bn": "সদস্যকে স্থগিত করার কারণ লিখুন।",
-      "tr": "Üyeyi askıya alma nedenini girin.",
-      "th": "ระบุเหตุผลในการระงับสมาชิก",
-      "it": "Inserisci un motivo per sospendere il membro.",
-      "nl": "Geef een reden op om het lid te schorsen.",
-      "pl": "Podaj powód zawieszenia członka.",
-      "tl": "Maglagay ng dahilan para suspindihin ang miyembro."
-    },
-    "정지 사유를 입력해야 합니다.": {
-      "en": "A suspension reason is required.",
-      "ja": "停止理由を入力してください。",
-      "zh": "必须填写停用原因。",
-      "es": "Debes indicar un motivo de suspensión.",
-      "vi": "Bạn phải nhập lý do đình chỉ.",
-      "fr": "Un motif de suspension est obligatoire.",
-      "de": "Ein Sperrgrund ist erforderlich.",
-      "pt": "É necessário informar um motivo para a suspensão.",
-      "hi": "निलंबन का कारण दर्ज करना आवश्यक है।",
-      "ar": "يجب إدخال سبب الإيقاف.",
-      "ru": "Необходимо указать причину блокировки.",
-      "id": "Alasan penangguhan wajib diisi.",
-      "bn": "স্থগিতের কারণ লিখতে হবে।",
-      "tr": "Askıya alma nedeni girilmelidir.",
-      "th": "ต้องระบุเหตุผลในการระงับ",
-      "it": "È necessario indicare un motivo di sospensione.",
-      "nl": "Een schorsingsreden is verplicht.",
-      "pl": "Należy podać powód zawieszenia.",
-      "tl": "Kailangang maglagay ng dahilan ng suspensyon."
-    },
-    "잘못된 요청입니다.": {
-      "en": "Invalid request.",
-      "ja": "無効なリクエストです。",
-      "zh": "请求无效。",
-      "es": "Solicitud no válida.",
-      "vi": "Yêu cầu không hợp lệ.",
-      "fr": "Requête invalide.",
-      "de": "Ungültige Anfrage.",
-      "pt": "Solicitação inválida.",
-      "hi": "अमान्य अनुरोध।",
-      "ar": "طلب غير صالح.",
-      "ru": "Недопустимый запрос.",
-      "id": "Permintaan tidak valid.",
-      "bn": "잘못된 অনুরোধ।",
-      "tr": "Geçersiz istek.",
-      "th": "คำขอไม่ถูกต้อง",
-      "it": "Richiesta non valida.",
-      "nl": "Ongeldig verzoek.",
-      "pl": "Nieprawidłowe żądanie.",
-      "tl": "Hindi wastong kahilingan."
-    },
-    "처리하지 못했습니다.": {
-      "en": "The operation could not be completed.",
-      "ja": "処理できませんでした。",
-      "zh": "无法完成操作。",
-      "es": "No se pudo completar la operación.",
-      "vi": "Không thể hoàn tất thao tác.",
-      "fr": "L’opération n’a pas pu être effectuée.",
-      "de": "Der Vorgang konnte nicht abgeschlossen werden.",
-      "pt": "Não foi possível concluir a operação.",
-      "hi": "कार्रवाई पूरी नहीं हो सकी।",
-      "ar": "تعذر إكمال العملية.",
-      "ru": "Не удалось выполнить операцию.",
-      "id": "Operasi tidak dapat diselesaikan.",
-      "bn": "কাজটি সম্পন্ন করা যায়নি।",
-      "tr": "İşlem tamamlanamadı.",
-      "th": "ไม่สามารถดำเนินการได้",
-      "it": "Impossibile completare l’operazione.",
-      "nl": "De bewerking kon niet worden voltooid.",
-      "pl": "Nie udało się wykonać operacji.",
-      "tl": "Hindi nakumpleto ang operasyon."
-    },
-    "처리가 완료되었습니다.": {
-      "en": "The operation was completed.",
-      "ja": "処理が完了しました。",
-      "zh": "处理已完成。",
-      "es": "La operación se completó.",
-      "vi": "Đã hoàn tất thao tác.",
-      "fr": "L’opération est terminée.",
-      "de": "Der Vorgang wurde abgeschlossen.",
-      "pt": "A operação foi concluída.",
-      "hi": "कार्रवाई पूरी हो गई।",
-      "ar": "اكتملت العملية.",
-      "ru": "Операция завершена.",
-      "id": "Operasi selesai.",
-      "bn": "কাজটি সম্পন্ন হয়েছে।",
-      "tr": "İşlem tamamlandı.",
-      "th": "ดำเนินการเสร็จสิ้นแล้ว",
-      "it": "Operazione completata.",
-      "nl": "De bewerking is voltooid.",
-      "pl": "Operacja została zakończona.",
-      "tl": "Nakumpleto ang operasyon."
-    },
-    "관리자 계정의 정보는 이 기능으로 수정할 수 없습니다.": {
-      "en": "Administrator account information cannot be changed with this feature.",
-      "ja": "管理者アカウントの情報はこの機能では変更できません。",
-      "zh": "无法使用此功能修改管理员账户信息。",
-      "es": "La información de la cuenta de administrador no se puede modificar con esta función.",
-      "vi": "Không thể chỉnh sửa thông tin tài khoản quản trị viên bằng tính năng này.",
-      "fr": "Les informations du compte administrateur ne peuvent pas être modifiées avec cette fonction.",
-      "de": "Administratorkontoinformationen können mit dieser Funktion nicht geändert werden.",
-      "pt": "As informações da conta de administrador não podem ser alteradas por este recurso.",
-      "hi": "इस सुविधा से एडमिन खाते की जानकारी नहीं बदली जा सकती।",
-      "ar": "لا يمكن تعديل معلومات حساب المسؤول باستخدام هذه الميزة.",
-      "ru": "Этой функцией нельзя изменить данные учетной записи администратора.",
-      "id": "Informasi akun administrator tidak dapat diubah dengan fitur ini.",
-      "bn": "এই ফিচার দিয়ে অ্যাডমিন অ্যাকাউন্টের তথ্য পরিবর্তন করা যায় না।",
-      "tr": "Yönetici hesabı bilgileri bu özellikle değiştirilemez.",
-      "th": "ไม่สามารถแก้ไขข้อมูลบัญชีผู้ดูแลระบบด้วยฟีเจอร์นี้ได้",
-      "it": "Le informazioni dell’account amministratore non possono essere modificate con questa funzione.",
-      "nl": "Beheerdersaccountgegevens kunnen niet met deze functie worden gewijzigd.",
-      "pl": "Nie można zmienić danych konta administratora za pomocą tej funkcji.",
-      "tl": "Hindi mababago ang impormasyon ng administrator account gamit ang feature na ito."
-    },
-    "회원 삭제에 실패했습니다.": {
-      "en": "Failed to delete the member.",
-      "ja": "会員の削除に失敗しました。",
-      "zh": "删除会员失败。",
-      "es": "No se pudo eliminar al miembro.",
-      "vi": "Không thể xóa thành viên.",
-      "fr": "Échec de la suppression du membre.",
-      "de": "Mitglied konnte nicht gelöscht werden.",
-      "pt": "Falha ao excluir o membro.",
-      "hi": "सदस्य को हटाने में विफल।",
-      "ar": "فشل حذف العضو.",
-      "ru": "Не удалось удалить участника.",
-      "id": "Gagal menghapus anggota.",
-      "bn": "সদস্য মুছে ফেলা যায়নি।",
-      "tr": "Üye silinemedi.",
-      "th": "ลบสมาชิกไม่สำเร็จ",
-      "it": "Eliminazione del membro non riuscita.",
-      "nl": "Het lid verwijderen is mislukt.",
-      "pl": "Nie udało się usunąć członka.",
-      "tl": "Nabigong burahin ang miyembro."
-    },
-    "회원이 완전히 삭제되었습니다.": {
-      "en": "The member has been permanently deleted.",
-      "ja": "会員を完全に削除しました。",
-      "zh": "会员已被永久删除。",
-      "es": "El miembro se eliminó permanentemente.",
-      "vi": "Thành viên đã được xóa vĩnh viễn.",
-      "fr": "Le membre a été définitivement supprimé.",
-      "de": "Das Mitglied wurde endgültig gelöscht.",
-      "pt": "O membro foi excluído permanentemente.",
-      "hi": "सदस्य को स्थायी रूप से हटा दिया गया है।",
-      "ar": "تم حذف العضو نهائيًا.",
-      "ru": "Участник удален без возможности восстановления.",
-      "id": "Anggota telah dihapus secara permanen.",
-      "bn": "সদস্যকে স্থায়ীভাবে মুছে ফেলা হয়েছে।",
-      "tr": "Üye kalıcı olarak silindi.",
-      "th": "ลบสมาชิกอย่างถาวรแล้ว",
-      "it": "Il membro è stato eliminato definitivamente.",
-      "nl": "Het lid is definitief verwijderd.",
-      "pl": "Członek został trwale usunięty.",
-      "tl": "Permanenteng nabura ang miyembro."
-    },
-    "회원 삭제 중 오류가 발생했습니다.": {
-      "en": "An error occurred while deleting the member.",
-      "ja": "会員の削除中にエラーが発生しました。",
-      "zh": "删除会员时发生错误。",
-      "es": "Se produjo un error al eliminar al miembro.",
-      "vi": "Đã xảy ra lỗi khi xóa thành viên.",
-      "fr": "Une erreur s’est produite lors de la suppression du membre.",
-      "de": "Beim Löschen des Mitglieds ist ein Fehler aufgetreten.",
-      "pt": "Ocorreu um erro ao excluir o membro.",
-      "hi": "सदस्य को हटाते समय त्रुटि हुई।",
-      "ar": "حدث خطأ أثناء حذف العضو.",
-      "ru": "При удалении участника произошла ошибка.",
-      "id": "Terjadi kesalahan saat menghapus anggota.",
-      "bn": "সদস্য মুছতে গিয়ে একটি ত্রুটি হয়েছে।",
-      "tr": "Üye silinirken bir hata oluştu.",
-      "th": "เกิดข้อผิดพลาดขณะลบสมาชิก",
-      "it": "Si è verificato un errore durante l’eliminazione del membro.",
-      "nl": "Er is een fout opgetreden bij het verwijderen van het lid.",
-      "pl": "Wystąpił błąd podczas usuwania członka.",
-      "tl": "Nagkaroon ng error habang binubura ang miyembro."
-    },
-    "회원 정보 수정에 실패했습니다.": {
-      "en": "Failed to update member information.",
-      "ja": "会員情報の更新に失敗しました。",
-      "zh": "更新会员信息失败。",
-      "es": "No se pudo actualizar la información del miembro.",
-      "vi": "Không thể cập nhật thông tin thành viên.",
-      "fr": "Échec de la mise à jour des informations du membre.",
-      "de": "Mitgliedsinformationen konnten nicht aktualisiert werden.",
-      "pt": "Falha ao atualizar as informações do membro.",
-      "hi": "सदस्य की जानकारी अपडेट नहीं हो सकी।",
-      "ar": "فشل تحديث معلومات العضو.",
-      "ru": "Не удалось обновить информацию об участнике.",
-      "id": "Gagal memperbarui informasi anggota.",
-      "bn": "সদস্যের তথ্য আপডেট করা যায়নি।",
-      "tr": "Üye bilgileri güncellenemedi.",
-      "th": "อัปเดตข้อมูลสมาชิกไม่สำเร็จ",
-      "it": "Aggiornamento delle informazioni del membro non riuscito.",
-      "nl": "Ledeninformatie bijwerken is mislukt.",
-      "pl": "Nie udało się zaktualizować informacji o członku.",
-      "tl": "Nabigong i-update ang impormasyon ng miyembro."
-    },
-    "WORLD CHALLENGE 초기화 함수가 실행되었습니다.": {
-      "en": "The WORLD CHALLENGE reset function has started.",
-      "ja": "WORLD CHALLENGEの初期化機能が実行されました。",
-      "zh": "WORLD CHALLENGE 重置功能已启动。",
-      "es": "Se ha iniciado la función de reinicio de WORLD CHALLENGE.",
-      "vi": "Chức năng đặt lại WORLD CHALLENGE đã được khởi chạy.",
-      "fr": "La fonction de réinitialisation de WORLD CHALLENGE a été lancée.",
-      "de": "Die Zurücksetzungsfunktion von WORLD CHALLENGE wurde gestartet.",
-      "pt": "A função de redefinição do WORLD CHALLENGE foi iniciada.",
-      "hi": "WORLD CHALLENGE रीसेट फ़ंक्शन शुरू हो गया है।",
-      "ar": "تم تشغيل وظيفة إعادة ضبط WORLD CHALLENGE.",
-      "ru": "Запущена функция сброса WORLD CHALLENGE.",
-      "id": "Fungsi reset WORLD CHALLENGE telah dijalankan.",
-      "bn": "WORLD CHALLENGE রিসেট ফাংশন চালু হয়েছে।",
-      "tr": "WORLD CHALLENGE sıfırlama işlevi başlatıldı.",
-      "th": "เริ่มทำงานฟังก์ชันรีเซ็ต WORLD CHALLENGE แล้ว",
-      "it": "La funzione di ripristino di WORLD CHALLENGE è stata avviata.",
-      "nl": "De resetfunctie van WORLD CHALLENGE is gestart.",
-      "pl": "Uruchomiono funkcję resetowania WORLD CHALLENGE.",
-      "tl": "Sinimulan ang reset function ng WORLD CHALLENGE."
-    },
-    "초기화가 취소되었습니다.": {
-      "en": "The reset was canceled.",
-      "ja": "初期化はキャンセルされました。",
-      "zh": "重置已取消。",
-      "es": "Se canceló el reinicio.",
-      "vi": "Đã hủy đặt lại.",
-      "fr": "La réinitialisation a été annulée.",
-      "de": "Das Zurücksetzen wurde abgebrochen.",
-      "pt": "A redefinição foi cancelada.",
-      "hi": "रीसेट रद्द कर दिया गया।",
-      "ar": "تم إلغاء إعادة الضبط.",
-      "ru": "Сброс отменен.",
-      "id": "Reset dibatalkan.",
-      "bn": "রিসেট বাতিল করা হয়েছে।",
-      "tr": "Sıfırlama iptal edildi.",
-      "th": "ยกเลิกการรีเซ็ตแล้ว",
-      "it": "Il ripristino è stato annullato.",
-      "nl": "Het resetten is geannuleerd.",
-      "pl": "Resetowanie zostało anulowane.",
-      "tl": "Kinansela ang pag-reset."
-    },
-    "초기화 실패: ": {
-      "en": "Reset failed: ",
-      "ja": "初期化に失敗しました: ",
-      "zh": "重置失败：",
-      "es": "Error al reiniciar: ",
-      "vi": "Đặt lại thất bại: ",
-      "fr": "Échec de la réinitialisation : ",
-      "de": "Zurücksetzen fehlgeschlagen: ",
-      "pt": "Falha ao redefinir: ",
-      "hi": "रीसेट विफल: ",
-      "ar": "فشلت إعادة الضبط: ",
-      "ru": "Сбой сброса: ",
-      "id": "Reset gagal: ",
-      "bn": "রিসেট ব্যর্থ: ",
-      "tr": "Sıfırlama başarısız: ",
-      "th": "รีเซ็ตไม่สำเร็จ: ",
-      "it": "Ripristino non riuscito: ",
-      "nl": "Resetten mislukt: ",
-      "pl": "Resetowanie nie powiodło się: ",
-      "tl": "Nabigo ang pag-reset: "
-    },
-    "백업 삭제가 취소되었습니다.": {
-      "en": "Backup deletion was canceled.",
-      "ja": "バックアップの削除はキャンセルされました。",
-      "zh": "已取消删除备份。",
-      "es": "Se canceló la eliminación de la copia de seguridad.",
-      "vi": "Đã hủy xóa bản sao lưu.",
-      "fr": "La suppression de la sauvegarde a été annulée.",
-      "de": "Das Löschen der Sicherung wurde abgebrochen.",
-      "pt": "A exclusão do backup foi cancelada.",
-      "hi": "बैकअप हटाना रद्द कर दिया गया।",
-      "ar": "تم إلغاء حذف النسخة الاحتياطية.",
-      "ru": "Удаление резервной копии отменено.",
-      "id": "Penghapusan cadangan dibatalkan.",
-      "bn": "ব্যাকআপ মুছে ফেলা বাতিল করা হয়েছে।",
-      "tr": "Yedek silme işlemi iptal edildi.",
-      "th": "ยกเลิกการลบข้อมูลสำรองแล้ว",
-      "it": "L’eliminazione del backup è stata annullata.",
-      "nl": "Het verwijderen van de back-up is geannuleerd.",
-      "pl": "Usuwanie kopii zapasowej zostało anulowane.",
-      "tl": "Kinansela ang pagtanggal ng backup."
-    },
-    "백업 현황을 불러오지 못했습니다: ": {
-      "en": "Could not load backup status: ",
-      "ja": "バックアップ状況を読み込めませんでした: ",
-      "zh": "无法加载备份状态：",
-      "es": "No se pudo cargar el estado de la copia de seguridad: ",
-      "vi": "Không thể tải trạng thái sao lưu: ",
-      "fr": "Impossible de charger l’état de la sauvegarde : ",
-      "de": "Sicherungsstatus konnte nicht geladen werden: ",
-      "pt": "Não foi possível carregar o status do backup: ",
-      "hi": "बैकअप स्थिति लोड नहीं हो सकी: ",
-      "ar": "تعذر تحميل حالة النسخ الاحتياطي: ",
-      "ru": "Не удалось загрузить состояние резервного копирования: ",
-      "id": "Tidak dapat memuat status cadangan: ",
-      "bn": "ব্যাকআপের অবস্থা লোড করা যায়নি: ",
-      "tr": "Yedekleme durumu yüklenemedi: ",
-      "th": "โหลดสถานะการสำรองข้อมูลไม่ได้: ",
-      "it": "Impossibile caricare lo stato del backup: ",
-      "nl": "Back-upstatus kon niet worden geladen: ",
-      "pl": "Nie udało się wczytać stanu kopii zapasowej: ",
-      "tl": "Hindi ma-load ang status ng backup: "
-    },
-    "백업 목록 조회 실패: ": {
-      "en": "Failed to retrieve the backup list: ",
-      "ja": "バックアップ一覧の取得に失敗しました: ",
-      "zh": "获取备份列表失败：",
-      "es": "No se pudo obtener la lista de copias de seguridad: ",
-      "vi": "Không thể lấy danh sách bản sao lưu: ",
-      "fr": "Échec de la récupération de la liste des sauvegardes : ",
-      "de": "Sicherungsliste konnte nicht abgerufen werden: ",
-      "pt": "Falha ao obter a lista de backups: ",
-      "hi": "बैकअप सूची प्राप्त करने में विफल: ",
-      "ar": "فشل استرداد قائمة النسخ الاحتياطية: ",
-      "ru": "Не удалось получить список резервных копий: ",
-      "id": "Gagal mengambil daftar cadangan: ",
-      "bn": "ব্যাকআপের তালিকা আনতে ব্যর্থ: ",
-      "tr": "Yedekleme listesi alınamadı: ",
-      "th": "ดึงรายการข้อมูลสำรองไม่สำเร็จ: ",
-      "it": "Impossibile recuperare l’elenco dei backup: ",
-      "nl": "Back-uplijst ophalen mislukt: ",
-      "pl": "Nie udało się pobrać listy kopii zapasowych: ",
-      "tl": "Nabigong kunin ang listahan ng backup: "
-    },
-    "복원할 백업을 먼저 선택해 주세요.": {
-      "en": "Please select a backup to restore first.",
-      "ja": "復元するバックアップを先に選択してください。",
-      "zh": "请先选择要恢复的备份。",
-      "es": "Primero, selecciona una copia de seguridad para restaurar.",
-      "vi": "Vui lòng chọn bản sao lưu cần khôi phục trước.",
-      "fr": "Veuillez d’abord sélectionner une sauvegarde à restaurer.",
-      "de": "Bitte wählen Sie zuerst eine Sicherung zur Wiederherstellung aus.",
-      "pt": "Primeiro, selecione um backup para restaurar.",
-      "hi": "कृपया पहले पुनर्स्थापित करने के लिए बैकअप चुनें।",
-      "ar": "يرجى تحديد نسخة احتياطية لاستعادتها أولاً.",
-      "ru": "Сначала выберите резервную копию для восстановления.",
-      "id": "Pilih cadangan yang ingin dipulihkan terlebih dahulu.",
-      "bn": "পুনরুদ্ধারের জন্য আগে একটি ব্যাকআপ নির্বাচন করুন।",
-      "tr": "Lütfen önce geri yüklenecek yedeği seçin.",
-      "th": "โปรดเลือกข้อมูลสำรองที่จะกู้คืนก่อน",
-      "it": "Seleziona prima un backup da ripristinare.",
-      "nl": "Selecteer eerst een back-up om te herstellen.",
-      "pl": "Najpierw wybierz kopię zapasową do przywrócenia.",
-      "tl": "Pumili muna ng backup na ire-restore."
-    },
-    "확인 문구가 일치하지 않아 복원을 취소했습니다.": {
-      "en": "The confirmation text did not match; restoration was canceled.",
-      "ja": "確認文が一致しないため、復元をキャンセルしました。",
-      "zh": "确认文本不匹配，已取消恢复。",
-      "es": "El texto de confirmación no coincide; se canceló la restauración.",
-      "vi": "Nội dung xác nhận không khớp nên đã hủy khôi phục.",
-      "fr": "Le texte de confirmation ne correspond pas ; la restauration a été annulée.",
-      "de": "Der Bestätigungstext stimmt nicht überein; die Wiederherstellung wurde abgebrochen.",
-      "pt": "O texto de confirmação não correspondeu; a restauração foi cancelada.",
-      "hi": "पुष्टि टेक्स्ट मेल नहीं खाया; पुनर्स्थापना रद्द कर दी गई।",
-      "ar": "نص التأكيد غير مطابق؛ تم إلغاء الاستعادة.",
-      "ru": "Текст подтверждения не совпал; восстановление отменено.",
-      "id": "Teks konfirmasi tidak cocok; pemulihan dibatalkan.",
-      "bn": "নিশ্চিতকরণ লেখা মেলেনি; পুনরুদ্ধার বাতিল করা হয়েছে।",
-      "tr": "Onay metni eşleşmedi; geri yükleme iptal edildi.",
-      "th": "ข้อความยืนยันไม่ตรงกัน จึงยกเลิกการกู้คืนแล้ว",
-      "it": "Il testo di conferma non corrisponde; il ripristino è stato annullato.",
-      "nl": "De bevestigingstekst komt niet overeen; het herstel is geannuleerd.",
-      "pl": "Tekst potwierdzenia nie pasuje; przywracanie zostało anulowane.",
-      "tl": "Hindi tugma ang confirmation text kaya kinansela ang restore."
-    },
-    "복원에 실패했습니다: ": {
-      "en": "Restoration failed: ",
-      "ja": "復元に失敗しました: ",
-      "zh": "恢复失败：",
-      "es": "Error al restaurar: ",
-      "vi": "Khôi phục thất bại: ",
-      "fr": "Échec de la restauration : ",
-      "de": "Wiederherstellung fehlgeschlagen: ",
-      "pt": "Falha na restauração: ",
-      "hi": "पुनर्स्थापना विफल: ",
-      "ar": "فشلت الاستعادة: ",
-      "ru": "Не удалось восстановить: ",
-      "id": "Pemulihan gagal: ",
-      "bn": "পুনরুদ্ধার ব্যর্থ: ",
-      "tr": "Geri yükleme başarısız: ",
-      "th": "กู้คืนไม่สำเร็จ: ",
-      "it": "Ripristino non riuscito: ",
-      "nl": "Herstellen mislukt: ",
-      "pl": "Przywracanie nie powiodło się: ",
-      "tl": "Nabigo ang restore: "
-    },
-    "복원 중 오류가 발생했습니다: ": {
-      "en": "An error occurred during restoration: ",
-      "ja": "復元中にエラーが発生しました: ",
-      "zh": "恢复过程中发生错误：",
-      "es": "Se produjo un error durante la restauración: ",
-      "vi": "Đã xảy ra lỗi trong quá trình khôi phục: ",
-      "fr": "Une erreur s’est produite pendant la restauration : ",
-      "de": "Während der Wiederherstellung ist ein Fehler aufgetreten: ",
-      "pt": "Ocorreu um erro durante a restauração: ",
-      "hi": "पुनर्स्थापना के दौरान त्रुटि हुई: ",
-      "ar": "حدث خطأ أثناء الاستعادة: ",
-      "ru": "Во время восстановления произошла ошибка: ",
-      "id": "Terjadi kesalahan saat pemulihan: ",
-      "bn": "পুনরুদ্ধারের সময় একটি ত্রুটি হয়েছে: ",
-      "tr": "Geri yükleme sırasında bir hata oluştu: ",
-      "th": "เกิดข้อผิดพลาดระหว่างการกู้คืน: ",
-      "it": "Si è verificato un errore durante il ripristino: ",
-      "nl": "Er is een fout opgetreden tijdens het herstellen: ",
-      "pl": "Wystąpił błąd podczas przywracania: ",
-      "tl": "Nagkaroon ng error habang nagre-restore: "
-    }
-  });
 
-  Object.assign(adminText, {
-    "백업 기록 삭제가 완료되었습니다.": {
-      "en": "Backup records were deleted successfully.",
-      "ja": "バックアップ記録を削除しました。",
-      "zh": "备份记录已成功删除。",
-      "es": "Los registros de copia de seguridad se eliminaron correctamente.",
-      "vi": "Đã xóa bản ghi sao lưu thành công.",
-      "fr": "Les sauvegardes ont été supprimées.",
-      "de": "Sicherungsdatensätze wurden erfolgreich gelöscht.",
-      "pt": "Os registros de backup foram excluídos com sucesso.",
-      "hi": "बैकअप रिकॉर्ड सफलतापूर्वक हटा दिए गए।",
-      "ar": "تم حذف سجلات النسخ الاحتياطي بنجاح.",
-      "ru": "Записи резервных копий успешно удалены.",
-      "id": "Catatan cadangan berhasil dihapus.",
-      "bn": "ব্যাকআপ রেকর্ড সফলভাবে মুছে ফেলা হয়েছে।",
-      "tr": "Yedek kayıtları başarıyla silindi.",
-      "th": "ลบระเบียนข้อมูลสำรองเรียบร้อยแล้ว",
-      "it": "I record di backup sono stati eliminati correttamente.",
-      "nl": "Back-upgegevens zijn verwijderd.",
-      "pl": "Rekordy kopii zapasowych zostały usunięte.",
-      "tl": "Matagumpay na nabura ang mga backup record."
-    },
-    "백업 삭제 실패: ": {
-      "en": "Failed to delete backup: ",
-      "ja": "バックアップの削除に失敗しました: ",
-      "zh": "删除备份失败：",
-      "es": "Error al eliminar la copia de seguridad: ",
-      "vi": "Xóa bản sao lưu thất bại: ",
-      "fr": "Échec de la suppression de la sauvegarde : ",
-      "de": "Sicherung konnte nicht gelöscht werden: ",
-      "pt": "Falha ao excluir o backup: ",
-      "hi": "बैकअप हटाने में विफल: ",
-      "ar": "فشل حذف النسخة الاحتياطية: ",
-      "ru": "Не удалось удалить резервную копию: ",
-      "id": "Gagal menghapus cadangan: ",
-      "bn": "ব্যাকআপ মুছতে ব্যর্থ: ",
-      "tr": "Yedek silinemedi: ",
-      "th": "ลบข้อมูลสำรองไม่สำเร็จ: ",
-      "it": "Eliminazione del backup non riuscita: ",
-      "nl": "Back-up verwijderen mislukt: ",
-      "pl": "Nie udało się usunąć kopii zapasowej: ",
-      "tl": "Nabigong burahin ang backup: "
-    },
-    "대화 기록 다운로드에 실패했습니다: ": {
-      "en": "Failed to download chat history: ",
-      "ja": "チャット履歴のダウンロードに失敗しました: ",
-      "zh": "下载聊天记录失败：",
-      "es": "No se pudo descargar el historial del chat: ",
-      "vi": "Không thể tải lịch sử trò chuyện: ",
-      "fr": "Échec du téléchargement de l’historique des conversations : ",
-      "de": "Chatverlauf konnte nicht heruntergeladen werden: ",
-      "pt": "Falha ao baixar o histórico do chat: ",
-      "hi": "चैट इतिहास डाउनलोड नहीं हो सका: ",
-      "ar": "فشل تنزيل سجل المحادثات: ",
-      "ru": "Не удалось скачать историю чата: ",
-      "id": "Gagal mengunduh riwayat chat: ",
-      "bn": "চ্যাটের ইতিহাস ডাউনলোড করা যায়নি: ",
-      "tr": "Sohbet geçmişi indirilemedi: ",
-      "th": "ดาวน์โหลดประวัติแชตไม่สำเร็จ: ",
-      "it": "Impossibile scaricare la cronologia della chat: ",
-      "nl": "Chatgeschiedenis downloaden mislukt: ",
-      "pl": "Nie udało się pobrać historii czatu: ",
-      "tl": "Nabigong i-download ang chat history: "
-    },
-    "채팅 이용 제한 실패: ": {
-      "en": "Failed to restrict chat access: ",
-      "ja": "チャット利用の制限に失敗しました: ",
-      "zh": "限制聊天使用失败：",
-      "es": "No se pudo restringir el acceso al chat: ",
-      "vi": "Không thể hạn chế quyền sử dụng trò chuyện: ",
-      "fr": "Échec de la restriction de l’accès au chat : ",
-      "de": "Chat-Zugriff konnte nicht eingeschränkt werden: ",
-      "pt": "Falha ao restringir o acesso ao chat: ",
-      "hi": "चैट उपयोग सीमित नहीं किया जा सका: ",
-      "ar": "فشل تقييد استخدام الدردشة: ",
-      "ru": "Не удалось ограничить доступ к чату: ",
-      "id": "Gagal membatasi akses chat: ",
-      "bn": "চ্যাট ব্যবহারে সীমা আরোপ করা যায়নি: ",
-      "tr": "Sohbet erişimi kısıtlanamadı: ",
-      "th": "จำกัดการใช้แชตไม่สำเร็จ: ",
-      "it": "Impossibile limitare l’accesso alla chat: ",
-      "nl": "Chattoegang beperken mislukt: ",
-      "pl": "Nie udało się ograniczyć dostępu do czatu: ",
-      "tl": "Nabigong paghigpitan ang chat access: "
-    },
-    "제한 해제 실패: ": {
-      "en": "Failed to remove the restriction: ",
-      "ja": "制限の解除に失敗しました: ",
-      "zh": "解除限制失败：",
-      "es": "No se pudo quitar la restricción: ",
-      "vi": "Không thể gỡ bỏ hạn chế: ",
-      "fr": "Échec de la levée de la restriction : ",
-      "de": "Die Einschränkung konnte nicht aufgehoben werden: ",
-      "pt": "Falha ao remover a restrição: ",
-      "hi": "प्रतिबंध हटाया नहीं जा सका: ",
-      "ar": "فشل إزالة التقييد: ",
-      "ru": "Не удалось снять ограничение: ",
-      "id": "Gagal menghapus pembatasan: ",
-      "bn": "নিষেধাজ্ঞা তুলে নেওয়া যায়নি: ",
-      "tr": "Kısıtlama kaldırılamadı: ",
-      "th": "ยกเลิกข้อจำกัดไม่สำเร็จ: ",
-      "it": "Impossibile rimuovere la restrizione: ",
-      "nl": "Beperking opheffen mislukt: ",
-      "pl": "Nie udało się usunąć ograniczenia: ",
-      "tl": "Nabigong alisin ang restriction: "
-    },
-    "질문 수정 실패: ": {
-      "en": "Failed to edit the question: ",
-      "ja": "質問の編集に失敗しました: ",
-      "zh": "修改问题失败：",
-      "es": "No se pudo editar la pregunta: ",
-      "vi": "Không thể chỉnh sửa câu hỏi: ",
-      "fr": "Échec de la modification de la question : ",
-      "de": "Frage konnte nicht bearbeitet werden: ",
-      "pt": "Falha ao editar a pergunta: ",
-      "hi": "प्रश्न संपादित नहीं हो सका: ",
-      "ar": "فشل تعديل السؤال: ",
-      "ru": "Не удалось изменить вопрос: ",
-      "id": "Gagal mengedit pertanyaan: ",
-      "bn": "প্রশ্ন সম্পাদনা করা যায়নি: ",
-      "tr": "Soru düzenlenemedi: ",
-      "th": "แก้ไขคำถามไม่สำเร็จ: ",
-      "it": "Modifica della domanda non riuscita: ",
-      "nl": "Vraag bewerken mislukt: ",
-      "pl": "Nie udało się edytować pytania: ",
-      "tl": "Nabigong i-edit ang tanong: "
-    },
-    "질문 삭제 실패: ": {
-      "en": "Failed to delete the question: ",
-      "ja": "質問の削除に失敗しました: ",
-      "zh": "删除问题失败：",
-      "es": "No se pudo eliminar la pregunta: ",
-      "vi": "Không thể xóa câu hỏi: ",
-      "fr": "Échec de la suppression de la question : ",
-      "de": "Frage konnte nicht gelöscht werden: ",
-      "pt": "Falha ao excluir a pergunta: ",
-      "hi": "प्रश्न हटाया नहीं जा सका: ",
-      "ar": "فشل حذف السؤال: ",
-      "ru": "Не удалось удалить вопрос: ",
-      "id": "Gagal menghapus pertanyaan: ",
-      "bn": "প্রশ্ন মুছে ফেলা যায়নি: ",
-      "tr": "Soru silinemedi: ",
-      "th": "ลบคำถามไม่สำเร็จ: ",
-      "it": "Eliminazione della domanda non riuscita: ",
-      "nl": "Vraag verwijderen mislukt: ",
-      "pl": "Nie udało się usunąć pytania: ",
-      "tl": "Nabigong burahin ang tanong: "
-    },
-    "질문이 아직 남아 있습니다. 관리자 삭제 권한을 확인해 주세요.": {
-      "en": "The question is still present. Please check the administrator's delete permissions.",
-      "ja": "質問がまだ残っています。管理者の削除権限を確認してください。",
-      "zh": "问题仍然存在。请检查管理员的删除权限。",
-      "es": "La pregunta sigue presente. Comprueba los permisos de eliminación del administrador.",
-      "vi": "Câu hỏi vẫn còn. Vui lòng kiểm tra quyền xóa của quản trị viên.",
-      "fr": "La question est toujours présente. Vérifiez les autorisations de suppression de l’administrateur.",
-      "de": "Die Frage ist noch vorhanden. Bitte prüfen Sie die Löschberechtigungen des Administrators.",
-      "pt": "A pergunta ainda está presente. Verifique as permissões de exclusão do administrador.",
-      "hi": "प्रश्न अभी भी मौजूद है। एडमिन की हटाने की अनुमति जांचें।",
-      "ar": "لا يزال السؤال موجودًا. يُرجى التحقق من صلاحيات الحذف للمسؤول.",
-      "ru": "Вопрос все еще существует. Проверьте права администратора на удаление.",
-      "id": "Pertanyaan masih ada. Periksa izin penghapusan administrator.",
-      "bn": "প্রশ্নটি এখনও রয়েছে। অ্যাডমিনের মুছে ফেলার অনুমতি পরীক্ষা করুন।",
-      "tr": "Soru hâlâ mevcut. Lütfen yöneticinin silme izinlerini kontrol edin.",
-      "th": "ยังมีคำถามอยู่ โปรดตรวจสอบสิทธิ์การลบของผู้ดูแลระบบ",
-      "it": "La domanda è ancora presente. Verifica i permessi di eliminazione dell’amministratore.",
-      "nl": "De vraag is nog aanwezig. Controleer de verwijderrechten van de beheerder.",
-      "pl": "Pytanie nadal istnieje. Sprawdź uprawnienia administratora do usuwania.",
-      "tl": "Nananatili pa ang tanong. Suriin ang pahintulot ng admin sa pagbura."
-    },
-    "게시물 삭제 실패: ": {
-      "en": "Failed to delete the post: ",
-      "ja": "投稿の削除に失敗しました: ",
-      "zh": "删除帖子失败：",
-      "es": "No se pudo eliminar la publicación: ",
-      "vi": "Không thể xóa bài viết: ",
-      "fr": "Échec de la suppression de la publication : ",
-      "de": "Beitrag konnte nicht gelöscht werden: ",
-      "pt": "Falha ao excluir a publicação: ",
-      "hi": "पोस्ट हटाने में विफल: ",
-      "ar": "فشل حذف المنشور: ",
-      "ru": "Не удалось удалить публикацию: ",
-      "id": "Gagal menghapus postingan: ",
-      "bn": "পোস্ট মুছতে ব্যর্থ: ",
-      "tr": "Gönderi silinemedi: ",
-      "th": "ลบโพสต์ไม่สำเร็จ: ",
-      "it": "Eliminazione del post non riuscita: ",
-      "nl": "Bericht verwijderen mislukt: ",
-      "pl": "Nie udało się usunąć wpisu: ",
-      "tl": "Nabigong burahin ang post: "
-    },
-    "게시물 수정 실패: ": {
-      "en": "Failed to edit the post: ",
-      "ja": "投稿の編集に失敗しました: ",
-      "zh": "编辑帖子失败：",
-      "es": "No se pudo editar la publicación: ",
-      "vi": "Không thể chỉnh sửa bài viết: ",
-      "fr": "Échec de la modification de la publication : ",
-      "de": "Beitrag konnte nicht bearbeitet werden: ",
-      "pt": "Falha ao editar a publicação: ",
-      "hi": "पोस्ट संपादित करने में विफल: ",
-      "ar": "فشل تعديل المنشور: ",
-      "ru": "Не удалось изменить публикацию: ",
-      "id": "Gagal mengedit postingan: ",
-      "bn": "পোস্ট সম্পাদনা ব্যর্থ: ",
-      "tr": "Gönderi düzenlenemedi: ",
-      "th": "แก้ไขโพสต์ไม่สำเร็จ: ",
-      "it": "Modifica del post non riuscita: ",
-      "nl": "Bericht bewerken mislukt: ",
-      "pl": "Nie udało się edytować wpisu: ",
-      "tl": "Nabigong i-edit ang post: "
-    }
-  });
-
-  Object.assign(adminText, {
-    "게시물 제목을 수정하세요:": {
-      "en": "Edit the post title:",
-      "ja": "投稿のタイトルを編集してください:",
-      "zh": "请编辑帖子标题：",
-      "es": "Edita el título de la publicación:",
-      "vi": "Chỉnh sửa tiêu đề bài viết:",
-      "fr": "Modifiez le titre de la publication :",
-      "de": "Beitragstitel bearbeiten:",
-      "pt": "Edite o título da publicação:",
-      "hi": "पोस्ट का शीर्षक संपादित करें:",
-      "ar": "عدّل عنوان المنشور:",
-      "ru": "Измените заголовок публикации:",
-      "id": "Edit judul postingan:",
-      "bn": "পোস্টের শিরোনাম সম্পাদনা করুন:",
-      "tr": "Gönderi başlığını düzenleyin:",
-      "th": "แก้ไขชื่อโพสต์:",
-      "it": "Modifica il titolo del post:",
-      "nl": "Bewerk de berichttitel:",
-      "pl": "Edytuj tytuł wpisu:",
-      "tl": "I-edit ang pamagat ng post:"
-    },
-    "게시물 내용을 수정하세요:": {
-      "en": "Edit the post content:",
-      "ja": "投稿内容を編集してください:",
-      "zh": "请编辑帖子内容：",
-      "es": "Edita el contenido de la publicación:",
-      "vi": "Chỉnh sửa nội dung bài viết:",
-      "fr": "Modifiez le contenu de la publication :",
-      "de": "Beitragsinhalt bearbeiten:",
-      "pt": "Edite o conteúdo da publicação:",
-      "hi": "पोस्ट की सामग्री संपादित करें:",
-      "ar": "عدّل محتوى المنشور:",
-      "ru": "Измените текст публикации:",
-      "id": "Edit isi postingan:",
-      "bn": "পোস্টের বিষয়বস্তু সম্পাদনা করুন:",
-      "tr": "Gönderi içeriğini düzenleyin:",
-      "th": "แก้ไขเนื้อหาโพสต์:",
-      "it": "Modifica il contenuto del post:",
-      "nl": "Bewerk de berichtinhoud:",
-      "pl": "Edytuj treść wpisu:",
-      "tl": "I-edit ang nilalaman ng post:"
-    },
-    "관리자 권한으로 삭제하시겠습니까?": {
-      "en": "Delete using administrator privileges?",
-      "ja": "管理者権限で削除しますか？",
-      "zh": "是否使用管理员权限删除？",
-      "es": "¿Eliminar con permisos de administrador?",
-      "vi": "Bạn có muốn xóa bằng quyền quản trị viên không?",
-      "fr": "Supprimer avec les droits d’administrateur ?",
-      "de": "Mit Administratorrechten löschen?",
-      "pt": "Excluir usando privilégios de administrador?",
-      "hi": "क्या एडमिन अधिकारों से हटाएं?",
-      "ar": "هل تريد الحذف باستخدام صلاحيات المسؤول؟",
-      "ru": "Удалить с правами администратора?",
-      "id": "Hapus menggunakan hak administrator?",
-      "bn": "অ্যাডমিন অধিকার দিয়ে মুছবেন?",
-      "tr": "Yönetici yetkileriyle silinsin mi?",
-      "th": "ลบโดยใช้สิทธิ์ผู้ดูแลระบบหรือไม่?",
-      "it": "Eliminare con i privilegi di amministratore?",
-      "nl": "Verwijderen met beheerdersrechten?",
-      "pl": "Usunąć z uprawnieniami administratora?",
-      "tl": "Burahin gamit ang administrator privileges?"
-    }
-  });
-
-  const langs=["ko","en","ja","zh","es","vi","fr","de","pt","hi","ar","ru","id","bn","tr","th","it","nl","pl","tl"];
-  const originals=new WeakMap();
-  let active="ko",busy=false;
-  function localizeAdminMessage(message){
-    const raw=String(message??"");
-    if(active==="ko")return raw;
-    if(adminText[raw])return adminText[raw][active]||raw;
-    const keys=Object.keys(adminText).filter(k=>k&&raw.startsWith(k)).sort((a,b)=>b.length-a.length);
-    if(!keys.length)return raw;
-    const key=keys[0];
-    return (adminText[key][active]||key)+raw.slice(key.length);
-  }
-  const nativeAdminAlert=window.alert.bind(window);
-  const nativeAdminConfirm=window.confirm.bind(window);
-  const nativeAdminPrompt=window.prompt.bind(window);
-  window.alert=(message)=>nativeAdminAlert(localizeAdminMessage(message));
-  window.confirm=(message)=>nativeAdminConfirm(localizeAdminMessage(message));
-  window.prompt=(message,defaultValue)=>nativeAdminPrompt(localizeAdminMessage(message),defaultValue);
-  function translate(root=document,force=false){
-    if(busy&&!force)return;
-    busy=true;
-    try{
-      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-      let n;
-      while(n=walker.nextNode()){
-        if(!originals.has(n)) originals.set(n,n.nodeValue);
-        const source=originals.get(n);
-        const original=source.trim();
-        if(!original)continue;
-        const entry=adminText[original];
-        if(entry) n.nodeValue=source.replace(original,active==="ko"?original:(entry[active]||original));
-      }
-      root.querySelectorAll?.("input[placeholder],input[aria-label],button[aria-label]").forEach(el=>{
-        for(const attr of ["placeholder","aria-label"]){
-          const original=el.dataset["adminOriginal"+attr] ?? el.getAttribute(attr);
-          if(original){
-            el.dataset["adminOriginal"+attr]=original;
-            const entry=adminText[original];
-            if(entry)el.setAttribute(attr,active==="ko"?original:(entry[active]||original));
-          }
-        }
-      });
-    }finally{busy=false;}
-  }
-  window.setAdminLanguage=function(lang){
-    active=langs.includes(lang)?lang:"ko";
-    localStorage.setItem("oneWorldAdminLang",active);
-    translate(document,true);
-    document.documentElement.lang=active;
-    if(typeof requestAnimationFrame==="function")requestAnimationFrame(()=>translate(document,true));
-  };
-  document.addEventListener("DOMContentLoaded",()=>{
-    const select=document.getElementById("adminLanguageSelect");
-    active=langs.includes(localStorage.getItem("oneWorldAdminLang"))?localStorage.getItem("oneWorldAdminLang"):"ko";
-    if(select)select.value=active;
-    translate();
-    const observer=new MutationObserver(records=>records.forEach(rec=>{
-      if(rec.type==="childList")rec.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE){if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node).trim(),entry=adminText[original];if(entry)node.nodeValue=originals.get(node).replace(original,active==="ko"?original:(entry[active]||original));}else if(node.nodeType===Node.ELEMENT_NODE)translate(node);});
-      else if(rec.type==="characterData"){const node=rec.target;if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node).trim(),entry=adminText[original];if(entry)node.nodeValue=originals.get(node).replace(original,active==="ko"?original:(entry[active]||original));}
-    }));
-    observer.observe(document.getElementById("adminDashboard")||document.body,{subtree:true,childList:true,characterData:true});
-  });
-})();
-</script>
 
 </body>
 </html>
