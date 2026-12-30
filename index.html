@@ -1130,7 +1130,7 @@
           <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">세계 투표</span></button>
           <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">지금 이 순간</span></button>
           <button class="nav-tab" data-tab="good">💖 <span data-i18n="navGood">오늘의 좋은 일</span></button>
-          <button class="nav-tab" data-tab="challenge">🧩 <span data-i18n="navChallenge">세계 도전</span></button>
+          <button class="nav-tab" data-tab="challenge" type="button" onclick="switchTab('challenge')">🧩 <span data-i18n="navChallenge">도전</span></button>
         </nav>
       </div>
     </div>
@@ -1629,7 +1629,7 @@
 
     <section id="view-challenge" class="view">
       <div class="section-head" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <h3 style="margin:0;">🧩 <span data-i18n="navChallenge">세계 도전</span></h3>
+        <h3 style="margin:0;">🧩 <span data-i18n="navChallenge">도전</span></h3>
         <span data-i18n="chalHowTo" style="font-size:.78rem;font-weight:500;color:var(--muted);line-height:1.5;">1인당 하루 한 번 참여할 수 있으며, ‘공동 미션 참여 (+1)’를 누르면 해당 국가에 1점이 추가됩니다.</span>
         <button
   id="challengeJoinBtn"
