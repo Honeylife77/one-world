@@ -9092,7 +9092,7 @@ function updateBoardViewButtons() {
       const lang = e.target.value;
       currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
       if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage(); if (worldMessageState.peerId) loadWorldConversation();
+      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (COUNTRY_MAP[globalCountryFilter]) loadSelectedCountryFacts(COUNTRY_MAP[globalCountryFilter]); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage(); if (worldMessageState.peerId) loadWorldConversation();
     };
     document.getElementById('chatMessages')?.addEventListener('click', event => {
       const bubble = event.target.closest('.chat-bubble');
