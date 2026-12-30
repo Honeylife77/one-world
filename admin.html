@@ -566,7 +566,7 @@
       <button class="btn btn-outline" type="button" onclick="admLoadWelcomeMessage()">불러오기</button>
       <span id="admWelcomeStatus" role="status" style="font-size:.82rem;color:var(--admin-muted,#94a3b8);"></span>
     </div>
-    <p style="margin:9px 0 0;color:var(--admin-muted,#94a3b8);font-size:.78rem;">현재 편집 화면은 한국어 문구를 저장합니다. 다른 19개 언어는 기존 번역문을 유지합니다. 한국어 수정 내용을 다른 언어로 자동 번역하려면 별도의 번역 API 연결이 필요합니다.</p>
+    <p style="margin:9px 0 0;color:var(--admin-muted,#94a3b8);font-size:.78rem;">한국어 문구를 저장하면 Google 번역으로 나머지 19개 언어를 자동 번역해 함께 저장합니다. 번역 완료 후 저장되며, 이후 신규 가입 회원부터 적용됩니다.</p>
   </div>
 
   <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:0;">
@@ -1577,17 +1577,28 @@ async function admSaveWelcomeMessage() {
   const body = String(textarea?.value || '').trim();
   if (!body) return alert('환영 쪽지 내용을 입력해 주세요.');
   if (body.length > 5000) return alert('환영 쪽지는 5,000자 이내로 입력해 주세요.');
-  if (!confirm('수정한 환영 쪽지 내용을 저장하시겠습니까?')) return;
-  if (button) { button.disabled = true; button.textContent = '저장 중...'; }
+  if (!confirm('한국어 문구를 19개 언어로 번역한 뒤 저장하시겠습니까?')) return;
+  if (button) { button.disabled = true; button.textContent = '🌐 19개 언어 번역 중...'; }
+  if (status) status.textContent = 'Google 번역으로 19개 언어를 번역하고 있습니다. 잠시 기다려 주세요.';
   try {
-    const { error } = await sb.from('welcome_message_settings').update({ body_ko: body }).eq('id', true);
-    if (error) throw error;
-    if (status) status.textContent = '저장 완료. 이후 가입하는 회원부터 적용됩니다.';
-    alert('환영 쪽지를 저장했습니다. 이후 신규 가입 회원부터 적용됩니다.');
+    const { data: translationResult, error: translationError } = await sb.functions.invoke('translate-welcome', {
+      body: { text: body }
+    });
+    if (translationError) throw translationError;
+    const translations = translationResult?.translations;
+    const expectedLanguages = ['ko','en','ja','zh','es','vi','fr','de','pt','hi','ar','ru','id','bn','tr','th','it','nl','pl','tl'];
+    const missing = expectedLanguages.filter(lang => typeof translations?.[lang] !== 'string' || !translations[lang].trim());
+    if (missing.length) throw new Error('번역 결과가 누락되었습니다: ' + missing.join(', '));
+    const { error: saveError } = await sb.from('welcome_message_settings')
+      .update({ body_ko: body, translations }).eq('id', true);
+    if (saveError) throw saveError;
+    if (status) status.textContent = '저장 완료: 한국어 포함 20개 언어 번역이 저장되었습니다.';
+    alert('환영 쪽지를 한국어 포함 20개 언어로 번역하고 저장했습니다. 이후 신규 가입 회원부터 적용됩니다.');
   } catch (error) {
-    console.error('환영 쪽지 저장 오류:', error);
-    if (status) status.textContent = '저장 실패: ' + (error.message || error);
-    alert('환영 쪽지 저장에 실패했습니다. Supabase SQL 적용 및 관리자 권한을 확인해 주세요. ' + (error.message || error));
+    console.error('환영 쪽지 번역/저장 오류:', error);
+    const message = error?.message || String(error);
+    if (status) status.textContent = '번역 또는 저장 실패: ' + message;
+    alert('환영 쪽지 번역/저장에 실패했습니다. Google API 키, Edge Function 배포, Supabase SQL 설정을 확인해 주세요. ' + message);
   } finally { if (button) { button.disabled = false; button.textContent = '💾 환영 쪽지 저장'; } }
 }
 
