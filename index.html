@@ -8460,7 +8460,7 @@ async function saveCommentEdit(event, cid) {
   const oldMedia = composeMediaFromForm(form);
   let uploaded;
   try { uploaded = await uploadComposePhotos(form); } catch (err) { console.error('댓글 사진 업로드 실패:', err); return toast('댓글 사진 업로드 실패: ' + (err?.message || '저장 공간 권한을 확인해 주세요.')); }
-  const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body), media_urls: uploaded.media })
+  const { data, error } = await sb.from('comments').update({ body, origin_lang: detectLang(body), media_urls: uploaded.media, updated_at: new Date().toISOString() })
     .eq('id', cid).eq('author_id', currentUser.id).select('id').maybeSingle();
   if (error || !data) {
     if (uploaded.uploadedPaths.length) await sb.storage.from('oneworld-media').remove(uploaded.uploadedPaths);
@@ -8543,7 +8543,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${c.created_at ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);">🕒 ${escapeHtml(new Date(c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }))}</div>` : ''}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);">🕒 ${c.updated_at ? '최종 수정 ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
