@@ -834,34 +834,77 @@
 
     async function bootAdmin() {
       initAdminTheme();
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session) { document.getElementById('adminLoginBox').style.display = 'block'; return; }
+      const loginBox = document.getElementById('adminLoginBox');
+      const dashboard = document.getElementById('adminDashboard');
+      try {
+        const { data: sessionData, error: sessionError } = await sb.auth.getSession();
+        if (sessionError) throw sessionError;
+        const session = sessionData?.session;
+        if (!session) {
+          loginBox.style.display = 'block';
+          dashboard.style.display = 'none';
+          return;
+        }
 
-      const { data: prof } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
-      if (!prof?.is_admin) {
-        alert('관리자 권한(profiles.is_admin = true)이 없는 계정입니다.');
-        await sb.auth.signOut();
-        document.getElementById('adminLoginBox').style.display = 'block';
-        return;
+        const { data: prof, error: profileError } = await sb
+          .from('profiles').select('id,nickname,is_admin').eq('id', session.user.id).maybeSingle();
+        if (profileError) {
+          throw new Error('관리자 프로필을 확인하지 못했습니다: ' + profileError.message);
+        }
+        if (!prof?.is_admin) {
+          await sb.auth.signOut();
+          alert('이 계정에는 관리자 권한이 없습니다. profiles.is_admin 설정을 확인해 주세요.');
+          loginBox.style.display = 'block';
+          dashboard.style.display = 'none';
+          return;
+        }
+
+        currentAdminId = session.user.id;
+        loginBox.style.display = 'none';
+        dashboard.style.display = 'block';
+        document.getElementById('adminUserBadge').textContent = `관리자: ${prof.nickname || session.user.email}`;
+        await loadAdminData();
+      } catch (error) {
+        console.error('[ONE WORLD admin] Initialization failed:', error);
+        loginBox.style.display = 'block';
+        dashboard.style.display = 'none';
+        alert('관리자 화면을 초기화하지 못했습니다: ' + (error?.message || error));
       }
-
-      currentAdminId = session.user.id;
-      document.getElementById('adminLoginBox').style.display = 'none';
-      document.getElementById('adminDashboard').style.display = 'block';
-      document.getElementById('adminUserBadge').textContent = `관리자: ${prof.nickname}`;
-      await loadAdminData();
     }
 
     async function adminLogin(e) {
       e.preventDefault();
-      const { error } = await sb.auth.signInWithPassword({
-        email: document.getElementById('admEmail').value.trim(),
-        password: document.getElementById('admPw').value
-      });
-      if (error) return alert(error.message);
-      location.reload();
+      const button = e.submitter || e.target.querySelector('button[type="submit"]');
+      if (button) { button.disabled = true; button.textContent = '로그인 확인 중...'; }
+      try {
+        const { error } = await sb.auth.signInWithPassword({
+          email: document.getElementById('admEmail').value.trim(),
+          password: document.getElementById('admPw').value
+        });
+        if (error) throw error;
+        await bootAdmin();
+      } catch (error) {
+        console.error('[ONE WORLD admin] Login failed:', error);
+        alert('관리자 로그인에 실패했습니다: ' + (error?.message || error));
+      } finally {
+        if (button) { button.disabled = false; button.textContent = '로그인'; }
+      }
     }
-    async function adminLogout() { await sb.auth.signOut(); location.reload(); }
+
+    async function adminLogout() {
+      try {
+        const { error } = await sb.auth.signOut();
+        if (error) throw error;
+        currentAdminId = null;
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminLoginBox').style.display = 'block';
+        document.getElementById('adminUserBadge').textContent = '';
+        document.getElementById('admPw').value = '';
+      } catch (error) {
+        console.error('[ONE WORLD admin] Logout failed:', error);
+        alert('로그아웃에 실패했습니다: ' + (error?.message || error));
+      }
+    }
 
     async function loadAdminData() {
       const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes, commentsRes] = await Promise.all([
