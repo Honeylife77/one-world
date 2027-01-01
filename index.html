@@ -519,6 +519,22 @@
   gap: 7px;
 }
 
+/* 작성자·국가와 현지인 인증을 바로 붙여 하나의 묶음으로 표시 */
+#sameTimeGrid.board-view-card .same-time-author-verification,
+#sameTimeGrid.board-view-list .same-time-author-verification {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 100%;
+}
+#sameTimeGrid.board-view-card .same-time-author-verification > *,
+#sameTimeGrid.board-view-list .same-time-author-verification > * {
+  flex: 0 0 auto;
+}
+
 /* 카테고리와 날씨 정보를 한 묶음으로 유지해 서로 떨어지지 않도록 함 */
 #sameTimeGrid.board-view-card .same-time-category-weather,
 #sameTimeGrid.board-view-list .same-time-category-weather {
@@ -8465,8 +8481,10 @@ function renderCommentsTree(postId, comments) {
         <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
-              ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+              <span class="same-time-author-verification">
+                <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
+                ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+              </span>
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${sameTimeInlineStatus ? `<span class="same-time-category-weather">${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}${weatherHtml}</span>` : (p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : '')}
