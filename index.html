@@ -7533,15 +7533,19 @@ function insertCommentEmoji(button, emoji) {
 function togglePostCommentInput(button, postId) {
   if (!currentUser) return openAuthModal();
   window.openCommentInputs = window.openCommentInputs || new Set();
-  const form = button?.closest('.comments-box')?.querySelector(':scope > .comment-compose-form');
-  if (!form) return;
-  if (window.openCommentInputs.has(postId)) {
-    window.openCommentInputs.delete(postId);
+  const card = button?.closest('.post-card, .question-card');
+  const commentsBox = card?.querySelector('.comments-box');
+  const form = commentsBox?.querySelector(':scope > .comment-compose-form');
+  if (!form || !commentsBox) return;
+  if (window.openCommentInputs.has(String(postId))) {
+    window.openCommentInputs.delete(String(postId));
     form.style.display = 'none';
     form.querySelector('[data-comment-input]')?.blur();
     endCommentCompose(form);
+    if (!commentsBox.querySelector('.comment-item')) commentsBox.style.display = 'none';
   } else {
-    window.openCommentInputs.add(postId);
+    window.openCommentInputs.add(String(postId));
+    commentsBox.style.display = 'grid';
     form.style.display = 'grid';
     beginCommentCompose(form.querySelector('[data-comment-input]'));
     form.querySelector('[data-comment-input]')?.focus();
@@ -7855,7 +7859,7 @@ function renderCommentsTree(postId, comments) {
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" data-post-action="like" class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡ <span class="post-action-label">좋아요</span></button>
               <button type="button" data-post-action="bookmark" class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖 <span class="post-action-label">${escapeHtml(ui('lblBookmark'))}</span></button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline post-open-comment-action" onclick="event.stopPropagation();openPostDetail('${p.id}',true)" title="댓글" aria-label="댓글">💬 <span class="post-action-label">댓글</span> ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline post-open-comment-action" onclick="event.preventDefault();event.stopPropagation();togglePostCommentInput(this,'${p.id}')" title="댓글" aria-label="댓글">💬 <span class="post-action-label">댓글</span> ${comments.length}</button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
