@@ -1707,6 +1707,25 @@
 #postBodyModalContent .good-thing-detail .post-origin-action > button {
   margin-top: 2px;
 }
+#postBodyModalContent .good-thing-detail .post-date-label {
+  order: 2;
+}
+#postBodyModalContent .good-thing-detail .badge-amber {
+  order: 3;
+}
+#postBodyModalContent .good-thing-detail .post-origin-action {
+  order: 4;
+}
+#postBodyModalContent .same-time-detail > div:first-child > div:first-child {
+  flex-wrap: wrap !important;
+  min-width: 0;
+}
+#postBodyModalContent .same-time-detail .post-date-label {
+  order: 4;
+}
+#postBodyModalContent .same-time-detail .post-origin-action {
+  order: 5;
+}
 /* 자유게시판의 작성 안내 게시글 팝업에서만 원문 보기 버튼을 아래로 정렬 */
 #postBodyModalContent .guide-post-detail .post-origin-action {
   display: inline-flex;
@@ -8657,7 +8676,7 @@ function renderCommentsTree(postId, comments) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       const postDisplayDate = p.updated_at || p.created_at;
       const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
-      const sameTimeDateBelow = p.service_type === 'same_time' && (options.showCommentBodies || ['card','compact'].includes(getBoardViewMode('same_time')));
+      const sameTimeDateBelow = p.service_type === 'same_time' && !options.showCommentBodies && ['card','compact'].includes(getBoardViewMode('same_time'));
       const detailStatusInline = !!options.showCommentBodies && ['good_thing','same_time'].includes(p.service_type);
       if (dataStore.blockedUsers.has(authorName)) return '';
       const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
@@ -8679,7 +8698,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''} ${options.showCommentBodies && (isGuide || (p.title || '').includes('자유게시판 글 작성하는법')) ? 'guide-post-detail' : ''} ${options.showCommentBodies && p.service_type === 'my_country' ? 'country-post-detail' : ''}">
+        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''} ${options.showCommentBodies && p.service_type === 'same_time' ? 'same-time-detail' : ''} ${options.showCommentBodies && (isGuide || (p.title || '').includes('자유게시판 글 작성하는법')) ? 'guide-post-detail' : ''} ${options.showCommentBodies && p.service_type === 'my_country' ? 'country-post-detail' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="same-time-author-verification">
