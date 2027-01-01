@@ -6222,7 +6222,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const box = document.getElementById('chatMessages');
       if (!box) return;
       startChatRulesRotation();
-      const targetLang = currentProfile.preferred_lang || 'ko';
+      const targetLang = String(currentProfile?.preferred_lang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
       const isKo = targetLang === 'ko';
       const visible = chatState.messages.filter(m => !dataStore.blockedUsers.has(m.profiles?.nickname));
 
@@ -6655,7 +6655,7 @@ async function deleteChatMessage(id) {
     const pendingTrans = new Set();
 
 function getT(id, text, originLang) {
-  const target = currentProfile.preferred_lang || 'ko';
+  const target = String(currentProfile?.preferred_lang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
 
   // 숫자, 기호, 이모지만 있는 텍스트는 번역하지 않음
   if (!text || !/\p{L}/u.test(text)) {
@@ -6711,11 +6711,13 @@ function getT(id, text, originLang) {
       pendingTrans.add(key);
       dataStore.failedTransSet.delete(key);
       let translatedText = '';
+      const normalizedFrom = String(from || 'auto').trim().toLowerCase().split(/[-_]/)[0];
+      const normalizedTo = String(to || 'ko').trim().toLowerCase().split(/[-_]/)[0];
 
       // 1) Supabase Edge Function (Google Cloud Translation)
       try {
         const { data, error } = await sb.functions.invoke('translate', {
-          body: { text, from, to }
+          body: { text, from: normalizedFrom, to: normalizedTo }
         });
         if (error) console.warn('[ONE WORLD] Primary translation failed:', error);
         else translatedText = data?.translatedText || '';
@@ -6726,7 +6728,7 @@ function getT(id, text, originLang) {
       // 2) MyMemory fallback
       if (!translatedText) {
         try {
-          const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+          const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${normalizedFrom}|${normalizedTo}`);
           const result = await response.json();
           const fallbackText = result?.responseData?.translatedText;
           if (fallbackText && !fallbackText.includes('MYMEMORY WARNING')) {
