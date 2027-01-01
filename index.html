@@ -867,6 +867,12 @@
   border-radius: 10px;
 }
 
+/* 우리나라 게시판 카드형·간편형 상세 팝업의 원문 보기 버튼은 한 줄 유지 */
+.post-body-modal-content .country-post-detail button[onclick^="toggleOrigin("] {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
 /* 목록형: 작성자/국가/인증/카테고리와 제목만 표시 */
 #talkGrid.board-view-list .post-card,
 #countryGrid.board-view-list .post-card,
@@ -8594,7 +8600,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''}">
+        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''} ${options.showCommentBodies && p.service_type === 'my_country' ? 'country-post-detail' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="same-time-author-verification">
