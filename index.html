@@ -623,39 +623,56 @@
   object-fit: cover;
 }
 
-/* 외국어가 긴 경우 카드형 상태표시줄이 카드 바깥으로 넘치지 않도록 줄바꿈 허용 */
-#sameTimeGrid.board-view-card .post-card > div:first-child {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start !important;
-  width: 100%;
+/* 카드형 상태표시줄: 작성자/국가 배지 내부의 긴 외국어도 카드 폭 안에서 줄바꿈 */
+#sameTimeGrid.board-view-card .post-card,
+#sameTimeGrid.board-view-card .post-card > div:first-child,
+#sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child {
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#sameTimeGrid.board-view-card .post-card > div:first-child {
+  display: block;
+  width: 100%;
 }
 #sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child {
-  flex: 1 1 auto;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  display: flex;
   flex-wrap: wrap !important;
-  overflow-wrap: anywhere;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
 }
-#sameTimeGrid.board-view-card .post-card > div:first-child .badge,
-#sameTimeGrid.board-view-card .post-card > div:first-child .btn,
-#sameTimeGrid.board-view-card .post-card > div:first-child .list-comment-count,
-#sameTimeGrid.board-view-card .same-time-weather-origin {
+#sameTimeGrid.board-view-card .same-time-author-verification {
+  display: inline-flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  width: auto;
   max-width: 100%;
   min-width: 0;
   white-space: normal;
+}
+#sameTimeGrid.board-view-card .same-time-author-verification > .badge,
+#sameTimeGrid.board-view-card .post-card > div:first-child .badge,
+#sameTimeGrid.board-view-card .post-card > div:first-child .btn,
+#sameTimeGrid.board-view-card .post-card > div:first-child .list-comment-count {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 #sameTimeGrid.board-view-card .same-time-weather-origin {
+  display: inline-flex;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   width: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 #sameTimeGrid.board-view-card .same-time-weather-origin .weather-status-badge {
   flex: 0 1 auto;
   min-width: 0;
+  max-width: 100%;
   white-space: normal;
   overflow-wrap: anywhere;
 }
