@@ -7549,6 +7549,10 @@ composerOriginalImages = [];
 
         // 현재 게시판만 다시 그려 상단 회원 인사말과 전체 화면은 유지합니다.
         renderActiveView();
+        if (activePostDetailId === String(id) && document.getElementById('postBodyModal')?.classList.contains('open')) {
+          const detailPost = dataStore.posts.find(item => String(item.id) === String(id));
+          if (detailPost) renderPostDetailModal(detailPost);
+        }
       } catch (error) {
         console.error('게시글 좋아요 처리 오류:', error);
         toast('좋아요 처리 중 오류가 발생했습니다.');
@@ -7567,6 +7571,10 @@ composerOriginalImages = [];
       }
       localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
       renderActiveView();
+      if (activePostDetailId && document.getElementById('postBodyModal')?.classList.contains('open')) {
+        const detailPost = dataStore.posts.find(item => String(item.id) === activePostDetailId);
+        if (detailPost) renderPostDetailModal(detailPost);
+      }
     }
 // 열려 있는 답글 입력창과 댓글 수정 상태
 window.openReplyInputs = window.openReplyInputs || new Set();
@@ -7879,6 +7887,10 @@ async function submitComment(e, postId, parentId = null) {
   } else {
     dataStore.commentsByPost[postId] = refreshedComments || [];
     renderActiveView();
+    if (activePostDetailId === String(postId) && document.getElementById('postBodyModal')?.classList.contains('open')) {
+      const detailPost = dataStore.posts.find(item => String(item.id) === String(postId));
+      if (detailPost) renderPostDetailModal(detailPost);
+    }
   }
 
   if (parentId) {
@@ -8078,7 +8090,7 @@ function renderCommentsTree(postId, comments) {
       const contentEl = document.getElementById('postBodyModalContent');
       const titleEl = document.getElementById('postBodyModalTitle');
       if (!contentEl || !titleEl) return;
-      titleEl.textContent = title.text || ui('postDetail');
+      titleEl.textContent = title.text || ui('boardPost') || '게시글';
       contentEl.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:.85rem;">
           <strong style="color:var(--text);">${authorCountry?.flag || ''} ${escapeHtml(authorName)}</strong>
@@ -8091,16 +8103,16 @@ function renderCommentsTree(postId, comments) {
         ${mediaHtml ? `<div class="post-detail-media" style="display:grid;gap:12px;margin:14px 0;">${mediaHtml}</div>` : ''}
         ${hashtagsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;">${hashtagsHtml}</div>` : ''}
         <div class="post-detail-actions" style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-          <button type="button" class="btn btn-outline btn-sm ${dataStore.myLikes.has(post.id) ? 'active' : ''}" onclick="toggleLike('${post.id}')">♡ ${escapeHtml(ui('like'))} ${post.likes_count || 0}</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBookmark('${post.id}')">🔖 ${escapeHtml(ui('bookmark'))}</button>
-          <span class="btn btn-outline btn-sm" aria-label="댓글 수">💬 ${escapeHtml(ui('comments'))} ${comments.length}</span>
-          ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="closeModal('postBodyModal');editPostById('${post.id}')">✏️ ${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="closeModal('postBodyModal');deletePost('${post.id}')">▤ ${escapeHtml(ui('btnDel'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing ? escapeHtml(ui('followingBtn')) : escapeHtml(ui('followBtn'))}</button><button type="button" class="btn btn-outline btn-sm" onclick="reportTarget('post','${post.id}')">🚨 ${escapeHtml(ui('report'))}</button><button type="button" class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫 ${escapeHtml(ui('block'))}</button>`}
+          <button type="button" class="btn btn-outline btn-sm ${dataStore.myLikes.has(post.id) ? 'active' : ''}" onclick="toggleLike('${post.id}')">♡ 좋아요 ${post.likes_count || 0}</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBookmark('${post.id}')">🔖 ${escapeHtml(ui('lblBookmark'))}</button>
+          <span class="btn btn-outline btn-sm" aria-label="댓글 수">💬 댓글 ${comments.length}</span>
+          ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="closeModal('postBodyModal');editPostById('${post.id}')">✏️ ${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="closeModal('postBodyModal');deletePost('${post.id}')">▤ ${escapeHtml(ui('btnDel'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing ? escapeHtml(ui('followingBtn')) : escapeHtml(ui('followBtn'))}</button><button type="button" class="btn btn-outline btn-sm" onclick="reportTarget('post','${post.id}')">🚨 ${'신고'}</button><button type="button" class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫 ${'차단'}</button>`}
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleOrigin('${post.id}')">${escapeHtml(dataStore.showOriginSet.has(post.id) ? ui('transBtn') : ui('originBtn'))}</button>
         </div>
         ${post.allow_comments ? `
           <section style="margin-top:16px;">
-            <h4 style="font-size:1rem;font-weight:800;margin:0 0 10px;">💬 ${escapeHtml(ui('comments'))} (${comments.length})</h4>
-            ${commentsHtml || `<p class="muted" style="font-size:.88rem;">${escapeHtml(ui('emptyComments'))}</p>`}
+            <h4 style="font-size:1rem;font-weight:800;margin:0 0 10px;">💬 댓글 (${comments.length})</h4>
+            ${commentsHtml || `<p class="muted" style="font-size:.88rem;">아직 등록된 댓글이 없습니다.</p>`}
             <div style="margin-top:14px;">${commentForm}</div>
           </section>` : ''}
       `;
