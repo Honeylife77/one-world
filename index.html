@@ -892,9 +892,8 @@
 .post-card .list-comment-count,
 .question-card .list-comment-count { display: none; }
 
-/* 홈 오늘의 질문: 기존 답변은 숨기고, 입력창에 포커스할 때만 카메라 표시 */
-#homeQuestionBox .ask-answer-form .board-photo-btn { display: none !important; }
-#homeQuestionBox .ask-answer-form:focus-within .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+/* 홈 오늘의 질문: 답변 목록과 답변 작성창을 숨김 */
+#homeQuestionBox .comments-box { display: none !important; }
 
 /* 질문 작성 사진 아이콘은 입력창을 활성화한 뒤 표시 */
 .ask-question-form:not(.comment-compose-active) .board-photo-btn { display: none !important; }
@@ -8825,7 +8824,7 @@ ${canManageQuestion ? `
         </div>
       </div>
 
-      <h4 style="font-size:1.02rem;font-weight:700;" onclick="toggleQuestionAnswers('${q.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleQuestionAnswers('${q.id}')}">
+      <h4 style="font-size:1.02rem;font-weight:700;cursor:pointer;" onclick="${options.homeCard ? `openHomeQuestionInBoard('${q.id}')` : `toggleQuestionAnswers('${q.id}')`}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${options.homeCard ? `openHomeQuestionInBoard('${q.id}')` : `toggleQuestionAnswers('${q.id}')`}}">
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
         ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">${authorCountry?.flag || '🌍'} ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
@@ -8929,6 +8928,17 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
       </div>
     </article>
   `;
+}
+
+function openHomeQuestionInBoard(questionId) {
+  switchTab('ask');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const target = document.querySelector(`#askGrid .question-card[data-question-id="${questionId}"]`);
+    if (!target) return toast(ui('postNotFound'));
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('home-post-focus');
+    setTimeout(() => target.classList.remove('home-post-focus'), 1800);
+  }));
 }
 
 function toggleQuestionAnswers(questionId) {
