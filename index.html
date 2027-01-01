@@ -1235,6 +1235,23 @@
     justify-content: flex-end;
   }
 }
+
+/* 국가 선택 드롭다운은 헤더에서 필요한 너비만 사용 */
+@media (min-width: 781px) {
+  #headerControls > #globalCountryPicker {
+    flex: 0 0 170px !important;
+    width: 170px;
+    min-width: 0 !important;
+    max-width: 170px;
+  }
+}
+@media (max-width: 780px) {
+  #headerControls > #globalCountryPicker {
+    flex: 1 1 100% !important;
+    width: 100%;
+    max-width: none;
+  }
+}
 </style>
 </head>
 <body>
