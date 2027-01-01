@@ -8705,6 +8705,7 @@ async function deleteComment(cid) {
 
 // 댓글 및 답글 표시
 function renderCommentsTree(postId, comments) {
+  const parentPost = dataStore.posts.find(item => String(item.id) === String(postId));
   const visible = comments.filter(c => !dataStore.blockedUsers.has(c.profiles?.nickname));
   const parents = visible.filter(c => !c.parent_id), childrenMap = {};
   visible.filter(c => c.parent_id).forEach(c => { (childrenMap[c.parent_id] = childrenMap[c.parent_id] || []).push(c); });
@@ -8732,7 +8733,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#64748b" stroke-width="1.4"/><path d="M10 5.5V10l3 2" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(p.service_type === 'same_time' && COUNTRY_MAP[c.author_country_code]?.tz ? { timeZone:COUNTRY_MAP[c.author_country_code].tz } : {}) }))}</div>` : ''}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#64748b" stroke-width="1.4"/><path d="M10 5.5V10l3 2" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(parentPost?.service_type === 'same_time' && COUNTRY_MAP[c.author_country_code]?.tz ? { timeZone:COUNTRY_MAP[c.author_country_code].tz } : {}) }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
