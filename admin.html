@@ -863,7 +863,27 @@
     }
     async function adminLogout() { await sb.auth.signOut(); location.reload(); }
 
+    async function loadAdminStats() {
+      const [users, posts, questions, pendingReports, chatMessages] = await Promise.all([
+        sb.from('profiles').select('id', { count: 'exact', head: true }),
+        sb.from('posts').select('id', { count: 'exact', head: true }),
+        sb.from('questions').select('id', { count: 'exact', head: true }),
+        sb.from('reports').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+        sb.from('chat_messages').select('id', { count: 'exact', head: true })
+      ]);
+      const setCount = (id, result) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = result.error ? '오류' : Number(result.count || 0).toLocaleString('ko-KR');
+      };
+      setCount('admUsers', users);
+      if (posts.error || questions.error) document.getElementById('admPosts').textContent = '오류';
+      else document.getElementById('admPosts').textContent = ((posts.count || 0) + (questions.count || 0)).toLocaleString('ko-KR');
+      setCount('admPendingReports', pendingReports);
+      setCount('admChatMsgs', chatMessages);
+    }
+
     async function loadAdminData() {
+      loadAdminStats().catch(error => console.error('관리자 요약 통계 조회 오류:', error));
       const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes, commentsRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
