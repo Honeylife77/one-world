@@ -106,10 +106,10 @@
 
     .cp-wrap { position: relative; width: 100%; min-width: 0; }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--text); }
-    .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; container-type: inline-size; }
+    .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .cp-trigger-main > span:last-child { flex: 0 0 auto; }
     .cp-trigger-main.has-overflow:hover > span:last-child { animation: cp-country-marquee 5s ease-in-out 0.35s infinite alternate; }
-    @keyframes cp-country-marquee { from { transform: translateX(0); } to { transform: translateX(calc(100cqi - 100%)); } }
+    @keyframes cp-country-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--cp-overflow-distance, 0px))); } }
     .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
     .cp-dropdown { position: absolute; top: calc(100% + 6px); left: 0; width: max(100%, 290px); max-width: calc(100vw - 28px); background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.24); z-index: 650; display: none; overflow: hidden; }
     .cp-wrap.open .cp-dropdown { display: block; }
@@ -1260,7 +1260,6 @@
 @media (min-width: 781px) and (max-width: 1120px) {
   header .topbar { gap: 6px; }
   header .brand { gap: 6px; }
-  header .brand-text span { display: none; }
   header .brand-logo { width: 42px; height: 42px; flex: 0 0 42px; }
   #headerControls { flex-wrap: nowrap; gap: 4px; }
   #headerControls > #globalCountryPicker {
@@ -6850,9 +6849,16 @@ async function deleteChatMessage(id) {
         if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>${escapeHtml(ui('allCountries'))}</span>`;
         else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span>${c?.flag||''} ${escapeHtml(getLocalizedCountryName(c))}</span>`; }
         trigMain.classList.remove('has-overflow');
+        trigMain.style.removeProperty('--cp-overflow-distance');
         requestAnimationFrame(() => {
           const textEl = trigMain.querySelector('span:last-child');
-          if (textEl && textEl.scrollWidth > trigMain.clientWidth - 28) trigMain.classList.add('has-overflow');
+          if (textEl) {
+            const overflow = textEl.scrollWidth - Math.max(0, trigMain.clientWidth - 28);
+            if (overflow > 2) {
+              trigMain.style.setProperty('--cp-overflow-distance', overflow + 'px');
+              trigMain.classList.add('has-overflow');
+            }
+          }
         });
       }
       function renderQuick() {
