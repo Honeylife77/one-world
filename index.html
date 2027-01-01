@@ -9416,20 +9416,10 @@ async function editQuestion(qid) {
   // 수정할 질문 정보 입력
   document.getElementById('editQuestionId').value = qid;
   document.getElementById('editQuestionTitle').value = question.title || '';
-  const editCountrySelect = document.getElementById('editQuestionTargetCountry');
-  if (editCountrySelect) {
-    editCountrySelect.innerHTML = '<option value="ALL">🌍 전체 국가</option>' + COUNTRIES.map(country => `<option value="${country.code}">${country.flag || ''} ${escapeHtml(getLocalizedCountryName(country))}</option>`).join('');
-    editCountrySelect.value = question.target_country_code && COUNTRY_MAP[question.target_country_code] ? question.target_country_code : 'ALL';
-    const updateEditQuestionCountryFlag = () => {
-      const country = COUNTRY_MAP[editCountrySelect.value];
-      const flag = document.getElementById('editQuestionCountryFlag');
-      if (!flag) return;
-      flag.src = country?.flagImg || '';
-      flag.style.display = country?.flagImg ? 'inline-block' : 'none';
-    };
-    editCountrySelect.onchange = updateEditQuestionCountryFlag;
-    updateEditQuestionCountryFlag();
-  }
+  pickers.editQuestionTargetCountry?.setValue(
+    question.target_country_code && COUNTRY_MAP[question.target_country_code] ? question.target_country_code : 'ALL',
+    true
+  );
 
   // 기존 사진 불러오기
   editQuestionImages = (question.media_urls || [])
@@ -9525,7 +9515,7 @@ async function submitEditQuestion(e) {
     .from('questions')
     .update({
       title,
-      target_country_code: document.getElementById('editQuestionTargetCountry')?.value || 'ALL',
+      target_country_code: pickers.editQuestionTargetCountry?.getValue() || 'ALL',
       origin_lang: detectLang(title),
       media_urls
     })
@@ -10699,6 +10689,7 @@ function updateBoardViewButtons() {
       createCountryPicker({ id:'askTargetPicker', allowAll:true, initialCode:'ALL' });
       createCountryPicker({ id:'askFilterPicker', allowAll:true, initialCode:'ALL', onChange: () => renderAsk() });
       pickers.askFilterPicker?.setValue('ALL', true);
+      createCountryPicker({ id:'editQuestionTargetCountry', allowAll:true, initialCode:'ALL' });
       createCountryPicker({ id:'authCountryPicker', allowAll:false, initialCode:(COUNTRY_MAP[globalCountryFilter] ? globalCountryFilter : 'KR') });
       createCountryPicker({ id:'editCountryPicker', allowAll:false, initialCode:'KR' });
       createCountryPicker({ id:'compCountryPicker', allowAll:false, initialCode:'KR' });
@@ -10804,7 +10795,7 @@ function updateBoardViewButtons() {
       <input type="hidden" id="editQuestionId">
 
       <label style="font-size:0.85rem;font-weight:600;">질문 대상 국가</label>
-      <div class="edit-question-country-row" style="display:flex;align-items:center;gap:9px;"><img id="editQuestionCountryFlag" class="flag-img" src="" alt="" style="width:24px;height:17px;display:none;"><select id="editQuestionTargetCountry" class="select" style="flex:1;min-width:0;width:100%;"><option value="ALL">🌍 전체 국가</option></select></div>
+      <div id="editQuestionTargetCountry" style="width:100%;"></div>
 
       <label style="font-size:0.85rem;font-weight:600;" data-i18n="questionContent">질문 내용</label>
       <textarea
