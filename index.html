@@ -8661,7 +8661,7 @@ ${canManageVote && !options.homeCard ? `
         ${listView && isLocallyVerified(v.author_id) ? `<span class="badge badge-green question-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
       ${listView ? '' : `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
-        <span>${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')}</span>
+        ${!isLocallyVerified(v.author_id) ? `<span>${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')}</span>` : ''}
         ${isLocallyVerified(v.author_id) ? `<span class="badge badge-green question-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </div>`}
 
