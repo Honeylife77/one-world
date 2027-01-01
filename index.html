@@ -5015,6 +5015,11 @@ Object.entries(POST_COMPOSER_TOOL_I18N).forEach(([language, values]) => Object.a
 // 게시글 하단 액션 버튼 다국어 라벨
 Object.assign(UI_EXTRA_I18N, {ko:{lblLike:"좋아요",lblBookmark:"북마크",lblComment:"댓글"},en:{lblLike:"Like",lblBookmark:"Bookmarks",lblComment:"Comments"},ja:{lblLike:"いいね",lblBookmark:"ブックマーク",lblComment:"コメント"},zh:{lblLike:"点赞",lblBookmark:"书签",lblComment:"评论"},es:{lblLike:"Me gusta",lblBookmark:"Marcadores",lblComment:"Comentarios"},vi:{lblLike:"Thích",lblBookmark:"Đã lưu",lblComment:"Bình luận"},fr:{lblLike:"J’aime",lblBookmark:"Favoris",lblComment:"Commentaires"},de:{lblLike:"Gefällt mir",lblBookmark:"Lesezeichen",lblComment:"Kommentare"},pt:{lblLike:"Curtir",lblBookmark:"Favoritos",lblComment:"Comentários"},hi:{lblLike:"पसंद",lblBookmark:"बुकमार्क",lblComment:"टिप्पणियाँ"},ar:{lblLike:"إعجاب",lblBookmark:"الإشارات المرجعية",lblComment:"التعليقات"},ru:{lblLike:"Нравится",lblBookmark:"Закладки",lblComment:"Комментарии"},id:{lblLike:"Suka",lblBookmark:"Bookmark",lblComment:"Komentar"},bn:{lblLike:"ভালো লাগে",lblBookmark:"বুকমার্ক",lblComment:"মন্তব্য"},tr:{lblLike:"Beğen",lblBookmark:"Yer İşaretleri",lblComment:"Yorumlar"},th:{lblLike:"ถูกใจ",lblBookmark:"บุ๊กมาร์ก",lblComment:"ความคิดเห็น"},it:{lblLike:"Mi piace",lblBookmark:"Segnalibri",lblComment:"Commenti"},nl:{lblLike:"Vind ik leuk",lblBookmark:"Bladwijzers",lblComment:"Reacties"},pl:{lblLike:"Lubię to",lblBookmark:"Zakładki",lblComment:"Komentarze"},tl:{lblLike:"Gusto ko",lblBookmark:"Mga bookmark",lblComment:"Mga komento"}});
 
+// Ensure French edit/delete labels override every legacy dictionary.
+Object.assign(UI_EXTRA_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
+Object.assign(UI_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
+Object.assign(UI_STATIC_CORE_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
+
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
