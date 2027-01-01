@@ -106,11 +106,7 @@
 
     .cp-wrap { position: relative; width: 100%; min-width: 0; }
     .cp-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 0.83rem; font-weight: 600; color: var(--text); }
-    .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; white-space: nowrap; min-width: 0; }
-    .cp-country-name-clip { display: block; flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; }
-    .cp-country-name-clip > span { display: inline-block; white-space: nowrap; }
-    .cp-trigger-main.has-overflow:hover .cp-country-name-clip > span { animation: cp-country-marquee 5s ease-in-out 0.35s infinite alternate; }
-    @keyframes cp-country-marquee { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--cp-overflow-distance, 0px))); } }
+    .cp-trigger-main { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
     .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
     .cp-dropdown { position: absolute; top: calc(100% + 6px); left: 0; width: max(100%, 290px); max-width: calc(100vw - 28px); background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.24); z-index: 650; display: none; overflow: hidden; }
     .cp-wrap.open .cp-dropdown { display: block; }
@@ -812,26 +808,6 @@
     .media-grid img, .media-grid video { width: 100%; max-height: 210px; object-fit: cover; border-radius: 12px; }
     .hashtag { color: var(--primary); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-right: 6px; }
     .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    /* 모바일 게시글 카드는 여백과 모서리를 정돈하고 댓글 입력은 요청 시에만 노출 */
-    @media (max-width: 768px) {
-      .post-preview-card { cursor:pointer; padding:11px 13px !important; border-radius:16px !important; gap:5px !important; margin-bottom:8px !important; }
-    .post-preview-card .post-card-body { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; font-size:.82rem; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
-    .post-preview-card h4 { font-size:.94rem !important; line-height:1.3 !important; margin:1px 0 !important; }
-    .post-preview-card .badge { padding:3px 7px !important; font-size:.68rem !important; }
-    .post-preview-card .card-footer { margin-top:2px !important; gap:5px !important; }
-    .post-preview-card .card-footer .btn { min-height:29px !important; padding:3px 7px !important; font-size:.82rem !important; }
-    .post-preview-card .media-grid, .post-preview-card .comments-box { display:none !important; }
-    .post-detail-modal-box { width:min(760px,calc(100vw - 24px)); max-width:760px; max-height:88vh; overflow-y:auto; }
-    .post-detail-content .post-card { border:0; box-shadow:none; padding:4px 0 12px; cursor:default; }
-    .post-detail-content .post-card-body { display:block; overflow:visible; -webkit-line-clamp:unset; line-clamp:unset; font-size:.95rem; line-height:1.65; color:var(--text); }
-    .post-detail-content .media-grid, .post-detail-content .comments-box { display:block; }
-    @media (max-width:768px) { .post-preview-card { padding:10px 12px !important; border-radius:15px !important; } .post-detail-modal-box { width:calc(100vw - 18px); max-height:90dvh; padding:14px; } .post-detail-content .post-card { padding:2px 0 10px !important; } }
-    .post-card { padding: 18px !important; border-radius: 24px !important; gap: 10px !important; }
-      .post-card h4 { font-size: 1.02rem !important; line-height: 1.45; }
-      .post-card .comments-box { padding: 0; border: 0; background: transparent; }
-      .post-card .post-comment-toggle { align-self: flex-start; }
-      .post-card .comment-compose-form[style*="display:none"] { display: none !important; }
-    }
 
     .vote-opt { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; overflow: hidden; background: var(--surface-2); margin-top: 8px; }
     .vote-opt.voted { border-color: var(--primary); }
@@ -1113,184 +1089,6 @@
         }
       }
     }
-/* 목록에서는 제목+본문의 순수 텍스트를 합쳐 2줄까지만 표시 */
-.post-preview-card .post-preview-copy{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0;}
-.post-preview-card .post-preview-copy h4,.post-preview-card .post-preview-copy .post-card-body{display:inline;font-size:.9rem;line-height:1.45;margin:0;overflow:visible;color:var(--text);font-weight:inherit;}
-.post-preview-card .post-preview-copy h4{font-weight:800;}
-.post-preview-card .post-preview-copy .post-card-body{font-weight:400;}
-.post-preview-card .post-preview-copy h4::after{content:" ";}
-.post-detail-content .post-preview-copy{display:block;overflow:visible;}
-.post-detail-content .post-preview-copy h4{display:block;font-size:1.04rem;font-weight:800;margin:0 0 8px;}
-.post-detail-content .post-preview-copy .post-card-body{display:block;font-size:.95rem;line-height:1.65;overflow:visible;color:var(--text);}
-.comments-box:has(> .comment-compose-form[style*="display:none"]):not(:has(.comment-item)){display:none!important;}
-.post-preview-card .post-action-label{display:none;}
-.post-preview-card .card-footer > div:last-child .btn .post-action-label{display:none;}
-.post-detail-card .card-footer > div:last-child .btn .post-action-label{display:inline;}
-.comment-compose-form[style*="display:none"] .board-photo-btn{display:none!important;}
-.comment-compose-form[style*="display:none"] .comment-compose-tools{display:none!important;}
-.post-detail-card .post-action-label{display:inline;}
-.post-detail-content .post-detail-card .post-card-body{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;color:var(--text)!important;font-size:inherit;line-height:1.65;}
-.post-detail-content .post-detail-card .media-grid,.post-detail-content .post-detail-card .comments-box{display:block!important;}
-/* 좋아요·북마크 선택 상태는 모든 화면에서 노란색으로 통일 */
-.btn-active-gold{background:#facc15!important;border:1px solid #eab308!important;color:#422006!important;box-shadow:0 0 0 1px rgba(234,179,8,.18);}
-.btn-active-gold:hover{background:#fbbf24!important;border-color:#d97706!important;}
-/* 상세보기 수정·삭제 라벨에 아이콘이 중복되지 않도록 텍스트만 표시 */
-.post-detail-card .card-footer > div:last-child .post-action-label{display:inline;}
-.post-detail-card .card-footer > div:last-child .btn{overflow:visible;box-sizing:border-box;}
-.post-detail-card .card-footer > div:last-child .btn .post-action-label{white-space:nowrap;}
-/* 취소 후 댓글이 하나도 없으면 댓글 컨테이너 자체를 접어 빈 타원형을 방지 */
-.post-card .comments-box:not(:has(.comment-item)):has(> .comment-compose-form[style*="display: none"]),
-.post-card .comments-box:not(:has(.comment-item)):has(> .comment-compose-form[style*="display:none"]){display:none!important;}
-/* 툴팁과 아이콘 버튼 테두리가 부모에 잘리지 않도록 */
-.post-card .card-footer,.post-card .card-footer>div,.post-card .card-footer .btn{overflow:visible!important;box-sizing:border-box;}
-.post-card .card-footer .btn{border:1px solid var(--border);border-radius:999px;}
-.post-card .card-footer .btn:hover{outline:1px solid var(--primary);outline-offset:0;border-color:var(--primary);}
-
-/* 게시글 보기 방식: 카드형과 간편형을 시각적으로 명확히 구분 */
-[id$="Grid"].board-view-card {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-[id$="Grid"].board-view-card .post-card {
-  padding: 20px;
-  border: 1px solid var(--border, rgba(128,128,128,.22));
-  border-top: 3px solid var(--primary);
-  border-radius: 18px;
-  box-shadow: 0 5px 16px rgba(0,0,0,.055);
-  gap: 12px;
-  background: var(--card, var(--surface));
-}
-[id$="Grid"].board-view-card .post-card h4 {
-  font-size: 1.08rem !important;
-  line-height: 1.45;
-}
-[id$="Grid"].board-view-card .post-card .post-card-body {
-  line-height: 1.65;
-}
-
-/* 간편형: 작은 타일과 짧은 미리보기 중심 */
-[id$="Grid"].board-view-compact {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
-  gap: 10px;
-}
-[id$="Grid"].board-view-compact .post-card {
-  padding: 12px 14px;
-  gap: 7px;
-  border: 1px solid var(--border, rgba(128,128,128,.2));
-  border-left: 3px solid var(--primary);
-  border-radius: 10px;
-  box-shadow: none;
-  background: color-mix(in srgb, var(--card, var(--surface)) 94%, var(--primary) 6%);
-}
-[id$="Grid"].board-view-compact .post-card h4 {
-  margin: 2px 0;
-  font-size: .94rem !important;
-  line-height: 1.35;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-[id$="Grid"].board-view-compact .post-card .post-card-body {
-  font-size: .84rem;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-[id$="Grid"].board-view-compact .post-card .card-footer {
-  padding-top: 6px;
-  margin-top: 2px;
-  border-top: 1px solid var(--border, rgba(128,128,128,.18));
-}
-[id$="Grid"].board-view-compact .post-card .post-action-label {
-  display: none;
-}
-[id$="Grid"].board-view-compact .post-card .media-grid {
-  display: none;
-}
-
-/* 목록형은 텍스트 중심으로 표시하고 본문 첨부 사진/영상은 숨김 */
-[id$="Grid"].board-view-list .post-card .media-grid {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  [id$="Grid"].board-view-card,
-  [id$="Grid"].board-view-compact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  [id$="Grid"].board-view-card .post-card { padding: 16px; }
-}
-
-
-/* 데스크톱 헤더: 로고와 우측 설정 메뉴가 새로고침 중에도 서로 다른 줄로 밀리지 않도록 고정 */
-@media (min-width: 781px) {
-  header .topbar {
-    flex-wrap: nowrap;
-  }
-  header .topbar > .brand {
-    flex: 0 0 auto;
-  }
-  header .topbar > .controls {
-    flex: 1 1 auto;
-    min-width: 0;
-    justify-content: flex-end;
-  }
-}
-
-/* 국가 선택 드롭다운은 헤더에서 필요한 너비만 사용 */
-@media (min-width: 781px) {
-  #headerControls > #globalCountryPicker {
-    flex: 0 0 210px !important;
-    width: 210px;
-    min-width: 0 !important;
-    max-width: 210px;
-  }
-}
-@media (max-width: 780px) {
-  #headerControls > #globalCountryPicker {
-    flex: 1 1 100% !important;
-    width: 100%;
-    max-width: none;
-  }
-}
-
-/* 중간 너비 화면에서도 로그인/닉네임과 마이페이지가 다음 줄로 내려가지 않도록 압축 */
-@media (min-width: 781px) and (max-width: 1120px) {
-  header .topbar { gap: 6px; }
-  header .brand { gap: 6px; }
-  header .brand-logo { width: 42px; height: 42px; flex: 0 0 42px; }
-  #headerControls { flex-wrap: nowrap; gap: 4px; }
-  #headerControls > #globalCountryPicker {
-    flex: 0 0 170px !important;
-    width: 170px;
-    max-width: 170px;
-  }
-  #headerControls > #uiLangSelect {
-    flex: 0 0 132px !important;
-    width: 132px !important;
-    min-width: 132px;
-    max-width: 132px;
-    padding: 6px 7px;
-    font-size: .72rem;
-  }
-  #headerControls .btn.btn-sm {
-    padding: 4px 7px;
-    font-size: .68rem;
-  }
-  #headerControls > div:last-child {
-    flex: 0 1 auto;
-    min-width: 0;
-    gap: 3px !important;
-  }
-  #authBtn, #myPageBtn {
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
 </style>
 </head>
 <body>
@@ -1312,7 +1110,7 @@
 
         <div class="controls" id="headerControls">
           <div style="min-width: 205px; flex: 1;" id="globalCountryPicker"></div>
-          <select id="uiLangSelect" class="select" style="width: 150px; min-width: 150px; flex: 0 0 150px; border-radius: 999px; font-weight: 600;" aria-label="Language">
+          <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="Language">
             <option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option>
             <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="ru">🇷🇺 Русский</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="bn">🇧🇩 বাংলা</option><option value="tr">🇹🇷 Türkçe</option><option value="th">🇹🇭 ไทย</option><option value="it">🇮🇹 Italiano</option><option value="nl">🇳🇱 Nederlands</option><option value="pl">🇵🇱 Polski</option><option value="tl">🇵🇭 Filipino</option>
           </select>
@@ -1356,8 +1154,8 @@
           <button class="nav-tab" data-tab="messages">✉️ <span data-i18n="navMessages">메시지</span> <span id="messageUnreadBadge" class="badge badge-rose" style="display:none;padding:1px 6px;">0</span></button>
           <button class="nav-tab" data-tab="talk">📝 <span data-i18n="navTalk">자유 게시판</span></button>
           <button class="nav-tab" data-tab="country">🏯 <span data-i18n="navCountry">우리나라</span></button>
-          <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">질문</span></button>
-          <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">투표</span></button>
+          <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">세계에 질문</span></button>
+          <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">세계 투표</span></button>
           <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">지금 이 순간</span></button>
           <button class="nav-tab" data-tab="good">💖 <span data-i18n="navGood">오늘의 좋은 일</span></button>
           <button class="nav-tab" data-tab="challenge" type="button" onclick="switchTab('challenge')">🧩 <span data-i18n="navChallenge">도전</span></button>
@@ -1468,22 +1266,25 @@
       <div class="section-head"><h3 data-i18n="coreSectionTitle">✨ 먼저 시작해 보세요 — 대표 핵심 서비스 3</h3></div>
       <div class="featured-3">
         <div class="feature-card" onclick="switchTab('talk')">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.7rem;line-height:1;">📝</span><h4 style="font-size:1.08rem;font-weight:800;margin:0;" data-i18n="navTalk">자유 게시판</h4><span class="badge badge-blue" id="coreTalkCount" style="margin-left:auto;">0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">📝</span><span class="badge badge-blue" id="coreTalkCount">0</span></div>
+          <h4 style="font-size:1.08rem;font-weight:800;">📝 <span data-i18n="navTalk">자유 게시판</span></h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreTalkDesc">국적과 언어가 달라도 내 모국어로 일상, 여행, 취미를 자유롭게 나누는 공간입니다.</p>
           <div class="feature-preview" id="coreTalkPreview">📝 ...</div>
           <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreTalkCta">세계인과 소통하기 →</span>
         </div>
         <div class="feature-card" onclick="switchTab('country')">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.7rem;line-height:1;">🏯</span><h4 style="font-size:1.08rem;font-weight:800;margin:0;" data-i18n="navCountry">우리나라</h4><span class="badge badge-green" id="coreCountryCount" style="margin-left:auto;">0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">🏯</span><span class="badge badge-green" id="coreCountryCount">0</span></div>
+          <h4 style="font-size:1.08rem;font-weight:800;">🏯 <span data-i18n="navCountry">우리나라</span></h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreCountryDesc">각 나라 현지인이 직접 알려주는 진짜 대표 음식, 숨은 명소, 생활비와 문화 이야기입니다.</p>
           <div class="feature-preview" id="coreCountryPreview">🏯 ...</div>
           <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreCountryCta">나라별 소개 보기 →</span>
         </div>
         <div class="feature-card" onclick="switchTab('ask')">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.7rem;line-height:1;">❓</span><h4 style="font-size:1.08rem;font-weight:800;margin:0;" data-i18n="navAsk">질문</h4><span class="badge badge-amber" id="coreAskCount" style="margin-left:auto;">0</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:1.7rem;">❓</span><span class="badge badge-amber" id="coreAskCount">0</span></div>
+          <h4 style="font-size:1.08rem;font-weight:800;">❓ <span data-i18n="navAsk">질문</span></h4>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreAskDesc">특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.</p>
           <div class="feature-preview" id="coreAskPreview">❓ ...</div>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">질문하기 →</span>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">세계에 질문하기 →</span>
         </div>
       </div>
 
@@ -1722,7 +1523,7 @@
 
     <section id="view-ask" class="view">
 <div class="section-head">
-  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">세계에 질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="ask" data-mode="card" onclick="setBoardViewMode('ask','card')" data-i18n-title="viewCard">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
@@ -1920,12 +1721,6 @@
   </footer>
 
   <!-- Modals -->
-  <div class="modal-bg" id="postDetailModal" onclick="if(event.target===this)closePostDetail()">
-    <div class="modal-box post-detail-modal-box">
-      <div class="modal-head"><h3 data-i18n="boardPost">게시글</h3><button type="button" class="btn btn-sm" onclick="closePostDetail()" aria-label="Close">✕</button></div>
-      <div id="postDetailContent" class="post-detail-content"></div>
-    </div>
-  </div>
   <div class="modal-bg" id="chatOnlineModal" onclick="if(event.target===this)closeModal('chatOnlineModal')">
     <div class="modal-box" style="max-width:440px;width:calc(100% - 28px);max-height: min( min(78vh, 680px), 680px);display:flex;flex-direction:column;">
       <div class="modal-head">
@@ -3293,7 +3088,7 @@ async function setBoardViewMode(boardKey, mode) {
     };
 
     // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
-const NEW_TRANSLATION_LANGS = SUPPORTED_LANGS.filter(language => language !== 'ko');
+const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
 NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
 
 const UI_BOARD_LABEL_I18N = {
@@ -4668,37 +4463,6 @@ tl:{navChat:'Chat',navMessages:'Mga Mensahe',navTalk:'Libreng Forum',navCountry:
 };
 Object.keys(UI_NAV_LABELS_20).forEach(lang => Object.assign(UI_EXTRA_I18N[lang] ||= {}, UI_NAV_LABELS_20[lang]));
 
-// Complete fixed labels for WORLD CHAT and private messages in all 20 languages.
-// These keys were present in the HTML but missing from the language dictionaries,
-// so the interface kept showing Korean after the language was changed.
-const UI_CHAT_MESSAGES_FIXED_I18N_20 = {
-ko:{chatPageDesc:'접속 중인 전 세계인과 새로고침 없이 즉시 대화하세요. 모든 메시지는 내 언어로 자동 번역됩니다.',chatAddCountry:'+ 국가별 채팅방 추가',chatRoomListTitle:'채팅방 목록 (★ 즐겨찾기 / 최근)',chatOnlineTitle:'현재 접속자',chatOnlineUnit:'명',chatRoomGlobalTitle:'🌍 글로벌 라운지',chatLeave:'🚪 나가기',chatRulesDefault:'📢 운영 규칙: 서로 존중하며 욕설, 스팸, 혐오 표현을 금지합니다. 부적절한 메시지는 신고·차단하세요.',chatLoading:'채팅방을 불러오는 중...',chatSend:'전송',chatSearchPlaceholder:'채팅방 검색...',chatInputPlaceholder:'모국어로 메시지를 입력하세요 (자동 번역)...',chatImageTitle:'이미지 첨부',wmIntro:'회원과 1:1 쪽지를 주고받으세요. 오프라인 회원에게 보낸 쪽지도 다음 접속 때 전달됩니다.',wmSearchResults:'회원 검색 결과',wmSearchHint:'닉네임으로 회원을 검색하세요.',wmOnlineMembers:'접속 중인 회원',wmOnlineLoading:'접속 회원을 불러오는 중...',wmRecent:'최근 대화',wmNoConversations:'대화 내역이 없습니다.',wmInbox:'받은 쪽지함',wmSent:'보낸 쪽지함',wmChooseMember:'회원 목록에서 대화할 상대를 선택하세요.',wmStartConversation:'닉네임을 검색하거나 접속 회원을 선택해 대화를 시작할 수 있습니다.',wmSend:'전송',wmSearchPlaceholder:'닉네임 검색...',wmMessagePlaceholder:'메시지를 입력하세요...'},
-en:{chatPageDesc:'Chat instantly with people around the world. Messages are automatically translated into your language.',chatAddCountry:'+ Add Country Chat',chatRoomListTitle:'Chat Rooms (★ Favorites / Recent)',chatOnlineTitle:'Online Now',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatLeave:'🚪 Leave',chatRulesDefault:'📢 Room Rules: Respect everyone. Profanity, spam, and hate speech are prohibited. Report or block inappropriate messages.',chatLoading:'Loading chat rooms...',chatSend:'Send',chatSearchPlaceholder:'Search chat rooms...',chatInputPlaceholder:'Write in your native language (auto-translate)...',chatImageTitle:'Attach image',wmIntro:'Send private one-to-one messages to members. Messages sent to offline members will be delivered when they return.',wmSearchResults:'Member Search Results',wmSearchHint:'Search for members by nickname.',wmOnlineMembers:'Members Online',wmOnlineLoading:'Loading online members...',wmRecent:'Recent Conversations',wmNoConversations:'No conversations yet.',wmInbox:'Inbox',wmSent:'Sent',wmChooseMember:'Choose someone from the member list to start a conversation.',wmStartConversation:'Search by nickname or select an online member to start chatting.',wmSend:'Send',wmSearchPlaceholder:'Search nicknames...',wmMessagePlaceholder:'Enter a message...'},
-ja:{chatPageDesc:'世界中の人々とページを更新せずにすぐ会話できます。メッセージはあなたの言語に自動翻訳されます。',chatAddCountry:'+ 国別チャットを追加',chatRoomListTitle:'チャットルーム一覧（★ お気に入り／最近）',chatOnlineTitle:'現在オンライン',chatOnlineUnit:'人',chatRoomGlobalTitle:'🌍 グローバルラウンジ',chatLeave:'🚪 退出',chatRulesDefault:'📢 ルール：お互いを尊重し、暴言・スパム・ヘイト表現は禁止です。不適切なメッセージは通報・ブロックしてください。',chatLoading:'チャットルームを読み込み中...',chatSend:'送信',chatSearchPlaceholder:'チャットルームを検索...',chatInputPlaceholder:'母語でメッセージを入力（自動翻訳）...',chatImageTitle:'画像を添付',wmIntro:'メンバーと1対1のプライベートメッセージを交換できます。オフラインの相手にも次回ログイン時に届きます。',wmSearchResults:'メンバー検索結果',wmSearchHint:'ニックネームでメンバーを検索してください。',wmOnlineMembers:'オンラインのメンバー',wmOnlineLoading:'オンラインメンバーを読み込み中...',wmRecent:'最近の会話',wmNoConversations:'会話はまだありません。',wmInbox:'受信箱',wmSent:'送信済み',wmChooseMember:'メンバー一覧から相手を選んでください。',wmStartConversation:'ニックネームで検索するか、オンラインメンバーを選んで会話を始めましょう。',wmSend:'送信',wmSearchPlaceholder:'ニックネームを検索...',wmMessagePlaceholder:'メッセージを入力...'},
-zh:{chatPageDesc:'无需刷新页面，即可与世界各地的人即时聊天。所有消息都会自动翻译成你的语言。',chatAddCountry:'+ 添加国家聊天室',chatRoomListTitle:'聊天室列表（★ 收藏／最近）',chatOnlineTitle:'当前在线',chatOnlineUnit:'人',chatRoomGlobalTitle:'🌍 全球大厅',chatLeave:'🚪 离开',chatRulesDefault:'📢 聊天规则：请互相尊重，禁止辱骂、垃圾信息和仇恨言论。请举报或屏蔽不当消息。',chatLoading:'正在加载聊天室...',chatSend:'发送',chatSearchPlaceholder:'搜索聊天室...',chatInputPlaceholder:'请使用母语输入消息（自动翻译）...',chatImageTitle:'添加图片',wmIntro:'与会员进行一对一私信。发送给离线会员的消息会在对方下次上线时送达。',wmSearchResults:'会员搜索结果',wmSearchHint:'通过昵称搜索会员。',wmOnlineMembers:'在线会员',wmOnlineLoading:'正在加载在线会员...',wmRecent:'最近对话',wmNoConversations:'暂无对话记录。',wmInbox:'收件箱',wmSent:'已发送',wmChooseMember:'请从会员列表中选择聊天对象。',wmStartConversation:'搜索昵称或选择在线会员，开始对话。',wmSend:'发送',wmSearchPlaceholder:'搜索昵称...',wmMessagePlaceholder:'输入消息...'},
-es:{chatPageDesc:'Chatea al instante con personas de todo el mundo sin recargar la página. Los mensajes se traducen automáticamente a tu idioma.',chatAddCountry:'+ Añadir chat por país',chatRoomListTitle:'Salas de chat (★ Favoritos / Recientes)',chatOnlineTitle:'En línea ahora',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 SALA GLOBAL',chatLeave:'🚪 Salir',chatRulesDefault:'📢 Normas: Respeta a los demás. Se prohíben insultos, spam y discursos de odio. Denuncia o bloquea los mensajes inapropiados.',chatLoading:'Cargando salas de chat...',chatSend:'Enviar',chatSearchPlaceholder:'Buscar salas de chat...',chatInputPlaceholder:'Escribe en tu idioma (traducción automática)...',chatImageTitle:'Adjuntar imagen',wmIntro:'Envía mensajes privados individuales a otros miembros. Los mensajes para miembros desconectados se entregarán cuando vuelvan.',wmSearchResults:'Resultados de búsqueda de miembros',wmSearchHint:'Busca miembros por su apodo.',wmOnlineMembers:'Miembros en línea',wmOnlineLoading:'Cargando miembros en línea...',wmRecent:'Conversaciones recientes',wmNoConversations:'Aún no hay conversaciones.',wmInbox:'Bandeja de entrada',wmSent:'Enviados',wmChooseMember:'Elige a alguien de la lista de miembros para conversar.',wmStartConversation:'Busca por apodo o selecciona a un miembro en línea para empezar.',wmSend:'Enviar',wmSearchPlaceholder:'Buscar apodos...',wmMessagePlaceholder:'Escribe un mensaje...'},
-vi:{chatPageDesc:'Trò chuyện tức thì với mọi người trên thế giới mà không cần tải lại trang. Tin nhắn được tự động dịch sang ngôn ngữ của bạn.',chatAddCountry:'+ Thêm phòng chat quốc gia',chatRoomListTitle:'Danh sách phòng chat (★ Yêu thích / Gần đây)',chatOnlineTitle:'Đang trực tuyến',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 PHÒNG CHAT TOÀN CẦU',chatLeave:'🚪 Rời phòng',chatRulesDefault:'📢 Nội quy: Tôn trọng mọi người. Cấm xúc phạm, spam và ngôn từ thù ghét. Hãy báo cáo hoặc chặn tin nhắn không phù hợp.',chatLoading:'Đang tải phòng chat...',chatSend:'Gửi',chatSearchPlaceholder:'Tìm phòng chat...',chatInputPlaceholder:'Nhập tin nhắn bằng tiếng mẹ đẻ (tự động dịch)...',chatImageTitle:'Đính kèm ảnh',wmIntro:'Gửi tin nhắn riêng 1:1 cho thành viên. Tin nhắn gửi cho người đang ngoại tuyến sẽ được chuyển khi họ đăng nhập lại.',wmSearchResults:'Kết quả tìm kiếm thành viên',wmSearchHint:'Tìm thành viên bằng biệt danh.',wmOnlineMembers:'Thành viên đang trực tuyến',wmOnlineLoading:'Đang tải thành viên trực tuyến...',wmRecent:'Cuộc trò chuyện gần đây',wmNoConversations:'Chưa có cuộc trò chuyện.',wmInbox:'Hộp thư đến',wmSent:'Đã gửi',wmChooseMember:'Chọn một người trong danh sách thành viên để trò chuyện.',wmStartConversation:'Tìm theo biệt danh hoặc chọn thành viên đang trực tuyến để bắt đầu trò chuyện.',wmSend:'Gửi',wmSearchPlaceholder:'Tìm biệt danh...',wmMessagePlaceholder:'Nhập tin nhắn...'},
-fr:{chatPageDesc:'Discutez instantanément avec des personnes du monde entier sans actualiser la page. Les messages sont automatiquement traduits dans votre langue.',chatAddCountry:'+ Ajouter un salon par pays',chatRoomListTitle:'Salons de discussion (★ Favoris / Récents)',chatOnlineTitle:'En ligne',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 SALON GLOBAL',chatLeave:'🚪 Quitter',chatRulesDefault:'📢 Règles : respectez chacun. Les insultes, le spam et les propos haineux sont interdits. Signalez ou bloquez les messages inappropriés.',chatLoading:'Chargement des salons...',chatSend:'Envoyer',chatSearchPlaceholder:'Rechercher un salon...',chatInputPlaceholder:'Écrivez dans votre langue maternelle (traduction automatique)...',chatImageTitle:'Joindre une image',wmIntro:'Envoyez des messages privés individuels aux membres. Les messages destinés aux membres hors ligne seront remis à leur prochaine connexion.',wmSearchResults:'Résultats de recherche des membres',wmSearchHint:'Recherchez des membres par pseudonyme.',wmOnlineMembers:'Membres en ligne',wmOnlineLoading:'Chargement des membres en ligne...',wmRecent:'Conversations récentes',wmNoConversations:'Aucune conversation pour le moment.',wmInbox:'Boîte de réception',wmSent:'Messages envoyés',wmChooseMember:'Choisissez une personne dans la liste des membres pour discuter.',wmStartConversation:'Recherchez un pseudonyme ou sélectionnez un membre en ligne pour commencer.',wmSend:'Envoyer',wmSearchPlaceholder:'Rechercher un pseudonyme...',wmMessagePlaceholder:'Saisissez un message...'},
-de:{chatPageDesc:'Chatte sofort mit Menschen auf der ganzen Welt, ohne die Seite neu zu laden. Nachrichten werden automatisch in deine Sprache übersetzt.',chatAddCountry:'+ Länder-Chat hinzufügen',chatRoomListTitle:'Chatrooms (★ Favoriten / Zuletzt)',chatOnlineTitle:'Jetzt online',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 GLOBALE LOUNGE',chatLeave:'🚪 Verlassen',chatRulesDefault:'📢 Regeln: Respektiere alle. Beleidigungen, Spam und Hassrede sind verboten. Melde oder blockiere unangemessene Nachrichten.',chatLoading:'Chatrooms werden geladen...',chatSend:'Senden',chatSearchPlaceholder:'Chatrooms suchen...',chatInputPlaceholder:'Schreibe in deiner Muttersprache (automatische Übersetzung)...',chatImageTitle:'Bild anhängen',wmIntro:'Sende Mitgliedern private Einzel Nachrichten. Nachrichten an offline Mitglieder werden zugestellt, sobald sie wieder online sind.',wmSearchResults:'Mitgliedersuche',wmSearchHint:'Suche Mitglieder nach Spitznamen.',wmOnlineMembers:'Mitglieder online',wmOnlineLoading:'Online-Mitglieder werden geladen...',wmRecent:'Letzte Unterhaltungen',wmNoConversations:'Noch keine Unterhaltungen.',wmInbox:'Posteingang',wmSent:'Gesendet',wmChooseMember:'Wähle ein Mitglied aus der Liste aus, um ein Gespräch zu beginnen.',wmStartConversation:'Suche nach einem Spitznamen oder wähle ein Online-Mitglied aus.',wmSend:'Senden',wmSearchPlaceholder:'Spitznamen suchen...',wmMessagePlaceholder:'Nachricht eingeben...'},
-pt:{chatPageDesc:'Converse instantaneamente com pessoas do mundo todo sem atualizar a página. As mensagens são traduzidas automaticamente para seu idioma.',chatAddCountry:'+ Adicionar chat por país',chatRoomListTitle:'Salas de chat (★ Favoritos / Recentes)',chatOnlineTitle:'Online agora',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 SALA GLOBAL',chatLeave:'🚪 Sair',chatRulesDefault:'📢 Regras: Respeite todos. Ofensas, spam e discurso de ódio são proibidos. Denuncie ou bloqueie mensagens inadequadas.',chatLoading:'Carregando salas de chat...',chatSend:'Enviar',chatSearchPlaceholder:'Pesquisar salas de chat...',chatInputPlaceholder:'Digite no seu idioma nativo (tradução automática)...',chatImageTitle:'Anexar imagem',wmIntro:'Envie mensagens privadas individuais aos membros. Mensagens enviadas a membros offline serão entregues quando eles voltarem.',wmSearchResults:'Resultados da busca de membros',wmSearchHint:'Pesquise membros pelo apelido.',wmOnlineMembers:'Membros online',wmOnlineLoading:'Carregando membros online...',wmRecent:'Conversas recentes',wmNoConversations:'Ainda não há conversas.',wmInbox:'Caixa de entrada',wmSent:'Enviadas',wmChooseMember:'Escolha alguém na lista de membros para iniciar uma conversa.',wmStartConversation:'Pesquise pelo apelido ou selecione um membro online para começar.',wmSend:'Enviar',wmSearchPlaceholder:'Pesquisar apelidos...',wmMessagePlaceholder:'Digite uma mensagem...'},
-hi:{chatPageDesc:'पेज रीफ़्रेश किए बिना दुनिया भर के लोगों से तुरंत चैट करें। सभी संदेश आपकी भाषा में अपने आप अनुवादित होते हैं।',chatAddCountry:'+ देश का चैट रूम जोड़ें',chatRoomListTitle:'चैट रूम (★ पसंदीदा / हाल के)',chatOnlineTitle:'अभी ऑनलाइन',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 वैश्विक चैट रूम',chatLeave:'🚪 बाहर जाएँ',chatRulesDefault:'📢 नियम: सभी का सम्मान करें। गाली, स्पैम और नफ़रत भरी भाषा प्रतिबंधित है। अनुचित संदेशों की रिपोर्ट करें या ब्लॉक करें।',chatLoading:'चैट रूम लोड हो रहे हैं...',chatSend:'भेजें',chatSearchPlaceholder:'चैट रूम खोजें...',chatInputPlaceholder:'अपनी मातृभाषा में लिखें (स्वचालित अनुवाद)...',chatImageTitle:'चित्र संलग्न करें',wmIntro:'सदस्यों को निजी 1:1 संदेश भेजें। ऑफ़लाइन सदस्यों को भेजे गए संदेश उनके अगली बार ऑनलाइन आने पर पहुँचेंगे।',wmSearchResults:'सदस्य खोज परिणाम',wmSearchHint:'उपनाम से सदस्य खोजें।',wmOnlineMembers:'ऑनलाइन सदस्य',wmOnlineLoading:'ऑनलाइन सदस्य लोड हो रहे हैं...',wmRecent:'हाल की बातचीत',wmNoConversations:'अभी कोई बातचीत नहीं है।',wmInbox:'इनबॉक्स',wmSent:'भेजे गए',wmChooseMember:'बातचीत शुरू करने के लिए सदस्य सूची से किसी को चुनें।',wmStartConversation:'उपनाम खोजें या ऑनलाइन सदस्य चुनकर बातचीत शुरू करें।',wmSend:'भेजें',wmSearchPlaceholder:'उपनाम खोजें...',wmMessagePlaceholder:'संदेश लिखें...'},
-ar:{chatPageDesc:'تحدث فورًا مع أشخاص من جميع أنحاء العالم دون تحديث الصفحة. تُترجم الرسائل تلقائيًا إلى لغتك.',chatAddCountry:'+ إضافة غرفة دردشة لدولة',chatRoomListTitle:'غرف الدردشة (★ المفضلة / الأخيرة)',chatOnlineTitle:'متصل الآن',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 الردهة العالمية',chatLeave:'🚪 مغادرة',chatRulesDefault:'📢 القواعد: احترم الجميع. يُمنع السب والبريد المزعج وخطاب الكراهية. أبلغ عن الرسائل غير اللائقة أو احظرها.',chatLoading:'جارٍ تحميل غرف الدردشة...',chatSend:'إرسال',chatSearchPlaceholder:'ابحث عن غرف الدردشة...',chatInputPlaceholder:'اكتب بلغتك الأم (ترجمة تلقائية)...',chatImageTitle:'إرفاق صورة',wmIntro:'أرسل رسائل خاصة فردية إلى الأعضاء. ستصل الرسائل المرسلة إلى الأعضاء غير المتصلين عند عودتهم.',wmSearchResults:'نتائج البحث عن الأعضاء',wmSearchHint:'ابحث عن الأعضاء باستخدام الاسم المستعار.',wmOnlineMembers:'الأعضاء المتصلون',wmOnlineLoading:'جارٍ تحميل الأعضاء المتصلين...',wmRecent:'المحادثات الأخيرة',wmNoConversations:'لا توجد محادثات بعد.',wmInbox:'الوارد',wmSent:'المرسلة',wmChooseMember:'اختر شخصًا من قائمة الأعضاء لبدء محادثة.',wmStartConversation:'ابحث بالاسم المستعار أو اختر عضوًا متصلًا لبدء المحادثة.',wmSend:'إرسال',wmSearchPlaceholder:'ابحث عن اسم مستعار...',wmMessagePlaceholder:'اكتب رسالة...'},
-ru:{chatPageDesc:'Общайтесь с людьми со всего мира без перезагрузки страницы. Сообщения автоматически переводятся на ваш язык.',chatAddCountry:'+ Добавить чат страны',chatRoomListTitle:'Чаты (★ Избранное / Недавние)',chatOnlineTitle:'Сейчас в сети',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 ГЛОБАЛЬНАЯ ГОСТИНАЯ',chatLeave:'🚪 Выйти',chatRulesDefault:'📢 Правила: уважайте друг друга. Запрещены оскорбления, спам и язык ненависти. Жалуйтесь на неподходящие сообщения или блокируйте их.',chatLoading:'Загрузка чатов...',chatSend:'Отправить',chatSearchPlaceholder:'Поиск чатов...',chatInputPlaceholder:'Пишите на родном языке (автоперевод)...',chatImageTitle:'Прикрепить изображение',wmIntro:'Отправляйте участникам личные сообщения один на один. Сообщения для пользователей не в сети будут доставлены при следующем входе.',wmSearchResults:'Результаты поиска участников',wmSearchHint:'Ищите участников по нику.',wmOnlineMembers:'Участники онлайн',wmOnlineLoading:'Загрузка участников онлайн...',wmRecent:'Недавние беседы',wmNoConversations:'Пока нет переписок.',wmInbox:'Входящие',wmSent:'Отправленные',wmChooseMember:'Выберите собеседника из списка участников.',wmStartConversation:'Найдите участника по нику или выберите пользователя онлайн.',wmSend:'Отправить',wmSearchPlaceholder:'Поиск по никам...',wmMessagePlaceholder:'Введите сообщение...'},
-id:{chatPageDesc:'Mengobrol langsung dengan orang di seluruh dunia tanpa memuat ulang halaman. Pesan diterjemahkan otomatis ke bahasa Anda.',chatAddCountry:'+ Tambah Chat Negara',chatRoomListTitle:'Ruang Chat (★ Favorit / Terbaru)',chatOnlineTitle:'Sedang Online',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 LOUNGE GLOBAL',chatLeave:'🚪 Keluar',chatRulesDefault:'📢 Aturan: Hormati semua orang. Umpatan, spam, dan ujaran kebencian dilarang. Laporkan atau blokir pesan yang tidak pantas.',chatLoading:'Memuat ruang chat...',chatSend:'Kirim',chatSearchPlaceholder:'Cari ruang chat...',chatInputPlaceholder:'Tulis dalam bahasa ibu (terjemahan otomatis)...',chatImageTitle:'Lampirkan gambar',wmIntro:'Kirim pesan pribadi satu lawan satu kepada anggota. Pesan untuk anggota yang offline akan diterima saat mereka kembali online.',wmSearchResults:'Hasil Pencarian Anggota',wmSearchHint:'Cari anggota berdasarkan nama panggilan.',wmOnlineMembers:'Anggota Online',wmOnlineLoading:'Memuat anggota online...',wmRecent:'Percakapan Terbaru',wmNoConversations:'Belum ada percakapan.',wmInbox:'Kotak Masuk',wmSent:'Terkirim',wmChooseMember:'Pilih seseorang dari daftar anggota untuk memulai percakapan.',wmStartConversation:'Cari berdasarkan nama panggilan atau pilih anggota yang sedang online.',wmSend:'Kirim',wmSearchPlaceholder:'Cari nama panggilan...',wmMessagePlaceholder:'Tulis pesan...'},
-bn:{chatPageDesc:'পেজ রিফ্রেশ না করেই বিশ্বের মানুষের সঙ্গে তাৎক্ষণিক কথা বলুন। সব বার্তা স্বয়ংক্রিয়ভাবে আপনার ভাষায় অনুবাদ হবে।',chatAddCountry:'+ দেশের চ্যাট রুম যোগ করুন',chatRoomListTitle:'চ্যাট রুম (★ পছন্দের / সাম্প্রতিক)',chatOnlineTitle:'এখন অনলাইনে',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 গ্লোবাল লাউঞ্জ',chatLeave:'🚪 বেরিয়ে যান',chatRulesDefault:'📢 নিয়ম: সবাইকে সম্মান করুন। গালাগালি, স্প্যাম ও ঘৃণামূলক বক্তব্য নিষিদ্ধ। অনুপযুক্ত বার্তা রিপোর্ট বা ব্লক করুন।',chatLoading:'চ্যাট রুম লোড হচ্ছে...',chatSend:'পাঠান',chatSearchPlaceholder:'চ্যাট রুম খুঁজুন...',chatInputPlaceholder:'নিজের মাতৃভাষায় লিখুন (স্বয়ংক্রিয় অনুবাদ)...',chatImageTitle:'ছবি সংযুক্ত করুন',wmIntro:'সদস্যদের সঙ্গে ব্যক্তিগত ১:১ বার্তা আদান-প্রদান করুন। অফলাইনে থাকা সদস্যদের পাঠানো বার্তা তারা পরেরবার এলে পৌঁছে যাবে।',wmSearchResults:'সদস্য অনুসন্ধানের ফলাফল',wmSearchHint:'ডাকনাম দিয়ে সদস্য খুঁজুন।',wmOnlineMembers:'অনলাইন সদস্য',wmOnlineLoading:'অনলাইন সদস্য লোড হচ্ছে...',wmRecent:'সাম্প্রতিক কথোপকথন',wmNoConversations:'এখনও কোনো কথোপকথন নেই।',wmInbox:'ইনবক্স',wmSent:'প্রেরিত',wmChooseMember:'কথা শুরু করতে সদস্য তালিকা থেকে কাউকে বেছে নিন।',wmStartConversation:'ডাকনাম দিয়ে খুঁজুন অথবা অনলাইন সদস্য নির্বাচন করুন।',wmSend:'পাঠান',wmSearchPlaceholder:'ডাকনাম খুঁজুন...',wmMessagePlaceholder:'বার্তা লিখুন...'},
-tr:{chatPageDesc:'Sayfayı yenilemeden dünyanın dört bir yanındaki insanlarla anında sohbet edin. Mesajlar otomatik olarak dilinize çevrilir.',chatAddCountry:'+ Ülke Sohbeti Ekle',chatRoomListTitle:'Sohbet Odaları (★ Favoriler / Son)',chatOnlineTitle:'Şu Anda Çevrimiçi',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 KÜRESEL LOUNGE',chatLeave:'🚪 Ayrıl',chatRulesDefault:'📢 Kurallar: Herkese saygı gösterin. Hakaret, spam ve nefret söylemi yasaktır. Uygunsuz mesajları bildirin veya engelleyin.',chatLoading:'Sohbet odaları yükleniyor...',chatSend:'Gönder',chatSearchPlaceholder:'Sohbet odalarında ara...',chatInputPlaceholder:'Ana dilinizde yazın (otomatik çeviri)...',chatImageTitle:'Görsel ekle',wmIntro:'Üyelere bire bir özel mesaj gönderin. Çevrimdışı üyelere gönderilen mesajlar tekrar çevrimiçi olduklarında iletilir.',wmSearchResults:'Üye Arama Sonuçları',wmSearchHint:'Üyeleri takma adlarına göre arayın.',wmOnlineMembers:'Çevrimiçi Üyeler',wmOnlineLoading:'Çevrimiçi üyeler yükleniyor...',wmRecent:'Son Görüşmeler',wmNoConversations:'Henüz görüşme yok.',wmInbox:'Gelen Kutusu',wmSent:'Gönderilenler',wmChooseMember:'Sohbete başlamak için üye listesinden birini seçin.',wmStartConversation:'Takma adla arayın veya çevrimiçi bir üyeyi seçin.',wmSend:'Gönder',wmSearchPlaceholder:'Takma ad ara...',wmMessagePlaceholder:'Mesaj yazın...'},
-th:{chatPageDesc:'พูดคุยกับผู้คนทั่วโลกได้ทันทีโดยไม่ต้องรีเฟรชหน้า ข้อความจะแปลเป็นภาษาของคุณโดยอัตโนมัติ',chatAddCountry:'+ เพิ่มห้องแชทประเทศ',chatRoomListTitle:'ห้องแชท (★ รายการโปรด / ล่าสุด)',chatOnlineTitle:'ออนไลน์ขณะนี้',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 ห้องแชททั่วโลก',chatLeave:'🚪 ออก',chatRulesDefault:'📢 กติกา: เคารพทุกคน ห้ามด่าทอ สแปม และถ้อยคำสร้างความเกลียดชัง โปรดรายงานหรือบล็อกข้อความที่ไม่เหมาะสม',chatLoading:'กำลังโหลดห้องแชท...',chatSend:'ส่ง',chatSearchPlaceholder:'ค้นหาห้องแชท...',chatInputPlaceholder:'พิมพ์ด้วยภาษาแม่ของคุณ (แปลอัตโนมัติ)...',chatImageTitle:'แนบรูปภาพ',wmIntro:'ส่งข้อความส่วนตัวแบบตัวต่อตัวถึงสมาชิก ข้อความที่ส่งถึงสมาชิกออฟไลน์จะถูกส่งเมื่อพวกเขากลับมาออนไลน์',wmSearchResults:'ผลการค้นหาสมาชิก',wmSearchHint:'ค้นหาสมาชิกด้วยชื่อเล่น',wmOnlineMembers:'สมาชิกออนไลน์',wmOnlineLoading:'กำลังโหลดสมาชิกออนไลน์...',wmRecent:'การสนทนาล่าสุด',wmNoConversations:'ยังไม่มีการสนทนา',wmInbox:'กล่องข้อความเข้า',wmSent:'ส่งแล้ว',wmChooseMember:'เลือกบุคคลจากรายชื่อสมาชิกเพื่อเริ่มสนทนา',wmStartConversation:'ค้นหาด้วยชื่อเล่นหรือเลือกสมาชิกที่ออนไลน์เพื่อเริ่มแชท',wmSend:'ส่ง',wmSearchPlaceholder:'ค้นหาชื่อเล่น...',wmMessagePlaceholder:'พิมพ์ข้อความ...'},
-it:{chatPageDesc:'Chatta subito con persone di tutto il mondo senza ricaricare la pagina. I messaggi vengono tradotti automaticamente nella tua lingua.',chatAddCountry:'+ Aggiungi chat del paese',chatRoomListTitle:'Stanze chat (★ Preferite / Recenti)',chatOnlineTitle:'Online ora',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 SALOTTO GLOBALE',chatLeave:'🚪 Esci',chatRulesDefault:'📢 Regole: rispetta tutti. Insulti, spam e discorsi d’odio sono vietati. Segnala o blocca i messaggi inappropriati.',chatLoading:'Caricamento delle chat...',chatSend:'Invia',chatSearchPlaceholder:'Cerca nelle chat...',chatInputPlaceholder:'Scrivi nella tua lingua madre (traduzione automatica)...',chatImageTitle:'Allega immagine',wmIntro:'Invia messaggi privati individuali ai membri. I messaggi inviati a membri offline saranno consegnati al loro ritorno.',wmSearchResults:'Risultati ricerca membri',wmSearchHint:'Cerca i membri per nickname.',wmOnlineMembers:'Membri online',wmOnlineLoading:'Caricamento membri online...',wmRecent:'Conversazioni recenti',wmNoConversations:'Nessuna conversazione.',wmInbox:'Posta in arrivo',wmSent:'Inviati',wmChooseMember:'Scegli una persona dall’elenco dei membri per iniziare una conversazione.',wmStartConversation:'Cerca per nickname o seleziona un membro online per iniziare.',wmSend:'Invia',wmSearchPlaceholder:'Cerca nickname...',wmMessagePlaceholder:'Scrivi un messaggio...'},
-nl:{chatPageDesc:'Chat direct met mensen over de hele wereld zonder de pagina te vernieuwen. Berichten worden automatisch naar jouw taal vertaald.',chatAddCountry:'+ Landchat toevoegen',chatRoomListTitle:'Chatruimtes (★ Favorieten / Recent)',chatOnlineTitle:'Nu online',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 GLOBALE LOUNGE',chatLeave:'🚪 Verlaten',chatRulesDefault:'📢 Regels: respecteer iedereen. Schelden, spam en haatzaaien zijn verboden. Meld of blokkeer ongepaste berichten.',chatLoading:'Chatruimtes laden...',chatSend:'Verzenden',chatSearchPlaceholder:'Chatruimtes zoeken...',chatInputPlaceholder:'Typ in je moedertaal (automatische vertaling)...',chatImageTitle:'Afbeelding toevoegen',wmIntro:'Stuur leden privéberichten één-op-één. Berichten aan offline leden worden bezorgd zodra ze weer online zijn.',wmSearchResults:'Zoekresultaten leden',wmSearchHint:'Zoek leden op bijnaam.',wmOnlineMembers:'Leden online',wmOnlineLoading:'Online leden laden...',wmRecent:'Recente gesprekken',wmNoConversations:'Nog geen gesprekken.',wmInbox:'Inbox',wmSent:'Verzonden',wmChooseMember:'Kies iemand uit de ledenlijst om een gesprek te beginnen.',wmStartConversation:'Zoek op bijnaam of selecteer een online lid om te beginnen.',wmSend:'Verzenden',wmSearchPlaceholder:'Zoek bijnamen...',wmMessagePlaceholder:'Typ een bericht...'},
-pl:{chatPageDesc:'Rozmawiaj natychmiast z ludźmi z całego świata bez odświeżania strony. Wiadomości są automatycznie tłumaczone na Twój język.',chatAddCountry:'+ Dodaj czat kraju',chatRoomListTitle:'Pokoje czatu (★ Ulubione / Ostatnie)',chatOnlineTitle:'Teraz online',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 GLOBALNY SALON',chatLeave:'🚪 Opuść',chatRulesDefault:'📢 Zasady: Szanuj wszystkich. Obraźliwe treści, spam i mowa nienawiści są zabronione. Zgłaszaj lub blokuj niewłaściwe wiadomości.',chatLoading:'Ładowanie pokoi czatu...',chatSend:'Wyślij',chatSearchPlaceholder:'Szukaj pokoi czatu...',chatInputPlaceholder:'Pisz w swoim języku ojczystym (automatyczne tłumaczenie)...',chatImageTitle:'Dołącz obraz',wmIntro:'Wysyłaj członkom prywatne wiadomości jeden na jeden. Wiadomości do osób offline zostaną dostarczone, gdy ponownie się zalogują.',wmSearchResults:'Wyniki wyszukiwania członków',wmSearchHint:'Szukaj członków według pseudonimu.',wmOnlineMembers:'Członkowie online',wmOnlineLoading:'Ładowanie członków online...',wmRecent:'Ostatnie rozmowy',wmNoConversations:'Brak rozmów.',wmInbox:'Odebrane',wmSent:'Wysłane',wmChooseMember:'Wybierz osobę z listy członków, aby rozpocząć rozmowę.',wmStartConversation:'Wyszukaj pseudonim lub wybierz członka online.',wmSend:'Wyślij',wmSearchPlaceholder:'Szukaj pseudonimów...',wmMessagePlaceholder:'Wpisz wiadomość...'},
-tl:{chatPageDesc:'Makipag-chat agad sa mga tao sa buong mundo nang hindi nire-refresh ang pahina. Awtomatikong isinasalin ang mga mensahe sa iyong wika.',chatAddCountry:'+ Magdagdag ng Country Chat',chatRoomListTitle:'Mga Chat Room (★ Paborito / Kamakailan)',chatOnlineTitle:'Online Ngayon',chatOnlineUnit:'',chatRoomGlobalTitle:'🌍 GLOBAL LOUNGE',chatLeave:'🚪 Umalis',chatRulesDefault:'📢 Mga Patakaran: Igalang ang lahat. Bawal ang pagmumura, spam, at mapoot na pananalita. I-report o i-block ang mga hindi angkop na mensahe.',chatLoading:'Naglo-load ng mga chat room...',chatSend:'Ipadala',chatSearchPlaceholder:'Maghanap ng mga chat room...',chatInputPlaceholder:'Sumulat sa iyong sariling wika (awtomatikong pagsasalin)...',chatImageTitle:'Mag-attach ng larawan',wmIntro:'Magpadala ng pribadong mensaheng one-on-one sa mga miyembro. Ihahatid ang mensahe sa offline na miyembro sa susunod niyang pag-online.',wmSearchResults:'Mga Resulta ng Paghahanap ng Miyembro',wmSearchHint:'Maghanap ng miyembro gamit ang palayaw.',wmOnlineMembers:'Mga Miyembrong Online',wmOnlineLoading:'Nilo-load ang mga online na miyembro...',wmRecent:'Mga Kamakailang Pag-uusap',wmNoConversations:'Wala pang pag-uusap.',wmInbox:'Inbox',wmSent:'Naipadala',wmChooseMember:'Pumili ng kausap mula sa listahan ng mga miyembro.',wmStartConversation:'Maghanap gamit ang palayaw o pumili ng online na miyembro upang magsimula.',wmSend:'Ipadala',wmSearchPlaceholder:'Maghanap ng palayaw...',wmMessagePlaceholder:'Maglagay ng mensahe...'}
-};
-for (const [language, labels] of Object.entries(UI_CHAT_MESSAGES_FIXED_I18N_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
-  Object.assign(UI_I18N[language] ||= {}, labels);
-}
-
-
 // Translated labels and rules for the country competition.
 const UI_COUNTRY_SCORE_I18N_20 = {
 ko:{scorePostHint:'글 작성 +2점',scoreCommentHint:'댓글 +1점',scoreVoteHint:'투표 참여 +1점',scoreAnswerHint:'답변 작성 +2점',scoreGuideTitle:'🌍 국가 점수 획득 안내',scoreGuidePost:'게시글 작성: 하루 1회, +2점',scoreGuideComment:'댓글 작성: 하루 최대 3회, +1점씩 (본인 게시글 제외, 게시물당 1회)',scoreGuideVote:'투표 참여: 하루 최대 3회, +1점씩',scoreGuideAnswer:'다른 회원의 질문에 답변: 하루 최대 2회, +2점씩',scoreGuideDaily:'일반 활동 점수는 하루 최대 8점이며, 공동 미션 +1점은 별도입니다.',scoreGuideSafety:'삭제된 게시글·댓글·답변·투표 기록의 점수는 회수됩니다. 가입 국가 기준으로 적립됩니다.',scoreRankWeek:'이번 주 국가 순위',scoreRankMonth:'이번 달 국가 순위',scoreRankAll:'누적 국가 순위'},
@@ -5114,114 +4878,9 @@ const POST_COMPOSER_TOOL_I18N = {
   }
 };
 Object.entries(POST_COMPOSER_TOOL_I18N).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
-// 게시글 하단 액션 버튼 다국어 라벨
-Object.assign(UI_EXTRA_I18N, {ko:{lblLike:"좋아요",lblBookmark:"북마크",lblComment:"댓글"},en:{lblLike:"Like",lblBookmark:"Bookmarks",lblComment:"Comments"},ja:{lblLike:"いいね",lblBookmark:"ブックマーク",lblComment:"コメント"},zh:{lblLike:"点赞",lblBookmark:"书签",lblComment:"评论"},es:{lblLike:"Me gusta",lblBookmark:"Marcadores",lblComment:"Comentarios"},vi:{lblLike:"Thích",lblBookmark:"Đã lưu",lblComment:"Bình luận"},fr:{lblLike:"J’aime",lblBookmark:"Favoris",lblComment:"Commentaires"},de:{lblLike:"Gefällt mir",lblBookmark:"Lesezeichen",lblComment:"Kommentare"},pt:{lblLike:"Curtir",lblBookmark:"Favoritos",lblComment:"Comentários"},hi:{lblLike:"पसंद",lblBookmark:"बुकमार्क",lblComment:"टिप्पणियाँ"},ar:{lblLike:"إعجاب",lblBookmark:"الإشارات المرجعية",lblComment:"التعليقات"},ru:{lblLike:"Нравится",lblBookmark:"Закладки",lblComment:"Комментарии"},id:{lblLike:"Suka",lblBookmark:"Bookmark",lblComment:"Komentar"},bn:{lblLike:"ভালো লাগে",lblBookmark:"বুকমার্ক",lblComment:"মন্তব্য"},tr:{lblLike:"Beğen",lblBookmark:"Yer İşaretleri",lblComment:"Yorumlar"},th:{lblLike:"ถูกใจ",lblBookmark:"บุ๊กมาร์ก",lblComment:"ความคิดเห็น"},it:{lblLike:"Mi piace",lblBookmark:"Segnalibri",lblComment:"Commenti"},nl:{lblLike:"Vind ik leuk",lblBookmark:"Bladwijzers",lblComment:"Reacties"},pl:{lblLike:"Lubię to",lblBookmark:"Zakładki",lblComment:"Komentarze"},tl:{lblLike:"Gusto ko",lblBookmark:"Mga bookmark",lblComment:"Mga komento"}});
-
-// Ensure French edit/delete labels override every legacy dictionary.
-Object.assign(UI_EXTRA_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
-Object.assign(UI_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
-Object.assign(UI_STATIC_CORE_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
-
-// Keep the question board name consistent as "질문" in every supported language.
-const UI_QUESTION_BOARD_NAME_20 = {
-  ko:'질문', en:'Questions', ja:'質問', zh:'提问', es:'Preguntas',
-  vi:'Câu hỏi', fr:'Questions', de:'Fragen', pt:'Perguntas', hi:'प्रश्न',
-  ar:'الأسئلة', ru:'Вопросы', id:'Pertanyaan', bn:'প্রশ্ন',
-  tr:'Sorular', th:'คำถาม', it:'Domande', nl:'Vragen', pl:'Pytania', tl:'Mga Tanong'
-};
-for (const [language, label] of Object.entries(UI_QUESTION_BOARD_NAME_20)) {
-  const value = label;
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
-  Object.assign(UI_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
-  Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
-}
-
-
-
-const UI_VOTE_BOARD_NAME_20 = {
-  ko:'투표', en:'Polls', ja:'投票', zh:'投票', es:'Votaciones',
-  vi:'Bình chọn', fr:'Sondages', de:'Umfragen', pt:'Enquetes', hi:'मतदान',
-  ar:'التصويت', ru:'Опросы', id:'Jajak Pendapat', bn:'ভোট',
-  tr:'Anketler', th:'โหวต', it:'Sondaggi', nl:'Peilingen', pl:'Ankiety', tl:'Mga Botohan'
-};
-for (const [language, label] of Object.entries(UI_VOTE_BOARD_NAME_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, { navVote: label });
-  Object.assign(UI_I18N[language] ||= {}, { navVote: label });
-  Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navVote: label });
-}
-
-// Complete translations for commonly visible board controls and help labels (20 languages).
-const UI_COMMON_BOARD_LABELS_20 = {
-  ko:{chkLocalOnly:'현지인 인증 게시글만 보기',lblFollowShort:'팔로잉',phSearchTag:'검색 / #해시태그...',btnAddGood:'+ 따뜻한 소식 쓰기',btnAddSameTime:'+ 지금 내 일상 공유',footerContactAdmin:'✉️ 관리자에게 메일 보내기',scorePostHint:'글 작성 +2점',scoreCommentHint:'댓글 +1점',btnErrorReport:'🐞 오류 보고'},
-  en:{chkLocalOnly:'Verified Locals Only',lblFollowShort:'Following',phSearchTag:'Search / #hashtag...',btnAddGood:'+ Share Good News',btnAddSameTime:'+ Share Now',footerContactAdmin:'✉️ Email the Administrator',scorePostHint:'Post +2 points',scoreCommentHint:'Comment +1 point',btnErrorReport:'🐞 Report a Bug'},
-  ja:{chkLocalOnly:'現地認証済みの投稿のみ',lblFollowShort:'フォロー中',phSearchTag:'検索 / #ハッシュタグ...',btnAddGood:'+ うれしいニュースを共有',btnAddSameTime:'+ 今すぐシェア',footerContactAdmin:'✉️ 管理者にメールを送る',scorePostHint:'投稿 +2ポイント',scoreCommentHint:'コメント +1ポイント',btnErrorReport:'🐞 不具合報告'},
-  zh:{chkLocalOnly:'仅显示已认证当地用户的帖子',lblFollowShort:'关注中',phSearchTag:'搜索 / #话题标签...',btnAddGood:'+ 分享好消息',btnAddSameTime:'+ 立即分享',footerContactAdmin:'✉️ 给管理员发送邮件',scorePostHint:'发帖 +2分',scoreCommentHint:'评论 +1分',btnErrorReport:'🐞 错误报告'},
-  es:{chkLocalOnly:'Solo publicaciones de residentes verificados',lblFollowShort:'Siguiendo',phSearchTag:'Buscar / #hashtag...',btnAddGood:'+ Compartir buenas noticias',btnAddSameTime:'+ Compartir ahora',footerContactAdmin:'✉️ Enviar un correo al administrador',scorePostHint:'Publicar +2 puntos',scoreCommentHint:'Comentar +1 punto',btnErrorReport:'🐞 Informar de un error'},
-  vi:{chkLocalOnly:'Chỉ bài viết từ người dân địa phương đã xác minh',lblFollowShort:'Đang theo dõi',phSearchTag:'Tìm kiếm / #hashtag...',btnAddGood:'+ Chia sẻ tin vui',btnAddSameTime:'+ Chia sẻ ngay',footerContactAdmin:'✉️ Gửi email cho quản trị viên',scorePostHint:'Đăng bài +2 điểm',scoreCommentHint:'Bình luận +1 điểm',btnErrorReport:'🐞 Báo lỗi'},
-  fr:{chkLocalOnly:'Publications des habitants vérifiés uniquement',lblFollowShort:'Abonnements',phSearchTag:'Rechercher / #hashtag...',btnAddGood:'+ Partager une bonne nouvelle',btnAddSameTime:'+ Partager maintenant',footerContactAdmin:'✉️ Envoyer un e-mail à l’administrateur',scorePostHint:'Publication +2 points',scoreCommentHint:'Commentaire +1 point',btnErrorReport:'🐞 Signaler un bug'},
-  de:{chkLocalOnly:'Nur Beiträge verifizierter Einheimischer',lblFollowShort:'Folge ich',phSearchTag:'Suchen / #Hashtag...',btnAddGood:'+ Gute Nachrichten teilen',btnAddSameTime:'+ Jetzt teilen',footerContactAdmin:'✉️ E-Mail an die Administration',scorePostHint:'Beitrag +2 Punkte',scoreCommentHint:'Kommentar +1 Punkt',btnErrorReport:'🐞 Fehler melden'},
-  pt:{chkLocalOnly:'Apenas publicações de moradores verificados',lblFollowShort:'Seguindo',phSearchTag:'Pesquisar / #hashtag...',btnAddGood:'+ Compartilhar boas notícias',btnAddSameTime:'+ Compartilhar agora',footerContactAdmin:'✉️ Enviar e-mail ao administrador',scorePostHint:'Publicação +2 pontos',scoreCommentHint:'Comentário +1 ponto',btnErrorReport:'🐞 Relatar um erro'},
-  hi:{chkLocalOnly:'केवल सत्यापित स्थानीय लोगों की पोस्ट',lblFollowShort:'फ़ॉलो कर रहे हैं',phSearchTag:'खोजें / #हैशटैग...',btnAddGood:'+ अच्छी खबर साझा करें',btnAddSameTime:'+ अभी साझा करें',footerContactAdmin:'✉️ व्यवस्थापक को ईमेल भेजें',scorePostHint:'पोस्ट +2 अंक',scoreCommentHint:'टिप्पणी +1 अंक',btnErrorReport:'🐞 समस्या की रिपोर्ट करें'},
-  ar:{chkLocalOnly:'منشورات السكان المحليين الموثّقين فقط',lblFollowShort:'أتابع',phSearchTag:'بحث / #وسم...',btnAddGood:'+ شارك أخبارًا جيدة',btnAddSameTime:'+ شارك الآن',footerContactAdmin:'✉️ أرسل بريدًا إلكترونيًا إلى المسؤول',scorePostHint:'منشور +2 نقطة',scoreCommentHint:'تعليق +1 نقطة',btnErrorReport:'🐞 الإبلاغ عن خطأ'},
-  ru:{chkLocalOnly:'Только публикации проверенных местных жителей',lblFollowShort:'Подписки',phSearchTag:'Поиск / #хэштег...',btnAddGood:'+ Поделиться хорошими новостями',btnAddSameTime:'+ Поделиться сейчас',footerContactAdmin:'✉️ Написать администратору',scorePostHint:'Публикация +2 балла',scoreCommentHint:'Комментарий +1 балл',btnErrorReport:'🐞 Сообщить об ошибке'},
-  id:{chkLocalOnly:'Hanya postingan warga lokal terverifikasi',lblFollowShort:'Mengikuti',phSearchTag:'Cari / #tagar...',btnAddGood:'+ Bagikan kabar baik',btnAddSameTime:'+ Bagikan sekarang',footerContactAdmin:'✉️ Kirim email kepada administrator',scorePostHint:'Posting +2 poin',scoreCommentHint:'Komentar +1 poin',btnErrorReport:'🐞 Laporkan Bug'},
-  bn:{chkLocalOnly:'শুধু যাচাইকৃত স্থানীয়দের পোস্ট',lblFollowShort:'অনুসরণ করছেন',phSearchTag:'খুঁজুন / #হ্যাশট্যাগ...',btnAddGood:'+ ভালো খবর শেয়ার করুন',btnAddSameTime:'+ এখনই শেয়ার করুন',footerContactAdmin:'✉️ প্রশাসককে ইমেল করুন',scorePostHint:'পোস্ট +২ পয়েন্ট',scoreCommentHint:'মন্তব্য +১ পয়েন্ট',btnErrorReport:'🐞 ত্রুটি জানান'},
-  tr:{chkLocalOnly:'Yalnızca doğrulanmış yerel kullanıcıların gönderileri',lblFollowShort:'Takip ediliyor',phSearchTag:'Ara / #etiket...',btnAddGood:'+ Güzel haber paylaş',btnAddSameTime:'+ Şimdi paylaş',footerContactAdmin:'✉️ Yöneticiye e-posta gönder',scorePostHint:'Gönderi +2 puan',scoreCommentHint:'Yorum +1 puan',btnErrorReport:'🐞 Hata bildir'},
-  th:{chkLocalOnly:'เฉพาะโพสต์จากคนท้องถิ่นที่ยืนยันแล้ว',lblFollowShort:'กำลังติดตาม',phSearchTag:'ค้นหา / #แฮชแท็ก...',btnAddGood:'+ แชร์ข่าวดี',btnAddSameTime:'+ แชร์ตอนนี้',footerContactAdmin:'✉️ ส่งอีเมลถึงผู้ดูแล',scorePostHint:'โพสต์ +2 คะแนน',scoreCommentHint:'ความคิดเห็น +1 คะแนน',btnErrorReport:'🐞 รายงานข้อผิดพลาด'},
-  it:{chkLocalOnly:'Solo post di residenti locali verificati',lblFollowShort:'Seguiti',phSearchTag:'Cerca / #hashtag...',btnAddGood:'+ Condividi una buona notizia',btnAddSameTime:'+ Condividi ora',footerContactAdmin:'✉️ Invia un’e-mail all’amministratore',scorePostHint:'Post +2 punti',scoreCommentHint:'Commento +1 punto',btnErrorReport:'🐞 Segnala un bug'},
-  nl:{chkLocalOnly:'Alleen berichten van geverifieerde inwoners',lblFollowShort:'Volgend',phSearchTag:'Zoeken / #hashtag...',btnAddGood:'+ Goed nieuws delen',btnAddSameTime:'+ Deel nu',footerContactAdmin:'✉️ E-mail de beheerder',scorePostHint:'Bericht +2 punten',scoreCommentHint:'Reactie +1 punt',btnErrorReport:'🐞 Fout melden'},
-  pl:{chkLocalOnly:'Tylko wpisy zweryfikowanych mieszkańców',lblFollowShort:'Obserwujesz',phSearchTag:'Szukaj / #hashtag...',btnAddGood:'+ Udostępnij dobre wiadomości',btnAddSameTime:'+ Udostępnij teraz',footerContactAdmin:'✉️ Wyślij e-mail do administratora',scorePostHint:'Wpis +2 punkty',scoreCommentHint:'Komentarz +1 punkt',btnErrorReport:'🐞 Zgłoś błąd'},
-  tl:{chkLocalOnly:'Mga post lang mula sa beripikadong lokal',lblFollowShort:'Sinusundan',phSearchTag:'Maghanap / #hashtag...',btnAddGood:'+ Magbahagi ng magandang balita',btnAddSameTime:'+ Ibahagi ngayon',footerContactAdmin:'✉️ Mag-email sa administrator',scorePostHint:'Post +2 puntos',scoreCommentHint:'Komento +1 puntos',btnErrorReport:'🐞 Mag-ulat ng Bug'}
-};
-for (const [language, labels] of Object.entries(UI_COMMON_BOARD_LABELS_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
-  Object.assign(UI_I18N[language] ||= {}, labels);
-}
-
-// 국가 점수 안내 및 도전 게시판 제목 번역을 실제 UI 사전에 병합합니다.
-for (const [language, labels] of Object.entries(UI_COUNTRY_SCORE_I18N_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
-  Object.assign(UI_I18N[language] ||= {}, labels);
-}
-
-// 홈 화면의 게시판 카드 제목을 20개 언어로 고정 번역합니다.
-const UI_HOME_BOARD_TITLES_20 = {
-ko:{navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'지금 이 순간',navGood:'오늘의 좋은 일',navChallenge:'도전'},
-en:{navTalk:'Free Board',navCountry:'My Country',navAsk:'Ask the World',navVote:'World Vote',navSameTime:'This Moment',navGood:'Good Things Today',navChallenge:'Challenge'},
-ja:{navTalk:'自由掲示板',navCountry:'わが国',navAsk:'世界に質問',navVote:'世界投票',navSameTime:'今この瞬間',navGood:'今日のいいこと',navChallenge:'チャレンジ'},
-zh:{navTalk:'自由论坛',navCountry:'我的国家',navAsk:'向世界提问',navVote:'世界投票',navSameTime:'此时此刻',navGood:'今日美好',navChallenge:'挑战'},
-es:{navTalk:'Foro libre',navCountry:'Mi país',navAsk:'Preguntar al mundo',navVote:'Votación mundial',navSameTime:'Este momento',navGood:'Buenas noticias de hoy',navChallenge:'Desafío'},
-vi:{navTalk:'Diễn đàn tự do',navCountry:'Đất nước tôi',navAsk:'Hỏi thế giới',navVote:'Bình chọn thế giới',navSameTime:'Ngay lúc này',navGood:'Điều tốt đẹp hôm nay',navChallenge:'Thử thách'},
-fr:{navTalk:'Forum libre',navCountry:'Mon pays',navAsk:'Interroger le monde',navVote:'Vote mondial',navSameTime:'En ce moment',navGood:'Les belles choses du jour',navChallenge:'Défi'},
-de:{navTalk:'Freies Forum',navCountry:'Mein Land',navAsk:'Die Welt fragen',navVote:'Weltweite Abstimmung',navSameTime:'Dieser Moment',navGood:'Gute Nachrichten heute',navChallenge:'Herausforderung'},
-pt:{navTalk:'Fórum livre',navCountry:'Meu país',navAsk:'Pergunte ao mundo',navVote:'Votação mundial',navSameTime:'Este momento',navGood:'Coisas boas de hoje',navChallenge:'Desafio'},
-hi:{navTalk:'मुक्त मंच',navCountry:'मेरा देश',navAsk:'दुनिया से पूछें',navVote:'विश्व मतदान',navSameTime:'इस पल',navGood:'आज की अच्छी बातें',navChallenge:'चुनौती'},
-ar:{navTalk:'المنتدى المفتوح',navCountry:'بلدي',navAsk:'اسأل العالم',navVote:'تصويت عالمي',navSameTime:'هذه اللحظة',navGood:'أمور جميلة اليوم',navChallenge:'التحدي'},
-ru:{navTalk:'Свободный форум',navCountry:'Моя страна',navAsk:'Спросить мир',navVote:'Мировое голосование',navSameTime:'Прямо сейчас',navGood:'Хорошее сегодня',navChallenge:'Испытание'},
-id:{navTalk:'Forum Bebas',navCountry:'Negara Saya',navAsk:'Tanya Dunia',navVote:'Voting Dunia',navSameTime:'Saat Ini',navGood:'Hal Baik Hari Ini',navChallenge:'Tantangan'},
-bn:{navTalk:'মুক্ত ফোরাম',navCountry:'আমার দেশ',navAsk:'বিশ্বকে জিজ্ঞাসা করুন',navVote:'বিশ্ব ভোট',navSameTime:'এই মুহূর্তে',navGood:'আজকের ভালো বিষয়',navChallenge:'চ্যালেঞ্জ'},
-tr:{navTalk:'Serbest Forum',navCountry:'Ülkem',navAsk:'Dünyaya Sor',navVote:'Dünya Oylaması',navSameTime:'Şu An',navGood:'Bugünün Güzel Şeyleri',navChallenge:'Meydan Okuma'},
-th:{navTalk:'เว็บบอร์ดอิสระ',navCountry:'ประเทศของฉัน',navAsk:'ถามคนทั่วโลก',navVote:'โหวตทั่วโลก',navSameTime:'ณ ขณะนี้',navGood:'เรื่องดี ๆ วันนี้',navChallenge:'ความท้าทาย'},
-it:{navTalk:'Forum libero',navCountry:'Il mio paese',navAsk:'Chiedi al mondo',navVote:'Voto mondiale',navSameTime:'Questo momento',navGood:'Le cose belle di oggi',navChallenge:'Sfida'},
-nl:{navTalk:'Vrij forum',navCountry:'Mijn land',navAsk:'Vraag het de wereld',navVote:'Wereldwijde stemming',navSameTime:'Dit moment',navGood:'Goede dingen vandaag',navChallenge:'Uitdaging'},
-pl:{navTalk:'Forum ogólne',navCountry:'Mój kraj',navAsk:'Zapytaj świat',navVote:'Głosowanie światowe',navSameTime:'Ta chwila',navGood:'Dobre rzeczy dzisiaj',navChallenge:'Wyzwanie'},
-tl:{navTalk:'Libreng Forum',navCountry:'Aking Bansa',navAsk:'Magtanong sa Mundo',navVote:'Pandaigdigang Botohan',navSameTime:'Sa Sandaling Ito',navGood:'Magagandang Bagay Ngayon',navChallenge:'Hamon'}
-};
-for (const [language, labels] of Object.entries(UI_HOME_BOARD_TITLES_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
-  Object.assign(UI_I18N[language] ||= {}, labels);
-}
-
-// Admin Console is intentionally kept in Korean for every interface language.
-for (const language of Object.keys(UI_NAV_LABELS_20)) {
-  Object.assign(UI_EXTRA_I18N[language] ||= {}, { adminLink: '관리자 콘솔' });
-  Object.assign(UI_I18N[language] ||= {}, { adminLink: '관리자 콘솔' });
-}
-
-let activeUiLanguage = initialLang;
 
 function ui(key) {
-      const selectedLang = String(activeUiLanguage || currentProfile.preferred_lang || 'ko').trim().toLowerCase();
+      const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
       const baseLang = selectedLang.split(/[-_]/)[0];
       const lang = baseLang === 'in' ? 'id' : baseLang === 'sa' ? 'ar' :
@@ -5229,191 +4888,71 @@ function ui(key) {
       return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
-// Translate missing fixed and dynamically-rendered interface text consistently in every supported language.
+// Translate fixed UI labels through the existing translation Edge Function when no dictionary entry exists.
 const uiTranslationMemory = new Map();
-const uiTranslationPending = new WeakSet();
-const uiOriginalTextNodes = new WeakMap();
-const uiOriginalElements = new WeakMap();
-const uiTextLanguage = new WeakMap();
 let uiTranslationObserver = null;
-
-function normalizeUiLanguageCode(language) {
-  return String(language || 'ko').trim().toLowerCase().split(/[-_]/)[0];
-}
 
 function getUiTranslationSource(el) {
   const key = el?.dataset?.i18n || el?.dataset?.i18nTitle || el?.dataset?.i18nPh;
-  if (key) return UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || UI_EXTRA_I18N.ko?.[key] || UI_I18N.ko?.[key] || el.textContent?.trim() || '';
+  if (key) return UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || UI_EXTRA_I18N.ko?.[key] || UI_I18N.ko?.[key] || '';
   return el?.textContent?.trim() || '';
 }
 
-function uiTextSourceLanguage(source) {
-  return /[\\uac00-\\ud7a3]/.test(String(source || '')) ? 'ko' : 'en';
-}
-
-function asyncUiTranslation(source, lang) {
-  const from = uiTextSourceLanguage(source);
-  const cacheKey = lang + '|' + from + '|' + source;
-  if (uiTranslationMemory.has(cacheKey)) return Promise.resolve(uiTranslationMemory.get(cacheKey));
-  try {
-    const stored = localStorage.getItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(from + '|' + source))).slice(0,48));
-    if (stored) {
-      uiTranslationMemory.set(cacheKey, stored);
-      return Promise.resolve(stored);
-    }
-  } catch (_) {}
-  if (!sb?.functions?.invoke) return Promise.resolve('');
-  return sb.functions.invoke('translate', { body: { text: source, from, to: lang } })
-    .then(result => {
-      if (result.error) throw result.error;
-      const translated = result.data?.translatedText || '';
-      if (!translated || translated === source) return '';
-      uiTranslationMemory.set(cacheKey, translated);
-      try {
-        localStorage.setItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(from + '|' + source))).slice(0,48), translated);
-      } catch (_) {}
-      return translated;
-    })
-    .catch(err => {
-      console.warn('[ONE WORLD] UI translation failed:', { language: lang, source, error: err?.message || err });
-      return '';
-    });
-}
-
 async function translateUiElement(el, lang, kind) {
-  lang = normalizeUiLanguageCode(lang);
-  const property = kind === 'title' ? 'title' : kind === 'placeholder' ? 'placeholder' : 'textContent';
-  if (uiOriginalElements.has(el)) el[property] = uiOriginalElements.get(el);
   if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
-  if (key) {
-    const targetLabel = UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || '';
-    const englishLabel = UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || '';
-    // A key is complete only when it differs from English and is not still Korean.
-    // Keep the administrator link Korean intentionally; all other untranslated Korean
-    // dictionary values must be sent through the translation service.
-    const intentionallyKorean = key === 'adminLink';
-    const stillKorean = /[\\uac00-\\ud7a3]/.test(String(targetLabel || ''));
-    if (targetLabel && englishLabel && targetLabel !== englishLabel &&
-        (!stillKorean || intentionallyKorean)) return;
-  }
+  if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
   const source = getUiTranslationSource(el);
   if (!source || source.length > 700 || source.startsWith('http')) return;
-  const translated = await asyncUiTranslation(source, lang);
-  if (!translated || !el.isConnected || normalizeUiLanguageCode(activeUiLanguage) !== lang) return;
-  if (!uiOriginalElements.has(el)) uiOriginalElements.set(el, el[property]);
-  el[property] = translated;
-}
-
-function uiTextIsUserContent(node) {
-  const parent = node?.parentElement;
-  if (!parent) return true;
-  const protectedContent = parent.closest('script,style,textarea,input,select,option,[contenteditable="true"],[data-user-content="true"],.post-content,.post-body,.post-text,.comment-content,.comment-text,.chat-message-content,.message-content,.dm-content,.user-generated-content,.chat-bubble,.wm-bubble');
-  return !!protectedContent && !parent.closest('button,[role="button"]');
-}
-
-async function translateUiTextNode(node, lang) {
-  lang = normalizeUiLanguageCode(lang);
-  if (!node || node.nodeType !== Node.TEXT_NODE || !node.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
-  const parent = node.parentElement;
-  if (!parent || parent.closest('[data-i18n],[data-i18n-title],[data-i18n-ph]') || uiTextIsUserContent(node)) return;
-  if (uiOriginalTextNodes.has(node) && uiTextLanguage.get(node) !== lang) {
-    node.nodeValue = uiOriginalTextNodes.get(node);
+  const cacheKey = lang + '|' + source;
+  let translated = uiTranslationMemory.get(cacheKey);
+  if (!translated) {
+    try { translated = localStorage.getItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(source))).slice(0,48)); } catch (_) {}
   }
-  const source = node.nodeValue?.trim();
-  if (!source || source.length > 700 || uiTranslationPending.has(node)) return;
-  let hasKorean = false;
-  for (let i = 0; i < source.length; i++) {
-    const code = source.charCodeAt(i);
-    if (code >= 0xAC00 && code <= 0xD7A3) { hasKorean = true; break; }
-  }
-  if (!hasKorean) return;
-  uiTranslationPending.add(node);
-  try {
-    const translated = await asyncUiTranslation(source, lang);
-    if (translated && node.isConnected && normalizeUiLanguageCode(activeUiLanguage) === lang && node.nodeValue.trim() === source) {
-      if (!uiOriginalTextNodes.has(node)) uiOriginalTextNodes.set(node, node.nodeValue);
-      node.nodeValue = node.nodeValue.replace(source, translated);
-      uiTextLanguage.set(node, lang);
+  if (!translated) {
+    if (!sb?.functions?.invoke) return;
+    try {
+      const result = await sb.functions.invoke('translate', { body: { text: source, from: 'en', to: lang } });
+      if (result.error) throw result.error;
+      translated = result.data?.translatedText;
+      if (!translated || translated === source) return;
+      uiTranslationMemory.set(cacheKey, translated);
+      try { localStorage.setItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(source))).slice(0,48), translated); } catch (_) {}
+    } catch (err) {
+      console.warn('UI translation unavailable:', lang, err);
+      return;
     }
-  } finally {
-    uiTranslationPending.delete(node);
   }
+  if (!el.isConnected || (currentProfile?.preferred_lang || initialLang || 'ko') !== lang) return;
+  if (kind === 'title') el.title = translated;
+  else if (kind === 'placeholder') el.placeholder = translated;
+  else el.textContent = translated;
 }
 
-async function translateMissingUi(lang, root = document) {
-  lang = normalizeUiLanguageCode(lang);
+function translateMissingUi(lang, root = document) {
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
-
-  // Fixed labels use data-i18n dictionaries. For legacy, dynamically-rendered
-  // labels without markers, translate only the Chat and Messages views.
-  // User-generated chat/DM content is excluded by uiTextIsUserContent().
   const scan = scope => {
-    if (!scope || (scope.nodeType !== Node.ELEMENT_NODE && scope !== document)) return;
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
     if (scope.matches?.('[data-i18n-title]')) translateUiElement(scope, lang, 'title');
     if (scope.matches?.('[data-i18n-ph]')) translateUiElement(scope, lang, 'placeholder');
     scope.querySelectorAll?.('[data-i18n]').forEach(el => translateUiElement(el, lang, 'text'));
     scope.querySelectorAll?.('[data-i18n-title]').forEach(el => translateUiElement(el, lang, 'title'));
     scope.querySelectorAll?.('[data-i18n-ph]').forEach(el => translateUiElement(el, lang, 'placeholder'));
-
-    const chatRegion = scope === document
-      ? null
-      : (scope.matches?.('#view-chat, #view-messages') ? scope : scope.closest?.('#view-chat, #view-messages'));
-    const roots = scope === document
-      ? [document.getElementById('view-chat'), document.getElementById('view-messages')].filter(Boolean)
-      : (chatRegion ? [scope] : []);
-    roots.forEach(regionRoot => {
-      const walker = document.createTreeWalker(regionRoot, NodeFilter.SHOW_TEXT);
-      let textNode;
-      while ((textNode = walker.nextNode())) translateUiTextNode(textNode, lang);
-    });
   };
-
   scan(root);
   if (!uiTranslationObserver && document.body) {
     uiTranslationObserver = new MutationObserver(records => {
-      const activeLang = normalizeUiLanguageCode(activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko');
+      const activeLang = currentProfile?.preferred_lang || initialLang || 'ko';
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
-      records.forEach(record => {
-        if (record.type === 'characterData') {
-          if (record.target.parentElement?.closest('#view-chat, #view-messages')) {
-            translateUiTextNode(record.target, activeLang);
-          }
-          return;
-        }
-        record.addedNodes.forEach(node => {
-          if (node.nodeType === Node.ELEMENT_NODE) scan(node);
-          else if (node.nodeType === Node.TEXT_NODE && node.parentElement?.closest('#view-chat, #view-messages')) {
-            translateUiTextNode(node, activeLang);
-          }
-        });
-      });
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) scan(node);
+      }));
     });
-    uiTranslationObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    uiTranslationObserver.observe(document.body, { childList: true, subtree: true });
   }
 }
 
 function applyUiLanguage(lang) {
-  lang = normalizeUiLanguageCode(lang);
-  // Restore original UI text before applying the newly selected language.
-  const restoreWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let restoreNode;
-  while ((restoreNode = restoreWalker.nextNode())) {
-    if (uiOriginalTextNodes.has(restoreNode)) {
-      restoreNode.nodeValue = uiOriginalTextNodes.get(restoreNode);
-      uiTextLanguage.delete(restoreNode);
-    }
-  }
-  document.querySelectorAll('[data-i18n],[data-i18n-title],[data-i18n-ph]').forEach(el => {
-    if (!uiOriginalElements.has(el)) return;
-    const key = el.dataset.i18n || el.dataset.i18nTitle || el.dataset.i18nPh;
-    const kind = el.dataset.i18nTitle ? 'title' : el.dataset.i18nPh ? 'placeholder' : 'textContent';
-    el[kind] = uiOriginalElements.get(el);
-    uiOriginalElements.delete(el);
-  });
-  activeUiLanguage = lang;
-  if (currentProfile) currentProfile.preferred_lang = lang;
   document.documentElement.lang = lang;
   // 아랍어 텍스트만 RTL로 표시하고 페이지 전체 레이아웃은 LTR로 유지합니다.
   document.documentElement.dir = 'ltr';
@@ -5424,16 +4963,6 @@ function applyUiLanguage(lang) {
     const val = ui(el.dataset.i18n);
 
     if (val) el.textContent = val;
-  });
-
-  // 채팅/메시지 메뉴와 화면 제목은 언어 사전 우선순위나 동적 렌더링에
-  // 영향을 받지 않도록 선택된 언어의 고정 번역표에서 직접 적용합니다.
-  const navLabels = UI_NAV_LABELS_20[lang] || UI_NAV_LABELS_20.en;
-  document.querySelectorAll('[data-i18n="navChat"]').forEach(el => {
-    el.textContent = navLabels.navChat;
-  });
-  document.querySelectorAll('[data-i18n="navMessages"]').forEach(el => {
-    el.textContent = navLabels.navMessages;
   });
 
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
@@ -6508,7 +6037,7 @@ if (selectedCountryMemberLastCode !== memberCountryCode) {
       const box = document.getElementById('chatMessages');
       if (!box) return;
       startChatRulesRotation();
-      const targetLang = String(currentProfile?.preferred_lang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+      const targetLang = currentProfile.preferred_lang || 'ko';
       const isKo = targetLang === 'ko';
       const visible = chatState.messages.filter(m => !dataStore.blockedUsers.has(m.profiles?.nickname));
 
@@ -6865,21 +6394,8 @@ async function deleteChatMessage(id) {
       function renderTrigger() {
         searchIn.placeholder = ui('searchCountryPh');
         const isKo = currentProfile.preferred_lang === 'ko';
-        if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span class="cp-country-name-clip"><span>${escapeHtml(ui('allCountries'))}</span></span>`;
-        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span class="cp-country-name-clip"><span>${c?.flag||''} ${escapeHtml(getLocalizedCountryName(c))}</span></span>`; }
-        trigMain.classList.remove('has-overflow');
-        trigMain.style.removeProperty('--cp-overflow-distance');
-        requestAnimationFrame(() => {
-          const clipEl = trigMain.querySelector('.cp-country-name-clip');
-          const textEl = clipEl?.querySelector('span');
-          if (clipEl && textEl) {
-            const overflow = textEl.scrollWidth - clipEl.clientWidth;
-            if (overflow > 2) {
-              trigMain.style.setProperty('--cp-overflow-distance', overflow + 'px');
-              trigMain.classList.add('has-overflow');
-            }
-          }
-        });
+        if (st.value === 'ALL') trigMain.innerHTML = `<span>🌍</span><span>${escapeHtml(ui('allCountries'))}</span>`;
+        else { const c = COUNTRY_MAP[st.value] || COUNTRIES[0]; trigMain.innerHTML = `<img class="flag-img" src="${c?.flagImg||''}" alt="" onerror="this.style.display='none'"/><span>${c?.flag||''} ${escapeHtml(getLocalizedCountryName(c))}</span>`; }
       }
       function renderQuick() {
         const isKo = currentProfile.preferred_lang === 'ko', chips = [];
@@ -6932,7 +6448,7 @@ async function deleteChatMessage(id) {
       return pickers[id];
     }
 
-    function detectLang(text, fallbackLanguage = currentProfile?.preferred_lang || 'en') {
+    function detectLang(text) {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
       if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
@@ -6947,14 +6463,14 @@ async function deleteChatMessage(id) {
       if (/[áéíóúñ¿¡]/i.test(text)) return 'es';
       if (/[àâçéèêëîïôûùüÿœ]/i.test(text)) return 'fr';
       // 라틴 문자만으로는 영어/기타 언어를 구분하기 어려우므로 작성자의 언어 설정을 사용
-      const preferred = String(fallbackLanguage || 'en').trim().toLowerCase().split(/[-_]/)[0];
+      const preferred = String(currentProfile?.preferred_lang || 'en').toLowerCase();
       return SUPPORTED_LANGS.includes(preferred) ? preferred : 'en';
     }
 
     const pendingTrans = new Set();
 
 function getT(id, text, originLang) {
-  const target = String(currentProfile?.preferred_lang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+  const target = currentProfile.preferred_lang || 'ko';
 
   // 숫자, 기호, 이모지만 있는 텍스트는 번역하지 않음
   if (!text || !/\p{L}/u.test(text)) {
@@ -7007,59 +6523,18 @@ function getT(id, text, originLang) {
 
     async function queueTranslate(text, from, to, key) {
       if (pendingTrans.has(key) || text.length > 500 || !sb) return;
-      pendingTrans.add(key);
-      dataStore.failedTransSet.delete(key);
-      let translatedText = '';
-      const normalizedFrom = String(from || 'auto').trim().toLowerCase().split(/[-_]/)[0];
-      const normalizedTo = String(to || 'ko').trim().toLowerCase().split(/[-_]/)[0];
-
-      // 1) Supabase Edge Function (Google Cloud Translation)
+      pendingTrans.add(key); dataStore.failedTransSet.delete(key);
       try {
-        const { data, error } = await sb.functions.invoke('translate', {
-          body: { text, from: normalizedFrom, to: normalizedTo }
-        });
-        if (error) console.warn('[ONE WORLD] Primary translation failed:', error);
-        else translatedText = data?.translatedText || '';
-      } catch (error) {
-        console.warn('[ONE WORLD] Primary translation request failed:', error);
-      }
-
-      // 2) MyMemory fallback
-      if (!translatedText) {
-        try {
-          const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${normalizedFrom}|${normalizedTo}`);
-          const result = await response.json();
-          const fallbackText = result?.responseData?.translatedText;
-          if (fallbackText && !fallbackText.includes('MYMEMORY WARNING')) {
-            translatedText = fallbackText;
-          }
-        } catch (error) {
-          console.warn('[ONE WORLD] Fallback translation failed:', error);
-        }
-      }
-
-      pendingTrans.delete(key);
-      if (translatedText && translatedText !== text) {
-        dataStore.transCache[key] = translatedText;
-        try { localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); } catch (error) {
-          console.warn('[ONE WORLD] Translation cache save failed:', error);
-        }
-        dataStore.failedTransSet.delete(key);
-
-        // Refresh every currently open content surface, not only the active board.
-        try { renderActiveView(); } catch (error) { console.warn('[ONE WORLD] Board translation refresh failed:', error); }
-        const chatMessages = document.getElementById('chatMessages');
-        if (chatMessages && chatMessages.offsetParent !== null && typeof renderChatMessages === 'function') {
-          renderChatMessages();
-        }
-        if (typeof worldMessageState !== 'undefined' && worldMessageState.peerId && typeof loadWorldConversation === 'function') {
-          await loadWorldConversation();
-        }
-        return;
-      }
-
-      dataStore.failedTransSet.add(key);
-      try { renderActiveView(); } catch (_) {}
+        const { data, error } = await sb.functions.invoke('translate', { body: { text, from, to } });
+        if (!error && data?.translatedText) { dataStore.transCache[key] = data.translatedText; localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); renderActiveView(); return; }
+      } catch {}
+      try {
+        const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+        const j = await r.json();
+        const tr = j?.responseData?.translatedText;
+        if (tr && !tr.includes('MYMEMORY WARNING')) { dataStore.transCache[key] = tr; localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); renderActiveView(); return; }
+      } catch {}
+      pendingTrans.delete(key); dataStore.failedTransSet.add(key); renderActiveView();
     }
 
     function retryTranslation(key, originLang, text) { dataStore.failedTransSet.delete(key); pendingTrans.delete(key); queueTranslate(text, originLang, currentProfile.preferred_lang || 'ko', key); }
@@ -7464,28 +6939,9 @@ async function updateProfile(e) {
 }
 
     async function logout() {
-      if (!sb?.auth) {
-        toast('로그아웃 서비스를 사용할 수 없습니다. 페이지를 새로고침해 주세요.');
-        return;
-      }
-      try {
-        const { error } = await sb.auth.signOut();
-        if (error) throw error;
-        currentUser = null;
-        lastGlobeFocusedUserId = null;
-        currentProfile = {
-          nickname: '방문자',
-          country_code: 'KR',
-          preferred_lang: currentProfile?.preferred_lang || activeUiLanguage || 'ko',
-          is_admin: false
-        };
-        updateAuthUI();
-        closeModal('authModal');
-        await loadAllFromSupabase();
-      } catch (error) {
-        console.error('[ONE WORLD logout] Sign-out failed:', error);
-        toast('로그아웃에 실패했습니다: ' + (error?.message || '인증 서버 오류'));
-      }
+      await sb?.auth.signOut(); currentUser = null; lastGlobeFocusedUserId = null;
+      currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
+      updateAuthUI(); closeModal('authModal'); await loadAllFromSupabase();
     }
 
     function toggleFollowAuthor(authorName) {
@@ -7821,7 +7277,6 @@ composerOriginalImages = [];
 
         // 현재 게시판만 다시 그려 상단 회원 인사말과 전체 화면은 유지합니다.
         renderActiveView();
-        document.querySelectorAll(`[id="post-${id}"] [data-post-action="like"], [id="post-detail-${id}"] [data-post-action="like"]`).forEach(button => button.classList.toggle('btn-active-gold', dataStore.myLikes.has(id)));
       } catch (error) {
         console.error('게시글 좋아요 처리 오류:', error);
         toast('좋아요 처리 중 오류가 발생했습니다.');
@@ -7829,7 +7284,7 @@ composerOriginalImages = [];
         toggleLike.pending.delete(id);
       }
     }
-    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); document.querySelectorAll(`[id="post-${id}"] [data-post-action="bookmark"], [id="post-detail-${id}"] [data-post-action="bookmark"]`).forEach(button => button.classList.toggle('btn-active-gold', dataStore.bookmarks.has(id))); }
+    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
 // 열려 있는 답글 입력창과 댓글 수정 상태
 window.openReplyInputs = window.openReplyInputs || new Set();
 let editingCommentId = null;
@@ -7994,14 +7449,6 @@ function cancelAskQuestionCompose() {
   form.classList.remove('comment-compose-active');
 }
 
-function activateAnswerCompose(input) {
-  const form = input?.closest('.ask-answer-form');
-  if (!form) return;
-  const tools = form.querySelector('.ask-answer-extra-tools');
-  if (tools) tools.style.display = 'grid';
-  beginCommentCompose(input);
-}
-
 function cancelAnswerCompose(button) {
   const form = button?.closest('.ask-answer-form');
   if (!form) return;
@@ -8013,8 +7460,6 @@ function cancelAnswerCompose(button) {
   form.__composeFiles = [];
   form.dataset.composeMedia = '[]';
   renderComposePhotoPreview(form);
-  const tools = form.querySelector('.ask-answer-extra-tools');
-  if (tools) tools.style.display = 'none';
   endCommentCompose(form);
 }
 
@@ -8029,60 +7474,13 @@ function insertCommentEmoji(button, emoji) {
   beginCommentCompose(input);
 }
 
-function togglePostCommentInput(button, postId) {
-  if (!currentUser) return openAuthModal();
-  const detailCard = button?.closest('#postDetailContent .post-detail-card');
-  if (detailCard) {
-    // 상세 화면 안에서는 상세 화면을 유지한 채 댓글 입력창만 엽니다.
-    detailCard.dataset.commentReturnToList = 'false';
-    const commentsBox = detailCard.querySelector('.comments-box');
-    const form = commentsBox?.querySelector(':scope > .comment-compose-form');
-    if (!form || !commentsBox) return;
-    window.openCommentInputs = window.openCommentInputs || new Set();
-    window.openCommentInputs.add(String(postId));
-    commentsBox.style.display = 'grid';
-    form.style.display = 'grid';
-    beginCommentCompose(form.querySelector('[data-comment-input]'));
-    form.querySelector('[data-comment-input]')?.focus();
-    return;
-  }
-  // 목록에서 댓글 버튼을 누르면 상세 화면과 입력창을 함께 엽니다.
-  openPostDetail(String(postId), true);
-}
-
 function cancelCommentCompose(button) {
   const form = button?.closest('form');
-  if (!form) return;
-  const card = form.closest('.post-card, .question-card');
-  const postId = card?.id?.replace(/^post-(?:detail-)?/, '');
-  const parentId = form.id?.startsWith('reply-form-') ? form.id.replace('reply-form-', '') : null;
-  if (postId) {
-    window.openCommentInputs = window.openCommentInputs || new Set();
-    window.openCommentInputs.delete(postId);
-  }
-  if (parentId) {
-    window.openReplyInputs = window.openReplyInputs || new Set();
-    window.openReplyInputs.delete(parentId);
-  }
-  form.querySelector('[data-comment-input]')?.blur();
-  form.style.display = 'none';
-  const photoInput = form.querySelector('[data-compose-photo-input]');
-  if (photoInput) photoInput.value = '';
-  form.dataset.composeMedia = '[]';
-  form.__composeFiles = [];
-  const preview = form.querySelector('[data-compose-photo-preview]');
-  if (preview) preview.innerHTML = '';
+  const postId = form?.closest('.post-card')?.id?.replace('post-', '');
+  const parentId = form?.id?.startsWith('reply-form-') ? form.id.replace('reply-form-', '') : null;
   endCommentCompose(form);
-  const commentsBox = form.closest('.comments-box');
-  if (commentsBox && !commentsBox.querySelector('.comment-item')) {
-    commentsBox.style.display = 'none';
-    commentsBox.setAttribute('data-compose-empty-hidden','true');
-  }
-  // 목록의 댓글 버튼으로 진입한 경우에만 취소 시 목록으로 복귀합니다.
-  // 게시글 본문에서 연 상세 화면은 댓글을 취소해도 그대로 유지합니다.
-  if (card?.closest('#postDetailContent') && card.dataset.commentReturnToList === 'true') {
-    closePostDetail();
-  }
+  if (parentId) window.openReplyInputs.delete(parentId);
+  if (postId) renderActiveView();
 }
 
 document.addEventListener('focusin', event => {
@@ -8277,7 +7675,7 @@ function renderCommentsTree(postId, comments) {
           </strong>
           <div style="display:flex;gap:6px;">
             ${!isReply ? `<button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px;font-size:0.7rem;" onclick="showReplyInput(this, '${c.id}')">↩️</button>` : ''}
-            ${mine ? `<button type="button" class="btn btn-outline btn-sm" onclick="editComment('${c.id}')">✏️</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteComment('${c.id}')">${ui('btnDel')}</button>` : ''}
+            ${mine ? `<button type="button" class="btn btn-outline btn-sm" onclick="editComment('${c.id}')">${ui('btnEdit')}</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteComment('${c.id}')">${ui('btnDel')}</button>` : ''}
           </div>
         </div>
         ${isEditing ? `
@@ -8298,7 +7696,7 @@ function renderCommentsTree(postId, comments) {
             ${renderCommentEmojiTools()}
             ${`<label for="reply-photos-${c.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="reply-photos-${c.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
-              <button type="button" class="btn btn-outline btn-sm" onclick="event.preventDefault();event.stopPropagation();cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button>
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button>
             </div>
           </form>
@@ -8325,8 +7723,7 @@ function renderCommentsTree(postId, comments) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       if (dataStore.blockedUsers.has(authorName)) return '';
       const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
-      const authorCountryCode = String(p.profiles?.country_code || p.author_country_code || '').toLowerCase();
-      const ac = COUNTRY_MAP[p.profiles?.country_code || p.author_country_code];
+      const ac = COUNTRY_MAP[p.author_country_code], tc = COUNTRY_MAP[p.target_country_code];
       const isMine = currentUser && p.author_id === currentUser.id, isGuide = (p.title || '').startsWith('[예시');
       const isFollowing = dataStore.followedUsers.has(authorName), comments = dataStore.commentsByPost[p.id] || [];
       const moodObj = (p.media_urls || []).find(m => m.type === 'mood');
@@ -8338,90 +7735,38 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card post-preview-card ${moodClass}" onclick="openPostDetail('${p.id}')">
+        <article id="post-${p.id}" class="card post-card ${moodClass}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge post-author-country">${authorCountryCode ? `<img src="https://flagcdn.com/w40/${escapeHtml(authorCountryCode)}.png" alt="" width="20" height="15" style="width:20px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;">` : (ac?.flag||'🌍')} ${escapeHtml(authorName)}</span>
+              <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
             </div>
-            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;flex:0 0 auto;"
-              onclick="event.preventDefault();event.stopPropagation();togglePostOrigin('${p.id}')">
-              ${dataStore.showOriginSet.has(p.id + '_t') || dataStore.showOriginSet.has(p.id + '_b') ? ui('transBtn') : ui('originBtn')}
-            </button>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          <div class="post-preview-copy">
-
-            ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
-
-            <div class="post-card-body">${renderRichBody(tb.text)}</div>
-
-          </div>
+          ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
+          <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
-          ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id + '_h_' + i, h, detectLang(h)); return `<span class="hashtag" onclick="event.stopPropagation();searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
+          ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" data-post-action="like" class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡ <span class="post-action-label">${escapeHtml(ui('lblLike'))}</span></button>
-              <button type="button" data-post-action="bookmark" class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖 <span class="post-action-label">${escapeHtml(ui('lblBookmark'))}</span></button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline post-open-comment-action" onclick="event.preventDefault();event.stopPropagation();togglePostCommentInput(this,'${p.id}')" title="댓글" aria-label="댓글">💬 <span class="post-action-label">${escapeHtml(ui('lblComment'))}</span> ${comments.length}</button>` : ''}
+              <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
+              <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleBookmark('${p.id}')">🔖</button>
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="event.preventDefault();event.stopPropagation();editPostById('${p.id}')" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}">✏️ <span class="post-action-label">${escapeHtml(String(ui('btnEdit')).replace(/^[✏️🖊️\\s]+/u,''))}</span></button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" title="${escapeHtml(ui('btnDel'))}" aria-label="${escapeHtml(ui('btnDel'))}">🗑️ <span class="post-action-label">${escapeHtml(String(ui('btnDel')).replace(/^[🗑️🚮♻️\\s]+/u,''))}</span></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleFollowAuthor('${escapeHtml(authorName)}')" title="${isFollowing?ui('followingBtn'):ui('followBtn')}" aria-label="${isFollowing?ui('followingBtn'):ui('followBtn')}">⭐ <span class="post-action-label">${escapeHtml(isFollowing?ui('followingBtn'):ui('followBtn'))}</span></button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();reportTarget('post','${p.id}')" title="신고" aria-label="신고">⚑</button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();blockUser('${escapeHtml(authorName)}')" title="차단" aria-label="차단">⊘</button>`}
+              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="display:${comments.some(c => c.id === editingCommentId) || window.openCommentInputs?.has(p.id) ? 'grid' : 'none'};" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="${comments.some(c => c.id === editingCommentId) ? 'display:none;' : ''}" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
     }
 
-    function openPostDetail(id, openComment = false) {
-      const post = dataStore.posts.find(item => String(item.id) === String(id));
-      const box = document.getElementById('postDetailContent');
-      if (!post || !box) return;
-      box.innerHTML = renderPostCard(post);
-      const card = box.querySelector('.post-card');
-      if (card) { card.id = 'post-detail-' + id; card.classList.remove('post-preview-card'); card.classList.add('post-detail-card'); card.dataset.commentReturnToList = openComment ? 'true' : 'false'; card.removeAttribute('onclick'); }
-      openModal('postDetailModal');
-      if (openComment && post.allow_comments) { if (!currentUser) { openAuthModal(); return; } const form = card?.querySelector('.comments-box > .comment-compose-form'); if (form) { window.openCommentInputs = window.openCommentInputs || new Set(); window.openCommentInputs.add(id); form.style.display = 'grid'; beginCommentCompose(form.querySelector('[data-comment-input]')); setTimeout(() => form.querySelector('[data-comment-input]')?.focus(), 180); } }
-    }
-    function closePostDetail() { closeModal('postDetailModal'); const box = document.getElementById('postDetailContent'); if (box) box.innerHTML = ''; }
-
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
-    function togglePostOrigin(id) {
-      const post = dataStore.posts.find(item => String(item.id) === String(id));
-      if (!post) return;
-      const keys = [id + '_t', id + '_b', ...(post.hashtags || []).map((_, index) => id + '_h_' + index)];
-      const showTranslation = keys.some(key => dataStore.showOriginSet.has(key));
-      keys.forEach(key => showTranslation ? dataStore.showOriginSet.delete(key) : dataStore.showOriginSet.add(key));
-
-      // 상세 팝업 안에서 누른 경우에는 배경 게시판이 아니라 팝업의 게시글 자체를 다시 렌더링
-      const detailBox = document.getElementById('postDetailContent');
-      const currentCard = detailBox?.querySelector('.post-detail-card');
-      if (currentCard && detailBox.closest('#postDetailModal')?.classList.contains('open')) {
-        const wasCommentOpen = currentCard.querySelector('.comment-compose-form')?.style.display === 'grid';
-        const newCard = document.createElement('div');
-        newCard.innerHTML = renderPostCard(post);
-        const replacement = newCard.firstElementChild;
-        if (replacement) {
-          replacement.id = 'post-detail-' + id;
-          replacement.classList.remove('post-preview-card');
-          replacement.classList.add('post-detail-card');
-          replacement.dataset.commentReturnToList = currentCard.dataset.commentReturnToList || 'false';
-          replacement.removeAttribute('onclick');
-          currentCard.replaceWith(replacement);
-          if (wasCommentOpen) {
-            const form = replacement.querySelector('.comment-compose-form');
-            if (form) form.style.display = 'grid';
-          }
-        }
-        return;
-      }
-      renderActiveView();
-    }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
     async function reportTarget(type, id) {
       if (!currentUser) return openAuthModal();
@@ -8432,23 +7777,14 @@ function renderCommentsTree(postId, comments) {
     function renderHome() {
       updateCountersAndGreeting(); updateSelectedCountryBox();
       const gf = globalCountryFilter, followOnly = document.getElementById('homeFollowOnly')?.checked;
-      // 홈의 인기 콘텐츠와 최신 게시물은 자유게시판 글만 대상으로 표시
-      const filtered = dataStore.posts
-        .filter(p => p.service_type === 'talk'
-          && (gf === 'ALL' || p.target_country_code === gf)
-          && !dataStore.blockedUsers.has(p.profiles?.nickname));
-      const pop = [...filtered]
-        .sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0)
-          || new Date(b.created_at || 0) - new Date(a.created_at || 0))
-        .slice(0, 3);
+      const filtered = dataStore.posts.filter(p => (gf === 'ALL' || p.target_country_code === gf) && !dataStore.blockedUsers.has(p.profiles?.nickname));
+      const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
       document.getElementById('homePopularGrid').innerHTML = pop.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
       document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
       document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
-      const latestList = [...(followOnly ? filtered.filter(matchesFollowFilter) : filtered)]
-        .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
-        .slice(0, 3);
+      const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
       document.getElementById('homeLatestGrid').innerHTML = latestList.map(renderPostCard).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
 
@@ -8837,8 +8173,10 @@ const questionDate = q.created_at
           </button>
 
 ${canManageQuestion ? `
-  <button type="button" class="btn btn-outline btn-sm" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}"
-    onclick="editQuestion('${q.id}')">✏️</button>
+  <button class="btn btn-outline btn-sm"
+    onclick="editQuestion('${q.id}')">
+    ${escapeHtml(ui('btnEdit'))}
+  </button>
 
   <button class="btn btn-danger btn-sm"
     onclick="deleteQuestion('${q.id}')">
@@ -8921,8 +8259,10 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
                 ` : ''}
 
                 ${currentUser && a.author_id === currentUser.id ? `
-                  <button type="button" class="btn btn-outline btn-sm" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}"
-                    onclick="editAnswer('${a.id}')">✏️</button>
+                  <button class="btn btn-outline btn-sm"
+                    onclick="editAnswer('${a.id}')">
+                    ${escapeHtml(ui('btnEdit'))}
+                  </button>
 
                   <button class="btn btn-danger btn-sm"
                     onclick="deleteAnswer('${a.id}')">
@@ -8939,14 +8279,12 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         `).join('')}
 
         ${!q.is_closed ? `
-          <form class="comment-compose-form ask-answer-form" style="display:grid;" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
+          <form class="comment-compose-form ask-answer-form" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
             <input class="input comment-compose-input" data-comment-input
-              onfocus="activateAnswerCompose(this)" oninput="activateAnswerCompose(this)"
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
-            <div class="ask-answer-extra-tools" style="display:none;">
-              ${renderCommentEmojiTools()}
-              ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
+            ${renderCommentEmojiTools()}
+            ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelAnswerCompose(this)">
                 ${escapeHtml(ui('cancel'))}
@@ -8954,7 +8292,6 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               <button type="submit" class="btn btn-primary btn-sm">
                 ${escapeHtml(ui('btnSubmit'))}
               </button>
-            </div>
             </div>
           </form>
         ` : ''}
@@ -9619,7 +8956,7 @@ function renderGood() {
   const renderRank = (key, ranking) => {
     const maxPoints = Math.max(1, ...ranking.map(([, points]) => points));
     return `<div style="margin-bottom:14px;">
-      <div style="font-size:.82rem;font-weight:800;margin:2px 0 9px;"><span data-i18n="${key}">${escapeHtml(ui(key))}</span> · <span data-i18n="topFive">TOP 5</span></div>
+      <div style="font-size:.82rem;font-weight:800;margin:2px 0 9px;" data-i18n="${key}">${escapeHtml(ui(key))} · TOP 5</div>
       ${ranking.length ? ranking.map(([code,pts],i)=>{
         const width = Math.max(3, Math.round(pts / maxPoints * 100));
         return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 8px;margin-bottom:7px;border-radius:9px;background:var(--surface-2);font-size:.84rem;">
@@ -10280,10 +9617,6 @@ async function loadWorldConversation() {
   if(!sb||!currentUser||!worldMessageState.peerId)return;
   const peer=worldMessageState.peer;
   const pid=worldMessageState.peerId;
-  if (peer && !peer.preferred_lang) {
-    const {data: peerLanguageProfile} = await sb.from('profiles').select('preferred_lang').eq('id', pid).maybeSingle();
-    peer.preferred_lang = peerLanguageProfile?.preferred_lang || 'en';
-  }
   const header=document.getElementById('wmConversationHeader');
   const list=document.getElementById('wmMessageList');
   if(header){
@@ -10308,8 +9641,8 @@ async function loadWorldConversation() {
       if(!translated && !dataStore.failedTransSet.has(transKey) && !mine && peer?.nickname==='Honeylife') {
         queueWelcomeMessageTranslation(m,targetLang,transKey);
       }
-      if(!translated && !dataStore.failedTransSet.has(transKey) && peer?.nickname!=='Honeylife' && m.body.length<=500 && detectLang(m.body, peer?.preferred_lang || 'en')!==targetLang) queueTranslate(m.body,detectLang(m.body, peer?.preferred_lang || 'en'),targetLang,transKey);
-      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(translated || m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);">📄 '+escapeHtml(ui('chatOrigin'))+': '+escapeHtml(m.body)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget(\'message\',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
+      if(!translated && !dataStore.failedTransSet.has(transKey) && peer?.nickname!=='Honeylife' && m.body.length<=500 && detectLang(m.body)!==targetLang) queueTranslate(m.body,detectLang(m.body),targetLang,transKey);
+      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget(\'message\',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
     }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
     list.scrollTop=list.scrollHeight;
   }
@@ -10425,16 +9758,6 @@ function renderAll() {
   renderHome();
   renderActiveView();
   updateBoardViewButtons();
-
-  // Data-backed views are rebuilt after Supabase loads or after board actions.
-  // Reapply the selected language only after rendering so newly-created
-  // data-i18n elements are translated instead of being left in Korean/English.
-  const language = normalizeUiLanguageCode(
-    activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko'
-  );
-  if (typeof applyUiLanguage === 'function' && language !== 'ko') {
-    applyUiLanguage(language);
-  }
 }
 
 // 게시판 보기 버튼 선택 상태 갱신
@@ -10543,33 +9866,11 @@ function updateBoardViewButtons() {
     }
 
     document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    document.getElementById('uiLangSelect').onchange = e => {
-      const lang = normalizeUiLanguageCode(e.target.value);
-
-      // Apply the chosen language locally first; never wait for profile persistence.
-      if (currentProfile) currentProfile.preferred_lang = lang;
-      localStorage.setItem('ow_lang', lang);
-      applyUiLanguage(lang);
-
-      updateAuthUI();
-      computeCountryActivity();
-      updateSelectedCountryBox();
-      if (COUNTRY_MAP[globalCountryFilter]) loadSelectedCountryFacts(COUNTRY_MAP[globalCountryFilter]);
-      if (globeState.ready) drawGlobe();
-      renderAll();
-      refreshChatLanguage();
-      if (worldMessageState.peerId) loadWorldConversation();
-
-      // Save the preference in the background so a slow network cannot block the UI.
-      if (currentUser && sb) {
-        sb.from('profiles')
-          .update({ preferred_lang: lang })
-          .eq('id', currentUser.id)
-          .then(({ error }) => {
-            if (error) console.warn('[ONE WORLD] Could not save preferred language:', error);
-          })
-          .catch(error => console.warn('[ONE WORLD] Could not save preferred language:', error));
-      }
+    document.getElementById('uiLangSelect').onchange = async e => {
+      const lang = e.target.value;
+      currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
+      if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
+      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (COUNTRY_MAP[globalCountryFilter]) loadSelectedCountryFacts(COUNTRY_MAP[globalCountryFilter]); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage(); if (worldMessageState.peerId) loadWorldConversation();
     };
     document.getElementById('chatMessages')?.addEventListener('click', event => {
       const bubble = event.target.closest('.chat-bubble');
