@@ -1292,6 +1292,9 @@
     /* ASK THE WORLD: 답변 취소 버튼 및 질문 편집창 강제 확장 */
     #askGrid .ask-answer-form .comment-compose-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
     #editQuestionModal .modal-box { width:min(900px, calc(100vw - 28px)) !important; max-width:900px !important; padding:24px !important; }
+    /* 질문 수정창의 국가 선택 목록이 모달의 스크롤 영역에 잘리지 않도록 표시 */
+    #editQuestionModal .modal-box { overflow: visible !important; }
+    #editQuestionModal .cp-dropdown { z-index: 950 !important; }
     #editQuestionModal .edit-question-form { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:14px !important; width:100% !important; }
     #editQuestionModal .edit-question-form > label { display:block; }
     #editQuestionModal .edit-question-form #editQuestionTitle { display:block; box-sizing:border-box; width:100% !important; min-height:260px !important; height:260px; padding:14px !important; resize:vertical; font-size:1rem !important; line-height:1.6; }
