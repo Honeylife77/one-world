@@ -2056,6 +2056,12 @@
   <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">세계에 질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
 
 </div>
+      <div class="toolbar" style="margin:0 0 16px;flex-wrap:wrap;">
+        <label><input type="checkbox" id="askLocalOnly" onchange="renderAsk()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label>
+        <label><input type="checkbox" id="askBookmarkOnly" onchange="renderAsk()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label>
+        <label><input type="checkbox" id="askFollowOnly" onchange="renderAsk()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label>
+        <input id="askSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderAsk()" />
+      </div>
       
 <form class="card ask-question-form" style="margin-bottom:18px;" onsubmit="submitQuestion(event)">
   <div class="ask-form-row">
@@ -2109,10 +2115,6 @@
 
       <div class="toolbar" style="margin-bottom:12px;flex-wrap:wrap;">
         <div style="width:250px;" id="askFilterPicker"></div>
-        <label><input type="checkbox" id="askLocalOnly" onchange="renderAsk()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label>
-        <label><input type="checkbox" id="askBookmarkOnly" onchange="renderAsk()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label>
-        <label><input type="checkbox" id="askFollowOnly" onchange="renderAsk()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label>
-        <input id="askSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderAsk()" />
       </div>
       <div class="grid-2" id="askGrid"></div>
     </section>
