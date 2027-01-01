@@ -8398,6 +8398,7 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
+              <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
@@ -8409,7 +8410,6 @@ function renderCommentsTree(postId, comments) {
           </div>
 
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
@@ -8528,17 +8528,12 @@ function renderVoteCard(v, options = {}) {
           <span class="badge ${expired ? 'badge-rose' : 'badge-blue'}">
             ${expired ? '🔒' : '🗳️'}
           </span>
+          <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${v.id}')">${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}</button>
           <span class="list-comment-count" aria-label="투표 ${total}표">📊 ${total}</span>
           <span class="question-card-date">📅 ${voteDate}</span>
         </div>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
-          ${`<button class="btn btn-outline btn-sm"
-            style="padding:2px 8px;"
-            onclick="toggleOrigin('${v.id}')">
-            ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
-          </button>`}
-
 ${canManageVote && !options.homeCard ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editVote('${v.id}')" aria-label="${ui('voteEdit')}" title="${ui('voteEdit')}">
     ✏️
@@ -8870,17 +8865,12 @@ const questionDate = q.created_at
             ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
+          <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}</button>
           <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
           <span class="question-card-date">📅 ${questionDate}</span>
                 </div>
 
         <div class="question-actions">
-          <button class="btn btn-outline btn-sm"
-            style="padding:2px 8px;"
-            onclick="toggleOrigin('${q.id}')">
-            ${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}
-          </button>
-
 ${canManageQuestion && !options.homeCard ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editQuestion('${q.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">
     ✏️
