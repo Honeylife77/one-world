@@ -9243,6 +9243,29 @@ function renderGuides() {
   applyBoardViewMode('my_country', 'countryGrid');
 }
 
+const QUESTION_GUIDE_I18N = {
+  ko: '[예시 / 작성하는 법] 질문 — 전체 또는 특정 국가를 지정해 궁금한 문화·생활을 질문해 보세요!',
+  en: '[Example / How to Ask] Question — Ask about culture or daily life worldwide or in a specific country!',
+  ja: '[例 / 質問の書き方] 質問 — 世界全体または特定の国の文化や生活について質問してみましょう！',
+  zh: '[示例 / 提问方法] 问题 — 您可以询问全球或特定国家的文化与日常生活！',
+  es: '[Ejemplo / Cómo preguntar] Pregunta — ¡Pregunta sobre la cultura o la vida cotidiana del mundo o de un país específico!',
+  vi: '[Ví dụ / Cách đặt câu hỏi] Câu hỏi — Hãy hỏi về văn hóa hoặc đời sống ở khắp thế giới hay tại một quốc gia cụ thể!',
+  fr: '[Exemple / Comment poser une question] Question — Posez vos questions sur la culture ou la vie quotidienne dans le monde ou dans un pays précis !',
+  de: '[Beispiel / So stellst du eine Frage] Frage — Stelle Fragen zur Kultur oder zum Alltag weltweit oder in einem bestimmten Land!',
+  pt: '[Exemplo / Como perguntar] Pergunta — Pergunte sobre a cultura ou o dia a dia no mundo ou em um país específico!',
+  hi: '[उदाहरण / प्रश्न कैसे पूछें] प्रश्न — दुनिया भर या किसी विशेष देश की संस्कृति और दैनिक जीवन के बारे में पूछें!',
+  ar: '[مثال / كيفية طرح سؤال] سؤال — اسأل عن الثقافة أو الحياة اليومية حول العالم أو في بلد محدد!',
+  ru: '[Пример / Как задать вопрос] Вопрос — Спрашивайте о культуре и повседневной жизни в мире или конкретной стране!',
+  id: '[Contoh / Cara Bertanya] Pertanyaan — Tanyakan tentang budaya atau kehidupan sehari-hari di seluruh dunia atau di negara tertentu!',
+  bn: '[উদাহরণ / প্রশ্ন করার নিয়ম] প্রশ্ন — বিশ্বের যেকোনো স্থান বা নির্দিষ্ট দেশের সংস্কৃতি ও দৈনন্দিন জীবন সম্পর্কে প্রশ্ন করুন!',
+  tr: '[Örnek / Nasıl soru sorulur] Soru — Dünyanın genelinde veya belirli bir ülkede kültür ve günlük yaşam hakkında soru sorun!',
+  th: '[ตัวอย่าง / วิธีถามคำถาม] คำถาม — สอบถามเกี่ยวกับวัฒนธรรมหรือชีวิตประจำวันทั่วโลกหรือในประเทศใดประเทศหนึ่ง!',
+  it: '[Esempio / Come fare una domanda] Domanda — Chiedi informazioni sulla cultura o sulla vita quotidiana nel mondo o in un paese specifico!',
+  nl: '[Voorbeeld / Zo stel je een vraag] Vraag — Stel vragen over cultuur of het dagelijks leven wereldwijd of in een specifiek land!',
+  pl: '[Przykład / Jak zadać pytanie] Pytanie — Zapytaj o kulturę lub codzienne życie na świecie albo w konkretnym kraju!',
+  tl: '[Halimbawa / Paano magtanong] Tanong — Magtanong tungkol sa kultura o pang-araw-araw na buhay sa buong mundo o sa isang partikular na bansa!'
+};
+
 function renderQuestionCard(q, options = {}) {
   const tc = COUNTRY_MAP[q.target_country_code];
   const isAuthor = currentUser && q.author_id === currentUser.id;
@@ -9299,7 +9322,7 @@ ${canManageQuestion && !options.homeCard ? `
       </div>
 
       <h4 style="font-size:1.02rem;font-weight:700;cursor:pointer;" onclick="${options.homeCard ? `openHomeQuestionInBoard('${q.id}')` : `toggleQuestionAnswers('${q.id}')`}" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${options.homeCard ? `openHomeQuestionInBoard('${q.id}')` : `toggleQuestionAnswers('${q.id}')`}}">
-        Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
+        Q. ${escapeHtml((isGuide && !dataStore.showOriginSet.has(q.id) && QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] ? QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] : getT(q.id, q.title, q.origin_lang).text))}
         ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">${authorCountry?.flag || '🌍'} ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
 
@@ -11107,7 +11130,7 @@ function updateBoardViewButtons() {
     <form class="edit-question-form" onsubmit="submitEditQuestion(event)">
       <input type="hidden" id="editQuestionId">
 
-      <label style="font-size:0.85rem;font-weight:600;">질문 대상 국가</label>
+      <label style="font-size:0.85rem;font-weight:600;" data-i18n="lblTargetCountry">대상 국가</label>
       <div id="editQuestionTargetCountry" style="width:100%;"></div>
 
       <label style="font-size:0.85rem;font-weight:600;" data-i18n="questionContent">질문 내용</label>
