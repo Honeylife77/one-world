@@ -9149,11 +9149,7 @@ function renderAsk() {
 
   document.getElementById('askGrid').innerHTML =
     dataStore.questions
-      .filter(q =>
-        c === 'ALL' ||
-        q.target_country_code === c ||
-        q.target_country_code === 'ALL'
-      )
+      .filter(q => c === 'ALL' || q.target_country_code === c)
       .map(renderQuestionCard)
       .join('') ||
     `<div class="card">${escapeHtml(ui('emptyQ'))}</div>`;
@@ -9420,6 +9416,7 @@ async function editQuestion(qid) {
   // 수정할 질문 정보 입력
   document.getElementById('editQuestionId').value = qid;
   document.getElementById('editQuestionTitle').value = question.title || '';
+  pickers.editQuestionCountryPicker?.setValue(question.target_country_code || 'ALL', true);
 
   // 기존 사진 불러오기
   editQuestionImages = (question.media_urls || [])
@@ -9515,6 +9512,7 @@ async function submitEditQuestion(e) {
     .from('questions')
     .update({
       title,
+      target_country_code: pickers.editQuestionCountryPicker?.getValue() || 'ALL',
       origin_lang: detectLang(title),
       media_urls
     })
@@ -10687,6 +10685,7 @@ function updateBoardViewButtons() {
       createCountryPicker({ id:'guideCountryPicker', allowAll:true, initialCode:'ALL', onChange: () => renderGuides() });
       createCountryPicker({ id:'askTargetPicker', allowAll:true, initialCode:'ALL' });
       createCountryPicker({ id:'askFilterPicker', allowAll:true, initialCode:'ALL', onChange: () => renderAsk() });
+      createCountryPicker({ id:'editQuestionCountryPicker', allowAll:true, initialCode:'ALL' });
       createCountryPicker({ id:'authCountryPicker', allowAll:false, initialCode:(COUNTRY_MAP[globalCountryFilter] ? globalCountryFilter : 'KR') });
       createCountryPicker({ id:'editCountryPicker', allowAll:false, initialCode:'KR' });
       createCountryPicker({ id:'compCountryPicker', allowAll:false, initialCode:'KR' });
@@ -10790,6 +10789,9 @@ function updateBoardViewButtons() {
 
     <form class="edit-question-form" onsubmit="submitEditQuestion(event)">
       <input type="hidden" id="editQuestionId">
+
+      <label style="font-size:0.85rem;font-weight:600;">질문 대상 국가</label>
+      <div id="editQuestionCountryPicker" style="width:100%;"></div>
 
       <label style="font-size:0.85rem;font-weight:600;" data-i18n="questionContent">질문 내용</label>
       <textarea
