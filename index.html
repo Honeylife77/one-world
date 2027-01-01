@@ -5034,6 +5034,35 @@ for (const [language, label] of Object.entries(UI_QUESTION_BOARD_NAME_20)) {
   Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
 }
 
+
+// Complete translations for commonly visible board controls and help labels (20 languages).
+const UI_COMMON_BOARD_LABELS_20 = {
+  ko:{chkLocalOnly:'현지인 인증 게시글만 보기',lblFollowShort:'팔로잉',phSearchTag:'검색 / #해시태그...',btnAddGood:'+ 따뜻한 소식 쓰기',btnAddSameTime:'+ 지금 내 일상 공유',footerContactAdmin:'✉️ 관리자에게 메일 보내기',scorePostHint:'글 작성 +2점',scoreCommentHint:'댓글 +1점',btnErrorReport:'🐞 오류 보고'},
+  en:{chkLocalOnly:'Verified Locals Only',lblFollowShort:'Following',phSearchTag:'Search / #hashtag...',btnAddGood:'+ Share Good News',btnAddSameTime:'+ Share Now',footerContactAdmin:'✉️ Email the Administrator',scorePostHint:'Post +2 points',scoreCommentHint:'Comment +1 point',btnErrorReport:'🐞 Report a Bug'},
+  ja:{chkLocalOnly:'現地認証済みの投稿のみ',lblFollowShort:'フォロー中',phSearchTag:'検索 / #ハッシュタグ...',btnAddGood:'+ うれしいニュースを共有',btnAddSameTime:'+ 今すぐシェア',footerContactAdmin:'✉️ 管理者にメールを送る',scorePostHint:'投稿 +2ポイント',scoreCommentHint:'コメント +1ポイント',btnErrorReport:'🐞 不具合報告'},
+  zh:{chkLocalOnly:'仅显示已认证当地用户的帖子',lblFollowShort:'关注中',phSearchTag:'搜索 / #话题标签...',btnAddGood:'+ 分享好消息',btnAddSameTime:'+ 立即分享',footerContactAdmin:'✉️ 给管理员发送邮件',scorePostHint:'发帖 +2分',scoreCommentHint:'评论 +1分',btnErrorReport:'🐞 错误报告'},
+  es:{chkLocalOnly:'Solo publicaciones de residentes verificados',lblFollowShort:'Siguiendo',phSearchTag:'Buscar / #hashtag...',btnAddGood:'+ Compartir buenas noticias',btnAddSameTime:'+ Compartir ahora',footerContactAdmin:'✉️ Enviar un correo al administrador',scorePostHint:'Publicar +2 puntos',scoreCommentHint:'Comentar +1 punto',btnErrorReport:'🐞 Informar de un error'},
+  vi:{chkLocalOnly:'Chỉ bài viết từ người dân địa phương đã xác minh',lblFollowShort:'Đang theo dõi',phSearchTag:'Tìm kiếm / #hashtag...',btnAddGood:'+ Chia sẻ tin vui',btnAddSameTime:'+ Chia sẻ ngay',footerContactAdmin:'✉️ Gửi email cho quản trị viên',scorePostHint:'Đăng bài +2 điểm',scoreCommentHint:'Bình luận +1 điểm',btnErrorReport:'🐞 Báo lỗi'},
+  fr:{chkLocalOnly:'Publications des habitants vérifiés uniquement',lblFollowShort:'Abonnements',phSearchTag:'Rechercher / #hashtag...',btnAddGood:'+ Partager une bonne nouvelle',btnAddSameTime:'+ Partager maintenant',footerContactAdmin:'✉️ Envoyer un e-mail à l’administrateur',scorePostHint:'Publication +2 points',scoreCommentHint:'Commentaire +1 point',btnErrorReport:'🐞 Signaler un bug'},
+  de:{chkLocalOnly:'Nur Beiträge verifizierter Einheimischer',lblFollowShort:'Folge ich',phSearchTag:'Suchen / #Hashtag...',btnAddGood:'+ Gute Nachrichten teilen',btnAddSameTime:'+ Jetzt teilen',footerContactAdmin:'✉️ E-Mail an die Administration',scorePostHint:'Beitrag +2 Punkte',scoreCommentHint:'Kommentar +1 Punkt',btnErrorReport:'🐞 Fehler melden'},
+  pt:{chkLocalOnly:'Apenas publicações de moradores verificados',lblFollowShort:'Seguindo',phSearchTag:'Pesquisar / #hashtag...',btnAddGood:'+ Compartilhar boas notícias',btnAddSameTime:'+ Compartilhar agora',footerContactAdmin:'✉️ Enviar e-mail ao administrador',scorePostHint:'Publicação +2 pontos',scoreCommentHint:'Comentário +1 ponto',btnErrorReport:'🐞 Relatar um erro'},
+  hi:{chkLocalOnly:'केवल सत्यापित स्थानीय लोगों की पोस्ट',lblFollowShort:'फ़ॉलो कर रहे हैं',phSearchTag:'खोजें / #हैशटैग...',btnAddGood:'+ अच्छी खबर साझा करें',btnAddSameTime:'+ अभी साझा करें',footerContactAdmin:'✉️ व्यवस्थापक को ईमेल भेजें',scorePostHint:'पोस्ट +2 अंक',scoreCommentHint:'टिप्पणी +1 अंक',btnErrorReport:'🐞 समस्या की रिपोर्ट करें'},
+  ar:{chkLocalOnly:'منشورات السكان المحليين الموثّقين فقط',lblFollowShort:'أتابع',phSearchTag:'بحث / #وسم...',btnAddGood:'+ شارك أخبارًا جيدة',btnAddSameTime:'+ شارك الآن',footerContactAdmin:'✉️ أرسل بريدًا إلكترونيًا إلى المسؤول',scorePostHint:'منشور +2 نقطة',scoreCommentHint:'تعليق +1 نقطة',btnErrorReport:'🐞 الإبلاغ عن خطأ'},
+  ru:{chkLocalOnly:'Только публикации проверенных местных жителей',lblFollowShort:'Подписки',phSearchTag:'Поиск / #хэштег...',btnAddGood:'+ Поделиться хорошими новостями',btnAddSameTime:'+ Поделиться сейчас',footerContactAdmin:'✉️ Написать администратору',scorePostHint:'Публикация +2 балла',scoreCommentHint:'Комментарий +1 балл',btnErrorReport:'🐞 Сообщить об ошибке'},
+  id:{chkLocalOnly:'Hanya postingan warga lokal terverifikasi',lblFollowShort:'Mengikuti',phSearchTag:'Cari / #tagar...',btnAddGood:'+ Bagikan kabar baik',btnAddSameTime:'+ Bagikan sekarang',footerContactAdmin:'✉️ Kirim email kepada administrator',scorePostHint:'Posting +2 poin',scoreCommentHint:'Komentar +1 poin',btnErrorReport:'🐞 Laporkan Bug'},
+  bn:{chkLocalOnly:'শুধু যাচাইকৃত স্থানীয়দের পোস্ট',lblFollowShort:'অনুসরণ করছেন',phSearchTag:'খুঁজুন / #হ্যাশট্যাগ...',btnAddGood:'+ ভালো খবর শেয়ার করুন',btnAddSameTime:'+ এখনই শেয়ার করুন',footerContactAdmin:'✉️ প্রশাসককে ইমেল করুন',scorePostHint:'পোস্ট +২ পয়েন্ট',scoreCommentHint:'মন্তব্য +১ পয়েন্ট',btnErrorReport:'🐞 ত্রুটি জানান'},
+  tr:{chkLocalOnly:'Yalnızca doğrulanmış yerel kullanıcıların gönderileri',lblFollowShort:'Takip ediliyor',phSearchTag:'Ara / #etiket...',btnAddGood:'+ Güzel haber paylaş',btnAddSameTime:'+ Şimdi paylaş',footerContactAdmin:'✉️ Yöneticiye e-posta gönder',scorePostHint:'Gönderi +2 puan',scoreCommentHint:'Yorum +1 puan',btnErrorReport:'🐞 Hata bildir'},
+  th:{chkLocalOnly:'เฉพาะโพสต์จากคนท้องถิ่นที่ยืนยันแล้ว',lblFollowShort:'กำลังติดตาม',phSearchTag:'ค้นหา / #แฮชแท็ก...',btnAddGood:'+ แชร์ข่าวดี',btnAddSameTime:'+ แชร์ตอนนี้',footerContactAdmin:'✉️ ส่งอีเมลถึงผู้ดูแล',scorePostHint:'โพสต์ +2 คะแนน',scoreCommentHint:'ความคิดเห็น +1 คะแนน',btnErrorReport:'🐞 รายงานข้อผิดพลาด'},
+  it:{chkLocalOnly:'Solo post di residenti locali verificati',lblFollowShort:'Seguiti',phSearchTag:'Cerca / #hashtag...',btnAddGood:'+ Condividi una buona notizia',btnAddSameTime:'+ Condividi ora',footerContactAdmin:'✉️ Invia un’e-mail all’amministratore',scorePostHint:'Post +2 punti',scoreCommentHint:'Commento +1 punto',btnErrorReport:'🐞 Segnala un bug'},
+  nl:{chkLocalOnly:'Alleen berichten van geverifieerde inwoners',lblFollowShort:'Volgend',phSearchTag:'Zoeken / #hashtag...',btnAddGood:'+ Goed nieuws delen',btnAddSameTime:'+ Deel nu',footerContactAdmin:'✉️ E-mail de beheerder',scorePostHint:'Bericht +2 punten',scoreCommentHint:'Reactie +1 punt',btnErrorReport:'🐞 Fout melden'},
+  pl:{chkLocalOnly:'Tylko wpisy zweryfikowanych mieszkańców',lblFollowShort:'Obserwujesz',phSearchTag:'Szukaj / #hashtag...',btnAddGood:'+ Udostępnij dobre wiadomości',btnAddSameTime:'+ Udostępnij teraz',footerContactAdmin:'✉️ Wyślij e-mail do administratora',scorePostHint:'Wpis +2 punkty',scoreCommentHint:'Komentarz +1 punkt',btnErrorReport:'🐞 Zgłoś błąd'},
+  tl:{chkLocalOnly:'Mga post lang mula sa beripikadong lokal',lblFollowShort:'Sinusundan',phSearchTag:'Maghanap / #hashtag...',btnAddGood:'+ Magbahagi ng magandang balita',btnAddSameTime:'+ Ibahagi ngayon',footerContactAdmin:'✉️ Mag-email sa administrator',scorePostHint:'Post +2 puntos',scoreCommentHint:'Komento +1 puntos',btnErrorReport:'🐞 Mag-ulat ng Bug'}
+};
+for (const [language, labels] of Object.entries(UI_COMMON_BOARD_LABELS_20)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
+  Object.assign(UI_I18N[language] ||= {}, labels);
+}
+
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
@@ -5078,7 +5107,8 @@ async function translateUiElement(el, lang, kind) {
       return;
     }
   }
-  if (!el.isConnected || (currentProfile?.preferred_lang || initialLang || 'ko') !== lang) return;
+  const activeLanguage = String(currentProfile?.preferred_lang || initialLang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+  if (!el.isConnected || activeLanguage !== lang) return;
   if (kind === 'title') el.title = translated;
   else if (kind === 'placeholder') el.placeholder = translated;
   else el.textContent = translated;
