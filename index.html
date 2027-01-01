@@ -8076,7 +8076,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
       const weatherHtml = post.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">☀️ ${escapeHtml(getT(post.id + '_weather', post.weather_info, 'ko').text)}</div>` : '';
       const commentForm = post.allow_comments ? `
-        <form id="post-detail-comment-form" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${post.id}')">
+        <form id="post-detail-comment-form" class="comment-compose-form" data-compose-media="[]" style="display:none;margin-top:12px;" onsubmit="submitComment(event,'${post.id}')">
           <textarea class="input comment-compose-input" data-comment-input rows="2" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>
           ${renderCommentEmojiTools()}
           <label for="post-detail-comment-photos" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" aria-label="이미지 전송">
@@ -8085,7 +8085,7 @@ function renderCommentsTree(postId, comments) {
           </label>
           <input type="file" id="post-detail-comment-photos" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;">
           <div class="compose-photo-preview" data-compose-photo-preview></div>
-          <div class="comment-compose-actions"><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div>
+          <div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelPostDetailCommentComposer(this)">취소</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div>
         </form>` : '';
       const contentEl = document.getElementById('postBodyModalContent');
       const titleEl = document.getElementById('postBodyModalTitle');
@@ -8105,7 +8105,7 @@ function renderCommentsTree(postId, comments) {
         <div class="post-detail-actions" style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
           <button type="button" class="btn btn-outline btn-sm ${dataStore.myLikes.has(post.id) ? 'active' : ''}" onclick="toggleLike('${post.id}')">♡ 좋아요 ${post.likes_count || 0}</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleBookmark('${post.id}')">🔖 ${escapeHtml(ui('lblBookmark'))}</button>
-          <span class="btn btn-outline btn-sm" aria-label="댓글 수">💬 댓글 ${comments.length}</span>
+          <button type="button" class="btn btn-outline btn-sm" aria-label="댓글 작성" onclick="openPostDetailCommentComposer('${post.id}')">💬 댓글 ${comments.length}</button>
           ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="closeModal('postBodyModal');editPostById('${post.id}')">✏️ ${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="closeModal('postBodyModal');deletePost('${post.id}')">▤ ${escapeHtml(ui('btnDel'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing ? escapeHtml(ui('followingBtn')) : escapeHtml(ui('followBtn'))}</button><button type="button" class="btn btn-outline btn-sm" onclick="reportTarget('post','${post.id}')">🚨 ${'신고'}</button><button type="button" class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫 ${'차단'}</button>`}
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleOrigin('${post.id}')">${escapeHtml(dataStore.showOriginSet.has(post.id) ? ui('transBtn') : ui('originBtn'))}</button>
         </div>
@@ -8116,6 +8116,33 @@ function renderCommentsTree(postId, comments) {
             <div style="margin-top:14px;">${commentForm}</div>
           </section>` : ''}
       `;
+    }
+
+    function openPostDetailCommentComposer(postId) {
+      const form = document.getElementById('post-detail-comment-form');
+      if (!form || !form.closest('#postBodyModalContent')) return;
+      const content = document.getElementById('postBodyModalContent');
+      form.dataset.commentReturnScrollTop = String(content?.scrollTop || 0);
+      form.style.display = 'block';
+      form.querySelector('[data-comment-input]')?.focus();
+    }
+
+    function cancelPostDetailCommentComposer(button) {
+      const form = button?.closest('#post-detail-comment-form');
+      if (!form) return;
+      const content = document.getElementById('postBodyModalContent');
+      const returnScrollTop = Number(form.dataset.commentReturnScrollTop || 0);
+      const input = form.querySelector('[data-comment-input]');
+      if (input) { input.value = ''; input.blur(); }
+      form.__composeFiles = [];
+      form.dataset.composeMedia = '[]';
+      const fileInput = form.querySelector('[data-compose-photo-input]');
+      if (fileInput) fileInput.value = '';
+      renderComposePhotoPreview(form);
+      endCommentCompose(form);
+      form.style.display = 'none';
+      delete form.dataset.commentReturnScrollTop;
+      if (content) content.scrollTop = returnScrollTop;
     }
 
     function openPostBodyPreview(postId) {
