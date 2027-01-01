@@ -8042,7 +8042,7 @@ function renderCommentsTree(postId, comments) {
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
+              ${isMine ? `<button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
           ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form id="post-comment-form-${p.id}" class="comment-compose-form" data-compose-media="[]" style="display:none;" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
@@ -8148,16 +8148,11 @@ function renderVoteCard(v) {
           </button>
 
 ${canManageVote ? `
-  <button class="btn btn-outline btn-sm"
-    style="padding:2px 6px;font-size:0.72rem;white-space:nowrap;"
-    onclick="editVote('${v.id}')">
-    ✏️ ${ui('voteEdit')}
+  <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editVote('${v.id}')" aria-label="${ui('voteEdit')}" title="${ui('voteEdit')}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
   </button>
-
-  <button class="btn btn-danger btn-sm"
-    style="padding:2px 6px;font-size:0.72rem;white-space:nowrap;"
-    onclick="deleteVote('${v.id}')">
-    🗑️ ${ui('voteDelete')}
+  <button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="deleteVote('${v.id}')" aria-label="${ui('voteDelete')}" title="${ui('voteDelete')}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
   </button>
 ` : ''}
 
@@ -8483,14 +8478,11 @@ const questionDate = q.created_at
           </button>
 
 ${canManageQuestion ? `
-  <button class="btn btn-outline btn-sm"
-    onclick="editQuestion('${q.id}')">
-    ${escapeHtml(ui('btnEdit'))}
+  <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editQuestion('${q.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
   </button>
-
-  <button class="btn btn-danger btn-sm"
-    onclick="deleteQuestion('${q.id}')">
-    ${escapeHtml(ui('btnDel'))}
+  <button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="deleteQuestion('${q.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
   </button>
 ` : ''}
 
@@ -8569,14 +8561,11 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
                 ` : ''}
 
                 ${currentUser && a.author_id === currentUser.id ? `
-                  <button class="btn btn-outline btn-sm"
-                    onclick="editAnswer('${a.id}')">
-                    ${escapeHtml(ui('btnEdit'))}
+                  <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editAnswer('${a.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
                   </button>
-
-                  <button class="btn btn-danger btn-sm"
-                    onclick="deleteAnswer('${a.id}')">
-                    ${escapeHtml(ui('btnDel'))}
+                  <button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="deleteAnswer('${a.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>
                   </button>
                 ` : ''}
 
