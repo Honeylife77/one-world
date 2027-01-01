@@ -810,7 +810,15 @@
     .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     /* 모바일 게시글 카드는 여백과 모서리를 정돈하고 댓글 입력은 요청 시에만 노출 */
     @media (max-width: 768px) {
-      .post-card { padding: 18px !important; border-radius: 24px !important; gap: 10px !important; }
+      .post-preview-card { cursor:pointer; padding:16px !important; border-radius:20px !important; gap:8px !important; }
+    .post-preview-card .post-card-body { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; line-clamp:3; overflow:hidden; font-size:.88rem; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
+    .post-preview-card .media-grid, .post-preview-card .comments-box { display:none !important; }
+    .post-detail-modal-box { width:min(760px,calc(100vw - 24px)); max-width:760px; max-height:88vh; overflow-y:auto; }
+    .post-detail-content .post-card { border:0; box-shadow:none; padding:4px 0 12px; cursor:default; }
+    .post-detail-content .post-card-body { display:block; overflow:visible; -webkit-line-clamp:unset; line-clamp:unset; }
+    .post-detail-content .media-grid, .post-detail-content .comments-box { display:block; }
+    @media (max-width:768px) { .post-preview-card { padding:15px !important; border-radius:20px !important; } .post-detail-modal-box { width:calc(100vw - 18px); max-height:90dvh; padding:14px; } .post-detail-content .post-card { padding:2px 0 10px !important; } }
+    .post-card { padding: 18px !important; border-radius: 24px !important; gap: 10px !important; }
       .post-card h4 { font-size: 1.02rem !important; line-height: 1.45; }
       .post-card .comments-box { padding: 0; border: 0; background: transparent; }
       .post-card .post-comment-toggle { align-self: flex-start; }
@@ -1729,6 +1737,12 @@
   </footer>
 
   <!-- Modals -->
+  <div class="modal-bg" id="postDetailModal" onclick="if(event.target===this)closePostDetail()">
+    <div class="modal-box post-detail-modal-box">
+      <div class="modal-head"><h3 data-i18n="boardPost">게시글</h3><button type="button" class="btn btn-sm" onclick="closePostDetail()" aria-label="Close">✕</button></div>
+      <div id="postDetailContent" class="post-detail-content"></div>
+    </div>
+  </div>
   <div class="modal-bg" id="chatOnlineModal" onclick="if(event.target===this)closeModal('chatOnlineModal')">
     <div class="modal-box" style="max-width:440px;width:calc(100% - 28px);max-height: min( min(78vh, 680px), 680px);display:flex;flex-direction:column;">
       <div class="modal-head">
@@ -7761,7 +7775,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass}">
+        <article id="post-${p.id}" class="card post-card post-preview-card ${moodClass}" onclick="openPostDetail('${p.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
@@ -7772,7 +7786,7 @@ function renderCommentsTree(postId, comments) {
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
           ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
-          <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
+          <div class="post-card-body">${renderRichBody(tb.text)}</div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
@@ -7791,6 +7805,18 @@ function renderCommentsTree(postId, comments) {
         </article>
       `;
     }
+
+    function openPostDetail(id, openComment = false) {
+      const post = dataStore.posts.find(item => String(item.id) === String(id));
+      const box = document.getElementById('postDetailContent');
+      if (!post || !box) return;
+      box.innerHTML = renderPostCard(post);
+      const card = box.querySelector('.post-card');
+      if (card) { card.id = 'post-detail-' + id; card.classList.remove('post-preview-card'); card.classList.add('post-detail-card'); card.removeAttribute('onclick'); }
+      openModal('postDetailModal');
+      if (openComment && post.allow_comments) { const toggle = card?.querySelector('.post-comment-toggle'); if (toggle) togglePostCommentInput(toggle, id); setTimeout(() => card?.querySelector('[data-comment-input]')?.focus(), 180); }
+    }
+    function closePostDetail() { closeModal('postDetailModal'); const box = document.getElementById('postDetailContent'); if (box) box.innerHTML = ''; }
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
