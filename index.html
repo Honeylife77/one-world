@@ -522,23 +522,19 @@
 /* 카드형 상태표시줄의 카테고리와 날씨 배지를 내용 너비만큼만 배치 */
 #sameTimeGrid.board-view-card .post-card > div:first-child {
   justify-content: flex-start !important;
-  flex-wrap: nowrap !important;
+  flex-wrap: wrap !important;
   min-width: 0;
 }
 #sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child {
   display: flex;
-  flex-wrap: nowrap !important;
+  flex-wrap: wrap !important;
   align-items: center;
   gap: 5px;
-  width: max-content;
+  width: auto;
   max-width: 100%;
   min-width: 0;
   flex: 0 1 auto;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-#sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child::-webkit-scrollbar {
-  display: none;
+  overflow: visible;
 }
 #sameTimeGrid.board-view-card .post-card > div:first-child .badge,
 #sameTimeGrid.board-view-card .post-card > div:first-child .btn,
@@ -8439,7 +8435,7 @@ function renderCommentsTree(postId, comments) {
       const sameTimeMode = p.service_type === 'same_time' ? getBoardViewMode('same_time') : '';
       const sameTimeCardView = sameTimeMode === 'card' && !options.showCommentBodies;
       const sameTimeCompactView = sameTimeMode === 'compact' && !options.showCommentBodies;
-      const sameTimeInlineStatus = sameTimeCardView || sameTimeCompactView;
+      const sameTimeInlineStatus = sameTimeCardView || sameTimeCompactView || sameTimeMode === 'list';
       const weatherHtml = p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : '';
       const sameTimeOriginHtml = `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>`;
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
