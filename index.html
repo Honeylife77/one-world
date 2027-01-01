@@ -7532,7 +7532,22 @@ function insertCommentEmoji(button, emoji) {
 
 function togglePostCommentInput(button, postId) {
   if (!currentUser) return openAuthModal();
-  // 목록의 댓글 버튼은 항상 상세 게시글 화면을 열고 댓글 입력창까지 한 번에 표시합니다.
+  const detailCard = button?.closest('#postDetailContent .post-detail-card');
+  if (detailCard) {
+    // 상세 화면 안에서는 상세 화면을 유지한 채 댓글 입력창만 엽니다.
+    detailCard.dataset.commentReturnToList = 'false';
+    const commentsBox = detailCard.querySelector('.comments-box');
+    const form = commentsBox?.querySelector(':scope > .comment-compose-form');
+    if (!form || !commentsBox) return;
+    window.openCommentInputs = window.openCommentInputs || new Set();
+    window.openCommentInputs.add(String(postId));
+    commentsBox.style.display = 'grid';
+    form.style.display = 'grid';
+    beginCommentCompose(form.querySelector('[data-comment-input]'));
+    form.querySelector('[data-comment-input]')?.focus();
+    return;
+  }
+  // 목록에서 댓글 버튼을 누르면 상세 화면과 입력창을 함께 엽니다.
   openPostDetail(String(postId), true);
 }
 
@@ -7564,8 +7579,9 @@ function cancelCommentCompose(button) {
     commentsBox.style.display = 'none';
     commentsBox.setAttribute('data-compose-empty-hidden','true');
   }
-  // 상세 게시글에서 댓글 작성을 취소하면 상세 화면을 닫고 게시판 목록으로 복귀합니다.
-  if (card?.closest('#postDetailContent')) {
+  // 목록의 댓글 버튼으로 진입한 경우에만 취소 시 목록으로 복귀합니다.
+  // 게시글 본문에서 연 상세 화면은 댓글을 취소해도 그대로 유지합니다.
+  if (card?.closest('#postDetailContent') && card.dataset.commentReturnToList === 'true') {
     closePostDetail();
   }
 }
@@ -7865,7 +7881,7 @@ function renderCommentsTree(postId, comments) {
       if (!post || !box) return;
       box.innerHTML = renderPostCard(post);
       const card = box.querySelector('.post-card');
-      if (card) { card.id = 'post-detail-' + id; card.classList.remove('post-preview-card'); card.classList.add('post-detail-card'); card.removeAttribute('onclick'); }
+      if (card) { card.id = 'post-detail-' + id; card.classList.remove('post-preview-card'); card.classList.add('post-detail-card'); card.dataset.commentReturnToList = openComment ? 'true' : 'false'; card.removeAttribute('onclick'); }
       openModal('postDetailModal');
       if (openComment && post.allow_comments) { if (!currentUser) { openAuthModal(); return; } const form = card?.querySelector('.comments-box > .comment-compose-form'); if (form) { window.openCommentInputs = window.openCommentInputs || new Set(); window.openCommentInputs.add(id); form.style.display = 'grid'; beginCommentCompose(form.querySelector('[data-comment-input]')); setTimeout(() => form.querySelector('[data-comment-input]')?.focus(), 180); } }
     }
