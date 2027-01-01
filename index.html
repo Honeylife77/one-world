@@ -8836,6 +8836,20 @@ function renderCommentsTree(postId, comments) {
       openModal('postBodyModal');
     }
 
+    // 게시글 본문 클릭은 카드 렌더링 방식과 관계없이 공통 위임 이벤트로 처리합니다.
+    document.addEventListener('click', function(event) {
+      const preview = event.target.closest('.post-list-preview[data-post-preview-id]');
+      if (!preview) return;
+      handlePostPreviewClick(preview.dataset.postPreviewId, preview.dataset.postPreviewHome === '1');
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const preview = event.target.closest('.post-list-preview[data-post-preview-id]');
+      if (!preview) return;
+      event.preventDefault();
+      handlePostPreviewClick(preview.dataset.postPreviewId, preview.dataset.postPreviewHome === '1');
+    });
+
     function renderPostCard(p, options = {}) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       const postDisplayDate = p.updated_at || p.created_at;
@@ -8903,7 +8917,7 @@ function renderCommentsTree(postId, comments) {
           ${sameTimeDateBelow && postDisplayDateText ? `<div class="post-date-label same-time-date-below" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#64748b" stroke-width="1.4"/><path d="M10 5.5V10l3 2" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> ${p.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(postDisplayDateText)}</div>` : ''}
           ${p.service_type === 'same_time' && sameTimeMode !== 'list' && !sameTimeInlineStatus && !detailStatusInline ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${weatherHtml}${sameTimeOriginHtml}</div>` : ''}
           ${p.service_type !== 'same_time' && !detailStatusInline ? weatherHtml : ''}
-          <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
+          <div class="post-list-preview" role="button" tabindex="0" data-post-preview-id="${escapeHtml(String(p.id))}" data-post-preview-home="${options.homeCard ? '1' : '0'}" aria-label="게시글 전체 내용 보기">
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           </div>
