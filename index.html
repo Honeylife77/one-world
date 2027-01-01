@@ -718,35 +718,20 @@
 }
 
 
-/* 목록형 게시글 미리보기: 제목 포함 최대 두 줄 */
-#talkGrid.board-view-list .post-list-preview,
-#countryGrid.board-view-list .post-list-preview,
-#askGrid.board-view-list .post-list-preview,
-#voteGrid.board-view-list .post-list-preview,
-#sameTimeGrid.board-view-list .post-list-preview,
-#goodGrid.board-view-list .post-list-preview {
+/* 모든 보기 방식과 게시판에서 제목·본문을 합쳐 최대 두 줄 표시 */
+.post-card .post-list-preview {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
 }
-#talkGrid.board-view-list .post-list-preview h4,
-#countryGrid.board-view-list .post-list-preview h4,
-#askGrid.board-view-list .post-list-preview h4,
-#voteGrid.board-view-list .post-list-preview h4,
-#sameTimeGrid.board-view-list .post-list-preview h4,
-#goodGrid.board-view-list .post-list-preview h4 {
+.post-card .post-list-preview h4 {
   display: inline;
   margin: 0;
   font-size: 0.92rem !important;
 }
-#talkGrid.board-view-list .post-list-preview > div,
-#countryGrid.board-view-list .post-list-preview > div,
-#askGrid.board-view-list .post-list-preview > div,
-#voteGrid.board-view-list .post-list-preview > div,
-#sameTimeGrid.board-view-list .post-list-preview > div,
-#goodGrid.board-view-list .post-list-preview > div {
+.post-card .post-list-preview > div {
   display: inline;
   font-size: 0.88rem !important;
 }
