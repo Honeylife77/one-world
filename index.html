@@ -7941,7 +7941,7 @@ function renderCommentsTree(postId, comments) {
           </div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
-          ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
+          ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id + '_h_' + i, h, detectLang(h)); return `<span class="hashtag" onclick="event.stopPropagation();searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" data-post-action="like" class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡ <span class="post-action-label">좋아요</span></button>
@@ -7974,7 +7974,7 @@ function renderCommentsTree(postId, comments) {
     function togglePostOrigin(id) {
       const post = dataStore.posts.find(item => String(item.id) === String(id));
       if (!post) return;
-      const keys = [id + '_t', id + '_b'];
+      const keys = [id + '_t', id + '_b', ...(post.hashtags || []).map((_, index) => id + '_h_' + index)];
       const showTranslation = keys.some(key => dataStore.showOriginSet.has(key));
       keys.forEach(key => showTranslation ? dataStore.showOriginSet.delete(key) : dataStore.showOriginSet.add(key));
 
