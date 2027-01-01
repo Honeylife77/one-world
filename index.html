@@ -808,6 +808,14 @@
     .media-grid img, .media-grid video { width: 100%; max-height: 210px; object-fit: cover; border-radius: 12px; }
     .hashtag { color: var(--primary); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-right: 6px; }
     .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    /* 모바일 게시글 카드는 여백과 모서리를 정돈하고 댓글 입력은 요청 시에만 노출 */
+    @media (max-width: 768px) {
+      .post-card { padding: 18px !important; border-radius: 24px !important; gap: 10px !important; }
+      .post-card h4 { font-size: 1.02rem !important; line-height: 1.45; }
+      .post-card .comments-box { padding: 0; border: 0; background: transparent; }
+      .post-card .post-comment-toggle { align-self: flex-start; }
+      .post-card .comment-compose-form[style*="display:none"] { display: none !important; }
+    }
 
     .vote-opt { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; overflow: hidden; background: var(--surface-2); margin-top: 8px; }
     .vote-opt.voted { border-color: var(--primary); }
@@ -7474,6 +7482,24 @@ function insertCommentEmoji(button, emoji) {
   beginCommentCompose(input);
 }
 
+function togglePostCommentInput(button, postId) {
+  if (!currentUser) return openAuthModal();
+  window.openCommentInputs = window.openCommentInputs || new Set();
+  const form = button?.closest('.comments-box')?.querySelector(':scope > .comment-compose-form');
+  if (!form) return;
+  if (window.openCommentInputs.has(postId)) {
+    window.openCommentInputs.delete(postId);
+    form.style.display = 'none';
+    form.querySelector('[data-comment-input]')?.blur();
+    endCommentCompose(form);
+  } else {
+    window.openCommentInputs.add(postId);
+    form.style.display = 'grid';
+    beginCommentCompose(form.querySelector('[data-comment-input]'));
+    form.querySelector('[data-comment-input]')?.focus();
+  }
+}
+
 function cancelCommentCompose(button) {
   const form = button?.closest('form');
   const postId = form?.closest('.post-card')?.id?.replace('post-', '');
@@ -7761,7 +7787,7 @@ function renderCommentsTree(postId, comments) {
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
-          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="${comments.some(c => c.id === editingCommentId) ? 'display:none;' : ''}" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
+          ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<button type="button" class="btn btn-outline btn-sm post-comment-toggle" onclick="togglePostCommentInput(this,'${p.id}')">💬 ${comments.length}</button><form class="comment-compose-form" data-compose-media="[]" style="display:${comments.some(c => c.id === editingCommentId) || window.openCommentInputs?.has(p.id) ? 'grid' : 'none'};" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
     }
