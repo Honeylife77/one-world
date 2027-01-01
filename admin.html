@@ -1473,7 +1473,9 @@ async function admDeletePost(id) {
     if (remaining) throw new Error('게시물이 아직 남아 있습니다. 삭제 권한을 확인해 주세요.');
 
     allPosts = allPosts.filter(post => post.id !== id);
+    allErrorReports = allErrorReports.filter(post => post.id !== id);
     renderAdmPosts();
+    renderAdmErrorPosts();
     document.getElementById('admPosts').textContent = allPosts.length;
     alert('게시물이 삭제되었습니다.');
 
@@ -1505,7 +1507,7 @@ function admDetectLang(text) {
 
 // 관리자 게시물 수정
 async function admEditPost(id) {
-  const post = allPosts.find(p => p.id === id);
+  const post = allPosts.find(p => p.id === id) || allErrorReports.find(p => p.id === id);
 
   if (!post) {
     return alert('게시물을 찾을 수 없습니다.');
@@ -1550,7 +1552,7 @@ async function admEditPost(id) {
 
 // 관리자 게시물 바로가기
 function admOpenPost(id) {
-  const post = allPosts.find(p => p.id === id);
+  const post = allPosts.find(p => p.id === id) || allErrorReports.find(p => p.id === id);
   if (!post) return alert('게시물을 찾을 수 없습니다.');
 
   const url = new URL('./index.html', location.href);
@@ -2079,6 +2081,7 @@ function openAdmTab(name, btn) {
   btn.classList.add('active');
   document.getElementById('tab-' + name).classList.add('active');
 
+  if (name === 'error-posts') renderAdmErrorPosts();
   if (name === 'members') {
     admLoadMembers();
   }
