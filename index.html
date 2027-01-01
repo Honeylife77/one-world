@@ -1707,19 +1707,10 @@
 #postBodyModalContent .good-thing-detail .post-origin-action > button {
   margin-top: 2px;
 }
-#postBodyModalContent .good-thing-detail > div:first-child > div:first-child {
-  flex-wrap: nowrap !important;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  white-space: nowrap;
-  scrollbar-width: none;
-}
-#postBodyModalContent .good-thing-detail > div:first-child > div:first-child::-webkit-scrollbar {
-  display: none;
-}
-#postBodyModalContent .good-thing-detail > div:first-child > div:first-child > * {
-  flex: 0 0 auto;
+/* 자유게시판의 작성 안내 게시글 팝업에서만 원문 보기 버튼을 아래로 정렬 */
+#postBodyModalContent .guide-post-detail .post-origin-action {
+  display: inline-flex;
+  margin-top: 6px;
 }
 </style>
 </head>
@@ -8685,7 +8676,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''} ${options.showCommentBodies && p.service_type === 'my_country' ? 'country-post-detail' : ''}">
+        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''} ${options.showCommentBodies && isGuide ? 'guide-post-detail' : ''} ${options.showCommentBodies && p.service_type === 'my_country' ? 'country-post-detail' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="same-time-author-verification">
