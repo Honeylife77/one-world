@@ -8657,7 +8657,7 @@ function renderCommentsTree(postId, comments) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       const postDisplayDate = p.updated_at || p.created_at;
       const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
-      const sameTimeDateBelow = p.service_type === 'same_time' && !options.showCommentBodies && ['card','compact'].includes(getBoardViewMode('same_time'));
+      const sameTimeDateBelow = p.service_type === 'same_time' && (options.showCommentBodies || ['card','compact'].includes(getBoardViewMode('same_time')));
       const detailStatusInline = !!options.showCommentBodies && ['good_thing','same_time'].includes(p.service_type);
       if (dataStore.blockedUsers.has(authorName)) return '';
       const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
