@@ -1172,6 +1172,29 @@
     #postBodyModalContent .post-card .post-list-preview { display: block !important; overflow: visible !important; -webkit-line-clamp: unset !important; line-clamp: unset !important; }
     #postBodyModalContent .post-card .post-list-preview h4,
     #postBodyModalContent .post-card .post-list-preview > div { display: block !important; }
+    /* 게시글 상세 팝업 전용: 본문 제목 중복 제거 및 반응 버튼 라벨 표시 */
+    #postBodyModalContent .post-card .post-list-preview h4 { display: none !important; }
+    #postBodyModalContent .post-card .post-reaction-btn {
+      width: auto !important;
+      min-width: 0;
+      min-height: 34px;
+      padding: 5px 12px !important;
+      gap: 6px;
+      border: 1px solid var(--border) !important;
+      border-radius: 999px !important;
+      background: var(--surface-2);
+    }
+    #postBodyModalContent .post-card .post-reaction-btn::after {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    #postBodyModalContent .post-card .like-action::after { content: "좋아요"; }
+    #postBodyModalContent .post-card .bookmark-action::after { content: "북마크"; }
+    #postBodyModalContent .post-card .post-reaction-btn.is-active {
+      border-color: #eab308 !important;
+      background: rgba(234, 179, 8, 0.10);
+    }
     #postBodyModalContent .post-card .comment-compose-form .board-photo-btn { display: inline-flex !important; }
     .board-photo-btn > .chat-photo-camera-icon { display: block !important; width: 25px !important; height: 25px !important; margin: 0 !important; padding: 0 !important; pointer-events: none; }
     .chat-input-row .chat-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 48px; width: 48px; min-width: 48px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; text-align: center; border-radius: 12px !important; font-size: 1.65rem !important; line-height: 1; }
