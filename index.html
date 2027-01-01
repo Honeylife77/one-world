@@ -5076,8 +5076,10 @@ for (const [language, labels] of Object.entries(UI_COMMON_BOARD_LABELS_20)) {
   Object.assign(UI_I18N[language] ||= {}, labels);
 }
 
+let activeUiLanguage = initialLang;
+
 function ui(key) {
-      const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
+      const selectedLang = String(activeUiLanguage || currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
       const baseLang = selectedLang.split(/[-_]/)[0];
       const lang = baseLang === 'in' ? 'id' : baseLang === 'sa' ? 'ar' :
@@ -5158,6 +5160,8 @@ function translateMissingUi(lang, root = document) {
 
 function applyUiLanguage(lang) {
   lang = normalizeUiLanguageCode(lang);
+  activeUiLanguage = lang;
+  if (currentProfile) currentProfile.preferred_lang = lang;
   document.documentElement.lang = lang;
   // 아랍어 텍스트만 RTL로 표시하고 페이지 전체 레이아웃은 LTR로 유지합니다.
   document.documentElement.dir = 'ltr';
@@ -6653,7 +6657,7 @@ async function deleteChatMessage(id) {
       return pickers[id];
     }
 
-    function detectLang(text) {
+    function detectLang(text, fallbackLanguage = currentProfile?.preferred_lang || 'en') {
       if (/[가-힣]/.test(text)) return 'ko';
       if (/[ぁ-んァ-ヶ]/.test(text)) return 'ja';
       if (/[\u4e00-\u9fff]/.test(text)) return 'zh';
@@ -6668,7 +6672,7 @@ async function deleteChatMessage(id) {
       if (/[áéíóúñ¿¡]/i.test(text)) return 'es';
       if (/[àâçéèêëîïôûùüÿœ]/i.test(text)) return 'fr';
       // 라틴 문자만으로는 영어/기타 언어를 구분하기 어려우므로 작성자의 언어 설정을 사용
-      const preferred = String(currentProfile?.preferred_lang || 'en').toLowerCase();
+      const preferred = String(fallbackLanguage || 'en').trim().toLowerCase().split(/[-_]/)[0];
       return SUPPORTED_LANGS.includes(preferred) ? preferred : 'en';
     }
 
@@ -9960,6 +9964,10 @@ async function loadWorldConversation() {
   if(!sb||!currentUser||!worldMessageState.peerId)return;
   const peer=worldMessageState.peer;
   const pid=worldMessageState.peerId;
+  if (peer && !peer.preferred_lang) {
+    const {data: peerLanguageProfile} = await sb.from('profiles').select('preferred_lang').eq('id', pid).maybeSingle();
+    peer.preferred_lang = peerLanguageProfile?.preferred_lang || 'en';
+  }
   const header=document.getElementById('wmConversationHeader');
   const list=document.getElementById('wmMessageList');
   if(header){
@@ -9984,8 +9992,8 @@ async function loadWorldConversation() {
       if(!translated && !dataStore.failedTransSet.has(transKey) && !mine && peer?.nickname==='Honeylife') {
         queueWelcomeMessageTranslation(m,targetLang,transKey);
       }
-      if(!translated && !dataStore.failedTransSet.has(transKey) && peer?.nickname!=='Honeylife' && m.body.length<=500 && detectLang(m.body)!==targetLang) queueTranslate(m.body,detectLang(m.body),targetLang,transKey);
-      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.82rem;">'+escapeHtml(translated)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget(\'message\',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
+      if(!translated && !dataStore.failedTransSet.has(transKey) && peer?.nickname!=='Honeylife' && m.body.length<=500 && detectLang(m.body, peer?.preferred_lang || 'en')!==targetLang) queueTranslate(m.body,detectLang(m.body, peer?.preferred_lang || 'en'),targetLang,transKey);
+      return '<div class="wm-bubble '+(mine?'mine':'')+'"><div>'+escapeHtml(translated || m.body)+'</div>'+(translated?'<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);">📄 '+escapeHtml(ui('chatOrigin'))+': '+escapeHtml(m.body)+'</div>':'')+'<span class="wm-bubble-meta">'+time+(mine?(m.read_at?' · 읽음':' · 전송됨'):'')+' <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="reportTarget(\'message\',\''+m.id+'\')">신고</button> <button type="button" style="border:0;background:none;color:inherit;cursor:pointer;" onclick="deleteWorldMessage(\''+m.id+'\')">삭제</button></span></div>';
     }).join('')||'<div class="wm-empty">첫 쪽지를 보내 대화를 시작해 보세요.</div>';
     list.scrollTop=list.scrollHeight;
   }
