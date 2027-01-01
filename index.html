@@ -434,6 +434,25 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
+#voteGrid.board-view-list .vote-list-title {
+  cursor: pointer;
+  margin: 8px 0 0;
+}
+#voteGrid.board-view-list .vote-list-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+#voteGrid.board-view-list .vote-list-details[hidden] {
+  display: none !important;
+}
+#voteGrid.board-view-list .vote-list-details:not([hidden]) {
+  margin-top: 12px;
+}
 
 #voteGrid.board-view-list > * {
   padding: 18px;
@@ -8487,6 +8506,7 @@ function renderCommentsTree(postId, comments) {
 
 function renderVoteCard(v, options = {}) {
   const opts = v.vote_options || [];
+  const listView = options.listView === true;
   const total = opts.reduce((s, o) => s + (o.votes_count || 0), 0);
   const myOpt = dataStore.myVoteRecords[v.id];
   const expired = v.ends_at && new Date(v.ends_at) < new Date();
@@ -8503,14 +8523,13 @@ function renderVoteCard(v, options = {}) {
         </span>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
-          
-          <button class="btn btn-outline btn-sm"
+          ${listView ? '' : `<button class="btn btn-outline btn-sm"
             style="padding:2px 8px;"
             onclick="toggleOrigin('${v.id}')">
             ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
-          </button>
+          </button>`}
 
-${canManageVote && !options.homeCard ? `
+${canManageVote && !options.homeCard && !listView ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editVote('${v.id}')" aria-label="${ui('voteEdit')}" title="${ui('voteEdit')}">
     ✏️
   </button>
@@ -8522,15 +8541,16 @@ ${canManageVote && !options.homeCard ? `
         </div>
       </div>
 
-      <h4 style="font-size:1.02rem;font-weight:700;${options.homeCard ? 'cursor:pointer;' : ''}" ${options.homeCard ? `onclick="openHomeVoteInBoard('${v.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHomeVoteInBoard('${v.id}');}"` : ''}>
+      <h4 class="${listView ? 'vote-list-title' : ''}" style="font-size:1.02rem;font-weight:700;${options.homeCard || listView ? 'cursor:pointer;' : ''}" ${listView ? `onclick="toggleVoteDetails('${v.id}')"` : options.homeCard ? `onclick="openHomeVoteInBoard('${v.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHomeVoteInBoard('${v.id}');}"` : ''}>
         ${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}
+        ${listView ? `<span class="vote-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ${isLocallyVerified(v.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}</span>` : ''}
       </h4>
-      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
+      ${listView ? '' : `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
         <span>${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')}</span>
         ${isLocallyVerified(v.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
-      </div>
+      </div>`}
 
-      <div>
+      <div class="${listView ? 'vote-list-details' : ''}" ${listView ? 'hidden' : ''}>
         ${opts.map(o => {
           const pct = total
             ? Math.round(((o.votes_count || 0) / total) * 100)
@@ -8554,10 +8574,19 @@ ${canManageVote && !options.homeCard ? `
   `;
 }
 
+function toggleVoteDetails(voteId) {
+  const card = document.querySelector(`#voteGrid [data-vote-id="${voteId}"]`);
+  if (!card) return;
+  const details = card.querySelector('.vote-list-details');
+  if (!details) return;
+  details.hidden = !details.hidden;
+  card.classList.toggle('vote-list-expanded', !details.hidden);
+}
+
 function renderVotes() {
   document.getElementById('voteGrid').innerHTML =
     dataStore.votes
-      .map(renderVoteCard)
+      .map(v => renderVoteCard(v, { listView: getBoardViewMode('vote') === 'list' }))
       .join('') ||
     `<div class="card">${escapeHtml(ui('emptyV'))}</div>`;
 
