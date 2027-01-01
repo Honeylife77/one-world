@@ -1374,10 +1374,6 @@ function renderAdmQuestions() {
         <td>${esc(item.target_country_code || 'ALL')}</td>
         <td>
           <strong>${esc(item.title || '(제목 없음)')}</strong>
-          <details style="margin-top:5px;">
-            <summary style="cursor:pointer;color:#93c5fd;font-size:.8rem;">질문 내용 보기</summary>
-            <div style="white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;padding:8px 0;font-size:.85rem;">${esc(item.body || item.title || '')}</div>
-          </details>
         </td>
         <td>${answerCount}개</td>
         <td>${esc(item.profiles?.nickname || '-')}</td>
