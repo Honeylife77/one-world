@@ -2270,6 +2270,7 @@
     </button>
   </div>
 
+  <p data-i18n="sameTimeTimezoneNotice" style="margin:8px 0 10px;font-size:0.82rem;color:var(--muted);">게시글의 날짜와 시간은 작성자가 선택한 국가의 현지 시간으로 표시됩니다.</p>
   <button class="btn btn-primary btn-sm" onclick="openComposer('same_time')" data-i18n="btnAddSameTime">+ 지금 내 일상 공유</button>
 </div>
       <div class="toolbar"><label><input type="checkbox" id="sameLocalOnly" onchange="renderSameTime()" /> ✓ <span data-i18n="chkLocalOnly">현지인 인증 게시글만 보기</span></label><label><input type="checkbox" id="sameBookmarkOnly" onchange="renderSameTime()" /> 🔖 <span data-i18n="lblBookmark">북마크</span></label><label><input type="checkbox" id="sameFollowOnly" onchange="renderSameTime()" /> ⭐ <span data-i18n="lblFollowShort">팔로잉</span></label><input id="sameSearch" class="input" style="max-width:240px;" data-i18n-ph="phSearchTag" placeholder="검색 / #해시태그..." oninput="renderSameTime()" /></div>
@@ -5631,6 +5632,34 @@ Object.entries(UI_DATE_LABEL_I18N).forEach(([language, label]) => {
   UI_EXTRA_I18N[language].lastEdited = label;
 });
 
+const UI_SAME_TIME_NOTICE_I18N = {
+  ko:'게시글의 날짜와 시간은 작성자가 선택한 국가의 현지 시간으로 표시됩니다.',
+  en:'Post dates and times are shown in the local time of the country selected by the author.',
+  ja:'投稿日時は、投稿者が選択した国の現地時間で表示されます。',
+  zh:'帖子日期和时间将按照作者所选国家的当地时间显示。',
+  es:'La fecha y la hora de las publicaciones se muestran según la hora local del país elegido por el autor.',
+  vi:'Ngày và giờ bài đăng được hiển thị theo giờ địa phương của quốc gia mà tác giả đã chọn.',
+  fr:'La date et l’heure des publications sont affichées selon l’heure locale du pays choisi par l’auteur.',
+  de:'Datum und Uhrzeit eines Beitrags werden in der Ortszeit des vom Autor ausgewählten Landes angezeigt.',
+  pt:'A data e a hora das publicações são exibidas de acordo com o horário local do país escolhido pelo autor.',
+  hi:'पोस्ट की तारीख और समय लेखक द्वारा चुने गए देश के स्थानीय समय के अनुसार दिखाए जाते हैं।',
+  ar:'يتم عرض تاريخ ووقت المنشور وفقًا للتوقيت المحلي للبلد الذي اختاره الكاتب.',
+  ru:'Дата и время публикации отображаются по местному времени страны, выбранной автором.',
+  id:'Tanggal dan waktu posting ditampilkan sesuai waktu setempat negara yang dipilih penulis.',
+  bn:'পোস্টের তারিখ ও সময় লেখকের নির্বাচিত দেশের স্থানীয় সময় অনুযায়ী দেখানো হয়।',
+  tr:'Gönderilerin tarih ve saati, yazarın seçtiği ülkenin yerel saatine göre gösterilir.',
+  th:'วันที่และเวลาของโพสต์จะแสดงตามเวลาท้องถิ่นของประเทศที่ผู้เขียนเลือก',
+  it:'La data e l’ora dei post vengono mostrate secondo l’ora locale del Paese scelto dall’autore.',
+  nl:'De datum en tijd van berichten worden weergegeven volgens de lokale tijd van het land dat de auteur heeft gekozen.',
+  pl:'Data i godzina wpisu są wyświetlane według czasu lokalnego kraju wybranego przez autora.',
+  tl:'Ipinapakita ang petsa at oras ng post ayon sa lokal na oras ng bansang pinili ng may-akda.'
+};
+Object.entries(UI_SAME_TIME_NOTICE_I18N).forEach(([language, label]) => {
+  UI_EXTRA_I18N[language] ||= {};
+  UI_EXTRA_I18N[language].sameTimeTimezoneNotice = label;
+});
+
+
 
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
@@ -8601,7 +8630,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }))}</div>` : ''}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(p.service_type === 'same_time' && COUNTRY_MAP[c.author_country_code]?.tz ? { timeZone:COUNTRY_MAP[c.author_country_code].tz } : {}) }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
@@ -8708,7 +8737,8 @@ function renderCommentsTree(postId, comments) {
     function renderPostCard(p, options = {}) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       const postDisplayDate = p.updated_at || p.created_at;
-      const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }) : '';
+      const postDateTimeZone = p.service_type === 'same_time' ? COUNTRY_MAP[p.author_country_code]?.tz : undefined;
+      const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(postDateTimeZone ? { timeZone:postDateTimeZone } : {}) }) : '';
       const sameTimeDateBelow = p.service_type === 'same_time' && !options.showCommentBodies && ['card','compact'].includes(getBoardViewMode('same_time'));
       const detailStatusInline = !!options.showCommentBodies && ['good_thing','same_time'].includes(p.service_type);
       if (dataStore.blockedUsers.has(authorName)) return '';
