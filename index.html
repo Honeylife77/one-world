@@ -9452,6 +9452,11 @@ async function editQuestion(qid) {
   // 수정할 질문 정보 입력
   document.getElementById('editQuestionId').value = qid;
   document.getElementById('editQuestionTitle').value = question.title || '';
+
+  // 질문 수정 모달은 스크립트 실행 이후 DOM에 추가되므로, 열 때 국가 선택기를 초기화합니다.
+  if (!pickers.editQuestionTargetCountry) {
+    createCountryPicker({ id:'editQuestionTargetCountry', allowAll:true, initialCode:'ALL' });
+  }
   pickers.editQuestionTargetCountry?.setValue(
     question.target_country_code && COUNTRY_MAP[question.target_country_code] ? question.target_country_code : 'ALL',
     true
