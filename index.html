@@ -574,30 +574,40 @@
   flex: 0 0 auto;
 }
 
-/* 간편형 상태표시줄은 작성자·카테고리·날씨·원문보기를 한 줄로 유지 */
+/* 간편형 상태표시줄은 긴 외국어도 카드 너비 안에서 줄바꿈하여 전체 표시 */
 #sameTimeGrid.board-view-compact .post-card > div:first-child {
+  display: flex;
   justify-content: flex-start !important;
-  flex-wrap: nowrap !important;
+  align-items: flex-start;
+  flex-wrap: wrap !important;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  box-sizing: border-box;
 }
 #sameTimeGrid.board-view-compact .post-card > div:first-child > div:first-child {
   display: flex;
-  flex-wrap: nowrap !important;
+  flex: 1 1 100%;
+  flex-wrap: wrap !important;
   align-items: center;
   gap: 5px;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-#sameTimeGrid.board-view-compact .post-card > div:first-child > div:first-child::-webkit-scrollbar {
-  display: none;
+  box-sizing: border-box;
+  overflow: visible;
 }
 #sameTimeGrid.board-view-compact .post-card > div:first-child .badge,
 #sameTimeGrid.board-view-compact .post-card > div:first-child .btn,
-#sameTimeGrid.board-view-compact .post-card > div:first-child .list-comment-count {
-  flex: 0 0 auto;
+#sameTimeGrid.board-view-compact .post-card > div:first-child .list-comment-count,
+#sameTimeGrid.board-view-compact .post-card > div:first-child .post-origin-action,
+#sameTimeGrid.board-view-compact .post-card > div:first-child .post-date-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
 }
 
 /* 갤러리형 */
