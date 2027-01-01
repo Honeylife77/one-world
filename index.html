@@ -1727,6 +1727,12 @@
   width: auto;
 }
 #postBodyModalContent .detail-status-row .post-origin-action > button { margin-top: 0; }
+/* 지금 이 순간은 운영자 가이드 게시글이어도 원문 보기 버튼을 날씨와 같은 행에 유지 */
+#postBodyModalContent .same-time-detail .post-origin-action {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  margin-top: 0 !important;
+}
 /* 자유게시판의 작성 안내 게시글 팝업에서만 원문 보기 버튼을 아래로 정렬 */
 #postBodyModalContent .guide-post-detail .post-origin-action {
   display: inline-flex;
@@ -8711,11 +8717,13 @@ function renderCommentsTree(postId, comments) {
                   ${isGuide ? `<span class="badge badge-amber guide-status-badge">${escapeHtml(ui('guideBadge'))}</span>` : ''}
                   ${p.category ? `<span class="badge badge-blue category-status-badge">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
                 </div>
-                ${p.service_type === 'same_time' ? `<div class="detail-status-row detail-status-secondary">${weatherHtml}</div>` : ''}
-                <div class="detail-status-row detail-status-origin">
+                ${p.service_type === 'same_time' ? `<div class="detail-status-row detail-status-secondary">
+                  ${weatherHtml}
                   <span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>
-                  ${p.service_type === 'same_time' && postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
-                </div>
+                  ${postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
+                </div>` : `<div class="detail-status-row detail-status-origin">
+                  <span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>
+                </div>`}
                 ${p.service_type === 'good_thing' && postDisplayDateText ? `<div class="detail-status-row detail-status-date"><span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span></div>` : ''}
               ` : `
               <span class="same-time-author-verification">
