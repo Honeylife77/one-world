@@ -1173,7 +1173,27 @@
     #postBodyModalContent .post-card .post-list-preview h4,
     #postBodyModalContent .post-card .post-list-preview > div { display: block !important; }
     /* 게시글 상세 팝업 전용: 본문 제목 중복 제거 및 반응 버튼 라벨 표시 */
-    #postBodyModalContent .post-card .post-list-preview h4 { display: none !important; }
+    #postBodyModal .modal-head h3 { display: none !important; }
+    #postBodyModalContent .post-card .post-list-preview h4 {
+      display: block !important;
+      margin: 0 0 8px !important;
+      font-size: 1.08rem !important;
+      font-weight: 800 !important;
+      line-height: 1.5;
+    }
+    #postBodyModalContent .post-card .post-list-preview > div { display: block !important; }
+    #postBodyModalContent .post-card button[aria-label="댓글 작성"]::after {
+      content: "댓글"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
+    }
+    #postBodyModalContent .post-card .post-manage-icon-btn:first-child::after {
+      content: "수정"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
+    }
+    #postBodyModalContent .post-card .post-manage-icon-btn.btn-danger::after {
+      content: "삭제"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
+    }
+    #postBodyModalContent .post-card .post-manage-icon-btn {
+      width: auto !important; padding: 5px 10px !important; gap: 4px;
+    }
     #postBodyModalContent .post-card .post-reaction-btn {
       width: auto !important;
       min-width: 0;
@@ -8073,7 +8093,7 @@ function renderCommentsTree(postId, comments) {
       const contentEl = document.getElementById('postBodyModalContent');
       const titleEl = document.getElementById('postBodyModalTitle');
       if (!contentEl || !titleEl) return;
-      titleEl.textContent = title.text || ui('boardPost') || '게시글';
+      titleEl.textContent = '';
       // 요약 전의 기존 게시글 카드 UI를 그대로 팝업에 표시합니다.
       contentEl.innerHTML = renderPostCard(post);
     }
