@@ -1568,6 +1568,26 @@
         }
       }
     }
+
+/* 오늘의 좋은 일 게시글 팝업: 상태표시줄 한 줄 유지 */
+#postBodyModalContent .good-thing-detail > div:first-child {
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+#postBodyModalContent .good-thing-detail > div:first-child > div:first-child {
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+#postBodyModalContent .good-thing-detail > div:first-child > div:first-child::-webkit-scrollbar {
+  display: none;
+}
+#postBodyModalContent .good-thing-detail > div:first-child > div:first-child > * {
+  flex: 0 0 auto;
+}
 </style>
 </head>
 <body>
@@ -8476,7 +8496,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''}">
+        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''} ${options.showCommentBodies && p.service_type === 'good_thing' ? 'good-thing-detail' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="same-time-author-verification">
