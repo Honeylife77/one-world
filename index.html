@@ -6977,16 +6977,28 @@ async function deleteChatMessage(id) {
         st.open = false;
         el.classList.remove('open');
         dropdownEl.classList.remove('cp-fixed-open');
+        dropdownEl.style.display = 'none';
         if (dropdownEl.parentNode !== dropdownHome) dropdownHome.appendChild(dropdownEl);
       }
       function openFixedDropdown() {
-        const rect = el.querySelector('.cp-trigger').getBoundingClientRect();
-        dropdownEl.style.left = Math.max(14, Math.min(rect.left, window.innerWidth - Math.max(rect.width, 290) - 14)) + 'px';
-        dropdownEl.style.top = Math.min(rect.bottom + 6, window.innerHeight - 330) + 'px';
-        dropdownEl.style.width = Math.min(Math.max(rect.width, 290), window.innerWidth - 28) + 'px';
-        dropdownEl.style.maxHeight = Math.max(180, window.innerHeight - rect.bottom - 24) + 'px';
-        document.body.appendChild(dropdownEl);
+        const trigger = el.querySelector('.cp-trigger');
+        if (!trigger || !dropdownEl) return;
+        const rect = trigger.getBoundingClientRect();
+        const width = Math.min(Math.max(rect.width, 290), window.innerWidth - 28);
+        const left = Math.max(14, Math.min(rect.left, window.innerWidth - width - 14));
+        const estimatedHeight = Math.min(430, Math.max(180, window.innerHeight - 40));
+        const top = rect.bottom + estimatedHeight + 10 <= window.innerHeight
+          ? rect.bottom + 6
+          : Math.max(10, rect.top - estimatedHeight - 6);
+        dropdownEl.style.setProperty('position', 'fixed', 'important');
+        dropdownEl.style.setProperty('left', left + 'px', 'important');
+        dropdownEl.style.setProperty('top', top + 'px', 'important');
+        dropdownEl.style.setProperty('width', width + 'px', 'important');
+        dropdownEl.style.setProperty('max-height', Math.min(estimatedHeight, window.innerHeight - top - 10) + 'px', 'important');
+        dropdownEl.style.setProperty('z-index', '2147483000', 'important');
+        dropdownEl.style.setProperty('display', 'block', 'important');
         dropdownEl.classList.add('cp-fixed-open');
+        document.body.appendChild(dropdownEl);
       }
 
       function renderTrigger() {
