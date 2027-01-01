@@ -7532,24 +7532,8 @@ function insertCommentEmoji(button, emoji) {
 
 function togglePostCommentInput(button, postId) {
   if (!currentUser) return openAuthModal();
-  window.openCommentInputs = window.openCommentInputs || new Set();
-  const card = button?.closest('.post-card, .question-card');
-  const commentsBox = card?.querySelector('.comments-box');
-  const form = commentsBox?.querySelector(':scope > .comment-compose-form');
-  if (!form || !commentsBox) return;
-  if (window.openCommentInputs.has(String(postId))) {
-    window.openCommentInputs.delete(String(postId));
-    form.style.display = 'none';
-    form.querySelector('[data-comment-input]')?.blur();
-    endCommentCompose(form);
-    if (!commentsBox.querySelector('.comment-item')) commentsBox.style.display = 'none';
-  } else {
-    window.openCommentInputs.add(String(postId));
-    commentsBox.style.display = 'grid';
-    form.style.display = 'grid';
-    beginCommentCompose(form.querySelector('[data-comment-input]'));
-    form.querySelector('[data-comment-input]')?.focus();
-  }
+  // 목록의 댓글 버튼은 항상 상세 게시글 화면을 열고 댓글 입력창까지 한 번에 표시합니다.
+  openPostDetail(String(postId), true);
 }
 
 function cancelCommentCompose(button) {
@@ -7579,6 +7563,10 @@ function cancelCommentCompose(button) {
   if (commentsBox && !commentsBox.querySelector('.comment-item')) {
     commentsBox.style.display = 'none';
     commentsBox.setAttribute('data-compose-empty-hidden','true');
+  }
+  // 상세 게시글에서 댓글 작성을 취소하면 상세 화면을 닫고 게시판 목록으로 복귀합니다.
+  if (card?.closest('#postDetailContent')) {
+    closePostDetail();
   }
 }
 
