@@ -8543,7 +8543,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${c.created_at ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);">🕒 ${escapeHtml(new Date(c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
@@ -8649,6 +8649,8 @@ function renderCommentsTree(postId, comments) {
 
     function renderPostCard(p, options = {}) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
+      const postDisplayDate = p.updated_at || p.created_at;
+      const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
       if (dataStore.blockedUsers.has(authorName)) return '';
       const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
       const ac = COUNTRY_MAP[p.author_country_code], tc = COUNTRY_MAP[p.target_country_code];
@@ -8683,6 +8685,7 @@ function renderCommentsTree(postId, comments) {
               ${sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : '')}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && (p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView) ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
+              ${postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
 
                     </div>
           </div>
