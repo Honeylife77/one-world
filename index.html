@@ -1252,6 +1252,40 @@
     max-width: none;
   }
 }
+
+/* 중간 너비 화면에서도 로그인/닉네임과 마이페이지가 다음 줄로 내려가지 않도록 압축 */
+@media (min-width: 781px) and (max-width: 1120px) {
+  header .topbar { gap: 6px; }
+  header .brand { gap: 6px; }
+  header .brand-text span { display: none; }
+  header .brand-logo { width: 42px; height: 42px; flex: 0 0 42px; }
+  #headerControls { flex-wrap: nowrap; gap: 4px; }
+  #headerControls > #globalCountryPicker {
+    flex: 0 0 132px !important;
+    width: 132px;
+    max-width: 132px;
+  }
+  #headerControls > #uiLangSelect {
+    width: 105px !important;
+    max-width: 105px;
+    padding: 6px 7px;
+    font-size: .72rem;
+  }
+  #headerControls .btn.btn-sm {
+    padding: 4px 7px;
+    font-size: .68rem;
+  }
+  #headerControls > div:last-child {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 3px !important;
+  }
+  #authBtn, #myPageBtn {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 </style>
 </head>
 <body>
