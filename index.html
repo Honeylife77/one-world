@@ -873,6 +873,9 @@
 #askGrid.board-view-list .question-card h4 { cursor: pointer; margin: 0; line-height: 1.5; }
 #askGrid.board-view-list .question-card h4:hover { color: var(--primary); }
 #askGrid.board-view-list .question-card h4 .question-list-author { display: inline-flex; margin-left: 6px; vertical-align: middle; }
+/* 게시글 카드 댓글 수: 숫자만 표시하고 클릭 불가 */
+.post-comment-count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; padding:4px 8px; pointer-events:none; cursor:default; user-select:none; }
+
 /* 목록형에서는 댓글/답변 본문 대신 개수만 표시 */
 .board-view-list .post-card .list-comment-count,
 #askGrid.board-view-list .question-card .list-comment-count {
@@ -8352,7 +8355,7 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-              ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
+
                     </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
@@ -8374,7 +8377,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="openPostComment('${p.id}', this)" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<span class="btn btn-sm btn-outline post-comment-count" aria-label="댓글 ${comments.length}개" aria-disabled="true">${comments.length}</span>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
@@ -8804,7 +8807,7 @@ const questionDate = q.created_at
             ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
-          <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
+
           <span class="question-card-date">📅 ${questionDate}</span>
                 </div>
 
