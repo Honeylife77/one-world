@@ -9053,15 +9053,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
   </div>
 ` : ''}
 
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.78rem;color:var(--muted);padding:5px 2px;">
-        ${options.homeCard ? '' : `
-          <strong style="color:var(--text);">
-            ${authorCountry?.flag || '🌍'}
-            ${escapeHtml(authorNickname)}
-          </strong>
-          ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-author-verified">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
-        `}
-      </div>
+
       <div class="comments-box">
         ${options.homeCard ? '' : answers.map(a => `
           <div class="comment-item"
