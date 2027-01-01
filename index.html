@@ -8080,8 +8080,9 @@ function renderCommentsTree(postId, comments) {
       if (!contentEl || !titleEl) return;
       titleEl.textContent = title.text || ui('boardPost') || '게시글';
       contentEl.innerHTML = `
+        <article class="card post-card post-detail-card" style="padding:16px;border-radius:16px;background:var(--surface-solid);">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:.85rem;">
-          <strong style="color:var(--text);">${authorCountry?.flag || ''} ${escapeHtml(authorName)}</strong>
+          <span class="badge badge-blue">${escapeHtml(post.author_country_code || '')} ${escapeHtml(authorCountry?.ko || authorCountry?.en || '대한민국')}</span>
           <span>→ ${targetCountry?.flag || ''} ${escapeHtml(currentProfile.preferred_lang === 'ko' ? (targetCountry?.ko || post.target_country_code) : (targetCountry?.en || post.target_country_code))}</span>
           ${post.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(post.category))}</span>` : ''}
           ${isLocallyVerified(post.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
@@ -8102,6 +8103,7 @@ function renderCommentsTree(postId, comments) {
             <h4 style="font-size:1rem;font-weight:800;margin:0 0 10px;">💬 댓글 (${comments.length})</h4>
             <div class="comments-box">${commentsHtml || `<p class="muted" style="font-size:.88rem;">아직 등록된 댓글이 없습니다.</p>`}${commentForm}</div>
           </section>` : ''}
+        </article>
       `;
     }
 
@@ -8110,8 +8112,9 @@ function renderCommentsTree(postId, comments) {
       if (!form || !form.closest('#postBodyModalContent')) return;
       const content = document.getElementById('postBodyModalContent');
       form.dataset.commentReturnScrollTop = String(content?.scrollTop || 0);
-      form.style.display = 'block';
-      form.querySelector('[data-comment-input]')?.focus();
+      form.classList.add('comment-compose-active');
+      form.style.setProperty('display', 'grid', 'important');
+      form.querySelector('[data-comment-input]')?.focus({ preventScroll: true });
     }
 
     function cancelPostDetailCommentComposer(button) {
@@ -8127,6 +8130,7 @@ function renderCommentsTree(postId, comments) {
       if (fileInput) fileInput.value = '';
       renderComposePhotoPreview(form);
       endCommentCompose(form);
+      form.classList.remove('comment-compose-active');
       form.style.display = 'none';
       delete form.dataset.commentReturnScrollTop;
       if (content) content.scrollTop = returnScrollTop;
