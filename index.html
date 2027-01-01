@@ -718,6 +718,39 @@
 }
 
 
+/* 목록형 게시글 미리보기: 제목 포함 최대 두 줄 */
+#talkGrid.board-view-list .post-list-preview,
+#countryGrid.board-view-list .post-list-preview,
+#askGrid.board-view-list .post-list-preview,
+#voteGrid.board-view-list .post-list-preview,
+#sameTimeGrid.board-view-list .post-list-preview,
+#goodGrid.board-view-list .post-list-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+#talkGrid.board-view-list .post-list-preview h4,
+#countryGrid.board-view-list .post-list-preview h4,
+#askGrid.board-view-list .post-list-preview h4,
+#voteGrid.board-view-list .post-list-preview h4,
+#sameTimeGrid.board-view-list .post-list-preview h4,
+#goodGrid.board-view-list .post-list-preview h4 {
+  display: inline;
+  margin: 0;
+  font-size: 0.92rem !important;
+}
+#talkGrid.board-view-list .post-list-preview > div,
+#countryGrid.board-view-list .post-list-preview > div,
+#askGrid.board-view-list .post-list-preview > div,
+#voteGrid.board-view-list .post-list-preview > div,
+#sameTimeGrid.board-view-list .post-list-preview > div,
+#goodGrid.board-view-list .post-list-preview > div {
+  display: inline;
+  font-size: 0.88rem !important;
+}
+
 /* 목록형에서는 게시글 사진·동영상 미디어 숨김 */
 #talkGrid.board-view-list .media-grid,
 #countryGrid.board-view-list .media-grid,
@@ -7861,8 +7894,10 @@ function renderCommentsTree(postId, comments) {
             </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
-          <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
+          <div class="post-list-preview">
+            ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
+            <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
+          </div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
