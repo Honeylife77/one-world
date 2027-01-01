@@ -5156,6 +5156,24 @@ function translateMissingUi(lang, root = document) {
   }
 }
 
+function getLocalizedPageTitle(tab = activeTab || 'home') {
+  const titleKeys = {
+    home: 'navHome', chat: 'navChat', messages: 'navMessages',
+    talk: 'navTalk', country: 'navCountry', ask: 'navAsk',
+    vote: 'navVote', sametime: 'navSameTime', good: 'navGood',
+    challenge: 'navChallenge'
+  };
+  const fallbackTitles = {
+    home: 'Home', chat: 'Chat', messages: 'Messages',
+    talk: 'Free Board', country: 'My Country', ask: 'Ask',
+    vote: 'Vote', sametime: 'This Moment', good: 'Good Thing Today',
+    challenge: 'Challenge', error: 'Error Report', mypage: 'My Page'
+  };
+  const key = titleKeys[tab];
+  const localized = key ? ui(key) : '';
+  return `${localized || fallbackTitles[tab] || 'Home'} - ONE WORLD`;
+}
+
 function applyUiLanguage(lang) {
   lang = normalizeUiLanguageCode(lang);
   document.documentElement.lang = lang;
@@ -5163,6 +5181,7 @@ function applyUiLanguage(lang) {
   document.documentElement.dir = 'ltr';
   document.body.classList.toggle('lang-ar', lang === 'ar');
   document.getElementById('uiLangSelect').value = lang;
+  document.title = getLocalizedPageTitle(activeTab || 'home');
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const val = ui(el.dataset.i18n);
@@ -9472,21 +9491,7 @@ async function openAdminPostLink() {
       activeTab = tab;
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
-      const pageTitleByTab = {
-        home: 'Home',
-        chat: 'Chat',
-        messages: 'Messages',
-        talk: 'Free Board',
-        country: 'My Country',
-        ask: 'Ask',
-        vote: 'Vote',
-        sametime: 'This Moment',
-        good: 'Good Thing Today',
-        challenge: 'Challenge',
-        error: 'Error Report',
-        mypage: 'My Page'
-      };
-      document.title = `${pageTitleByTab[tab] || 'Home'} - ONE WORLD`;
+      document.title = getLocalizedPageTitle(tab);
       if (tab === 'chat') {
         loadChatRooms().then(() => {
           if (chatState.currentRoomId) joinChatRoom(chatState.currentRoomId);
