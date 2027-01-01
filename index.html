@@ -1127,6 +1127,20 @@
 .post-detail-card .post-action-label{display:inline;}
 .post-detail-content .post-detail-card .post-card-body{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;color:var(--text)!important;font-size:inherit;line-height:1.65;}
 .post-detail-content .post-detail-card .media-grid,.post-detail-content .post-detail-card .comments-box{display:block!important;}
+/* 좋아요·북마크 선택 상태는 모든 화면에서 노란색으로 통일 */
+.btn-active-gold{background:#facc15!important;border:1px solid #eab308!important;color:#422006!important;box-shadow:0 0 0 1px rgba(234,179,8,.18);}
+.btn-active-gold:hover{background:#fbbf24!important;border-color:#d97706!important;}
+/* 상세보기 수정·삭제 라벨에 아이콘이 중복되지 않도록 텍스트만 표시 */
+.post-detail-card .card-footer > div:last-child .post-action-label{display:inline;}
+.post-detail-card .card-footer > div:last-child .btn{overflow:visible;box-sizing:border-box;}
+.post-detail-card .card-footer > div:last-child .btn .post-action-label{white-space:nowrap;}
+/* 취소 후 댓글이 하나도 없으면 댓글 컨테이너 자체를 접어 빈 타원형을 방지 */
+.post-card .comments-box:not(:has(.comment-item)):has(> .comment-compose-form[style*="display: none"]),
+.post-card .comments-box:not(:has(.comment-item)):has(> .comment-compose-form[style*="display:none"]){display:none!important;}
+/* 툴팁과 아이콘 버튼 테두리가 부모에 잘리지 않도록 */
+.post-card .card-footer,.post-card .card-footer>div,.post-card .card-footer .btn{overflow:visible!important;box-sizing:border-box;}
+.post-card .card-footer .btn{border:1px solid var(--border);border-radius:999px;}
+.post-card .card-footer .btn:hover{outline:1px solid var(--primary);outline-offset:0;border-color:var(--primary);}
 </style>
 </head>
 <body>
@@ -7318,6 +7332,7 @@ composerOriginalImages = [];
 
         // 현재 게시판만 다시 그려 상단 회원 인사말과 전체 화면은 유지합니다.
         renderActiveView();
+        document.querySelectorAll(`[id="post-${id}"] [data-post-action="like"], [id="post-detail-${id}"] [data-post-action="like"]`).forEach(button => button.classList.toggle('btn-active-gold', dataStore.myLikes.has(id)));
       } catch (error) {
         console.error('게시글 좋아요 처리 오류:', error);
         toast('좋아요 처리 중 오류가 발생했습니다.');
@@ -7325,7 +7340,7 @@ composerOriginalImages = [];
         toggleLike.pending.delete(id);
       }
     }
-    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
+    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); document.querySelectorAll(`[id="post-${id}"] [data-post-action="bookmark"], [id="post-detail-${id}"] [data-post-action="bookmark"]`).forEach(button => button.classList.toggle('btn-active-gold', dataStore.bookmarks.has(id))); }
 // 열려 있는 답글 입력창과 댓글 수정 상태
 window.openReplyInputs = window.openReplyInputs || new Set();
 let editingCommentId = null;
@@ -7556,6 +7571,11 @@ function cancelCommentCompose(button) {
   const preview = form.querySelector('[data-compose-photo-preview]');
   if (preview) preview.innerHTML = '';
   endCommentCompose(form);
+  const commentsBox = form.closest('.comments-box');
+  if (commentsBox && !commentsBox.querySelector('.comment-item')) {
+    commentsBox.style.display = 'none';
+    commentsBox.setAttribute('data-compose-empty-hidden','true');
+  }
 }
 
 document.addEventListener('focusin', event => {
@@ -7833,13 +7853,13 @@ function renderCommentsTree(postId, comments) {
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡ <span class="post-action-label">좋아요</span></button>
-              <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖 <span class="post-action-label">${escapeHtml(ui('lblBookmark'))}</span></button>
+              <button type="button" data-post-action="like" class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡ <span class="post-action-label">좋아요</span></button>
+              <button type="button" data-post-action="bookmark" class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-active-gold':'btn-outline'}" onclick="event.preventDefault();event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖 <span class="post-action-label">${escapeHtml(ui('lblBookmark'))}</span></button>
               ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline post-open-comment-action" onclick="event.stopPropagation();openPostDetail('${p.id}',true)" title="댓글" aria-label="댓글">💬 <span class="post-action-label">댓글</span> ${comments.length}</button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="event.preventDefault();event.stopPropagation();closePostDetail();editPostById('${p.id}')" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}">✏️ <span class="post-action-label">${escapeHtml(ui('btnEdit'))}</span></button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" title="${escapeHtml(ui('btnDel'))}" aria-label="${escapeHtml(ui('btnDel'))}">🗑️ <span class="post-action-label">${escapeHtml(ui('btnDel'))}</span></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleFollowAuthor('${escapeHtml(authorName)}')" title="${isFollowing?ui('followingBtn'):ui('followBtn')}" aria-label="${isFollowing?ui('followingBtn'):ui('followBtn')}">⭐ <span class="post-action-label">${escapeHtml(isFollowing?ui('followingBtn'):ui('followBtn'))}</span></button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();reportTarget('post','${p.id}')" title="신고" aria-label="신고">⚑</button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();blockUser('${escapeHtml(authorName)}')" title="차단" aria-label="차단">⊘</button>`}
+              ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="event.preventDefault();event.stopPropagation();closePostDetail();editPostById('${p.id}')" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}">✏️ <span class="post-action-label">${escapeHtml(String(ui('btnEdit')).replace(/^[✏️🖊️\\s]+/u,''))}</span></button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" title="${escapeHtml(ui('btnDel'))}" aria-label="${escapeHtml(ui('btnDel'))}">🗑️ <span class="post-action-label">${escapeHtml(String(ui('btnDel')).replace(/^[🗑️🚮♻️\\s]+/u,''))}</span></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleFollowAuthor('${escapeHtml(authorName)}')" title="${isFollowing?ui('followingBtn'):ui('followBtn')}" aria-label="${isFollowing?ui('followingBtn'):ui('followBtn')}">⭐ <span class="post-action-label">${escapeHtml(isFollowing?ui('followingBtn'):ui('followBtn'))}</span></button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();reportTarget('post','${p.id}')" title="신고" aria-label="신고">⚑</button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();blockUser('${escapeHtml(authorName)}')" title="차단" aria-label="차단">⊘</button>`}
             </div>
           </div>
           ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="display:${comments.some(c => c.id === editingCommentId) || window.openCommentInputs?.has(p.id) ? 'grid' : 'none'};" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
