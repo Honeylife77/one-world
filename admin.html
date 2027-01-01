@@ -1256,7 +1256,8 @@ async function admDeleteWorldChallengeArchive() {
 function renderAdmPosts() {
   const q = document.getElementById('admPostSearch').value.trim().toLowerCase();
   const list = allPosts.filter(p =>
-    !q || ((p.title || '') + (p.body || '')).toLowerCase().includes(q)
+    p.category !== '오류 보고' && p.service_type !== 'error_report' &&
+    (!q || ((p.title || '') + (p.body || '')).toLowerCase().includes(q))
   );
 
   document.getElementById('postsTbody').innerHTML = list.map(p => `
@@ -1284,6 +1285,22 @@ function renderAdmPosts() {
 
 
 
+function renderAdmErrorPosts() {
+  const q = String(document.getElementById('admErrorPostSearch')?.value || '').trim().toLocaleLowerCase();
+  const tbody = document.getElementById('errorPostsTbody');
+  if (!tbody) return;
+  const list = allErrorReports.filter(p => {
+    const hay = [p.title || '', p.body || '', p.profiles?.nickname || '', p.target_country_code || ''].join(' ').toLocaleLowerCase();
+    return !q || hay.includes(q);
+  });
+  tbody.innerHTML = list.map(p =>
+    '<tr><td>' + esc(p.target_country_code || '-') + '</td>' +
+    '<td><strong>' + esc(p.title || '(제목 없음)') + '</strong><div style="color:#94a3b8;white-space:pre-wrap;overflow-wrap:anywhere;">' + esc((p.body || '').slice(0,240)) + '</div></td>' +
+    '<td>' + esc(p.profiles?.nickname || '-') + '</td>' +
+    '<td>' + esc(p.created_at ? new Date(p.created_at).toLocaleString() : '-') + '</td>' +
+    '<td><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-primary" onclick="admOpenPost(\'' + p.id + '\')">바로가기</button><button type="button" class="btn btn-primary" onclick="admEditPost(\'' + p.id + '\')">수정</button><button type="button" class="btn btn-danger" onclick="admDeletePost(\'' + p.id + '\')">삭제</button></div></td></tr>'
+  ).join('') || '<tr><td colspan="5" style="text-align:center;padding:20px;">등록된 오류 보고가 없습니다.</td></tr>';
+}
 function renderAdmComments() {
   const input=document.getElementById('admCommentSearch');
   const q=String(input?.value||'').trim().toLocaleLowerCase();
