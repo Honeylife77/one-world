@@ -6049,7 +6049,6 @@ function applyUiLanguage(lang) {
       const top = Object.entries(act).sort((a, b) => (b[1].posts + b[1].questions) - (a[1].posts + a[1].questions)).slice(0, 6);
       const isKo = currentProfile.preferred_lang === 'ko';
   const questionTitleText = (isGuide && !dataStore.showOriginSet.has(q.id) && QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] ? QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] : getT(q.id, q.title, q.origin_lang).text);
-  const questionTitleText = (isGuide && !dataStore.showOriginSet.has(q.id) && QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] ? QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] : getT(q.id, q.title, q.origin_lang).text);
       bar.innerHTML = `<span>🔥</span> ` + (top.length
         ? top.map(([code, st]) => { const c = COUNTRY_MAP[code]; return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${isKo ? (c?.ko||code) : (c?.en||code)} (${st.posts + st.questions})</button>`; }).join('')
         : `<span>${escapeHtml(ui('emptyPosts'))}</span>`);
