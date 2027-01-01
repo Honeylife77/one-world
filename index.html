@@ -632,50 +632,32 @@
 }
 
 
-/* 갤러리형은 사진만 표시하고 사진이 없는 게시글은 숨김 */
-#talkGrid.board-view-gallery > *:not(:has(.media-grid img)),
-#countryGrid.board-view-gallery > *:not(:has(.media-grid img)),
-#askGrid.board-view-gallery > *:not(:has(img.content-photo)),
-#voteGrid.board-view-gallery > *:not(:has(img.content-photo, .media-grid img)),
-#sameTimeGrid.board-view-gallery > *:not(:has(.media-grid img)),
-#goodGrid.board-view-gallery > *:not(:has(.media-grid img)) {
-  display: none !important;
+/* 갤러리형: 게시글에 직접 첨부된 사진만 타일로 표시 */
+.board-view-gallery.gallery-photo-only {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  align-items: start;
+  gap: 10px;
 }
-#talkGrid.board-view-gallery .post-card > *:not(:has(.media-grid img)),
-#countryGrid.board-view-gallery .post-card > *:not(:has(.media-grid img)),
-#askGrid.board-view-gallery .question-card > *:not(:has(img.content-photo)),
-#voteGrid.board-view-gallery > *:has(img) > *:not(:has(img.content-photo, .media-grid img)),
-#sameTimeGrid.board-view-gallery .same-time-item > :not(.post-card),
-#goodGrid.board-view-gallery .post-card > *:not(:has(.media-grid img)) {
-  display: none !important;
+.board-view-gallery .gallery-photo-item {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+  aspect-ratio: 4 / 3;
 }
-#talkGrid.board-view-gallery .media-grid video,
-#countryGrid.board-view-gallery .media-grid video,
-#sameTimeGrid.board-view-gallery .media-grid video,
-#goodGrid.board-view-gallery .media-grid video,
-#voteGrid.board-view-gallery video {
-  display: none !important;
-}
-#talkGrid.board-view-gallery .media-grid,
-#countryGrid.board-view-gallery .media-grid,
-#sameTimeGrid.board-view-gallery .media-grid,
-#goodGrid.board-view-gallery .media-grid {
-  display: block;
-  margin: 0;
-}
-#talkGrid.board-view-gallery .media-grid img,
-#countryGrid.board-view-gallery .media-grid img,
-#askGrid.board-view-gallery img.content-photo,
-#voteGrid.board-view-gallery img.content-photo,
-#sameTimeGrid.board-view-gallery .media-grid img,
-#goodGrid.board-view-gallery .media-grid img {
+.board-view-gallery .gallery-photo-item img {
   display: block;
   width: 100%;
-  height: 180px;
-  max-height: 220px;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .board-view-gallery.gallery-photo-only {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 /* 카드형과 간편형의 시각적 차이를 모든 게시판에 공통 적용 */
@@ -2453,6 +2435,24 @@ function applyBoardViewMode(boardKey, gridId) {
   );
 
   grid.classList.add(`board-view-${mode}`);
+
+  // 갤러리형은 게시글 카드나 댓글이 아닌 게시글 본문에 첨부된 사진만 모아 표시합니다.
+  if (mode === 'gallery') {
+    const photos = [...grid.querySelectorAll(
+      '.post-card > .media-grid img.content-photo, .question-card > div img.content-photo'
+    )];
+    grid.classList.add('gallery-photo-only');
+    grid.innerHTML = photos.map(photo => {
+      const item = document.createElement('div');
+      item.className = 'gallery-photo-item';
+      const image = photo.cloneNode(true);
+      image.removeAttribute('style');
+      item.appendChild(image);
+      return item.outerHTML;
+    }).join('');
+  } else {
+    grid.classList.remove('gallery-photo-only');
+  }
 }
 
 // 게시판 보기 방식 변경 및 저장
