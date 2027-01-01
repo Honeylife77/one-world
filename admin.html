@@ -908,10 +908,13 @@
         sb.from('chat_bans').select('*, profiles!user_id(nickname)').order('created_at', { ascending: false }),
         sb.from('votes').select('*, profiles!author_id(nickname), vote_options(*)').order('created_at', { ascending: false }).limit(200),
         sb.from('chat_messages').select('id', { count: 'exact', head: true }),
-        sb.from('comments').select('*, profiles!author_id(nickname), posts!post_id(title)').order('created_at', { ascending: false }).limit(300)
+        sb.from('comments').select('*, profiles!author_id(nickname), posts!post_id(title)').order('created_at', { ascending: false }).limit(300),
+        sb.from('posts').select('*, profiles!author_id(nickname)').or('service_type.eq.error_report,category.eq.오류 보고').order('created_at', { ascending: false }).limit(100)
       ]);
 
       allPosts = pRes.data || [];
+      allErrorReports = errorPostsRes.data || [];
+      if (errorPostsRes.error) console.error('오류 보고 목록 조회 오류:', errorPostsRes.error);
       allQuestions = qRes.data || [];
       allComments = commentsRes.data || [];
       allReports = rRes.data || [];
@@ -940,7 +943,7 @@
       document.getElementById('admChatMsgs').textContent = chatCountError ? '오류' : (chatTotalCount ?? 0);
       document.getElementById('admCacheCount').textContent = cacheStatsError ? '오류' : cacheTotalCount.toLocaleString('ko-KR');
 
-      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmQuestions(); renderAdmComments(); renderAdmVotes(); renderCache();
+      renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmErrorPosts(); renderAdmQuestions(); renderAdmComments(); renderAdmVotes(); renderCache();
     }
 
 // WORLD CHALLENGE 백업 기록 삭제
