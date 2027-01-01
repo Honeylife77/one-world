@@ -3222,7 +3222,7 @@ async function setBoardViewMode(boardKey, mode) {
     };
 
     // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
-const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
+const NEW_TRANSLATION_LANGS = SUPPORTED_LANGS.filter(language => language !== 'ko');
 NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
 
 const UI_BOARD_LABEL_I18N = {
@@ -5087,18 +5087,48 @@ function ui(key) {
       return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
-// Translate fixed UI labels through the existing translation Edge Function when no dictionary entry exists.
+// Translate missing fixed and dynamically-rendered interface text consistently in every supported language.
 const uiTranslationMemory = new Map();
+const uiTranslationPending = new WeakSet();
 let uiTranslationObserver = null;
 
 function getUiTranslationSource(el) {
   const key = el?.dataset?.i18n || el?.dataset?.i18nTitle || el?.dataset?.i18nPh;
-  if (key) return UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || UI_EXTRA_I18N.ko?.[key] || UI_I18N.ko?.[key] || '';
+  if (key) return UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || UI_EXTRA_I18N.ko?.[key] || UI_I18N.ko?.[key] || el.textContent?.trim() || '';
   return el?.textContent?.trim() || '';
 }
 
-function normalizeUiLanguageCode(language) {
-  return String(language || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+function uiTextSourceLanguage(source) {
+  return /[\\uac00-\\ud7a3]/.test(String(source || '')) ? 'ko' : 'en';
+}
+
+function asyncUiTranslation(source, lang) {
+  const from = uiTextSourceLanguage(source);
+  const cacheKey = lang + '|' + from + '|' + source;
+  if (uiTranslationMemory.has(cacheKey)) return Promise.resolve(uiTranslationMemory.get(cacheKey));
+  try {
+    const stored = localStorage.getItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(from + '|' + source))).slice(0,48));
+    if (stored) {
+      uiTranslationMemory.set(cacheKey, stored);
+      return Promise.resolve(stored);
+    }
+  } catch (_) {}
+  if (!sb?.functions?.invoke) return Promise.resolve('');
+  return sb.functions.invoke('translate', { body: { text: source, from, to: lang } })
+    .then(result => {
+      if (result.error) throw result.error;
+      const translated = result.data?.translatedText || '';
+      if (!translated || translated === source) return '';
+      uiTranslationMemory.set(cacheKey, translated);
+      try {
+        localStorage.setItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(from + '|' + source))).slice(0,48), translated);
+      } catch (_) {}
+      return translated;
+    })
+    .catch(err => {
+      console.warn('[ONE WORLD] UI translation failed:', { language: lang, source, error: err?.message || err });
+      return '';
+    });
 }
 
 async function translateUiElement(el, lang, kind) {
@@ -5108,53 +5138,69 @@ async function translateUiElement(el, lang, kind) {
   if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
   const source = getUiTranslationSource(el);
   if (!source || source.length > 700 || source.startsWith('http')) return;
-  const cacheKey = lang + '|' + source;
-  let translated = uiTranslationMemory.get(cacheKey);
-  if (!translated) {
-    try { translated = localStorage.getItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(source))).slice(0,48)); } catch (_) {}
-  }
-  if (!translated) {
-    if (!sb?.functions?.invoke) return;
-    try {
-      const result = await sb.functions.invoke('translate', { body: { text: source, from: 'en', to: lang } });
-      if (result.error) throw result.error;
-      translated = result.data?.translatedText;
-      if (!translated || translated === source) return;
-      uiTranslationMemory.set(cacheKey, translated);
-      try { localStorage.setItem('ow_ui_translation_' + lang + '_' + btoa(unescape(encodeURIComponent(source))).slice(0,48), translated); } catch (_) {}
-    } catch (err) {
-      console.warn('UI translation unavailable:', lang, err);
-      return;
-    }
-  }
-  const activeLanguage = String(currentProfile?.preferred_lang || initialLang || 'ko').trim().toLowerCase().split(/[-_]/)[0];
-  if (!el.isConnected || activeLanguage !== lang) return;
+  const translated = await asyncUiTranslation(source, lang);
+  if (!translated || !el.isConnected || normalizeUiLanguageCode(activeUiLanguage) !== lang) return;
   if (kind === 'title') el.title = translated;
   else if (kind === 'placeholder') el.placeholder = translated;
   else el.textContent = translated;
+}
+
+function uiTextIsUserContent(node) {
+  const parent = node?.parentElement;
+  if (!parent) return true;
+  const protectedContent = parent.closest('script,style,textarea,input,select,option,[contenteditable="true"],[data-user-content="true"],.post-content,.post-body,.post-text,.comment-content,.comment-text,.chat-message-content,.message-content,.dm-content,.user-generated-content');
+  return !!protectedContent && !parent.closest('button,[role="button"]');
+}
+
+async function translateUiTextNode(node, lang) {
+  lang = normalizeUiLanguageCode(lang);
+  if (!node || node.nodeType !== Node.TEXT_NODE || !node.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
+  if (uiTextIsUserContent(node)) return;
+  const source = node.nodeValue?.trim();
+  if (!source || source.length > 700 || !/[\\uac00-\\ud7a3]/.test(source) || uiTranslationPending.has(node)) return;
+  uiTranslationPending.add(node);
+  const translated = await asyncUiTranslation(source, lang);
+  if (translated && node.isConnected && normalizeUiLanguageCode(activeUiLanguage) === lang && node.nodeValue.trim() === source) {
+    node.nodeValue = node.nodeValue.replace(source, translated);
+  }
+  uiTranslationPending.delete(node);
 }
 
 function translateMissingUi(lang, root = document) {
   lang = normalizeUiLanguageCode(lang);
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
   const scan = scope => {
+    if (scope.nodeType === Node.TEXT_NODE) {
+      translateUiTextNode(scope, lang);
+      return;
+    }
+    if (scope.nodeType !== Node.ELEMENT_NODE && scope !== document) return;
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
     if (scope.matches?.('[data-i18n-title]')) translateUiElement(scope, lang, 'title');
     if (scope.matches?.('[data-i18n-ph]')) translateUiElement(scope, lang, 'placeholder');
     scope.querySelectorAll?.('[data-i18n]').forEach(el => translateUiElement(el, lang, 'text'));
     scope.querySelectorAll?.('[data-i18n-title]').forEach(el => translateUiElement(el, lang, 'title'));
     scope.querySelectorAll?.('[data-i18n-ph]').forEach(el => translateUiElement(el, lang, 'placeholder'));
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    let textNode;
+    while ((textNode = walker.nextNode())) translateUiTextNode(textNode, lang);
   };
   scan(root);
   if (!uiTranslationObserver && document.body) {
     uiTranslationObserver = new MutationObserver(records => {
-      const activeLang = normalizeUiLanguageCode(currentProfile?.preferred_lang || initialLang || 'ko');
+      const activeLang = normalizeUiLanguageCode(activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko');
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node.nodeType === 1) scan(node);
-      }));
+      records.forEach(record => {
+        if (record.type === 'characterData') {
+          translateUiTextNode(record.target, activeLang);
+        } else {
+          record.addedNodes.forEach(node => {
+            if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) scan(node);
+          });
+        }
+      });
     });
-    uiTranslationObserver.observe(document.body, { childList: true, subtree: true });
+    uiTranslationObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 }
 
