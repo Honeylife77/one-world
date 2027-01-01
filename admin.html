@@ -897,7 +897,7 @@
 
     async function loadAdminData() {
       loadAdminStats().catch(error => console.error('관리자 요약 통계 조회 오류:', error));
-      const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes, commentsRes] = await Promise.all([
+      const [uCnt, pRes, qRes, rRes, cRes, rmRes, cmRes, bRes, vRes, chatTotalRes, commentsRes, errorPostsRes] = await Promise.all([
         sb.from('profiles').select('*', { count: 'exact', head: true }),
         sb.from('posts').select('*, profiles!author_id(nickname)').order('created_at', { ascending: false }).limit(100),
         sb.from('questions').select('*, profiles!author_id(nickname), answers(id)').order('created_at', { ascending: false }).limit(100),
