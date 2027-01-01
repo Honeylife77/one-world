@@ -5903,7 +5903,7 @@ function applyUiLanguage(lang) {
   // 아랍어 텍스트만 RTL로 표시하고 페이지 전체 레이아웃은 LTR로 유지합니다.
   document.documentElement.dir = 'ltr';
   document.body.classList.toggle('lang-ar', lang === 'ar');
-  document.body.classList.toggle('lang-header-stack', ['th', 'ar', 'id'].includes(lang));
+  document.body.classList.toggle('lang-header-stack', ['th', 'ar', 'id', 'hi'].includes(lang));
   document.getElementById('uiLangSelect').value = lang;
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
