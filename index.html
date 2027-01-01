@@ -873,8 +873,12 @@
 #askGrid.board-view-list .question-card h4 { cursor: pointer; margin: 0; line-height: 1.5; }
 #askGrid.board-view-list .question-card h4:hover { color: var(--primary); }
 #askGrid.board-view-list .question-card h4 .question-list-author { display: inline-flex; margin-left: 6px; vertical-align: middle; }
-/* 게시글 카드 댓글 수: 숫자만 표시하고 클릭 불가 */
-.post-comment-count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; padding:4px 8px; pointer-events:none; cursor:default; user-select:none; }
+/* 게시글 카드 댓글 수: 기존 댓글 아이콘과 숫자만 표시, 클릭 불가 */
+.post-comment-count { pointer-events:none !important; cursor:default !important; user-select:none; }
+
+/* 일반 카드 아래의 빈 댓글 입력 영역은 숨기고, 상세 팝업에서는 유지 */
+.post-card > .comments-box { display:none !important; }
+#postBodyModalContent .post-card > .comments-box { display:block !important; }
 
 /* 목록형에서는 댓글/답변 본문 대신 개수만 표시 */
 .board-view-list .post-card .list-comment-count,
@@ -8377,7 +8381,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
-              ${p.allow_comments ? `<span class="btn btn-sm btn-outline post-comment-count" aria-label="댓글 ${comments.length}개" aria-disabled="true">${comments.length}</span>` : ''}
+              ${p.allow_comments ? `<span class="post-reaction-btn post-comment-count" aria-label="댓글 ${comments.length}개" aria-disabled="true">💬 <span>${comments.length}</span></span>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
