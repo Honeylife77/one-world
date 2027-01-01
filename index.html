@@ -1286,7 +1286,7 @@
           <button class="nav-tab" data-tab="talk">📝 <span data-i18n="navTalk">자유 게시판</span></button>
           <button class="nav-tab" data-tab="country">🏯 <span data-i18n="navCountry">우리나라</span></button>
           <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">질문</span></button>
-          <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">세계 투표</span></button>
+          <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">투표</span></button>
           <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">지금 이 순간</span></button>
           <button class="nav-tab" data-tab="good">💖 <span data-i18n="navGood">오늘의 좋은 일</span></button>
           <button class="nav-tab" data-tab="challenge" type="button" onclick="switchTab('challenge')">🧩 <span data-i18n="navChallenge">도전</span></button>
@@ -5028,12 +5028,25 @@ const UI_QUESTION_BOARD_NAME_20 = {
   tr:'Sorular', th:'คำถาม', it:'Domande', nl:'Vragen', pl:'Pytania', tl:'Mga Tanong'
 };
 for (const [language, label] of Object.entries(UI_QUESTION_BOARD_NAME_20)) {
-  const value = language === 'ko' ? '❓ 질문' : label;
+  const value = label;
   Object.assign(UI_EXTRA_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
   Object.assign(UI_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
   Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
 }
 
+
+
+const UI_VOTE_BOARD_NAME_20 = {
+  ko:'투표', en:'Polls', ja:'投票', zh:'投票', es:'Votaciones',
+  vi:'Bình chọn', fr:'Sondages', de:'Umfragen', pt:'Enquetes', hi:'मतदान',
+  ar:'التصويت', ru:'Опросы', id:'Jajak Pendapat', bn:'ভোট',
+  tr:'Anketler', th:'โหวต', it:'Sondaggi', nl:'Peilingen', pl:'Ankiety', tl:'Mga Botohan'
+};
+for (const [language, label] of Object.entries(UI_VOTE_BOARD_NAME_20)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, { navVote: label });
+  Object.assign(UI_I18N[language] ||= {}, { navVote: label });
+  Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navVote: label });
+}
 
 // Complete translations for commonly visible board controls and help labels (20 languages).
 const UI_COMMON_BOARD_LABELS_20 = {
