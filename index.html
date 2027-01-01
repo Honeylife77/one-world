@@ -7972,9 +7972,34 @@ function renderCommentsTree(postId, comments) {
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function togglePostOrigin(id) {
+      const post = dataStore.posts.find(item => String(item.id) === String(id));
+      if (!post) return;
       const keys = [id + '_t', id + '_b'];
       const showTranslation = keys.some(key => dataStore.showOriginSet.has(key));
       keys.forEach(key => showTranslation ? dataStore.showOriginSet.delete(key) : dataStore.showOriginSet.add(key));
+
+      // 상세 팝업 안에서 누른 경우에는 배경 게시판이 아니라 팝업의 게시글 자체를 다시 렌더링
+      const detailBox = document.getElementById('postDetailContent');
+      const currentCard = detailBox?.querySelector('.post-detail-card');
+      if (currentCard && detailBox.closest('#postDetailModal')?.classList.contains('open')) {
+        const wasCommentOpen = currentCard.querySelector('.comment-compose-form')?.style.display === 'grid';
+        const newCard = document.createElement('div');
+        newCard.innerHTML = renderPostCard(post);
+        const replacement = newCard.firstElementChild;
+        if (replacement) {
+          replacement.id = 'post-detail-' + id;
+          replacement.classList.remove('post-preview-card');
+          replacement.classList.add('post-detail-card');
+          replacement.dataset.commentReturnToList = currentCard.dataset.commentReturnToList || 'false';
+          replacement.removeAttribute('onclick');
+          currentCard.replaceWith(replacement);
+          if (wasCommentOpen) {
+            const form = replacement.querySelector('.comment-compose-form');
+            if (form) form.style.display = 'grid';
+          }
+        }
+        return;
+      }
       renderActiveView();
     }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
