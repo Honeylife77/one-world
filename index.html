@@ -8039,7 +8039,7 @@ function renderCommentsTree(postId, comments) {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
               ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="event.preventDefault();event.stopPropagation();openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
-              <button type="button" class="btn btn-sm btn-outline" onclick="event.preventDefault();event.stopPropagation();openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>
+
             </div>
             <div style="display:flex;gap:5px;">
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
