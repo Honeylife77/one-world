@@ -8617,6 +8617,7 @@ function renderCommentsTree(postId, comments) {
 function renderVoteCard(v, options = {}) {
   const opts = v.vote_options || [];
   const listView = options.listView === true;
+  const compactView = options.compactView === true;
   const total = opts.reduce((s, o) => s + (o.votes_count || 0), 0);
   const myOpt = dataStore.myVoteRecords[v.id];
   const expired = v.ends_at && new Date(v.ends_at) < new Date();
@@ -8658,9 +8659,9 @@ ${canManageVote && !options.homeCard ? `
 
       <h4 class="${listView ? 'vote-list-title' : ''}" style="font-size:1.02rem;font-weight:700;${options.homeCard || listView ? 'cursor:pointer;' : ''}" ${listView ? `onclick="toggleVoteDetails('${v.id}')"` : options.homeCard ? `onclick="openHomeVoteInBoard('${v.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHomeVoteInBoard('${v.id}');}"` : ''}>
         ${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}
-        ${listView && isLocallyVerified(v.author_id) ? `<span class="badge badge-green question-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+        ${(listView || compactView) && isLocallyVerified(v.author_id) ? `<span class="badge badge-green question-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
-      ${listView ? '' : `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
+      ${listView || compactView ? '' : `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
         ${!isLocallyVerified(v.author_id) ? `<span>${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')}</span>` : ''}
         ${isLocallyVerified(v.author_id) ? `<span class="badge badge-green question-list-author">${COUNTRY_MAP[v.profiles?.country_code]?.flag || '🌍'} ${escapeHtml(v.profiles?.nickname || '회원')} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </div>`}
@@ -8701,7 +8702,7 @@ function toggleVoteDetails(voteId) {
 function renderVotes() {
   document.getElementById('voteGrid').innerHTML =
     dataStore.votes
-      .map(v => renderVoteCard(v, { listView: getBoardViewMode('vote') === 'list' }))
+      .map(v => renderVoteCard(v, { listView: getBoardViewMode('vote') === 'list', compactView: getBoardViewMode('vote') === 'compact' }))
       .join('') ||
     `<div class="card">${escapeHtml(ui('emptyV'))}</div>`;
 
