@@ -873,6 +873,19 @@
   flex: 0 0 auto;
 }
 
+/* 오류 보고 게시판 목록형: 게시글 박스를 다른 목록형 게시판처럼 전체 너비로 표시 */
+#errorReportGrid.board-view-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+#errorReportGrid.board-view-list > .post-card {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+
 /* 오류 보고 목록형: 원문보기 오른쪽에 댓글 아이콘·개수를 타원형으로 배치 */
 #errorReportGrid.board-view-list .error-report-status-actions {
   display: inline-flex;
