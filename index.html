@@ -110,6 +110,7 @@
     .flag-img { width: 20px; height: 14px; object-fit: cover; border-radius: 3px; flex-shrink: 0; }
     .cp-dropdown { position: absolute; top: calc(100% + 6px); left: 0; width: max(100%, 290px); max-width: calc(100vw - 28px); background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.24); z-index: 650; display: none; overflow: hidden; }
     .cp-wrap.open .cp-dropdown { display: block; }
+    .cp-dropdown.cp-fixed-open { display:block !important; position:fixed !important; z-index:2000 !important; max-width:calc(100vw - 28px); }
     .cp-search-box { padding: 10px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
     .cp-continents { display: flex; gap: 4px; padding: 6px 10px; overflow-x: auto; border-bottom: 1px solid var(--border); }
     .cp-cont-btn { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); font-size: 0.72rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -6970,6 +6971,23 @@ async function deleteChatMessage(id) {
       el.className = 'cp-wrap';
       el.innerHTML = `<button type="button" class="cp-trigger"><span class="cp-trigger-main"></span><span>▼</span></button><div class="cp-dropdown"><div class="cp-search-box"><input class="input cp-search" /></div><div class="cp-continents">${['ALL','Asia','Europe','Americas','Africa','Oceania'].map(ct => `<button type="button" class="cp-cont-btn ${ct==='ALL'?'active':''}" data-cont="${ct}">${ct==='ALL'?ui('allCountries'):getLocalizedContinentName(ct)}</button>`).join('')}</div><div class="cp-quick"></div><div class="cp-list"></div></div>`;
       const trigMain = el.querySelector('.cp-trigger-main'), searchIn = el.querySelector('.cp-search'), quickEl = el.querySelector('.cp-quick'), listEl = el.querySelector('.cp-list');
+      const dropdownEl = el.querySelector('.cp-dropdown');
+      const dropdownHome = dropdownEl.parentNode;
+      function closeDropdown() {
+        st.open = false;
+        el.classList.remove('open');
+        dropdownEl.classList.remove('cp-fixed-open');
+        if (dropdownEl.parentNode !== dropdownHome) dropdownHome.appendChild(dropdownEl);
+      }
+      function openFixedDropdown() {
+        const rect = el.querySelector('.cp-trigger').getBoundingClientRect();
+        dropdownEl.style.left = Math.max(14, Math.min(rect.left, window.innerWidth - Math.max(rect.width, 290) - 14)) + 'px';
+        dropdownEl.style.top = Math.min(rect.bottom + 6, window.innerHeight - 330) + 'px';
+        dropdownEl.style.width = Math.min(Math.max(rect.width, 290), window.innerWidth - 28) + 'px';
+        dropdownEl.style.maxHeight = Math.max(180, window.innerHeight - rect.bottom - 24) + 'px';
+        document.body.appendChild(dropdownEl);
+        dropdownEl.classList.add('cp-fixed-open');
+      }
 
       function renderTrigger() {
         searchIn.placeholder = ui('searchCountryPh');
@@ -7012,19 +7030,22 @@ async function deleteChatMessage(id) {
       function select(code, silent = false) {
         st.value = code;
         if (code !== 'ALL') { recentCountries = [code, ...recentCountries.filter(x => x !== code)].slice(0, 5); localStorage.setItem('ow_recent_c', JSON.stringify(recentCountries)); }
-        renderTrigger(); st.open = false; el.classList.remove('open');
+        renderTrigger(); closeDropdown();
         if (!silent && onChange) onChange(code === 'ALL' ? null : COUNTRY_MAP[code], code);
       }
       el.querySelector('.cp-trigger').onclick = e => {
         e.stopPropagation(); Object.values(pickers).forEach(p => { if (p.id !== id) p.close(); });
-        st.open = !st.open; el.classList.toggle('open', st.open);
-        if (st.open) { st.query = ''; searchIn.value = ''; st.hi = 0; renderQuick(); renderList(); setTimeout(() => searchIn.focus(), 10); }
+        if (st.open) { closeDropdown(); return; }
+        st.open = true; el.classList.add('open');
+        if (id === 'editQuestionTargetCountry') openFixedDropdown();
+        st.query = ''; searchIn.value = ''; st.hi = 0; renderQuick(); renderList();
+        setTimeout(() => searchIn.focus(), 10);
       };
       el.querySelectorAll('.cp-cont-btn').forEach(b => b.onclick = e => { e.stopPropagation(); el.querySelectorAll('.cp-cont-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); st.continent = b.dataset.cont; renderList(); });
       searchIn.oninput = e => { st.query = e.target.value; st.hi = 0; renderList(); };
-      searchIn.onkeydown = e => { const items = getItems(); if (e.key === 'ArrowDown') { e.preventDefault(); st.hi = Math.min(items.length - 1, st.hi + 1); renderList(); } else if (e.key === 'ArrowUp') { e.preventDefault(); st.hi = Math.max(0, st.hi - 1); renderList(); } else if (e.key === 'Enter' && items[st.hi]) { e.preventDefault(); select(items[st.hi].code); } else if (e.key === 'Escape') { st.open = false; el.classList.remove('open'); } };
+      searchIn.onkeydown = e => { const items = getItems(); if (e.key === 'ArrowDown') { e.preventDefault(); st.hi = Math.min(items.length - 1, st.hi + 1); renderList(); } else if (e.key === 'ArrowUp') { e.preventDefault(); st.hi = Math.max(0, st.hi - 1); renderList(); } else if (e.key === 'Enter' && items[st.hi]) { e.preventDefault(); select(items[st.hi].code); } else if (e.key === 'Escape') { closeDropdown(); } };
       renderTrigger();
-      pickers[id] = { id, getValue: () => st.value, setValue: (c, s = true) => select(c, s), refresh: () => { renderTrigger(); if (st.open) { renderQuick(); renderList(); } }, close: () => { st.open = false; el.classList.remove('open'); } };
+      pickers[id] = { id, getValue: () => st.value, setValue: (c, s = true) => select(c, s), refresh: () => { renderTrigger(); if (st.open) { renderQuick(); renderList(); } }, close: () => { closeDropdown(); } };
       return pickers[id];
     }
 
@@ -10731,7 +10752,7 @@ function updateBoardViewButtons() {
       if (!chatState.colorPickerOpen) openChatColorPicker();
     });
     document.addEventListener('click', e => {
-      if (!e.target.closest('.cp-wrap')) Object.values(pickers).forEach(p => p.close());
+      if (!e.target.closest('.cp-wrap') && !e.target.closest('.cp-dropdown.cp-fixed-open')) Object.values(pickers).forEach(p => p.close());
       if (!e.target.closest('.pop-wrap')) { document.getElementById('themeMenu').classList.remove('open'); document.getElementById('fontMenu').classList.remove('open'); }
     });
     document.querySelectorAll('.modal-bg').forEach(bg => bg.onclick = e => { if (e.target === bg) bg.classList.remove('open'); });
