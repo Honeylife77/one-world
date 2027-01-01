@@ -7795,6 +7795,7 @@ function renderCommentsTree(postId, comments) {
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡</button>
               <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖</button>
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="event.stopPropagation();openPostDetail('${p.id}',true)" title="댓글" aria-label="댓글">💬 ${comments.length}</button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
