@@ -1813,9 +1813,6 @@
       <div class="section-box">
         <div class="section-head">
           <h3 data-i18n="latestTitle">🆕 세계인의 최신 게시물</h3>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <label style="font-size:0.82rem;cursor:pointer;"><input type="checkbox" id="homeFollowOnly" onchange="renderHome()" /> <span data-i18n="followOnly">⭐ 팔로우만 보기</span></label>
-          </div>
         </div>
         <div class="grid-3" id="homeLatestGrid"></div>
       </div>
@@ -8614,7 +8611,7 @@ function renderCommentsTree(postId, comments) {
 
     function renderHome() {
       updateCountersAndGreeting(); updateSelectedCountryBox();
-      const gf = globalCountryFilter, followOnly = document.getElementById('homeFollowOnly')?.checked;
+      const gf = globalCountryFilter;
       const filtered = dataStore.posts.filter(p => (gf === 'ALL' || p.target_country_code === gf) && !dataStore.blockedUsers.has(p.profiles?.nickname));
       const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
       document.getElementById('homePopularGrid').innerHTML = pop.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
@@ -8622,7 +8619,7 @@ function renderCommentsTree(postId, comments) {
       document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q, { homeCard: true }) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
       document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v, { homeCard: true }) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
-      const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
+      const latestList = filtered.slice(0, 3);
       document.getElementById('homeLatestGrid').innerHTML = latestList.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
 
