@@ -9420,6 +9420,15 @@ async function editQuestion(qid) {
   if (editCountrySelect) {
     editCountrySelect.innerHTML = '<option value="ALL">🌍 전체 국가</option>' + COUNTRIES.map(country => `<option value="${country.code}">${country.flag || ''} ${escapeHtml(getLocalizedCountryName(country))}</option>`).join('');
     editCountrySelect.value = question.target_country_code && COUNTRY_MAP[question.target_country_code] ? question.target_country_code : 'ALL';
+    const updateEditQuestionCountryFlag = () => {
+      const country = COUNTRY_MAP[editCountrySelect.value];
+      const flag = document.getElementById('editQuestionCountryFlag');
+      if (!flag) return;
+      flag.src = country?.flagImg || '';
+      flag.style.display = country?.flagImg ? 'inline-block' : 'none';
+    };
+    editCountrySelect.onchange = updateEditQuestionCountryFlag;
+    updateEditQuestionCountryFlag();
   }
 
   // 기존 사진 불러오기
@@ -10795,7 +10804,7 @@ function updateBoardViewButtons() {
       <input type="hidden" id="editQuestionId">
 
       <label style="font-size:0.85rem;font-weight:600;">질문 대상 국가</label>
-      <select id="editQuestionTargetCountry" class="select" style="width:100%;"><option value="ALL">🌍 전체 국가</option></select>
+      <div class="edit-question-country-row" style="display:flex;align-items:center;gap:9px;"><img id="editQuestionCountryFlag" class="flag-img" src="" alt="" style="width:24px;height:17px;display:none;"><select id="editQuestionTargetCountry" class="select" style="flex:1;min-width:0;width:100%;"><option value="ALL">🌍 전체 국가</option></select></div>
 
       <label style="font-size:0.85rem;font-weight:600;" data-i18n="questionContent">질문 내용</label>
       <textarea
