@@ -5095,6 +5095,10 @@ const uiOriginalElements = new WeakMap();
 const uiTextLanguage = new WeakMap();
 let uiTranslationObserver = null;
 
+function normalizeUiLanguageCode(language) {
+  return String(language || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+}
+
 function getUiTranslationSource(el) {
   const key = el?.dataset?.i18n || el?.dataset?.i18nTitle || el?.dataset?.i18nPh;
   if (key) return UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || UI_EXTRA_I18N.ko?.[key] || UI_I18N.ko?.[key] || el.textContent?.trim() || '';
