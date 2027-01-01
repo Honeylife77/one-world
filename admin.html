@@ -815,7 +815,7 @@
     const sb = window.supabase.createClient(SB_URL, SB_KEY);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-    let allPosts = [], allQuestions = [], allComments = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
+    let allPosts = [], allErrorReports = [], allQuestions = [], allComments = [], allReports = [], allCache = [], allRooms = [], allChatMsgs = [], allBans = [], allVotes = [], currentAdminId = null;
     let chatTotalCount = null, chatCountError = null, chatRoomCounts = {}, chatMessageLoadError = null, chatRoomLoadError = null;
     let cacheTotalCount = 0, cacheTextBytes = 0, cacheStatsError = null;
 
