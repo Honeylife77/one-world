@@ -6624,9 +6624,14 @@ function getT(id, text, originLang) {
     };
   }
 
+  // 게시글은 제목/본문 번역 키에 _t/_b 접미사가 붙지만,
+  // 원문보기 상태는 게시글 ID 하나로 관리하므로 기본 ID도 함께 확인합니다.
+  const originViewId = String(id).replace(/_[tb]$/, '');
+
   if (
     originLang === target ||
-    dataStore.showOriginSet.has(id)
+    dataStore.showOriginSet.has(id) ||
+    dataStore.showOriginSet.has(originViewId)
   ) {
     return {
       text,
