@@ -1027,6 +1027,14 @@
   line-height: 1.35;
 }
 
+/* 질문 카드형 보기: 답변 작성 전에는 입력창과 카메라를 숨기고, 작성 중에만 표시 */
+#askGrid.board-view-card .question-card .comments-box,
+#askGrid.board-view-compact .question-card .comments-box,
+#askGrid.board-view-gallery .question-card .comments-box { display: none !important; }
+#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card.comment-compose-active .comments-box { display: block !important; }
+#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card .ask-answer-form .board-photo-btn { display: none !important; }
+#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card.comment-compose-active .ask-answer-form .board-photo-btn { display: inline-flex !important; }
+
 /* 홈 오늘의 질문: 답변 목록과 답변 작성창을 숨김 */
 #homeQuestionBox .comments-box { display: none !important; }
 
@@ -8061,6 +8069,18 @@ function getCommentBoardGrid(postCard) {
 function beginCommentCompose(input) {
   const postCard = input?.closest('.post-card, .question-card');
   if (!postCard) return;
+
+  // 질문 카드에서는 보기 방식을 목록형으로 바꾸지 않고, 현재 카드 안에서 바로 답변창을 엽니다.
+  if (postCard.classList.contains('question-card')) {
+    postCard.classList.add('comment-compose-active');
+    const answers = postCard.querySelector('.comments-box');
+    if (answers) answers.style.setProperty('display', 'block', 'important');
+    requestAnimationFrame(() => {
+      if (postCard.isConnected) postCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    return;
+  }
+
   const grid = getCommentBoardGrid(postCard);
 
   if (grid) {
@@ -8134,6 +8154,10 @@ function cancelAnswerCompose(button) {
   }
 
   endCommentCompose(form);
+  // 질문 카드의 답변 작성 취소 후에는 답변 영역 전체를 처음 상태로 되돌립니다.
+  if (questionCard && !grid?.classList.contains('board-view-list')) {
+    questionCard.querySelector('.comments-box')?.style.setProperty('display', 'none', 'important');
+  }
 }
 
 function insertCommentEmoji(button, emoji) {
