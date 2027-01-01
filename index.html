@@ -5090,6 +5090,9 @@ function ui(key) {
 // Translate missing fixed and dynamically-rendered interface text consistently in every supported language.
 const uiTranslationMemory = new Map();
 const uiTranslationPending = new WeakSet();
+const uiOriginalTextNodes = new WeakMap();
+const uiOriginalElements = new WeakMap();
+const uiTextLanguage = new WeakMap();
 let uiTranslationObserver = null;
 
 function getUiTranslationSource(el) {
@@ -5133,6 +5136,8 @@ function asyncUiTranslation(source, lang) {
 
 async function translateUiElement(el, lang, kind) {
   lang = normalizeUiLanguageCode(lang);
+  const property = kind === 'title' ? 'title' : kind === 'placeholder' ? 'placeholder' : 'textContent';
+  if (uiOriginalElements.has(el)) el[property] = uiOriginalElements.get(el);
   if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
   if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
@@ -5140,15 +5145,14 @@ async function translateUiElement(el, lang, kind) {
   if (!source || source.length > 700 || source.startsWith('http')) return;
   const translated = await asyncUiTranslation(source, lang);
   if (!translated || !el.isConnected || normalizeUiLanguageCode(activeUiLanguage) !== lang) return;
-  if (kind === 'title') el.title = translated;
-  else if (kind === 'placeholder') el.placeholder = translated;
-  else el.textContent = translated;
+  if (!uiOriginalElements.has(el)) uiOriginalElements.set(el, el[property]);
+  el[property] = translated;
 }
 
 function uiTextIsUserContent(node) {
   const parent = node?.parentElement;
   if (!parent) return true;
-  const protectedContent = parent.closest('script,style,textarea,input,select,option,[contenteditable="true"],[data-user-content="true"],.post-content,.post-body,.post-text,.comment-content,.comment-text,.chat-message-content,.message-content,.dm-content,.user-generated-content');
+  const protectedContent = parent.closest('script,style,textarea,input,select,option,[contenteditable="true"],[data-user-content="true"],.post-content,.post-body,.post-text,.comment-content,.comment-text,.chat-message-content,.message-content,.dm-content,.user-generated-content,.chat-bubble,.wm-bubble');
   return !!protectedContent && !parent.closest('button,[role="button"]');
 }
 
@@ -5156,12 +5160,15 @@ async function translateUiTextNode(node, lang) {
   lang = normalizeUiLanguageCode(lang);
   if (!node || node.nodeType !== Node.TEXT_NODE || !node.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   if (uiTextIsUserContent(node)) return;
+  if (uiOriginalTextNodes.has(node) && uiTextLanguage.get(node) !== lang) node.nodeValue = uiOriginalTextNodes.get(node);
   const source = node.nodeValue?.trim();
   if (!source || source.length > 700 || !/[\\uac00-\\ud7a3]/.test(source) || uiTranslationPending.has(node)) return;
   uiTranslationPending.add(node);
   const translated = await asyncUiTranslation(source, lang);
   if (translated && node.isConnected && normalizeUiLanguageCode(activeUiLanguage) === lang && node.nodeValue.trim() === source) {
+    if (!uiOriginalTextNodes.has(node)) uiOriginalTextNodes.set(node, node.nodeValue);
     node.nodeValue = node.nodeValue.replace(source, translated);
+    uiTextLanguage.set(node, lang);
   }
   uiTranslationPending.delete(node);
 }
@@ -5206,6 +5213,22 @@ function translateMissingUi(lang, root = document) {
 
 function applyUiLanguage(lang) {
   lang = normalizeUiLanguageCode(lang);
+  // Restore original UI text before applying the newly selected language.
+  const restoreWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let restoreNode;
+  while ((restoreNode = restoreWalker.nextNode())) {
+    if (uiOriginalTextNodes.has(restoreNode)) {
+      restoreNode.nodeValue = uiOriginalTextNodes.get(restoreNode);
+      uiTextLanguage.delete(restoreNode);
+    }
+  }
+  document.querySelectorAll('[data-i18n],[data-i18n-title],[data-i18n-ph]').forEach(el => {
+    if (!uiOriginalElements.has(el)) return;
+    const key = el.dataset.i18n || el.dataset.i18nTitle || el.dataset.i18nPh;
+    const kind = el.dataset.i18nTitle ? 'title' : el.dataset.i18nPh ? 'placeholder' : 'textContent';
+    el[kind] = uiOriginalElements.get(el);
+    uiOriginalElements.delete(el);
+  });
   activeUiLanguage = lang;
   if (currentProfile) currentProfile.preferred_lang = lang;
   document.documentElement.lang = lang;
