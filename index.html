@@ -5210,6 +5210,12 @@ for (const [language, labels] of Object.entries(UI_HOME_BOARD_TITLES_20)) {
   Object.assign(UI_I18N[language] ||= {}, labels);
 }
 
+// Admin Console is intentionally kept in Korean for every interface language.
+for (const language of Object.keys(UI_NAV_LABELS_20)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, { adminLink: '관리자 콘솔' });
+  Object.assign(UI_I18N[language] ||= {}, { adminLink: '관리자 콘솔' });
+}
+
 let activeUiLanguage = initialLang;
 
 function ui(key) {
@@ -5278,7 +5284,13 @@ async function translateUiElement(el, lang, kind) {
   if (uiOriginalElements.has(el)) el[property] = uiOriginalElements.get(el);
   if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
-  if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
+  if (key) {
+    const targetLabel = UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || '';
+    const englishLabel = UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || '';
+    // A key that merely repeats its English fallback is not a completed translation.
+    // Let the translation service fill these missing labels instead of treating them as translated.
+    if (targetLabel && englishLabel && targetLabel !== englishLabel) return;
+  }
   const source = getUiTranslationSource(el);
   if (!source || source.length > 700 || source.startsWith('http')) return;
   const translated = await asyncUiTranslation(source, lang);
@@ -9582,7 +9594,7 @@ function renderGood() {
   const renderRank = (key, ranking) => {
     const maxPoints = Math.max(1, ...ranking.map(([, points]) => points));
     return `<div style="margin-bottom:14px;">
-      <div style="font-size:.82rem;font-weight:800;margin:2px 0 9px;" data-i18n="${key}">${escapeHtml(ui(key))} · TOP 5</div>
+      <div style="font-size:.82rem;font-weight:800;margin:2px 0 9px;"><span data-i18n="${key}">${escapeHtml(ui(key))}</span> · <span data-i18n="topFive">TOP 5</span></div>
       ${ranking.length ? ranking.map(([code,pts],i)=>{
         const width = Math.max(3, Math.round(pts / maxPoints * 100));
         return `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:7px 8px;margin-bottom:7px;border-radius:9px;background:var(--surface-2);font-size:.84rem;">
