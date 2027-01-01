@@ -1269,8 +1269,10 @@
     max-width: 170px;
   }
   #headerControls > #uiLangSelect {
-    width: 105px !important;
-    max-width: 105px;
+    flex: 0 0 132px !important;
+    width: 132px !important;
+    min-width: 132px;
+    max-width: 132px;
     padding: 6px 7px;
     font-size: .72rem;
   }
@@ -1310,7 +1312,7 @@
 
         <div class="controls" id="headerControls">
           <div style="min-width: 205px; flex: 1;" id="globalCountryPicker"></div>
-          <select id="uiLangSelect" class="select" style="width: auto; border-radius: 999px; font-weight: 600;" aria-label="Language">
+          <select id="uiLangSelect" class="select" style="width: 150px; min-width: 150px; flex: 0 0 150px; border-radius: 999px; font-weight: 600;" aria-label="Language">
             <option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="ja">🇯🇵 日本語</option>
             <option value="zh">🇨🇳 中文</option><option value="es">🇪🇸 Español</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option><option value="pt">🇧🇷 Português</option><option value="hi">🇮🇳 हिन्दी</option><option value="ar">🇸🇦 العربية</option><option value="ru">🇷🇺 Русский</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="bn">🇧🇩 বাংলা</option><option value="tr">🇹🇷 Türkçe</option><option value="th">🇹🇭 ไทย</option><option value="it">🇮🇹 Italiano</option><option value="nl">🇳🇱 Nederlands</option><option value="pl">🇵🇱 Polski</option><option value="tl">🇵🇭 Filipino</option>
           </select>
@@ -5287,9 +5289,13 @@ async function translateUiElement(el, lang, kind) {
   if (key) {
     const targetLabel = UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || '';
     const englishLabel = UI_EXTRA_I18N.en?.[key] || UI_I18N.en?.[key] || '';
-    // A key that merely repeats its English fallback is not a completed translation.
-    // Let the translation service fill these missing labels instead of treating them as translated.
-    if (targetLabel && englishLabel && targetLabel !== englishLabel) return;
+    // A key is complete only when it differs from English and is not still Korean.
+    // Keep the administrator link Korean intentionally; all other untranslated Korean
+    // dictionary values must be sent through the translation service.
+    const intentionallyKorean = key === 'adminLink';
+    const stillKorean = /[\\uac00-\\ud7a3]/.test(String(targetLabel || ''));
+    if (targetLabel && englishLabel && targetLabel !== englishLabel &&
+        (!stillKorean || intentionallyKorean)) return;
   }
   const source = getUiTranslationSource(el);
   if (!source || source.length > 700 || source.startsWith('http')) return;
