@@ -892,6 +892,10 @@
 .post-card .list-comment-count,
 .question-card .list-comment-count { display: none; }
 
+/* 홈 오늘의 질문: 기존 답변은 숨기고, 입력창에 포커스할 때만 카메라 표시 */
+#homeQuestionBox .ask-answer-form .board-photo-btn { display: none !important; }
+#homeQuestionBox .ask-answer-form:focus-within .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+
 /* 질문 작성 사진 아이콘은 입력창을 활성화한 뒤 표시 */
 .ask-question-form:not(.comment-compose-active) .board-photo-btn { display: none !important; }
 .ask-question-form.comment-compose-active .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
@@ -8416,7 +8420,7 @@ function renderCommentsTree(postId, comments) {
       const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
       document.getElementById('homePopularGrid').innerHTML = pop.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
-      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
+      document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q, { homeCard: true }) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
       document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
       const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
@@ -8762,7 +8766,7 @@ function renderGuides() {
   applyBoardViewMode('my_country', 'countryGrid');
 }
 
-function renderQuestionCard(q) {
+function renderQuestionCard(q, options = {}) {
   const tc = COUNTRY_MAP[q.target_country_code];
   const isAuthor = currentUser && q.author_id === currentUser.id;
 const authorCountry = COUNTRY_MAP[q.profiles?.country_code];
@@ -8851,7 +8855,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         <span>📅 ${questionDate}</span>
       </div>
       <div class="comments-box">
-        ${answers.map(a => `
+        ${options.homeCard ? '' : answers.map(a => `
           <div class="comment-item"
             style="${a.is_accepted ? 'border:2px solid var(--accent);' : ''}">
 
