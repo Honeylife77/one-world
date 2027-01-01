@@ -7612,6 +7612,28 @@ function cancelCommentCompose(button) {
   const form = button?.closest('form');
   const postId = form?.closest('.post-card')?.id?.replace('post-', '');
   const parentId = form?.id?.startsWith('reply-form-') ? form.id.replace('reply-form-', '') : null;
+
+  // 게시글의 댓글 편집창은 화면을 다시 렌더링하지 않고 닫아,
+  // 댓글 아이콘을 누르기 전의 게시판 보기와 스크롤 위치를 그대로 유지합니다.
+  if (form?.id?.startsWith('post-comment-form-')) {
+    const returnScrollY = Number(form.dataset.commentReturnScrollY || 0);
+    const input = form.querySelector('[data-comment-input]');
+    if (input) {
+      input.value = '';
+      input.blur();
+    }
+    form.__composeFiles = [];
+    form.dataset.composeMedia = '[]';
+    const fileInput = form.querySelector('[data-compose-photo-input]');
+    if (fileInput) fileInput.value = '';
+    renderComposePhotoPreview(form);
+    form.style.display = 'none';
+    endCommentCompose(form);
+    delete form.dataset.commentReturnScrollY;
+    window.scrollTo(0, returnScrollY);
+    return;
+  }
+
   endCommentCompose(form);
   if (parentId) window.openReplyInputs.delete(parentId);
   if (postId) renderActiveView();
@@ -7907,6 +7929,8 @@ function renderCommentsTree(postId, comments) {
       const form = document.getElementById(`post-comment-form-${postId}`);
       const card = document.getElementById(`post-${postId}`);
       if (!form || !card) return;
+      // 댓글 작성 전 화면 위치를 저장해 취소 시 정확히 복귀합니다.
+      form.dataset.commentReturnScrollY = String(window.scrollY);
       form.style.display = 'grid';
       card.classList.add('comment-compose-active');
       form.querySelector('[data-comment-input]')?.focus({ preventScroll: true });
