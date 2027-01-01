@@ -3840,6 +3840,31 @@ const UI_BOARD_LABEL_I18N = {
     };
     for (const [language, values] of Object.entries(UI_COMMON_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    // 좋아요 등록/취소 알림은 지원하는 20개 언어로 각각 표시합니다.
+    const UI_LIKE_TOAST_I18N = {
+      ko:{likeAdded:'좋아요를 눌렀습니다.',likeRemoved:'좋아요를 취소했습니다.'},
+      en:{likeAdded:'You liked this post.',likeRemoved:'Your like was removed.'},
+      ja:{likeAdded:'この投稿に「いいね」しました。',likeRemoved:'「いいね」を取り消しました。'},
+      zh:{likeAdded:'你点赞了这篇帖子。',likeRemoved:'已取消点赞。'},
+      es:{likeAdded:'Te ha gustado esta publicación.',likeRemoved:'Has quitado tu Me gusta.'},
+      vi:{likeAdded:'Bạn đã thích bài viết này.',likeRemoved:'Bạn đã bỏ thích bài viết này.'},
+      fr:{likeAdded:'Vous aimez cette publication.',likeRemoved:'Votre mention J’aime a été retirée.'},
+      de:{likeAdded:'Dir gefällt dieser Beitrag.',likeRemoved:'Dein „Gefällt mir“ wurde entfernt.'},
+      pt:{likeAdded:'Você curtiu esta publicação.',likeRemoved:'Sua curtida foi removida.'},
+      hi:{likeAdded:'आपने इस पोस्ट को पसंद किया।',likeRemoved:'आपकी पसंद हटाई गई।'},
+      ar:{likeAdded:'أعجبك هذا المنشور.',likeRemoved:'تم إلغاء إعجابك بهذا المنشور.'},
+      ru:{likeAdded:'Вам понравилась эта публикация.',likeRemoved:'Ваша отметка «Нравится» удалена.'},
+      id:{likeAdded:'Anda menyukai postingan ini.',likeRemoved:'Suka Anda telah dibatalkan.'},
+      bn:{likeAdded:'আপনি এই পোস্টটি পছন্দ করেছেন।',likeRemoved:'আপনার লাইক সরিয়ে দেওয়া হয়েছে।'},
+      tr:{likeAdded:'Bu gönderiyi beğendiniz.',likeRemoved:'Beğeniniz kaldırıldı.'},
+      th:{likeAdded:'คุณถูกใจโพสต์นี้แล้ว',likeRemoved:'ยกเลิกการถูกใจแล้ว'},
+      it:{likeAdded:'Ti piace questo post.',likeRemoved:'Il tuo Mi piace è stato rimosso.'},
+      nl:{likeAdded:'Je vindt dit bericht leuk.',likeRemoved:'Je like is verwijderd.'},
+      pl:{likeAdded:'Polubiono ten wpis.',likeRemoved:'Cofnięto polubienie tego wpisu.'},
+      tl:{likeAdded:'Ni-like mo ang post na ito.',likeRemoved:'Inalis na ang iyong like.'}
+    };
+    for (const [language, values] of Object.entries(UI_LIKE_TOAST_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     const UI_COPY_I18N = {
       ko:{toastPublished:'게시물이 등록되었습니다!',toastCopied:'복사되었습니다!',toastCopyFailed:'복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'},
       en:{toastPublished:'Post published!',toastCopied:'Copied!',toastCopyFailed:'Could not copy. Please check your browser clipboard permissions.'},
