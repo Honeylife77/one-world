@@ -29,7 +29,7 @@ async function fetchWithRetry(fn: () => Promise<string>, retries = 2): Promise<s
 }
 
 const googleTarget = (lang: string): string => {
-  const normalized = lang.toLowerCase();
+  const normalized = String(lang || "auto").trim().toLowerCase().split(/[-_]/)[0];
   if (normalized === "zh") return "zh-CN";
   return normalized;
 };
