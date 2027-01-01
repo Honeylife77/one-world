@@ -1167,7 +1167,8 @@
     .chat-input-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
     .board-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; position: relative; border-radius: 12px !important; cursor: pointer; }
-    .comment-compose-form:not(:focus-within) .board-photo-btn { display: none !important; }
+    /* 댓글 입력창이 열린 뒤에는 포커스 위치와 관계없이 카메라 버튼을 계속 표시 */
+    .comment-compose-form .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
     /* 팝업에서는 기존 게시글 카드의 전체 본문과 댓글 작성 도구를 그대로 표시 */
     #postBodyModalContent .post-card .post-list-preview { display: block !important; overflow: visible !important; -webkit-line-clamp: unset !important; line-clamp: unset !important; }
     #postBodyModalContent .post-card .post-list-preview h4,
