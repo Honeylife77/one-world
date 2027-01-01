@@ -623,6 +623,43 @@
   object-fit: cover;
 }
 
+/* 외국어가 긴 경우 카드형 상태표시줄이 카드 바깥으로 넘치지 않도록 줄바꿈 허용 */
+#sameTimeGrid.board-view-card .post-card > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start !important;
+  width: 100%;
+  min-width: 0;
+}
+#sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap !important;
+  overflow-wrap: anywhere;
+}
+#sameTimeGrid.board-view-card .post-card > div:first-child .badge,
+#sameTimeGrid.board-view-card .post-card > div:first-child .btn,
+#sameTimeGrid.board-view-card .post-card > div:first-child .list-comment-count,
+#sameTimeGrid.board-view-card .same-time-weather-origin {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#sameTimeGrid.board-view-card .same-time-weather-origin {
+  flex-wrap: wrap;
+  width: auto;
+}
+#sameTimeGrid.board-view-card .same-time-weather-origin .weather-status-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* SAME TIME 댓글 작업 버튼이 카드 밖으로 밀리지 않도록 조정 */
 #sameTimeGrid .comment-item {
   min-width: 0;
