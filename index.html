@@ -5113,6 +5113,34 @@ for (const [language, labels] of Object.entries(UI_COUNTRY_SCORE_I18N_20)) {
   Object.assign(UI_I18N[language] ||= {}, labels);
 }
 
+// 홈 화면의 게시판 카드 제목을 20개 언어로 고정 번역합니다.
+const UI_HOME_BOARD_TITLES_20 = {
+ko:{navTalk:'자유 게시판',navCountry:'우리나라',navAsk:'질문',navVote:'투표',navSameTime:'지금 이 순간',navGood:'오늘의 좋은 일',navChallenge:'도전'},
+en:{navTalk:'Free Board',navCountry:'My Country',navAsk:'Ask the World',navVote:'World Vote',navSameTime:'This Moment',navGood:'Good Things Today',navChallenge:'Challenge'},
+ja:{navTalk:'自由掲示板',navCountry:'わが国',navAsk:'世界に質問',navVote:'世界投票',navSameTime:'今この瞬間',navGood:'今日のいいこと',navChallenge:'チャレンジ'},
+zh:{navTalk:'自由论坛',navCountry:'我的国家',navAsk:'向世界提问',navVote:'世界投票',navSameTime:'此时此刻',navGood:'今日美好',navChallenge:'挑战'},
+es:{navTalk:'Foro libre',navCountry:'Mi país',navAsk:'Preguntar al mundo',navVote:'Votación mundial',navSameTime:'Este momento',navGood:'Buenas noticias de hoy',navChallenge:'Desafío'},
+vi:{navTalk:'Diễn đàn tự do',navCountry:'Đất nước tôi',navAsk:'Hỏi thế giới',navVote:'Bình chọn thế giới',navSameTime:'Ngay lúc này',navGood:'Điều tốt đẹp hôm nay',navChallenge:'Thử thách'},
+fr:{navTalk:'Forum libre',navCountry:'Mon pays',navAsk:'Interroger le monde',navVote:'Vote mondial',navSameTime:'En ce moment',navGood:'Les belles choses du jour',navChallenge:'Défi'},
+de:{navTalk:'Freies Forum',navCountry:'Mein Land',navAsk:'Die Welt fragen',navVote:'Weltweite Abstimmung',navSameTime:'Dieser Moment',navGood:'Gute Nachrichten heute',navChallenge:'Herausforderung'},
+pt:{navTalk:'Fórum livre',navCountry:'Meu país',navAsk:'Pergunte ao mundo',navVote:'Votação mundial',navSameTime:'Este momento',navGood:'Coisas boas de hoje',navChallenge:'Desafio'},
+hi:{navTalk:'मुक्त मंच',navCountry:'मेरा देश',navAsk:'दुनिया से पूछें',navVote:'विश्व मतदान',navSameTime:'इस पल',navGood:'आज की अच्छी बातें',navChallenge:'चुनौती'},
+ar:{navTalk:'المنتدى المفتوح',navCountry:'بلدي',navAsk:'اسأل العالم',navVote:'تصويت عالمي',navSameTime:'هذه اللحظة',navGood:'أمور جميلة اليوم',navChallenge:'التحدي'},
+ru:{navTalk:'Свободный форум',navCountry:'Моя страна',navAsk:'Спросить мир',navVote:'Мировое голосование',navSameTime:'Прямо сейчас',navGood:'Хорошее сегодня',navChallenge:'Испытание'},
+id:{navTalk:'Forum Bebas',navCountry:'Negara Saya',navAsk:'Tanya Dunia',navVote:'Voting Dunia',navSameTime:'Saat Ini',navGood:'Hal Baik Hari Ini',navChallenge:'Tantangan'},
+bn:{navTalk:'মুক্ত ফোরাম',navCountry:'আমার দেশ',navAsk:'বিশ্বকে জিজ্ঞাসা করুন',navVote:'বিশ্ব ভোট',navSameTime:'এই মুহূর্তে',navGood:'আজকের ভালো বিষয়',navChallenge:'চ্যালেঞ্জ'},
+tr:{navTalk:'Serbest Forum',navCountry:'Ülkem',navAsk:'Dünyaya Sor',navVote:'Dünya Oylaması',navSameTime:'Şu An',navGood:'Bugünün Güzel Şeyleri',navChallenge:'Meydan Okuma'},
+th:{navTalk:'เว็บบอร์ดอิสระ',navCountry:'ประเทศของฉัน',navAsk:'ถามคนทั่วโลก',navVote:'โหวตทั่วโลก',navSameTime:'ณ ขณะนี้',navGood:'เรื่องดี ๆ วันนี้',navChallenge:'ความท้าทาย'},
+it:{navTalk:'Forum libero',navCountry:'Il mio paese',navAsk:'Chiedi al mondo',navVote:'Voto mondiale',navSameTime:'Questo momento',navGood:'Le cose belle di oggi',navChallenge:'Sfida'},
+nl:{navTalk:'Vrij forum',navCountry:'Mijn land',navAsk:'Vraag het de wereld',navVote:'Wereldwijde stemming',navSameTime:'Dit moment',navGood:'Goede dingen vandaag',navChallenge:'Uitdaging'},
+pl:{navTalk:'Forum ogólne',navCountry:'Mój kraj',navAsk:'Zapytaj świat',navVote:'Głosowanie światowe',navSameTime:'Ta chwila',navGood:'Dobre rzeczy dzisiaj',navChallenge:'Wyzwanie'},
+tl:{navTalk:'Libreng Forum',navCountry:'Aking Bansa',navAsk:'Magtanong sa Mundo',navVote:'Pandaigdigang Botohan',navSameTime:'Sa Sandaling Ito',navGood:'Magagandang Bagay Ngayon',navChallenge:'Hamon'}
+};
+for (const [language, labels] of Object.entries(UI_HOME_BOARD_TITLES_20)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
+  Object.assign(UI_I18N[language] ||= {}, labels);
+}
+
 let activeUiLanguage = initialLang;
 
 function ui(key) {
