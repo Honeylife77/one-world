@@ -10400,6 +10400,16 @@ function renderAll() {
   renderHome();
   renderActiveView();
   updateBoardViewButtons();
+
+  // Data-backed views are rebuilt after Supabase loads or after board actions.
+  // Reapply the selected language only after rendering so newly-created
+  // data-i18n elements are translated instead of being left in Korean/English.
+  const language = normalizeUiLanguageCode(
+    activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko'
+  );
+  if (typeof applyUiLanguage === 'function' && language !== 'ko') {
+    applyUiLanguage(language);
+  }
 }
 
 // 게시판 보기 버튼 선택 상태 갱신
