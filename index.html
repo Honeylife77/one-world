@@ -7957,6 +7957,14 @@ function cancelAskQuestionCompose() {
   form.classList.remove('comment-compose-active');
 }
 
+function activateAnswerCompose(input) {
+  const form = input?.closest('.ask-answer-form');
+  if (!form) return;
+  const tools = form.querySelector('.ask-answer-extra-tools');
+  if (tools) tools.style.display = 'grid';
+  beginCommentCompose(input);
+}
+
 function cancelAnswerCompose(button) {
   const form = button?.closest('.ask-answer-form');
   if (!form) return;
@@ -7968,21 +7976,9 @@ function cancelAnswerCompose(button) {
   form.__composeFiles = [];
   form.dataset.composeMedia = '[]';
   renderComposePhotoPreview(form);
-  form.style.display = 'none';
-  const openButton = form.parentElement?.querySelector('.ask-answer-open-btn');
-  if (openButton) openButton.style.display = '';
+  const tools = form.querySelector('.ask-answer-extra-tools');
+  if (tools) tools.style.display = 'none';
   endCommentCompose(form);
-}
-
-function openAnswerCompose(button) {
-  if (!currentUser) return openAuthModal();
-  const form = button?.parentElement?.querySelector('.ask-answer-form');
-  if (!form) return;
-  button.style.display = 'none';
-  form.style.display = 'grid';
-  const input = form.querySelector('[data-comment-input]');
-  input?.focus();
-  if (input) beginCommentCompose(input);
 }
 
 function insertCommentEmoji(button, emoji) {
@@ -8906,13 +8902,14 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         `).join('')}
 
         ${!q.is_closed ? `
-          <button type="button" class="btn btn-outline btn-sm ask-answer-open-btn" style="margin-top:8px;width:fit-content;" onclick="openAnswerCompose(this)" data-i18n="phAnswer">답변 작성...</button>
-          <form class="comment-compose-form ask-answer-form" style="display:none;" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
+          <form class="comment-compose-form ask-answer-form" style="display:grid;" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
             <input class="input comment-compose-input" data-comment-input
+              onfocus="activateAnswerCompose(this)" oninput="activateAnswerCompose(this)"
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
-            ${renderCommentEmojiTools()}
-            ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
+            <div class="ask-answer-extra-tools" style="display:none;">
+              ${renderCommentEmojiTools()}
+              ${`<label for="answer-photos-${q.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="answer-photos-${q.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}
             <div class="comment-compose-actions">
               <button type="button" class="btn btn-outline btn-sm" onclick="cancelAnswerCompose(this)">
                 ${escapeHtml(ui('cancel'))}
@@ -8920,6 +8917,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
               <button type="submit" class="btn btn-primary btn-sm">
                 ${escapeHtml(ui('btnSubmit'))}
               </button>
+            </div>
             </div>
           </form>
         ` : ''}
