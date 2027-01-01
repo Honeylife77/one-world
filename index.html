@@ -5209,6 +5209,7 @@ async function translateUiElement(el, lang, kind) {
   if (uiOriginalElements.has(el)) el[property] = uiOriginalElements.get(el);
   if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
+  if (key === 'adminLink') { el[property] = '관리자 콘솔'; return; }
   if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
   const source = getUiTranslationSource(el);
   if (!source || source.length > 700 || source.startsWith('http')) return;
@@ -5234,13 +5235,10 @@ async function translateUiTextNode(node, lang) {
     node.nodeValue = uiOriginalTextNodes.get(node);
   }
   const source = node.nodeValue?.trim();
-  if (!source || source.length > 700 || uiTranslationPending.has(node)) return;
-  let hasKorean = false;
-  for (let i = 0; i < source.length; i++) {
-    const code = source.charCodeAt(i);
-    if (code >= 0xAC00 && code <= 0xD7A3) { hasKorean = true; break; }
-  }
-  if (!hasKorean) return;
+  if (!source || source.length > 700 || uiTranslationPending.has(node) || /^([A-Za-z_]+\/)+[A-Za-z_]+$/.test(source)) return;
+  const hasKorean = /[\\uac00-\\ud7a3]/.test(source);
+  const hasEnglish = /[A-Za-z]{2,}/.test(source);
+  if (!hasKorean && !(lang !== 'en' && hasEnglish)) return;
   uiTranslationPending.add(node);
   try {
     const translated = await asyncUiTranslation(source, lang);
@@ -5258,9 +5256,9 @@ async function translateMissingUi(lang, root = document) {
   lang = normalizeUiLanguageCode(lang);
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
 
-  // Fixed labels use data-i18n dictionaries. For legacy, dynamically-rendered
-  // labels without markers, translate only the Chat and Messages views.
-  // User-generated chat/DM content is excluded by uiTextIsUserContent().
+  // Fixed labels use data-i18n dictionaries. Legacy and dynamically-rendered
+  // interface text is translated only inside known application views.
+  // User-generated posts, comments, chat and message content is excluded.
   const scan = scope => {
     if (!scope || (scope.nodeType !== Node.ELEMENT_NODE && scope !== document)) return;
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
@@ -5270,12 +5268,11 @@ async function translateMissingUi(lang, root = document) {
     scope.querySelectorAll?.('[data-i18n-title]').forEach(el => translateUiElement(el, lang, 'title'));
     scope.querySelectorAll?.('[data-i18n-ph]').forEach(el => translateUiElement(el, lang, 'placeholder'));
 
-    const chatRegion = scope === document
-      ? null
-      : (scope.matches?.('#view-chat, #view-messages') ? scope : scope.closest?.('#view-chat, #view-messages'));
+    const viewSelector = '#view-home, #view-chat, #view-messages, #view-talk, #view-vote, #view-country, #view-ask, #view-sametime, #view-good, #view-challenge, #view-mypage';
+    const viewRegion = scope === document ? null : (scope.matches?.(viewSelector) ? scope : scope.closest?.(viewSelector));
     const roots = scope === document
-      ? [document.getElementById('view-chat'), document.getElementById('view-messages')].filter(Boolean)
-      : (chatRegion ? [scope] : []);
+      ? Array.from(document.querySelectorAll(viewSelector))
+      : (viewRegion ? [scope] : []);
     roots.forEach(regionRoot => {
       const walker = document.createTreeWalker(regionRoot, NodeFilter.SHOW_TEXT);
       let textNode;
@@ -5290,14 +5287,14 @@ async function translateMissingUi(lang, root = document) {
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
       records.forEach(record => {
         if (record.type === 'characterData') {
-          if (record.target.parentElement?.closest('#view-chat, #view-messages')) {
+          if (record.target.parentElement?.closest('#view-home, #view-chat, #view-messages, #view-talk, #view-vote, #view-country, #view-ask, #view-sametime, #view-good, #view-challenge, #view-mypage')) {
             translateUiTextNode(record.target, activeLang);
           }
           return;
         }
         record.addedNodes.forEach(node => {
           if (node.nodeType === Node.ELEMENT_NODE) scan(node);
-          else if (node.nodeType === Node.TEXT_NODE && node.parentElement?.closest('#view-chat, #view-messages')) {
+          else if (node.nodeType === Node.TEXT_NODE && node.parentElement?.closest('#view-home, #view-chat, #view-messages, #view-talk, #view-vote, #view-country, #view-ask, #view-sametime, #view-good, #view-challenge, #view-mypage')) {
             translateUiTextNode(node, activeLang);
           }
         });
