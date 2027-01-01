@@ -157,6 +157,8 @@
     .mini-svc { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .mini-svc:hover { border-color: var(--primary); }
 
+    .home-post-card .card-footer > div:last-child, .home-post-card .card-footer button:not(.like-action):not(.bookmark-action), .home-post-card .comments-box { display:none !important; }
+    .home-post-card .card-footer { justify-content:flex-start; }
     .view { display: none; width: 100%; }
     .view.active { display: block; animation: fadeIn 0.2s ease; }
 
@@ -8174,6 +8176,29 @@ function renderCommentsTree(postId, comments) {
       if (content) content.scrollTop = returnScrollTop;
     }
 
+    function getPostBoardTab(post) {
+      if (!post) return null;
+      if (post.category === '오류 보고' || post.service_type === 'error_report') return 'error';
+      return ({ talk: 'talk', my_country: 'country', same_time: 'sametime', good_thing: 'good' })[post.service_type] || null;
+    }
+    function handlePostPreviewClick(postId, fromHome) {
+      if (fromHome) return openHomePostInBoard(postId);
+      return openPostBodyPreview(postId);
+    }
+    function openHomePostInBoard(postId) {
+      const post = dataStore.posts.find(item => String(item.id) === String(postId));
+      if (!post) return toast(ui('postNotFound'));
+      const tab = getPostBoardTab(post);
+      if (!tab) return toast(ui('boardInfoMissing'));
+      switchTab(tab);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const target = document.getElementById('post-' + post.id);
+        if (!target) return toast(ui('postNotFound'));
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('home-post-focus');
+        setTimeout(() => target.classList.remove('home-post-focus'), 1800);
+      }));
+    }
     function openPostBodyPreview(postId) {
       const post = dataStore.posts.find(item => String(item.id) === String(postId));
       if (!post) return;
@@ -8197,7 +8222,7 @@ function renderCommentsTree(postId, comments) {
       }).join('');
 
       return `
-        <article id="post-${p.id}" class="card post-card ${moodClass}">
+        <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
@@ -8207,7 +8232,7 @@ function renderCommentsTree(postId, comments) {
             </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          <div class="post-list-preview" role="button" tabindex="0" onclick="openPostBodyPreview('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostBodyPreview('${p.id}')} " aria-label="게시글 전체 내용 보기">
+          <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           </div>
@@ -8275,13 +8300,13 @@ function renderCommentsTree(postId, comments) {
       const gf = globalCountryFilter, followOnly = document.getElementById('homeFollowOnly')?.checked;
       const filtered = dataStore.posts.filter(p => (gf === 'ALL' || p.target_country_code === gf) && !dataStore.blockedUsers.has(p.profiles?.nickname));
       const pop = [...filtered].sort((a,b) => (b.likes_count||0) - (a.likes_count||0)).slice(0, 3);
-      document.getElementById('homePopularGrid').innerHTML = pop.map(p => renderPostCard(p, { hideCommentBodies: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
+      document.getElementById('homePopularGrid').innerHTML = pop.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p><button class="btn btn-primary btn-sm" style="width:fit-content;" onclick="openComposer('talk')">${escapeHtml(ui('btnWritePost'))}</button></div>`;
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
       document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
       document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
       const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
-      document.getElementById('homeLatestGrid').innerHTML = latestList.map(p => renderPostCard(p, { hideCommentBodies: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
+      document.getElementById('homeLatestGrid').innerHTML = latestList.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
 
     function getSharedPostFilters(key) { const el = s => document.getElementById(key+s); return { localOnly:!!el('LocalOnly')?.checked, bookmarkOnly:!!el('BookmarkOnly')?.checked, followOnly:!!el('FollowOnly')?.checked, query:(el('Search')?.value||'').trim().toLowerCase() }; }
