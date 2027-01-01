@@ -314,10 +314,13 @@
       <div id="tab-posts" class="panel card">
         <div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap;">
           <h3>전체 게시물 (최신 100건)</h3>
-          <input id="admPostSearch" class="input" style="max-width:260px;" placeholder="제목/내용 검색..." oninput="renderAdmPosts()" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="admPostSort" class="input" style="max-width:160px;" onchange="renderAdmPosts()"><option value="newest">최신 수정/작성순</option><option value="oldest">오래된 수정/작성순</option></select>
+            <input id="admPostSearch" class="input" style="max-width:260px;" placeholder="제목/내용 검색..." oninput="renderAdmPosts()" />
+          </div>
         </div>
         <table>
-          <thead><tr><th>서비스</th><th>대상국가</th><th>제목/내용</th><th>작성자</th><th>관리</th></tr></thead>
+          <thead><tr><th>서비스</th><th>대상국가</th><th>제목/내용</th><th>작성자</th><th style="width:175px;">최종 작성/수정일</th><th>관리</th></tr></thead>
           <tbody id="postsTbody"></tbody>
         </table>
 
@@ -1255,6 +1258,12 @@ function renderAdmPosts() {
     p.category !== '오류 보고' && p.service_type !== 'error_report' &&
     (!q || ((p.title || '') + (p.body || '')).toLowerCase().includes(q))
   );
+  const sortMode = document.getElementById('admPostSort')?.value || 'newest';
+  list.sort((a, b) => {
+    const aTime = new Date(a.updated_at || a.created_at || 0).getTime();
+    const bTime = new Date(b.updated_at || b.created_at || 0).getTime();
+    return sortMode === 'oldest' ? aTime - bTime : bTime - aTime;
+  });
 
   document.getElementById('postsTbody').innerHTML = list.map(p => `
     <tr>
@@ -1265,6 +1274,7 @@ function renderAdmPosts() {
         <div style="color:#94a3b8;">${esc((p.body || '').slice(0,80))}</div>
       </td>
       <td>${esc(p.profiles?.nickname || '-')}</td>
+      <td>${esc((p.updated_at || p.created_at) ? new Date(p.updated_at || p.created_at).toLocaleString() : '-')}</td>
       <td>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button class="btn btn-primary"
