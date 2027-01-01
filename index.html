@@ -1612,10 +1612,10 @@
       content: "댓글"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
     }
     #postBodyModalContent .post-card .post-manage-icon-btn:first-child::after {
-      content: "수정"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
+      content: attr(data-popup-label); margin-left: 5px; font-size: 0.82rem; font-weight: 600;
     }
     #postBodyModalContent .post-card .post-manage-icon-btn.btn-danger::after {
-      content: "삭제"; margin-left: 5px; font-size: 0.82rem; font-weight: 600;
+      content: attr(data-popup-label); margin-left: 5px; font-size: 0.82rem; font-weight: 600;
     }
     #postBodyModalContent .post-card .post-manage-icon-btn {
       width: auto !important; padding: 5px 10px !important; gap: 4px;
@@ -1635,8 +1635,8 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    #postBodyModalContent .post-card .like-action::after { content: "좋아요"; }
-    #postBodyModalContent .post-card .bookmark-action::after { content: "북마크"; }
+    #postBodyModalContent .post-card .like-action::after { content: attr(data-popup-label); }
+    #postBodyModalContent .post-card .bookmark-action::after { content: attr(data-popup-label); }
     #postBodyModalContent .post-card .post-reaction-btn.is-active {
       border-color: #eab308 !important;
       background: rgba(234, 179, 8, 0.10);
@@ -5760,6 +5760,9 @@ Object.entries(UI_SAME_TIME_NOTICE_I18N).forEach(([language, label]) => {
 
 
 
+const UI_POST_ACTION_LABEL_I18N = {ko:{likeLabel:'좋아요',bookmarkLabel:'북마크'},en:{likeLabel:'Like',bookmarkLabel:'Bookmark'},ja:{likeLabel:'いいね',bookmarkLabel:'ブックマーク'},zh:{likeLabel:'点赞',bookmarkLabel:'书签'},es:{likeLabel:'Me gusta',bookmarkLabel:'Guardar'},vi:{likeLabel:'Thích',bookmarkLabel:'Đánh dấu'},fr:{likeLabel:'J’aime',bookmarkLabel:'Enregistrer'},de:{likeLabel:'Gefällt mir',bookmarkLabel:'Lesezeichen'},pt:{likeLabel:'Gostei',bookmarkLabel:'Favorito'},hi:{likeLabel:'पसंद',bookmarkLabel:'बुकमार्क'},ar:{likeLabel:'إعجاب',bookmarkLabel:'إشارة مرجعية'},ru:{likeLabel:'Нравится',bookmarkLabel:'Закладка'},id:{likeLabel:'Suka',bookmarkLabel:'Penanda'},bn:{likeLabel:'পছন্দ',bookmarkLabel:'বুকমার্ক'},tr:{likeLabel:'Beğen',bookmarkLabel:'Yer işareti'},th:{likeLabel:'ถูกใจ',bookmarkLabel:'บันทึก'},it:{likeLabel:'Mi piace',bookmarkLabel:'Segnalibro'},nl:{likeLabel:'Vind ik leuk',bookmarkLabel:'Bladwijzer'},pl:{likeLabel:'Lubię to',bookmarkLabel:'Zakładka'},tl:{likeLabel:'Like',bookmarkLabel:'Bookmark'}};
+Object.entries(UI_POST_ACTION_LABEL_I18N).forEach(([language, labels]) => { UI_EXTRA_I18N[language] ||= {}; Object.assign(UI_EXTRA_I18N[language], labels); });
+
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
@@ -8729,7 +8732,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(p.service_type === 'same_time' && COUNTRY_MAP[c.author_country_code]?.tz ? { timeZone:COUNTRY_MAP[c.author_country_code].tz } : {}) }))}</div>` : ''}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff !important;color:#334155;flex:0 0 18px;">🕒</span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23', ...(p.service_type === 'same_time' && COUNTRY_MAP[c.author_country_code]?.tz ? { timeZone:COUNTRY_MAP[c.author_country_code].tz } : {}) }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
@@ -8910,18 +8913,18 @@ function renderCommentsTree(postId, comments) {
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="post-reaction-btn like-action ${dataStore.myLikes.has(p.id)?'is-active':''}" onclick="toggleLike('${p.id}')" aria-label="좋아요 ${p.likes_count || 0}" title="좋아요">
+              <button type="button" class="post-reaction-btn like-action ${dataStore.myLikes.has(p.id)?'is-active':''}" onclick="toggleLike('${p.id}')" aria-label="${escapeHtml(ui('likeLabel'))} ${p.likes_count || 0}" title="${escapeHtml(ui('likeLabel'))}" data-popup-label="${escapeHtml(ui('likeLabel'))}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
                 <span>${p.likes_count || 0}</span>
               </button>
-              <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
+              <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="${escapeHtml(ui('bookmarkLabel'))}" title="${escapeHtml(ui('bookmarkLabel'))}" data-popup-label="${escapeHtml(ui('bookmarkLabel'))}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
               ${p.allow_comments ? `<button type="button" class="post-reaction-btn post-comment-count" onclick="openPostComment(\'${p.id}\', this)" aria-label="댓글 ${comments.length}개" title="댓글 작성">💬 <span>${comments.length}</span></button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine && ((p.category !== '오류 보고' && p.service_type !== 'error_report') || options.showCommentBodies) ? `<button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">✏️</button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
+              ${isMine && ((p.category !== '오류 보고' && p.service_type !== 'error_report') || options.showCommentBodies) ? `<button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}" data-popup-label="${escapeHtml(ui('btnEdit'))}">✏️</button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}" data-popup-label="${escapeHtml(ui('btnDel'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
           ${p.allow_comments ? `<div class="comments-box">${options.showCommentBodies ? renderCommentsTree(p.id, comments) : ''}<form id="post-comment-form-${p.id}" class="comment-compose-form" data-compose-media="[]" style="display:none;" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
