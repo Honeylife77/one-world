@@ -50,6 +50,15 @@
       min-width: 0;
       justify-content: flex-start;
     }
+    body.lang-header-stack #globalCountryPicker {
+      flex: 0 1 240px;
+      width: 240px;
+      max-width: min(240px, 100%);
+      min-width: 0;
+    }
+    body.lang-header-stack #globalCountryPicker .cp-trigger {
+      width: 100%;
+    }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 8px 13px; border-radius: 999px; font-size: 0.83rem; font-weight: 600; border: 1px solid transparent; cursor: pointer; transition: transform 0.15s; white-space: nowrap; background: var(--surface-2); color: var(--text); }
     .btn:hover { transform: translateY(-1px); }
