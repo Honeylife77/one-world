@@ -9009,7 +9009,7 @@ const questionDate = q.created_at
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <span class="badge ${q.is_closed ? 'badge-rose' : 'badge-amber'}">
             ${q.is_closed ? '🔒' : '❓'} ·
-            ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
+            ${tc ? `<img class="flag-img" src="${tc.flagImg || ''}" alt="" onerror="this.style.display='none'"/> ${escapeHtml(isKo ? tc.ko : tc.en)}` : '🌍 ' + ui('optAll')}
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
           <button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${q.id}')">${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}</button>
