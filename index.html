@@ -8050,6 +8050,22 @@ function renderCommentsTree(postId, comments) {
       `;
     }
 
+    // WORLD TALK / MY COUNTRY는 렌더링이 끝난 실제 댓글 버튼에 직접 이벤트를 연결합니다.
+    // 게시판을 다시 그릴 때마다 새로 생성된 버튼에도 이벤트가 연결되도록 합니다.
+    function bindPostCommentButtons(gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.querySelectorAll('[data-post-comment-id]').forEach(button => {
+        if (button.dataset.commentButtonBound === 'true') return;
+        button.dataset.commentButtonBound = 'true';
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          openPostComment(button.dataset.postCommentId);
+        }, true);
+      });
+    }
+
     function openPostComment(postId) {
       const card = document.getElementById(`post-${postId}`);
       if (!card) {
@@ -8117,6 +8133,7 @@ function renderCommentsTree(postId, comments) {
       const items = filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type==='talk' && p.category !== '오류 보고' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat)), 'talk');
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
+      bindPostCommentButtons('talkGrid');
     }
 
     function openErrorReportBoard() {
@@ -8451,6 +8468,7 @@ function renderGuides() {
     `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
 
   applyBoardViewMode('my_country', 'countryGrid');
+  bindPostCommentButtons('countryGrid');
 }
 
 function renderQuestionCard(q) {
