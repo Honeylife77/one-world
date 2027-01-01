@@ -7286,7 +7286,7 @@ async function deleteChatMessage(id) {
       searchIn.oninput = e => { st.query = e.target.value; st.hi = 0; renderList(); };
       searchIn.onkeydown = e => { const items = getItems(); if (e.key === 'ArrowDown') { e.preventDefault(); st.hi = Math.min(items.length - 1, st.hi + 1); renderList(); } else if (e.key === 'ArrowUp') { e.preventDefault(); st.hi = Math.max(0, st.hi - 1); renderList(); } else if (e.key === 'Enter' && items[st.hi]) { e.preventDefault(); select(items[st.hi].code); } else if (e.key === 'Escape') { closeDropdown(); } };
       renderTrigger();
-      pickers[id] = { id, getValue: () => st.value, setValue: (c, s = true) => select(c, s), refresh: () => { renderTrigger(); if (st.open) { renderQuick(); renderList(); } }, close: () => { closeDropdown(); } };
+      pickers[id] = { id, getValue: () => st.value, setValue: (c, s = true) => select(c, s), refresh: () => { renderTrigger(); el.querySelectorAll('.cp-cont-btn').forEach(b => { const continent = b.dataset.cont; b.textContent = continent === 'ALL' ? ui('allCountries') : getLocalizedContinentName(continent); }); if (st.open) { renderQuick(); renderList(); } }, close: () => { closeDropdown(); } };
       return pickers[id];
     }
 
