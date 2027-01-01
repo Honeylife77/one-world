@@ -1689,42 +1689,42 @@
       }
     }
 
-/* 오늘의 좋은 일 게시글 팝업: 날짜가 잘리지 않도록 줄바꿈하고 원문 보기는 다음 줄에 표시 */
-#postBodyModalContent .good-thing-detail > div:first-child {
+/* 오늘의 좋은 일 팝업: 작성자/인증 → 가이드 → 카테고리 → 날짜 → 날씨 */
+#postBodyModalContent .good-thing-detail > div:first-child,
+#postBodyModalContent .same-time-detail > div:first-child {
   flex-wrap: wrap !important;
   min-width: 0;
 }
-#postBodyModalContent .good-thing-detail > div:first-child > div:first-child {
+#postBodyModalContent .good-thing-detail > div:first-child > div:first-child,
+#postBodyModalContent .same-time-detail > div:first-child > div:first-child {
+  display: flex;
   flex-wrap: wrap !important;
+  align-items: center;
   min-width: 0;
   overflow: visible;
   white-space: normal;
 }
+#postBodyModalContent .good-thing-detail .same-time-author-verification,
+#postBodyModalContent .same-time-detail .same-time-author-verification { order: 0; }
+#postBodyModalContent .good-thing-detail .guide-status-badge,
+#postBodyModalContent .same-time-detail .guide-status-badge { order: 1; }
+#postBodyModalContent .good-thing-detail .category-status-badge,
+#postBodyModalContent .same-time-detail .category-status-badge { order: 2; }
+#postBodyModalContent .good-thing-detail .post-date-label { order: 3; }
+#postBodyModalContent .good-thing-detail .weather-status-badge { order: 4; }
 #postBodyModalContent .good-thing-detail .post-origin-action {
+  order: 5;
   flex: 0 0 100% !important;
-  order: 3;
 }
-#postBodyModalContent .good-thing-detail .post-origin-action > button {
-  margin-top: 2px;
-}
-#postBodyModalContent .good-thing-detail .post-date-label {
-  order: 2;
-}
-#postBodyModalContent .good-thing-detail .badge-amber {
-  order: 3;
-}
-#postBodyModalContent .good-thing-detail .post-origin-action {
-  order: 4;
-}
-#postBodyModalContent .same-time-detail > div:first-child > div:first-child {
-  flex-wrap: wrap !important;
-  min-width: 0;
-}
-#postBodyModalContent .same-time-detail .post-date-label {
-  order: 4;
-}
+#postBodyModalContent .good-thing-detail .post-origin-action > button { margin-top: 2px; }
+
+/* 지금 이 순간 팝업: 첫 줄은 작성자 정보, 둘째 줄은 날씨·날짜·원문 보기 */
+#postBodyModalContent .same-time-detail .weather-status-badge { order: 3; }
+#postBodyModalContent .same-time-detail .post-date-label { order: 4; }
 #postBodyModalContent .same-time-detail .post-origin-action {
   order: 5;
+  flex: 0 0 auto !important;
+  width: auto !important;
 }
 /* 자유게시판의 작성 안내 게시글 팝업에서만 원문 보기 버튼을 아래로 정렬 */
 #postBodyModalContent .guide-post-detail .post-origin-action {
@@ -8689,7 +8689,7 @@ function renderCommentsTree(postId, comments) {
       const sameTimeCardView = sameTimeMode === 'card' && !options.showCommentBodies;
       const sameTimeCompactView = sameTimeMode === 'compact' && !options.showCommentBodies;
       const sameTimeInlineStatus = sameTimeCardView || sameTimeCompactView || sameTimeMode === 'list';
-      const weatherHtml = p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : '';
+      const weatherHtml = p.weather_info ? `<div class="badge badge-amber weather-status-badge" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : '';
       const sameTimeOriginHtml = `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>`;
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
         if (m.type === 'image') return `<img class="content-photo" src="${escapeHtml(m.url)}" alt="게시글 첨부 사진" />`;
@@ -8705,9 +8705,9 @@ function renderCommentsTree(postId, comments) {
                 <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
                 ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               </span>
-              ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
+              ${isGuide ? `<span class="badge badge-amber guide-status-badge">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
-              ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
+              ${p.category ? `<span class="badge badge-blue category-status-badge">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${(p.category === '오류 보고' || p.service_type === 'error_report') ? `<span class="error-report-status-actions"><button class="btn btn-outline btn-sm" style="padding:2px 8px;white-space:nowrap;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}</span>` : ''}
               ${detailStatusInline ? weatherHtml : (sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : ''))}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && (detailStatusInline || p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView) ? `<span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>` : ''}
