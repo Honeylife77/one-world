@@ -631,6 +631,64 @@
   }
 }
 
+
+/* 카드형과 간편형의 시각적 차이를 모든 게시판에 공통 적용 */
+#talkGrid.board-view-card,
+#askGrid.board-view-card,
+#voteGrid.board-view-card {
+  align-items: stretch;
+  gap: 16px;
+}
+#countryGrid.board-view-card,
+#sameTimeGrid.board-view-card,
+#goodGrid.board-view-card {
+  align-items: stretch;
+  gap: 16px;
+}
+#talkGrid.board-view-card .post-card,
+#countryGrid.board-view-card .post-card,
+#askGrid.board-view-card > *,
+#voteGrid.board-view-card > *,
+#sameTimeGrid.board-view-card > *,
+#goodGrid.board-view-card .post-card {
+  padding: 18px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* 간편형은 한 줄씩 정돈된 촘촘한 목록으로 표시 */
+#talkGrid.board-view-compact,
+#countryGrid.board-view-compact,
+#askGrid.board-view-compact,
+#voteGrid.board-view-compact,
+#sameTimeGrid.board-view-compact,
+#goodGrid.board-view-compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+#talkGrid.board-view-compact .post-card,
+#countryGrid.board-view-compact .post-card,
+#askGrid.board-view-compact > *,
+#voteGrid.board-view-compact > *,
+#sameTimeGrid.board-view-compact > *,
+#goodGrid.board-view-compact .post-card {
+  padding: 9px 13px;
+  gap: 5px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+#talkGrid.board-view-compact .post-card h4,
+#countryGrid.board-view-compact .post-card h4,
+#goodGrid.board-view-compact .post-card h4 {
+  font-size: 0.9rem !important;
+  line-height: 1.4;
+}
+#talkGrid.board-view-compact .post-card .card-footer,
+#countryGrid.board-view-compact .post-card .card-footer,
+#goodGrid.board-view-compact .post-card .card-footer {
+  padding-top: 3px;
+}
+
 /* ASK THE WORLD 질문 관리 버튼 */
 .question-actions {
   display: flex;
