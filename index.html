@@ -519,6 +519,21 @@
   gap: 7px;
 }
 
+/* 카드형에서 날씨와 원문 보기를 하나의 인라인 묶음으로 고정 */
+#sameTimeGrid.board-view-card .same-time-weather-origin {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  max-width: 100%;
+  vertical-align: middle;
+}
+#sameTimeGrid.board-view-card .same-time-weather-origin > * {
+  flex: 0 0 auto;
+}
+
 /* 작성자·국가와 현지인 인증을 바로 붙여 하나의 묶음으로 표시 */
 #sameTimeGrid.board-view-card .same-time-author-verification,
 #sameTimeGrid.board-view-list .same-time-author-verification {
@@ -8471,8 +8486,8 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-              ${sameTimeInlineStatus ? weatherHtml : ''}
-              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView || sameTimeCardView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : '')}
+              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
