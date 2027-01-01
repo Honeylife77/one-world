@@ -873,6 +873,20 @@
 #askGrid.board-view-list .question-card h4 { cursor: pointer; margin: 0; line-height: 1.5; }
 #askGrid.board-view-list .question-card h4:hover { color: var(--primary); }
 #askGrid.board-view-list .question-card h4 .question-list-author { display: inline-flex; margin-left: 6px; vertical-align: middle; }
+/* 목록형에서는 댓글/답변 본문 대신 개수만 표시 */
+.board-view-list .post-card .list-comment-count,
+#askGrid.board-view-list .question-card .list-comment-count {
+  display: inline-flex !important;
+  align-items: center;
+  width: fit-content;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.post-card .list-comment-count,
+.question-card .list-comment-count { display: none; }
+
 /* 질문 작성 사진 아이콘은 입력창을 활성화한 뒤 표시 */
 .ask-question-form:not(.comment-compose-active) .board-photo-btn { display: none !important; }
 .ask-question-form.comment-compose-active .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
@@ -8328,6 +8342,7 @@ function renderCommentsTree(postId, comments) {
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           </div>
+          ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
@@ -8802,6 +8817,7 @@ ${canManageQuestion ? `
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
         ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">${authorCountry?.flag || '🌍'} ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
+      <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
       
 ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0;">
