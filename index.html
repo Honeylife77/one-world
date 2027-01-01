@@ -44,11 +44,29 @@
 
     /* 태국어·아랍어·인도네시아어는 번역된 헤더 컨트롤이 길어지므로 로고 아래 새 줄에 배치 */
     body.lang-header-stack .topbar { align-items: flex-start; }
-    body.lang-header-stack .controls {
-      flex: 1 1 100%;
-      width: 100%;
-      min-width: 0;
-      justify-content: flex-start;
+    /* 데스크톱에서는 브랜드 영역을 한 줄 전체로 고정해 헤더 컨트롤이 로고 옆으로 끌려 올라가지 않게 합니다. */
+    @media (min-width: 781px) {
+      body.lang-header-stack .brand {
+        flex: 0 0 100%;
+        width: 100%;
+      }
+      body.lang-header-stack .controls {
+        flex: 0 0 100%;
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+      }
+    }
+    @media (max-width: 780px) {
+      body.lang-header-stack .brand {
+        flex: 1 1 auto;
+        width: auto;
+      }
+      body.lang-header-stack .controls {
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-start;
+      }
     }
     body.lang-header-stack #globalCountryPicker {
       flex: 0 1 240px;
