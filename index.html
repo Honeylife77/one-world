@@ -7999,9 +7999,13 @@ function editComment(cid) {
 }
 function cancelCommentEdit(button) {
   const form = button?.closest('form');
+  const postId = form?.closest('.post-card')?.id?.replace('post-', '');
   endCommentCompose(form);
   editingCommentId = null;
-  renderActiveView();
+  if (postId && document.getElementById('postBodyModal')?.classList.contains('open') && activePostDetailId === String(postId)) {
+    const detailPost = dataStore.posts.find(item => String(item.id) === String(postId));
+    if (detailPost) renderPostDetailModal(detailPost);
+  } else renderActiveView();
 }
 async function saveCommentEdit(event, cid) {
   event.preventDefault();
