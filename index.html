@@ -8383,6 +8383,10 @@ function renderCommentsTree(postId, comments) {
       const isFollowing = dataStore.followedUsers.has(authorName), comments = dataStore.commentsByPost[p.id] || [];
       const moodObj = (p.media_urls || []).find(m => m.type === 'mood');
       const moodClass = moodObj ? `card-mood-${moodObj.mood}` : '';
+      const sameTimeMode = p.service_type === 'same_time' ? getBoardViewMode('same_time') : '';
+      const sameTimeCardView = sameTimeMode === 'card' && !options.showCommentBodies;
+      const weatherHtml = p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : '';
+      const sameTimeOriginHtml = `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>`;
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
         if (m.type === 'image') return `<img class="content-photo" src="${escapeHtml(m.url)}" alt="게시글 첨부 사진" />`;
         if (m.url.includes('youtube.com') || m.url.includes('youtu.be')) { const vid = m.url.split('v=')[1]?.split('&')[0] || m.url.split('/').pop(); return `<iframe style="width:100%;height:200px;border-radius:12px;border:none;" src="https://www.youtube.com/embed/${escapeHtml(vid)}" allowfullscreen></iframe>`; }
@@ -8398,13 +8402,15 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-              ${p.service_type !== 'same_time' || getBoardViewMode('same_time') === 'list' ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${sameTimeCardView ? weatherHtml : ''}
+              ${p.service_type !== 'same_time' || sameTimeMode === 'list' ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
           </div>
-           ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          ${p.service_type === 'same_time' && getBoardViewMode('same_time') !== 'list' ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>` : ''}
+          ${p.service_type === 'same_time' && sameTimeMode !== 'list' && !sameTimeCardView ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${weatherHtml}${sameTimeOriginHtml}</div>` : ''}
+          ${p.service_type === 'same_time' && sameTimeCardView ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${sameTimeOriginHtml}</div>` : ''}
+          ${p.service_type !== 'same_time' ? weatherHtml : ''}
           <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
