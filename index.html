@@ -891,6 +891,14 @@
 }
 .post-card .list-comment-count,
 .question-card .list-comment-count { display: none; }
+.question-card-date {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
 
 /* 홈 오늘의 질문: 답변 목록과 답변 작성창을 숨김 */
 #homeQuestionBox .comments-box { display: none !important; }
@@ -8797,6 +8805,7 @@ const questionDate = q.created_at
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
           <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
+          <span class="question-card-date">📅 ${questionDate}</span>
                 </div>
 
         <div class="question-actions">
@@ -8853,7 +8862,6 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
           </strong>
           ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-author-verified">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
         `}
-        <span>📅 ${questionDate}</span>
       </div>
       <div class="comments-box">
         ${options.homeCard ? '' : answers.map(a => `
