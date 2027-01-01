@@ -8038,7 +8038,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" data-post-comment-id="${p.id}" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="openPostComment('${p.id}', this)" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
@@ -8048,22 +8048,6 @@ function renderCommentsTree(postId, comments) {
           ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form id="post-comment-form-${p.id}" class="comment-compose-form" data-compose-media="[]" style="display:none;" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
         </article>
       `;
-    }
-
-    // WORLD TALK / MY COUNTRY는 렌더링이 끝난 실제 댓글 버튼에 직접 이벤트를 연결합니다.
-    // 게시판을 다시 그릴 때마다 새로 생성된 버튼에도 이벤트가 연결되도록 합니다.
-    function bindPostCommentButtons(gridId) {
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      grid.querySelectorAll('[data-post-comment-id]').forEach(button => {
-        if (button.dataset.commentButtonBound === 'true') return;
-        button.dataset.commentButtonBound = 'true';
-        button.addEventListener('click', event => {
-          event.preventDefault();
-          event.stopPropagation();
-          openPostComment(button.dataset.postCommentId, button);
-        }, true);
-      });
     }
 
     function openPostComment(postId, triggerButton = null) {
@@ -8091,22 +8075,6 @@ function renderCommentsTree(postId, comments) {
       if (input) input.focus({ preventScroll: true });
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-
-    // 게시판 그리드에서 댓글 버튼을 캡처 단계로 처리합니다.
-    // 홈 화면의 댓글 동작과 게시글 카드의 다른 버튼에는 영향을 주지 않습니다.
-    ['talkGrid', 'countryGrid', 'sameTimeGrid', 'goodGrid', 'errorReportGrid'].forEach(gridId => {
-      const grid = document.getElementById(gridId);
-      if (!grid || grid.dataset.commentClickBound === 'true') return;
-      grid.dataset.commentClickBound = 'true';
-      grid.addEventListener('click', event => {
-        const button = event.target.closest('[data-post-comment-id]');
-        if (!button || !grid.contains(button)) return;
-        event.preventDefault();
-        event.stopPropagation();
-        openPostComment(button.dataset.postCommentId);
-      }, true);
-    });
-
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
@@ -8138,7 +8106,6 @@ function renderCommentsTree(postId, comments) {
       const items = filterSharedBoardPosts(dataStore.posts.filter(p => p.service_type==='talk' && p.category !== '오류 보고' && (c==='ALL'||p.target_country_code===c) && (cat==='ALL'||p.category===cat)), 'talk');
       document.getElementById('talkGrid').innerHTML = items.map(renderPostCard).join('') || `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
       applyBoardViewMode('talk', 'talkGrid');
-      bindPostCommentButtons('talkGrid');
     }
 
     function openErrorReportBoard() {
@@ -8473,7 +8440,6 @@ function renderGuides() {
     `<div class="card">${escapeHtml(ui('emptyPosts'))}</div>`;
 
   applyBoardViewMode('my_country', 'countryGrid');
-  bindPostCommentButtons('countryGrid');
 }
 
 function renderQuestionCard(q) {
