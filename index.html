@@ -8339,7 +8339,9 @@ function renderCommentsTree(postId, comments) {
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
+          <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
+              ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
                     </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
@@ -8347,7 +8349,7 @@ function renderCommentsTree(postId, comments) {
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           </div>
-          ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
+
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px;"><button class="btn btn-outline btn-sm" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></div>
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
@@ -8822,7 +8824,7 @@ ${canManageQuestion ? `
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
         ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">${authorCountry?.flag || '🌍'} ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
-      <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
+
       
 ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0;">
