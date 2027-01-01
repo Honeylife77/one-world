@@ -7968,7 +7968,21 @@ function cancelAnswerCompose(button) {
   form.__composeFiles = [];
   form.dataset.composeMedia = '[]';
   renderComposePhotoPreview(form);
+  form.style.display = 'none';
+  const openButton = form.parentElement?.querySelector('.ask-answer-open-btn');
+  if (openButton) openButton.style.display = '';
   endCommentCompose(form);
+}
+
+function openAnswerCompose(button) {
+  if (!currentUser) return openAuthModal();
+  const form = button?.parentElement?.querySelector('.ask-answer-form');
+  if (!form) return;
+  button.style.display = 'none';
+  form.style.display = 'grid';
+  const input = form.querySelector('[data-comment-input]');
+  input?.focus();
+  if (input) beginCommentCompose(input);
 }
 
 function insertCommentEmoji(button, emoji) {
@@ -8892,7 +8906,8 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
         `).join('')}
 
         ${!q.is_closed ? `
-          <form class="comment-compose-form ask-answer-form" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
+          <button type="button" class="btn btn-outline btn-sm ask-answer-open-btn" style="margin-top:8px;width:fit-content;" onclick="openAnswerCompose(this)" data-i18n="phAnswer">답변 작성...</button>
+          <form class="comment-compose-form ask-answer-form" style="display:none;" data-compose-media="[]" onsubmit="submitAnswer(event,'${q.id}')">
             <input class="input comment-compose-input" data-comment-input
               placeholder="${escapeHtml(ui('phAnswer'))}"
               required />
