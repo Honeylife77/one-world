@@ -8061,13 +8061,18 @@ function renderCommentsTree(postId, comments) {
         button.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
-          openPostComment(button.dataset.postCommentId);
+          openPostComment(button.dataset.postCommentId, button);
         }, true);
       });
     }
 
-    function openPostComment(postId) {
-      const card = document.getElementById(`post-${postId}`);
+    function openPostComment(postId, triggerButton = null) {
+      // 같은 게시글이 홈 화면과 게시판에 함께 표시될 수 있으므로,
+      // 전역 ID 검색보다 실제 클릭한 버튼이 속한 카드를 우선 사용합니다.
+      const clickedCard = triggerButton?.closest('.post-card');
+      const card = clickedCard?.id === `post-${postId}`
+        ? clickedCard
+        : document.getElementById(`post-${postId}`);
       if (!card) {
         console.warn('댓글 게시글 카드를 찾을 수 없습니다:', postId);
         return;
