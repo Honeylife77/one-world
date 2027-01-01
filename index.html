@@ -7523,13 +7523,21 @@ function getT(id, text, originLang) {
 
     function retryTranslation(key, originLang, text) { dataStore.failedTransSet.delete(key); pendingTrans.delete(key); queueTranslate(text, originLang, currentProfile.preferred_lang || 'ko', key); }
 
+    function getDisqusLanguage() {
+      const lang = String(currentProfile?.preferred_lang || initialLang || 'ko').split(/[-_]/)[0].toLowerCase();
+      // Disqus에서 실제 지원되는 언어만 사용하고, 미지원 언어는 영어로 표시합니다.
+      const supported = ['ar', 'de', 'en', 'es', 'fr', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'th', 'tr', 'vi', 'zh', 'bn'];
+      return supported.includes(lang) ? lang : 'en';
+    }
+
     function openDisqusModal(identifier, title) {
       document.getElementById('disqusModalTitle').textContent = `💬 Disqus: ${title}`;
       openModal('disqusModal');
       if (location.protocol === 'file:') { document.getElementById('disqus_thread').innerHTML = '<div class="rich-box">ℹ️ Disqus는 실제 웹 주소(https)에서 표시됩니다.</div>'; return; }
       const pageUrl = `${SITE_URL}#${identifier}`;
-      if (window.DISQUS) window.DISQUS.reset({ reload: true, config: function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; this.page.category_id = 'Culture'; } });
-      else { window.disqus_config = function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; }; const s = document.createElement('script'); s.src = `https://${DISQUS_SHORTNAME}.disqus.com/embed.js`; s.setAttribute('data-timestamp', +new Date()); document.body.appendChild(s); }
+      const disqusLanguage = getDisqusLanguage();
+      if (window.DISQUS) window.DISQUS.reset({ reload: true, config: function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; this.page.category_id = 'Culture'; this.language = disqusLanguage; } });
+      else { window.disqus_config = function () { this.page.identifier = identifier; this.page.url = pageUrl; this.page.title = title; this.language = disqusLanguage; }; const s = document.createElement('script'); s.src = `https://${DISQUS_SHORTNAME}.disqus.com/embed.js`; s.setAttribute('data-timestamp', +new Date()); document.body.appendChild(s); }
     }
 
     async function loadAllFromSupabase() {
