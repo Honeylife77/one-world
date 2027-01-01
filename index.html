@@ -522,11 +522,28 @@
 /* 카드형 상태표시줄의 카테고리와 날씨 배지를 내용 너비만큼만 배치 */
 #sameTimeGrid.board-view-card .post-card > div:first-child {
   justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  min-width: 0;
 }
 #sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child {
+  display: flex;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 5px;
   width: max-content;
   max-width: 100%;
+  min-width: 0;
   flex: 0 1 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#sameTimeGrid.board-view-card .post-card > div:first-child > div:first-child::-webkit-scrollbar {
+  display: none;
+}
+#sameTimeGrid.board-view-card .post-card > div:first-child .badge,
+#sameTimeGrid.board-view-card .post-card > div:first-child .btn,
+#sameTimeGrid.board-view-card .post-card > div:first-child .list-comment-count {
+  flex: 0 0 auto;
 }
 
 /* 간편형 상태표시줄은 작성자·카테고리·날씨·원문보기를 한 줄로 유지 */
@@ -8422,8 +8439,7 @@ function renderCommentsTree(postId, comments) {
       const sameTimeMode = p.service_type === 'same_time' ? getBoardViewMode('same_time') : '';
       const sameTimeCardView = sameTimeMode === 'card' && !options.showCommentBodies;
       const sameTimeCompactView = sameTimeMode === 'compact' && !options.showCommentBodies;
-      const sameTimePopupView = p.service_type === 'same_time' && !!options.showCommentBodies;
-      const sameTimeInlineStatus = sameTimeCardView || sameTimeCompactView || sameTimePopupView;
+      const sameTimeInlineStatus = sameTimeCardView || sameTimeCompactView;
       const weatherHtml = p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : '';
       const sameTimeOriginHtml = `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>`;
       const mediaHtml = (p.media_urls || []).filter(m => m.type === 'image' || m.type === 'video').map(m => {
@@ -8435,14 +8451,14 @@ function renderCommentsTree(postId, comments) {
       return `
         <article id="post-${p.id}" class="card post-card ${moodClass} ${options.homeCard ? 'home-post-card' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
-            <div class="${sameTimePopupView ? "same-time-popup-status" : ""}" style="display:flex;gap:5px;flex-wrap:${sameTimePopupView ? "nowrap" : "wrap"};${sameTimePopupView ? "align-items:center;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none;" : ""}">
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${sameTimeInlineStatus ? weatherHtml : ''}
-              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView || sameTimePopupView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
