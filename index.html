@@ -8510,6 +8510,12 @@ function renderVoteCard(v, options = {}) {
   const total = opts.reduce((s, o) => s + (o.votes_count || 0), 0);
   const myOpt = dataStore.myVoteRecords[v.id];
   const expired = v.ends_at && new Date(v.ends_at) < new Date();
+  const voteDate = v.created_at
+    ? new Date(v.created_at).toLocaleDateString(
+        currentProfile?.preferred_lang || 'ko',
+        { year: 'numeric', month: '2-digit', day: '2-digit' }
+      )
+    : '';
 
   const canManageVote =
     currentUser &&
@@ -8518,9 +8524,13 @@ function renderVoteCard(v, options = {}) {
   return `
     <div class="card" data-vote-id="${v.id}">
       <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);">
-        <span class="badge ${expired ? 'badge-rose' : 'badge-blue'}">
-          ${expired ? '🔒' : '🗳️'}
-        </span>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0;">
+          <span class="badge ${expired ? 'badge-rose' : 'badge-blue'}">
+            ${expired ? '🔒' : '🗳️'}
+          </span>
+          <span class="list-comment-count" aria-label="투표 ${total}표">📊 ${total}</span>
+          <span class="question-card-date">📅 ${voteDate}</span>
+        </div>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
           ${`<button class="btn btn-outline btn-sm"
