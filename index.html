@@ -8789,7 +8789,8 @@ function renderCommentsTree(postId, comments) {
         '여행 · 문화': 'catTravel',
         '취미 · 관심사': 'catHobby',
         '현지 생활정보': 'catLocal',
-        '자유게시판': 'catFree'
+        '자유게시판': 'catFree',
+        '오류 보고': 'btnErrorReport'
       };
       const key = categoryKeys[category];
       return key ? ui(key) : (category || '');
