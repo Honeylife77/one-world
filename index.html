@@ -1220,6 +1220,21 @@
   [id$="Grid"].board-view-card .post-card { padding: 16px; }
 }
 
+
+/* 데스크톱 헤더: 로고와 우측 설정 메뉴가 새로고침 중에도 서로 다른 줄로 밀리지 않도록 고정 */
+@media (min-width: 781px) {
+  header .topbar {
+    flex-wrap: nowrap;
+  }
+  header .topbar > .brand {
+    flex: 0 0 auto;
+  }
+  header .topbar > .controls {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+  }
+}
 </style>
 </head>
 <body>
