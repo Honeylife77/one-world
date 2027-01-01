@@ -5160,58 +5160,33 @@ function uiTextIsUserContent(node) {
   return !!protectedContent && !parent.closest('button,[role="button"]');
 }
 
-async function translateUiTextNode(node, lang) {
-  lang = normalizeUiLanguageCode(lang);
-  if (!node || node.nodeType !== Node.TEXT_NODE || !node.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
-  if (uiTextIsUserContent(node)) return;
-  if (uiOriginalTextNodes.has(node) && uiTextLanguage.get(node) !== lang) node.nodeValue = uiOriginalTextNodes.get(node);
-  const source = node.nodeValue?.trim();
-  if (!source || source.length > 700 || !/[\\uac00-\\ud7a3]/.test(source) || uiTranslationPending.has(node)) return;
-  uiTranslationPending.add(node);
-  const translated = await asyncUiTranslation(source, lang);
-  if (translated && node.isConnected && normalizeUiLanguageCode(activeUiLanguage) === lang && node.nodeValue.trim() === source) {
-    if (!uiOriginalTextNodes.has(node)) uiOriginalTextNodes.set(node, node.nodeValue);
-    node.nodeValue = node.nodeValue.replace(source, translated);
-    uiTextLanguage.set(node, lang);
-  }
-  uiTranslationPending.delete(node);
-}
-
-function translateMissingUi(lang, root = document) {
+async function translateMissingUi(lang, root = document) {
   lang = normalizeUiLanguageCode(lang);
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
+
+  // Only translate explicitly marked interface elements. Do not walk every text
+  // node in the document: doing so can trigger hundreds of API calls and freeze
+  // the browser, and could accidentally translate user-generated content.
   const scan = scope => {
-    if (scope.nodeType === Node.TEXT_NODE) {
-      translateUiTextNode(scope, lang);
-      return;
-    }
-    if (scope.nodeType !== Node.ELEMENT_NODE && scope !== document) return;
+    if (!scope || (scope.nodeType !== Node.ELEMENT_NODE && scope !== document)) return;
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
     if (scope.matches?.('[data-i18n-title]')) translateUiElement(scope, lang, 'title');
     if (scope.matches?.('[data-i18n-ph]')) translateUiElement(scope, lang, 'placeholder');
     scope.querySelectorAll?.('[data-i18n]').forEach(el => translateUiElement(el, lang, 'text'));
     scope.querySelectorAll?.('[data-i18n-title]').forEach(el => translateUiElement(el, lang, 'title'));
     scope.querySelectorAll?.('[data-i18n-ph]').forEach(el => translateUiElement(el, lang, 'placeholder'));
-    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
-    let textNode;
-    while ((textNode = walker.nextNode())) translateUiTextNode(textNode, lang);
   };
+
   scan(root);
   if (!uiTranslationObserver && document.body) {
     uiTranslationObserver = new MutationObserver(records => {
       const activeLang = normalizeUiLanguageCode(activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko');
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
-      records.forEach(record => {
-        if (record.type === 'characterData') {
-          translateUiTextNode(record.target, activeLang);
-        } else {
-          record.addedNodes.forEach(node => {
-            if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) scan(node);
-          });
-        }
-      });
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) scan(node);
+      }));
     });
-    uiTranslationObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    uiTranslationObserver.observe(document.body, { childList: true, subtree: true });
   }
 }
 
