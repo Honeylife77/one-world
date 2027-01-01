@@ -8529,7 +8529,7 @@ function renderVoteCard(v, options = {}) {
             ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
           </button>`}
 
-${canManageVote && !options.homeCard && !listView ? `
+${canManageVote && !options.homeCard ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editVote('${v.id}')" aria-label="${ui('voteEdit')}" title="${ui('voteEdit')}">
     ✏️
   </button>
