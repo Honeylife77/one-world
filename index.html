@@ -873,6 +873,35 @@
   flex: 0 0 auto;
 }
 
+/* 오류 보고 목록형: 원문보기 오른쪽에 댓글 아이콘·개수를 타원형으로 배치 */
+#errorReportGrid.board-view-list .error-report-status-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 5px;
+  white-space: nowrap;
+}
+#errorReportGrid.board-view-list .post-card > div:first-child {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#errorReportGrid.board-view-list .post-card > div:first-child > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#errorReportGrid.board-view-list .error-report-status-actions .list-comment-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 /* 목록형: 작성자/국가/인증/카테고리와 제목만 표시 */
 #talkGrid.board-view-list .post-card,
 #countryGrid.board-view-list .post-card,
@@ -8610,9 +8639,10 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
+              ${(p.category === '오류 보고' || p.service_type === 'error_report') ? `<span class="error-report-status-actions"><button class="btn btn-outline btn-sm" style="padding:2px 8px;white-space:nowrap;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}</span>` : ''}
               ${sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : '')}
-              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
-              ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
+              ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && (p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView) ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
           </div>
