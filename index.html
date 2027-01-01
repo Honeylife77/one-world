@@ -7927,8 +7927,8 @@ function renderCommentsTree(postId, comments) {
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
             </div>
             <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;flex:0 0 auto;"
-              onclick="event.preventDefault();event.stopPropagation();toggleOrigin('${p.id}')">
-              ${dataStore.showOriginSet.has(p.id) ? ui('transBtn') : ui('originBtn')}
+              onclick="event.preventDefault();event.stopPropagation();togglePostOrigin('${p.id}')">
+              ${dataStore.showOriginSet.has(p.id + '_t') || dataStore.showOriginSet.has(p.id + '_b') ? ui('transBtn') : ui('originBtn')}
             </button>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
@@ -7971,6 +7971,12 @@ function renderCommentsTree(postId, comments) {
     function closePostDetail() { closeModal('postDetailModal'); const box = document.getElementById('postDetailContent'); if (box) box.innerHTML = ''; }
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
+    function togglePostOrigin(id) {
+      const keys = [id + '_t', id + '_b'];
+      const showTranslation = keys.some(key => dataStore.showOriginSet.has(key));
+      keys.forEach(key => showTranslation ? dataStore.showOriginSet.delete(key) : dataStore.showOriginSet.add(key));
+      renderActiveView();
+    }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
     async function reportTarget(type, id) {
       if (!currentUser) return openAuthModal();
