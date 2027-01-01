@@ -7988,7 +7988,7 @@ function parseSameTimeWeatherInfo(value) {
 }
 
     async function translateComposerEditContent(editPost, lang) {
-      if (!editPost || !NEW_TRANSLATION_LANGS.includes(lang)) return;
+      if (!editPost || !lang || lang === 'ko' || lang === 'en') return;
       const fields = [
         ['compTitle', String(editPost.title || '')],
         ['compBody', String(editPost.body || '')],
