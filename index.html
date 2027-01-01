@@ -689,6 +689,17 @@
   padding-top: 3px;
 }
 
+
+/* 목록형에서는 게시글 사진·동영상 미디어 숨김 */
+#talkGrid.board-view-list .media-grid,
+#countryGrid.board-view-list .media-grid,
+#askGrid.board-view-list .media-grid,
+#voteGrid.board-view-list .media-grid,
+#sameTimeGrid.board-view-list .media-grid,
+#goodGrid.board-view-list .media-grid {
+  display: none !important;
+}
+
 /* ASK THE WORLD 질문 관리 버튼 */
 .question-actions {
   display: flex;
