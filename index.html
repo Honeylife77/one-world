@@ -1027,13 +1027,21 @@
   line-height: 1.35;
 }
 
-/* 질문 카드형 보기: 답변 작성 전에는 입력창과 카메라를 숨기고, 작성 중에만 표시 */
-#askGrid.board-view-card .question-card .comments-box,
-#askGrid.board-view-compact .question-card .comments-box,
+/* 질문 게시판 카드형·간편형: 기존 답변은 항상 노출하고 답변 작성창만 요청 시 표시 */
+#askGrid:is(.board-view-card, .board-view-compact) .question-card .comments-box:has(.comment-item) {
+  display: block !important;
+}
+#askGrid:is(.board-view-card, .board-view-compact) .question-card .ask-answer-form {
+  display: none !important;
+}
+#askGrid:is(.board-view-card, .board-view-compact) .question-card.comment-compose-active .ask-answer-form {
+  display: grid !important;
+}
+#askGrid:is(.board-view-card, .board-view-compact) .question-card .ask-answer-form .board-photo-btn { display: none !important; }
+#askGrid:is(.board-view-card, .board-view-compact) .question-card.comment-compose-active .ask-answer-form .board-photo-btn { display: inline-flex !important; }
+/* 갤러리형은 기존 동작 유지 */
 #askGrid.board-view-gallery .question-card .comments-box { display: none !important; }
-#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card.comment-compose-active .comments-box { display: block !important; }
-#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card .ask-answer-form .board-photo-btn { display: none !important; }
-#askGrid:is(.board-view-card, .board-view-compact, .board-view-gallery) .question-card.comment-compose-active .ask-answer-form .board-photo-btn { display: inline-flex !important; }
+#askGrid.board-view-gallery .question-card.comment-compose-active .comments-box { display: block !important; }
 
 /* 홈 오늘의 질문: 답변 목록과 답변 작성창을 숨김 */
 #homeQuestionBox .comments-box { display: none !important; }
@@ -8119,7 +8127,10 @@ function endCommentCompose(form) {
   if (postCard.classList.contains('question-card')) {
     grid?.classList.remove('comment-compose-mode');
     if (grid) delete grid.dataset.commentPreviousView;
-    postCard.querySelector('.comments-box')?.style.setProperty('display', 'none', 'important');
+    const answers = postCard.querySelector('.comments-box');
+    const alwaysShowAnswers = grid?.classList.contains('board-view-card') ||
+      grid?.classList.contains('board-view-compact');
+    if (answers && !alwaysShowAnswers) answers.style.setProperty('display', 'none', 'important');
     return;
   }
   if (!grid || !Object.prototype.hasOwnProperty.call(grid.dataset, 'commentPreviousView')) return;
@@ -8155,17 +8166,11 @@ function cancelAnswerCompose(button) {
   form.dataset.composeMedia = '[]';
   renderComposePhotoPreview(form);
 
-  // 목록형 질문에서 제목을 눌러 펼친 답변 영역은 취소 시 다시 완전히 접습니다.
   const questionCard = form.closest('.question-card');
   const grid = questionCard?.closest('#askGrid');
-  if (questionCard && grid?.classList.contains('board-view-list')) {
-    const answers = questionCard.querySelector('.comments-box');
-    answers?.style.removeProperty('display');
-  }
-
   endCommentCompose(form);
-  // 질문 카드의 답변 작성 취소 후에는 답변 영역 전체를 처음 상태로 되돌립니다.
-  if (questionCard && !grid?.classList.contains('board-view-list')) {
+  // 카드형·간편형은 기존 답변을 계속 보여주고, 목록형은 기존처럼 접습니다.
+  if (questionCard && grid?.classList.contains('board-view-list')) {
     questionCard.querySelector('.comments-box')?.style.setProperty('display', 'none', 'important');
   }
 }
@@ -9191,19 +9196,22 @@ function toggleQuestionAnswers(questionId) {
   const grid = document.getElementById('askGrid');
   const card = grid?.querySelector(`.question-card[data-question-id="${questionId}"]`);
   const answers = card?.querySelector('.comments-box');
+  const form = answers?.querySelector('.ask-answer-form');
   if (!card || !answers) return;
 
-  // 모든 보기 방식에서 제목을 누르면 답변 영역을 열고, 다시 누르면 닫습니다.
+  const alwaysShowAnswers = grid.classList.contains('board-view-card') ||
+    grid.classList.contains('board-view-compact');
   const isOpen = card.classList.contains('comment-compose-active');
+
   if (isOpen) {
     card.classList.remove('comment-compose-active');
-    answers.style.setProperty('display', 'none', 'important');
+    if (!alwaysShowAnswers) answers.style.setProperty('display', 'none', 'important');
     return;
   }
 
   card.classList.add('comment-compose-active');
   answers.style.setProperty('display', 'block', 'important');
-  const input = answers.querySelector('[data-comment-input]');
+  const input = form?.querySelector('[data-comment-input]');
   requestAnimationFrame(() => {
     answers.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     input?.focus({ preventScroll: true });
