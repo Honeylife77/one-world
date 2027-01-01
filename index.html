@@ -5225,13 +5225,42 @@ function uiTextIsUserContent(node) {
   return !!protectedContent && !parent.closest('button,[role="button"]');
 }
 
+async function translateUiTextNode(node, lang) {
+  lang = normalizeUiLanguageCode(lang);
+  if (!node || node.nodeType !== Node.TEXT_NODE || !node.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
+  const parent = node.parentElement;
+  if (!parent || parent.closest('[data-i18n],[data-i18n-title],[data-i18n-ph]') || uiTextIsUserContent(node)) return;
+  if (uiOriginalTextNodes.has(node) && uiTextLanguage.get(node) !== lang) {
+    node.nodeValue = uiOriginalTextNodes.get(node);
+  }
+  const source = node.nodeValue?.trim();
+  if (!source || source.length > 700 || uiTranslationPending.has(node)) return;
+  let hasKorean = false;
+  for (let i = 0; i < source.length; i++) {
+    const code = source.charCodeAt(i);
+    if (code >= 0xAC00 && code <= 0xD7A3) { hasKorean = true; break; }
+  }
+  if (!hasKorean) return;
+  uiTranslationPending.add(node);
+  try {
+    const translated = await asyncUiTranslation(source, lang);
+    if (translated && node.isConnected && normalizeUiLanguageCode(activeUiLanguage) === lang && node.nodeValue.trim() === source) {
+      if (!uiOriginalTextNodes.has(node)) uiOriginalTextNodes.set(node, node.nodeValue);
+      node.nodeValue = node.nodeValue.replace(source, translated);
+      uiTextLanguage.set(node, lang);
+    }
+  } finally {
+    uiTranslationPending.delete(node);
+  }
+}
+
 async function translateMissingUi(lang, root = document) {
   lang = normalizeUiLanguageCode(lang);
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
 
-  // Only translate explicitly marked interface elements. Do not walk every text
-  // node in the document: doing so can trigger hundreds of API calls and freeze
-  // the browser, and could accidentally translate user-generated content.
+  // Fixed labels use data-i18n dictionaries. For legacy, dynamically-rendered
+  // labels without markers, translate only the Chat and Messages views.
+  // User-generated chat/DM content is excluded by uiTextIsUserContent().
   const scan = scope => {
     if (!scope || (scope.nodeType !== Node.ELEMENT_NODE && scope !== document)) return;
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
@@ -5240,6 +5269,18 @@ async function translateMissingUi(lang, root = document) {
     scope.querySelectorAll?.('[data-i18n]').forEach(el => translateUiElement(el, lang, 'text'));
     scope.querySelectorAll?.('[data-i18n-title]').forEach(el => translateUiElement(el, lang, 'title'));
     scope.querySelectorAll?.('[data-i18n-ph]').forEach(el => translateUiElement(el, lang, 'placeholder'));
+
+    const chatRegion = scope === document
+      ? null
+      : (scope.matches?.('#view-chat, #view-messages') ? scope : scope.closest?.('#view-chat, #view-messages'));
+    const roots = scope === document
+      ? [document.getElementById('view-chat'), document.getElementById('view-messages')].filter(Boolean)
+      : (chatRegion ? [scope] : []);
+    roots.forEach(regionRoot => {
+      const walker = document.createTreeWalker(regionRoot, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) translateUiTextNode(textNode, lang);
+    });
   };
 
   scan(root);
@@ -5247,11 +5288,22 @@ async function translateMissingUi(lang, root = document) {
     uiTranslationObserver = new MutationObserver(records => {
       const activeLang = normalizeUiLanguageCode(activeUiLanguage || currentProfile?.preferred_lang || initialLang || 'ko');
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.ELEMENT_NODE) scan(node);
-      }));
+      records.forEach(record => {
+        if (record.type === 'characterData') {
+          if (record.target.parentElement?.closest('#view-chat, #view-messages')) {
+            translateUiTextNode(record.target, activeLang);
+          }
+          return;
+        }
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === Node.ELEMENT_NODE) scan(node);
+          else if (node.nodeType === Node.TEXT_NODE && node.parentElement?.closest('#view-chat, #view-messages')) {
+            translateUiTextNode(node, activeLang);
+          }
+        });
+      });
     });
-    uiTranslationObserver.observe(document.body, { childList: true, subtree: true });
+    uiTranslationObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 }
 
