@@ -887,6 +887,21 @@
 }
 
 /* 오류 보고 목록형: 원문보기 오른쪽에 댓글 아이콘·개수를 타원형으로 배치 */
+#errorReportGrid.board-view-list .post-card .card-footer {
+  display: none !important;
+}
+#errorReportGrid.board-view-list .error-report-manage-actions {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 4px;
+  white-space: nowrap;
+}
+#errorReportGrid.board-view-list .error-report-manage-actions .post-manage-icon-btn {
+  min-width: 28px;
+  min-height: 26px;
+  padding: 2px 6px;
+}
 #errorReportGrid.board-view-list .error-report-status-actions {
   display: inline-flex;
   align-items: center;
@@ -8665,6 +8680,7 @@ function renderCommentsTree(postId, comments) {
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${(p.category === '오류 보고' || p.service_type === 'error_report') ? `<span class="error-report-status-actions"><button class="btn btn-outline btn-sm" style="padding:2px 8px;white-space:nowrap;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}</span>` : ''}
+              ${(p.category === '오류 보고' || p.service_type === 'error_report') && isMine ? `<span class="error-report-manage-actions"><button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">✏️</button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}">🗑️</button></span>` : ''}
               ${sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : '')}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && (p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView) ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
@@ -8694,7 +8710,7 @@ function renderCommentsTree(postId, comments) {
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">✏️</button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
+              ${isMine && p.category !== '오류 보고' && p.service_type !== 'error_report' ? `<button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editPostById('${p.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">✏️</button><button type="button" class="btn btn-danger btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" aria-label="${escapeHtml(ui('btnDel'))}" title="${escapeHtml(ui('btnDel'))}"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
             </div>
           </div>
           ${p.allow_comments ? `<div class="comments-box">${options.showCommentBodies ? renderCommentsTree(p.id, comments) : ''}<form id="post-comment-form-${p.id}" class="comment-compose-form" data-compose-media="[]" style="display:none;" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
