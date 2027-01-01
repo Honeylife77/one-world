@@ -767,6 +767,77 @@
   border-radius: 10px;
 }
 
+/* 목록형: 작성자/국가/인증/카테고리와 제목만 표시 */
+#talkGrid.board-view-list .post-card,
+#countryGrid.board-view-list .post-card,
+#sameTimeGrid.board-view-list .post-card,
+#goodGrid.board-view-list .post-card {
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#talkGrid.board-view-list .post-card > div:first-child,
+#countryGrid.board-view-list .post-card > div:first-child,
+#sameTimeGrid.board-view-list .post-card > div:first-child,
+#goodGrid.board-view-list .post-card > div:first-child {
+  display: block;
+}
+#talkGrid.board-view-list .post-card .post-list-preview,
+#countryGrid.board-view-list .post-card .post-list-preview,
+#sameTimeGrid.board-view-list .post-card .post-list-preview,
+#goodGrid.board-view-list .post-card .post-list-preview {
+  display: block;
+  cursor: pointer;
+}
+#talkGrid.board-view-list .post-card .post-list-preview h4,
+#countryGrid.board-view-list .post-card .post-list-preview h4,
+#sameTimeGrid.board-view-list .post-card .post-list-preview h4,
+#goodGrid.board-view-list .post-card .post-list-preview h4 {
+  display: block;
+  font-size: .94rem !important;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#talkGrid.board-view-list .post-card .post-list-preview > div,
+#countryGrid.board-view-list .post-card .post-list-preview > div,
+#sameTimeGrid.board-view-list .post-card .post-list-preview > div,
+#goodGrid.board-view-list .post-card .post-list-preview > div,
+#talkGrid.board-view-list .post-card > .badge,
+#countryGrid.board-view-list .post-card > .badge,
+#sameTimeGrid.board-view-list .post-card > .badge,
+#goodGrid.board-view-list .post-card > .badge,
+#talkGrid.board-view-list .post-card > button,
+#countryGrid.board-view-list .post-card > button,
+#sameTimeGrid.board-view-list .post-card > button,
+#goodGrid.board-view-list .post-card > button,
+#talkGrid.board-view-list .post-card .media-grid,
+#countryGrid.board-view-list .post-card .media-grid,
+#sameTimeGrid.board-view-list .post-card .media-grid,
+#goodGrid.board-view-list .post-card .media-grid,
+#talkGrid.board-view-list .post-card .hashtag,
+#countryGrid.board-view-list .post-card .hashtag,
+#sameTimeGrid.board-view-list .post-card .hashtag,
+#goodGrid.board-view-list .post-card .hashtag,
+#talkGrid.board-view-list .post-card .card-footer,
+#countryGrid.board-view-list .post-card .card-footer,
+#sameTimeGrid.board-view-list .post-card .card-footer,
+#goodGrid.board-view-list .post-card .card-footer,
+#talkGrid.board-view-list .post-card .comments-box,
+#countryGrid.board-view-list .post-card .comments-box,
+#sameTimeGrid.board-view-list .post-card .comments-box,
+#goodGrid.board-view-list .post-card .comments-box {
+  display: none !important;
+}
+#talkGrid.board-view-list .post-card .post-list-preview,
+#countryGrid.board-view-list .post-card .post-list-preview,
+#sameTimeGrid.board-view-list .post-card .post-list-preview,
+#goodGrid.board-view-list .post-card .post-list-preview {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+
 /* 목록형에서는 게시글 사진·동영상 미디어 숨김 */
 #talkGrid.board-view-list .media-grid,
 #countryGrid.board-view-list .media-grid,
