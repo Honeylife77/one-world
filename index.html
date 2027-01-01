@@ -8523,7 +8523,7 @@ function renderVoteCard(v, options = {}) {
         </span>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
-          ${listView ? '' : `<button class="btn btn-outline btn-sm"
+          ${`<button class="btn btn-outline btn-sm"
             style="padding:2px 8px;"
             onclick="toggleOrigin('${v.id}')">
             ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
