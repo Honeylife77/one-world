@@ -8472,13 +8472,12 @@ function renderCommentsTree(postId, comments) {
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${sameTimeInlineStatus ? weatherHtml : ''}
-              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView || sameTimeCardView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
           </div>
           ${p.service_type === 'same_time' && sameTimeMode !== 'list' && !sameTimeInlineStatus ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${weatherHtml}${sameTimeOriginHtml}</div>` : ''}
-          ${p.service_type === 'same_time' && sameTimeCardView ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${sameTimeOriginHtml}</div>` : ''}
           ${p.service_type !== 'same_time' ? weatherHtml : ''}
           <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
