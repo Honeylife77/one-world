@@ -1109,6 +1109,16 @@
         }
       }
     }
+/* 목록에서는 제목+본문의 순수 텍스트를 합쳐 2줄까지만 표시 */
+.post-preview-card .post-preview-copy{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-width:0;}
+.post-preview-card .post-preview-copy h4,.post-preview-card .post-preview-copy .post-card-body{display:inline;font-size:.9rem;line-height:1.45;margin:0;overflow:visible;color:var(--text);font-weight:inherit;}
+.post-preview-card .post-preview-copy h4{font-weight:800;}
+.post-preview-card .post-preview-copy .post-card-body{font-weight:400;}
+.post-preview-card .post-preview-copy h4::after{content:" ";}
+.post-detail-content .post-preview-copy{display:block;overflow:visible;}
+.post-detail-content .post-preview-copy h4{display:block;font-size:1.04rem;font-weight:800;margin:0 0 8px;}
+.post-detail-content .post-preview-copy .post-card-body{display:block;font-size:.95rem;line-height:1.65;overflow:visible;color:var(--text);}
+.comments-box:has(> .comment-compose-form[style*="display:none"]):not(:has(.comment-item)){display:none!important;}
 .post-preview-card .post-action-label{display:none;}
 .post-detail-card .post-action-label{display:inline;}
 .post-detail-content .post-detail-card .post-card-body{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;color:var(--text)!important;font-size:inherit;line-height:1.65;}
@@ -7768,6 +7778,7 @@ function renderCommentsTree(postId, comments) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       if (dataStore.blockedUsers.has(authorName)) return '';
       const tt = getT(p.id + '_t', p.title, p.origin_lang), tb = getT(p.id + '_b', p.body, p.origin_lang);
+      const authorCountryCode = String(p.profiles?.country_code || p.author_country_code || '').toLowerCase();
       const ac = COUNTRY_MAP[p.profiles?.country_code || p.author_country_code];
       const isMine = currentUser && p.author_id === currentUser.id, isGuide = (p.title || '').startsWith('[예시');
       const isFollowing = dataStore.followedUsers.has(authorName), comments = dataStore.commentsByPost[p.id] || [];
@@ -7783,15 +7794,20 @@ function renderCommentsTree(postId, comments) {
         <article id="post-${p.id}" class="card post-card post-preview-card ${moodClass}" onclick="openPostDetail('${p.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge post-author-country">${ac?.flag||'🌍'} ${escapeHtml(authorName)}</span>
+              <span class="badge post-author-country">${authorCountryCode ? `<img src="https://flagcdn.com/w40/${escapeHtml(authorCountryCode)}.png" alt="" width="20" height="15" style="width:20px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;">` : (ac?.flag||'🌍')} ${escapeHtml(authorName)}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
             </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
-          <div class="post-card-body">${renderRichBody(tb.text)}</div>
+          <div class="post-preview-copy">
+
+            ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
+
+            <div class="post-card-body">${renderRichBody(tb.text)}</div>
+
+          </div>
           ${tb.failed ? `<button class="btn btn-soft btn-sm" style="width:fit-content;" onclick="retryTranslation('${escapeHtml(tb.key)}','${tb.originLang}','${escapeHtml((p.body||'').replace(/'/g,''))}')">${escapeHtml(ui('retryTrans'))}</button>` : ''}
           ${mediaHtml ? `<div class="media-grid">${mediaHtml}</div>` : ''}
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
@@ -7803,7 +7819,7 @@ function renderCommentsTree(postId, comments) {
 
             </div>
             <div style="display:flex;gap:5px;">
-              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();closePostDetail();editPostById('${p.id}')" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}">✏️ <span class="post-action-label">${escapeHtml(ui('btnEdit'))}</span></button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" title="${escapeHtml(ui('btnDel'))}" aria-label="${escapeHtml(ui('btnDel'))}">🗑 <span class="post-action-label">${escapeHtml(ui('btnDel'))}</span></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleFollowAuthor('${escapeHtml(authorName)}')" title="${isFollowing?ui('followingBtn'):ui('followBtn')}" aria-label="${isFollowing?ui('followingBtn'):ui('followBtn')}">⭐ <span class="post-action-label">${escapeHtml(isFollowing?ui('followingBtn'):ui('followBtn'))}</span></button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();reportTarget('post','${p.id}')" title="신고" aria-label="신고">⚑</button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();blockUser('${escapeHtml(authorName)}')" title="차단" aria-label="차단">⊘</button>`}
+              ${isMine ? `<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();closePostDetail();editPostById('${p.id}')" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}"><span class="post-action-label">${escapeHtml(ui('btnEdit'))}</span></button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')" title="${escapeHtml(ui('btnDel'))}" aria-label="${escapeHtml(ui('btnDel'))}"><span class="post-action-label">${escapeHtml(ui('btnDel'))}</span></button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleFollowAuthor('${escapeHtml(authorName)}')" title="${isFollowing?ui('followingBtn'):ui('followBtn')}" aria-label="${isFollowing?ui('followingBtn'):ui('followBtn')}">⭐ <span class="post-action-label">${escapeHtml(isFollowing?ui('followingBtn'):ui('followBtn'))}</span></button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();reportTarget('post','${p.id}')" title="신고" aria-label="신고">⚑</button><button class="btn btn-outline btn-sm" onclick="event.stopPropagation();blockUser('${escapeHtml(authorName)}')" title="차단" aria-label="차단">⊘</button>`}
             </div>
           </div>
           ${p.allow_comments ? `<div class="comments-box">${renderCommentsTree(p.id, comments)}<form class="comment-compose-form" data-compose-media="[]" style="display:${comments.some(c => c.id === editingCommentId) || window.openCommentInputs?.has(p.id) ? 'grid' : 'none'};" onsubmit="submitComment(event,'${p.id}')"><textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>${renderCommentEmojiTools()}${`<label for="comment-photos-${p.id}" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송"><svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></label><input type="file" id="comment-photos-${p.id}" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;"><div class="compose-photo-preview" data-compose-photo-preview></div>`}<div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelCommentCompose(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div></form></div>` : ''}
