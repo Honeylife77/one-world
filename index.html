@@ -867,26 +867,8 @@
   border-radius: 10px;
 }
 
-/* 우리나라 게시판 상세 팝업: 현지생활정보와 원문 보기를 같은 상태표시줄에 배치 */
-#postBodyModalContent .country-post-detail > div:first-child {
-  flex-wrap: nowrap !important;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-#postBodyModalContent .country-post-detail > div:first-child::-webkit-scrollbar { display: none; }
-#postBodyModalContent .country-post-detail > div:first-child > div:first-child {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  min-width: max-content;
-  white-space: nowrap;
-}
-#postBodyModalContent .country-post-detail > div:first-child > div:first-child > * {
-  flex: 0 0 auto;
-}
-#postBodyModalContent .country-post-detail button[onclick^="toggleOrigin("] {
+/* 우리나라 게시판 카드형·간편형 상세 팝업의 원문 보기 버튼은 한 줄 유지 */
+.post-body-modal-content .country-post-detail button[onclick^="toggleOrigin("] {
   white-space: nowrap;
   flex: 0 0 auto;
 }
@@ -2890,7 +2872,7 @@ let composerExistingImages = [];
 let composerOriginalImages = [];
 // 게시판 보기 방식 가져오기
 function getBoardViewMode(boardKey) {
-  if (boardKey === 'ask') return 'list';
+  if (boardKey === 'ask' || boardKey === 'error') return 'list';
   const allowedModes = ['card', 'list', 'compact', 'gallery'];
   const mode = boardViewPreferences[boardKey] || 'card';
 
@@ -8628,9 +8610,8 @@ function renderCommentsTree(postId, comments) {
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
 
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-              ${options.showCommentBodies && p.service_type === 'my_country' ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;white-space:nowrap;flex:0 0 auto;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : '')}
-              ${p.service_type !== 'same_time' && !(options.showCommentBodies && p.service_type === 'my_country') || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
+              ${p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView ? `<button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
 
                     </div>
@@ -8735,6 +8716,7 @@ function renderCommentsTree(postId, comments) {
       document.getElementById('errorReportGrid').innerHTML =
         items.map(renderPostCard).join('') ||
         `<div class="card">${escapeHtml(ui('errorReportEmpty'))}</div>`;
+      applyBoardViewMode('error', 'errorReportGrid');
     }
 
 function renderVoteCard(v, options = {}) {
