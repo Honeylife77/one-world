@@ -9521,6 +9521,7 @@ const questionDate = q.created_at
   const canAccept = isAuthor || currentProfile?.is_admin === true;
   const isGuide = (q.title || '').startsWith('[예시');
   const isKo = currentProfile.preferred_lang === 'ko';
+  const questionTitleText = (isGuide && !dataStore.showOriginSet.has(q.id) && QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] ? QUESTION_GUIDE_I18N[String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0]] : getT(q.id, q.title, q.origin_lang).text);
 
   const answers = [...(q.answers || [])].sort(
     (a, b) =>
