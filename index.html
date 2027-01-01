@@ -1141,6 +1141,85 @@
 .post-card .card-footer,.post-card .card-footer>div,.post-card .card-footer .btn{overflow:visible!important;box-sizing:border-box;}
 .post-card .card-footer .btn{border:1px solid var(--border);border-radius:999px;}
 .post-card .card-footer .btn:hover{outline:1px solid var(--primary);outline-offset:0;border-color:var(--primary);}
+
+/* 게시글 보기 방식: 카드형과 간편형을 시각적으로 명확히 구분 */
+[id$="Grid"].board-view-card {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+[id$="Grid"].board-view-card .post-card {
+  padding: 20px;
+  border: 1px solid var(--border, rgba(128,128,128,.22));
+  border-top: 3px solid var(--primary);
+  border-radius: 18px;
+  box-shadow: 0 5px 16px rgba(0,0,0,.055);
+  gap: 12px;
+  background: var(--card, var(--surface));
+}
+[id$="Grid"].board-view-card .post-card h4 {
+  font-size: 1.08rem !important;
+  line-height: 1.45;
+}
+[id$="Grid"].board-view-card .post-card .post-card-body {
+  line-height: 1.65;
+}
+
+/* 간편형: 작은 타일과 짧은 미리보기 중심 */
+[id$="Grid"].board-view-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: 10px;
+}
+[id$="Grid"].board-view-compact .post-card {
+  padding: 12px 14px;
+  gap: 7px;
+  border: 1px solid var(--border, rgba(128,128,128,.2));
+  border-left: 3px solid var(--primary);
+  border-radius: 10px;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--card, var(--surface)) 94%, var(--primary) 6%);
+}
+[id$="Grid"].board-view-compact .post-card h4 {
+  margin: 2px 0;
+  font-size: .94rem !important;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+[id$="Grid"].board-view-compact .post-card .post-card-body {
+  font-size: .84rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+[id$="Grid"].board-view-compact .post-card .card-footer {
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border, rgba(128,128,128,.18));
+}
+[id$="Grid"].board-view-compact .post-card .post-action-label {
+  display: none;
+}
+[id$="Grid"].board-view-compact .post-card .media-grid {
+  display: none;
+}
+
+/* 목록형은 텍스트 중심으로 표시하고 본문 첨부 사진/영상은 숨김 */
+[id$="Grid"].board-view-list .post-card .media-grid {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  [id$="Grid"].board-view-card,
+  [id$="Grid"].board-view-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [id$="Grid"].board-view-card .post-card { padding: 16px; }
+}
+
 </style>
 </head>
 <body>
