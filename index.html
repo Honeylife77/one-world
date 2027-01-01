@@ -9074,6 +9074,9 @@ function renderVotes() {
     }
 
 // WORLD VOTE 수정 화면 열기
+async let editVoteOriginalQuestion = '';
+let editVoteTranslatedQuestion = '';
+
 async function editVote(voteId) {
   if (!currentUser) return openAuthModal();
 
@@ -9087,16 +9090,32 @@ async function editVote(voteId) {
     return toast(ui('voteEditPermission'));
   }
 
-  // 기존 선택지와 득표수 불러오기
-  editVoteOptions = (vote.vote_options || []).map(option => ({
-    id: option.id,
-    label: option.label,
-    votes_count: option.votes_count || 0,
-    isNew: false
+  const targetLang = currentProfile?.preferred_lang || 'ko';
+  const originLang = vote.origin_lang || detectLang(vote.question || '');
+
+  // 수정창에는 선택한 언어의 번역문을 표시하고, 원문은 별도로 보존합니다.
+  editVoteOriginalQuestion = vote.question || '';
+  editVoteTranslatedQuestion = await translateQuestionForEdit(
+    editVoteOriginalQuestion, originLang, targetLang
+  );
+
+  editVoteOptions = await Promise.all((vote.vote_options || []).map(async option => {
+    const originalLabel = option.label || '';
+    const translatedLabel = await translateQuestionForEdit(
+      originalLabel, originLang || detectLang(originalLabel), targetLang
+    );
+    return {
+      id: option.id,
+      label: translatedLabel,
+      originalLabel,
+      translatedLabel,
+      votes_count: option.votes_count || 0,
+      isNew: false
+    };
   }));
 
   document.getElementById('editVoteId').value = voteId;
-  document.getElementById('editVoteQ').value = vote.question || '';
+  document.getElementById('editVoteQ').value = editVoteTranslatedQuestion;
 
   renderEditVoteOptions();
   openModal('editVoteModal');
@@ -9185,7 +9204,10 @@ async function submitEditVote(e) {
   const options = editVoteOptions
     .map(option => ({
       id: option.id,
-      label: option.label.trim()
+      // 번역문을 수정하지 않았다면 원문을 보존하고, 직접 수정한 경우 입력한 언어의 문장을 저장합니다.
+      label: option.translatedLabel !== undefined && option.label === option.translatedLabel
+        ? option.originalLabel
+        : option.label.trim()
     }));
 
   if (!question) return toast(ui('voteEditQuestionRequired'));
@@ -9200,8 +9222,10 @@ async function submitEditVote(e) {
 
   const { error } = await sb.rpc('update_world_vote', {
     p_vote_id: voteId,
-    p_question: question,
-    p_origin_lang: detectLang(question),
+    p_question: question === editVoteTranslatedQuestion ? editVoteOriginalQuestion : question,
+    p_origin_lang: question === editVoteTranslatedQuestion
+      ? (vote.origin_lang || detectLang(editVoteOriginalQuestion))
+      : detectLang(question),
     p_options: options
   });
 
@@ -9211,6 +9235,8 @@ async function submitEditVote(e) {
   }
 
   editVoteOptions = [];
+  editVoteOriginalQuestion = '';
+  editVoteTranslatedQuestion = '';
 
   closeModal('editVoteModal');
 
