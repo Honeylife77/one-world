@@ -2028,14 +2028,14 @@
     </div>
   </div>
 
-  <div class="modal-bg" id="composerModal">
+  <div class="modal-bg" id="composerModal" onclick="if(event.target===this)cancelComposerModal()">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="composerTitle" data-i18n="compNewTitle">✨ 새 글 작성</h3>
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="toggleRichTools()" data-i18n="btnRichTools">🎨 꾸미기 도구</button>
           <button type="button" id="composerPreviewToggle" class="btn btn-outline btn-sm preview-toggle" aria-pressed="false" onclick="toggleComposerPreview()" data-i18n="btnPreview">👁️ 미리보기</button>
-          <button class="btn btn-sm" onclick="closeModal('composerModal')">✕</button>
+          <button class="btn btn-sm" onclick="cancelComposerModal()">✕</button>
         </div>
       </div>
       <form onsubmit="submitComposer(event)" style="display:grid;gap:10px;">
@@ -7291,7 +7291,24 @@ async function updateProfile(e) {
     }
     function matchesFollowFilter(p) { return dataStore.followedCountries.has(p.target_country_code) || dataStore.followedUsers.has(p.profiles?.nickname || ''); }
 
-    function editPostById(id) { const p = dataStore.posts.find(x => x.id === id); if (p) openComposer(p.service_type, p); }
+    let popupEditReturnPostId = null;
+    function editPostById(id) {
+      const p = dataStore.posts.find(x => String(x.id) === String(id));
+      if (!p) return;
+      const fromPopup = document.getElementById('postBodyModal')?.classList.contains('open');
+      popupEditReturnPostId = fromPopup ? String(id) : null;
+      if (fromPopup) closeModal('postBodyModal');
+      openComposer(p.service_type, p);
+    }
+    function cancelComposerModal() {
+      closeModal('composerModal');
+      const returnId = popupEditReturnPostId;
+      popupEditReturnPostId = null;
+      if (returnId) {
+        const post = dataStore.posts.find(x => String(x.id) === returnId);
+        if (post) { renderPostDetailModal(post); openModal('postBodyModal'); }
+      }
+    }
     // 기존 사진 목록 표시
     // 게시글에서 제거된 사진의 Storage 파일 경로 추출
 function getComposerRemovedImagePaths() {
@@ -7509,7 +7526,17 @@ if (editId) {
 // 사진 관리 상태 초기화
 composerExistingImages = [];
 composerOriginalImages = [];
-      localStorage.removeItem('ow_post_draft'); closeModal('composerModal'); e.target.reset(); await loadAllFromSupabase(); toast(ui('toastPublished'));
+      localStorage.removeItem('ow_post_draft');
+      closeModal('composerModal');
+      e.target.reset();
+      await loadAllFromSupabase();
+      const returnId = popupEditReturnPostId;
+      popupEditReturnPostId = null;
+      if (returnId) {
+        const updatedPost = dataStore.posts.find(item => String(item.id) === returnId);
+        if (updatedPost) { renderPostDetailModal(updatedPost); openModal('postBodyModal'); }
+      }
+      toast(ui('toastPublished'));
     }
 
     async function deletePost(id) {
@@ -7562,6 +7589,10 @@ composerOriginalImages = [];
       }
 
       toast(ui('postDeleted'));
+      if (activePostDetailId === String(id)) {
+        closeModal('postBodyModal');
+        activePostDetailId = null;
+      }
       try {
         renderActiveView();
       } catch (error) {
@@ -7956,7 +7987,11 @@ function editComment(cid) {
   if (!comment || comment.author_id !== currentUser.id) return toast(ui('commentPermission'));
   window.openReplyInputs?.clear();
   editingCommentId = cid;
-  renderActiveView();
+  const popupOpen = document.getElementById('postBodyModal')?.classList.contains('open');
+  if (popupOpen && activePostDetailId) {
+    const post = dataStore.posts.find(item => String(item.id) === activePostDetailId);
+    if (post) renderPostDetailModal(post);
+  } else renderActiveView();
   const editForm = document.getElementById(`comment-edit-form-${cid}`);
   if (editForm) renderComposePhotoPreview(editForm);
   const input = editForm?.querySelector('[data-comment-input]');
@@ -7994,7 +8029,10 @@ async function saveCommentEdit(event, cid) {
       .select('*, profiles!author_id(nickname, country_code)').eq('post_id', postId).order('created_at', { ascending: true });
     if (!refreshError) dataStore.commentsByPost[postId] = refreshed || [];
     else console.warn('댓글 수정 후 목록 갱신 실패:', refreshError);
-    renderActiveView();
+    if (document.getElementById('postBodyModal')?.classList.contains('open') && activePostDetailId === String(postId)) {
+      const detailPost = dataStore.posts.find(item => String(item.id) === String(postId));
+      if (detailPost) renderPostDetailModal(detailPost);
+    } else renderActiveView();
   } else await loadAllFromSupabase();
   toast(ui('commentUpdated'));
 }
@@ -8021,6 +8059,10 @@ async function deleteComment(cid) {
   if (!data) return toast(ui('commentNoDelete'));
 
   await loadAllFromSupabase();
+  if (document.getElementById('postBodyModal')?.classList.contains('open') && activePostDetailId) {
+    const detailPost = dataStore.posts.find(item => String(item.id) === activePostDetailId);
+    if (detailPost) renderPostDetailModal(detailPost);
+  }
   toast(ui('commentDeleted'));
 }
 
