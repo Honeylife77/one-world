@@ -8791,7 +8791,7 @@ ${canManageQuestion ? `
 
       <h4 style="font-size:1.02rem;font-weight:700;" onclick="toggleQuestionAnswers('${q.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleQuestionAnswers('${q.id}')}">
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
-        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">🇰🇷 ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">${authorCountry?.flag || '🌍'} ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
       
 ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
