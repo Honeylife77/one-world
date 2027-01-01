@@ -6678,18 +6678,57 @@ function getT(id, text, originLang) {
 
     async function queueTranslate(text, from, to, key) {
       if (pendingTrans.has(key) || text.length > 500 || !sb) return;
-      pendingTrans.add(key); dataStore.failedTransSet.delete(key);
+      pendingTrans.add(key);
+      dataStore.failedTransSet.delete(key);
+      let translatedText = '';
+
+      // 1) Supabase Edge Function (Google Cloud Translation)
       try {
-        const { data, error } = await sb.functions.invoke('translate', { body: { text, from, to } });
-        if (!error && data?.translatedText) { dataStore.transCache[key] = data.translatedText; localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); renderActiveView(); return; }
-      } catch {}
-      try {
-        const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
-        const j = await r.json();
-        const tr = j?.responseData?.translatedText;
-        if (tr && !tr.includes('MYMEMORY WARNING')) { dataStore.transCache[key] = tr; localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); renderActiveView(); return; }
-      } catch {}
-      pendingTrans.delete(key); dataStore.failedTransSet.add(key); renderActiveView();
+        const { data, error } = await sb.functions.invoke('translate', {
+          body: { text, from, to }
+        });
+        if (error) console.warn('[ONE WORLD] Primary translation failed:', error);
+        else translatedText = data?.translatedText || '';
+      } catch (error) {
+        console.warn('[ONE WORLD] Primary translation request failed:', error);
+      }
+
+      // 2) MyMemory fallback
+      if (!translatedText) {
+        try {
+          const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+          const result = await response.json();
+          const fallbackText = result?.responseData?.translatedText;
+          if (fallbackText && !fallbackText.includes('MYMEMORY WARNING')) {
+            translatedText = fallbackText;
+          }
+        } catch (error) {
+          console.warn('[ONE WORLD] Fallback translation failed:', error);
+        }
+      }
+
+      pendingTrans.delete(key);
+      if (translatedText && translatedText !== text) {
+        dataStore.transCache[key] = translatedText;
+        try { localStorage.setItem('ow_tcache', JSON.stringify(dataStore.transCache)); } catch (error) {
+          console.warn('[ONE WORLD] Translation cache save failed:', error);
+        }
+        dataStore.failedTransSet.delete(key);
+
+        // Refresh every currently open content surface, not only the active board.
+        try { renderActiveView(); } catch (error) { console.warn('[ONE WORLD] Board translation refresh failed:', error); }
+        const chatMessages = document.getElementById('chatMessages');
+        if (chatMessages && chatMessages.offsetParent !== null && typeof renderChatMessages === 'function') {
+          renderChatMessages();
+        }
+        if (typeof worldMessageState !== 'undefined' && worldMessageState.peerId && typeof loadWorldConversation === 'function') {
+          await loadWorldConversation();
+        }
+        return;
+      }
+
+      dataStore.failedTransSet.add(key);
+      try { renderActiveView(); } catch (_) {}
     }
 
     function retryTranslation(key, originLang, text) { dataStore.failedTransSet.delete(key); pendingTrans.delete(key); queueTranslate(text, originLang, currentProfile.preferred_lang || 'ko', key); }
