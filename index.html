@@ -1109,6 +1109,7 @@
         }
       }
     }
+.post-detail-card .post-open-comment-action{display:none!important;}
 </style>
 </head>
 <body>
@@ -7782,7 +7783,7 @@ function renderCommentsTree(postId, comments) {
         <article id="post-${p.id}" class="card post-card post-preview-card ${moodClass}" onclick="openPostDetail('${p.id}')">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.75rem;color:var(--muted);">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge post-author-country">${ac?.flag||''} ${escapeHtml(isKo ? (ac?.ko||p.profiles?.country_code||p.author_country_code) : (ac?.en||p.profiles?.country_code||p.author_country_code))} · ${escapeHtml(authorName)}</span>
+              <span class="badge post-author-country">${ac?.flag||'🌍'} ${escapeHtml(authorName)}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
@@ -7798,7 +7799,7 @@ function renderCommentsTree(postId, comments) {
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleLike('${p.id}')" title="좋아요" aria-label="좋아요">♡</button>
               <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="event.stopPropagation();toggleBookmark('${p.id}')" title="북마크" aria-label="북마크">🔖</button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="event.stopPropagation();openPostDetail('${p.id}',true)" title="댓글" aria-label="댓글">💬 ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="event.stopPropagation();openPostDetail('${p.id}',true)" title="댓글" aria-label="댓글" class="post-open-comment-action">💬 ${comments.length}</button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
