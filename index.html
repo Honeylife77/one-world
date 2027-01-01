@@ -885,14 +885,23 @@
   display: flex !important;
   align-items: center;
   justify-content: flex-start !important;
-  flex-wrap: wrap;
+  flex-wrap: nowrap !important;
   gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
 }
+#errorReportGrid.board-view-list .post-card > div:first-child::-webkit-scrollbar { display: none; }
 #errorReportGrid.board-view-list .post-card > div:first-child > div:first-child {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap !important;
   gap: 5px;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  white-space: nowrap;
 }
 #errorReportGrid.board-view-list .error-report-status-actions .list-comment-count {
   display: inline-flex;
