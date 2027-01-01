@@ -5287,6 +5287,16 @@ function applyUiLanguage(lang) {
     if (val) el.textContent = val;
   });
 
+  // 채팅/메시지 메뉴와 화면 제목은 언어 사전 우선순위나 동적 렌더링에
+  // 영향을 받지 않도록 선택된 언어의 고정 번역표에서 직접 적용합니다.
+  const navLabels = UI_NAV_LABELS_20[lang] || UI_NAV_LABELS_20.en;
+  document.querySelectorAll('[data-i18n="navChat"]').forEach(el => {
+    el.textContent = navLabels.navChat;
+  });
+  document.querySelectorAll('[data-i18n="navMessages"]').forEach(el => {
+    el.textContent = navLabels.navMessages;
+  });
+
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     const val = ui(el.dataset.i18nTitle);
     if (val) el.title = val;
