@@ -7464,9 +7464,28 @@ async function updateProfile(e) {
 }
 
     async function logout() {
-      await sb?.auth.signOut(); currentUser = null; lastGlobeFocusedUserId = null;
-      currentProfile = { nickname: '방문자', country_code: 'KR', preferred_lang: currentProfile.preferred_lang, is_admin: false };
-      updateAuthUI(); closeModal('authModal'); await loadAllFromSupabase();
+      if (!sb?.auth) {
+        toast('로그아웃 서비스를 사용할 수 없습니다. 페이지를 새로고침해 주세요.');
+        return;
+      }
+      try {
+        const { error } = await sb.auth.signOut();
+        if (error) throw error;
+        currentUser = null;
+        lastGlobeFocusedUserId = null;
+        currentProfile = {
+          nickname: '방문자',
+          country_code: 'KR',
+          preferred_lang: currentProfile?.preferred_lang || activeUiLanguage || 'ko',
+          is_admin: false
+        };
+        updateAuthUI();
+        closeModal('authModal');
+        await loadAllFromSupabase();
+      } catch (error) {
+        console.error('[ONE WORLD logout] Sign-out failed:', error);
+        toast('로그아웃에 실패했습니다: ' + (error?.message || '인증 서버 오류'));
+      }
     }
 
     function toggleFollowAuthor(authorName) {
