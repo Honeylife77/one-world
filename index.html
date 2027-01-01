@@ -3763,6 +3763,19 @@ async function setBoardViewMode(boardKey, mode) {
       fr:{btnEdit:'Modifier',btnDel:'Supprimer',commentEditPrompt:'Modifier votre commentaire :',commentDeleteConfirm:'Supprimer ce commentaire ?',commentPermission:'Vous ne pouvez pas modifier ce commentaire.',commentEmpty:'Veuillez saisir un commentaire.',commentUpdated:'Commentaire modifié.',commentDeleted:'Commentaire supprimé.',commentUpdateFailed:'Échec de la modification du commentaire.',commentDeleteFailed:'Échec de la suppression du commentaire.',commentNoUpdate:'Impossible de modifier le commentaire. Vérifiez vos autorisations.',commentNoDelete:'Impossible de supprimer le commentaire. Vérifiez vos autorisations.',answerEditPrompt:'Modifier votre réponse :',answerDeleteConfirm:'Supprimer cette réponse ?',answerPermissionEdit:'Vous pouvez uniquement modifier vos propres réponses.',answerPermissionDelete:'Vous pouvez uniquement supprimer vos propres réponses.',answerEmpty:'Veuillez saisir une réponse.',answerUpdated:'Réponse modifiée.',answerDeleted:'Réponse supprimée.',answerUpdateFailed:'Échec de la modification de la réponse.',answerDeleteFailed:'Échec de la suppression de la réponse.',answerNoUpdate:'Impossible de modifier la réponse. Vérifiez vos autorisations.',answerNoDelete:'Impossible de supprimer la réponse. Vérifiez vos autorisations.',questionEditTitle:'Modifier la question',questionContent:'Question',saveChanges:'Enregistrer les modifications',cancel:'Annuler',questionNotFound:'Question introuvable.',questionPermission:'Seul l’auteur de la question ou un administrateur peut la modifier.',questionEmpty:'Veuillez saisir une question.',questionDeleteConfirm:'Supprimer cette question ?',questionSaved:'Question modifiée.',questionDeleted:'Question supprimée.',questionSaveFailed:'Échec de la modification de la question.',questionDeleteFailed:'Échec de la suppression de la question.',photoLimit:'Vous pouvez joindre jusqu’à 4 photos.',photoUploadFailed:'Échec du téléversement de la photo.',questionCreateFailed:'Échec de la publication de la question.',questionCreateSuccess:'Question publiée.',photoCleanupFailed:'La publication a été enregistrée, mais certains fichiers photo n’ont pas pu être nettoyés.',voteEdit:'Modifier',voteDelete:'Supprimer',voteDeleteConfirm:'Supprimer ce sondage ?',voteDeleted:'Sondage supprimé.',voteDeleteFailed:'Échec de la suppression du sondage.',postDeleteConfirm:'Supprimer cette publication ?',postDeleted:'Publication supprimée.',postDeleteFailed:'Échec de la suppression de la publication.',profileSaveFailed:'Échec de la mise à jour du profil. Veuillez réessayer.',databaseUnavailable:'Impossible de se connecter à la base de données.',toastProfileSaved:"Profil enregistré !",memberIpPrivacyNote:"Pour vérifier le pays, nous enregistrons votre dernière adresse IP et le pays associé. Seuls les administrateurs peuvent les consulter ; aucun historique des anciennes IP n’est conservé.",}
     };
 
+    // 자유게시판 새 글 작성 버튼: 지원하는 20개 언어에 모두 표시
+    const UI_WRITE_POST_I18N = {
+      ko:'✏️ 새 글 작성', en:'✏️ New Post', ja:'✏️ 新規投稿', zh:'✏️ 发布新帖子',
+      es:'✏️ Nueva publicación', vi:'✏️ Bài viết mới', fr:'✏️ Nouvelle publication',
+      de:'✏️ Neuer Beitrag', pt:'✏️ Nova publicação', hi:'✏️ नई पोस्ट', ar:'✏️ منشور جديد',
+      ru:'✏️ Новая публикация', id:'✏️ Kiriman Baru', bn:'✏️ নতুন পোস্ট', tr:'✏️ Yeni Gönderi',
+      th:'✏️ โพสต์ใหม่', it:'✏️ Nuovo post', nl:'✏️ Nieuw bericht', pl:'✏️ Nowy post', tl:'✏️ Bagong Post'
+    };
+    for (const [language, label] of Object.entries(UI_WRITE_POST_I18N)) {
+      UI_EXTRA_I18N[language] ||= {};
+      UI_EXTRA_I18N[language].btnWritePost = label;
+    }
+
     // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
 const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
 NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
