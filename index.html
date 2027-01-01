@@ -9189,12 +9189,20 @@ function openHomeQuestionInBoard(questionId) {
 
 function toggleQuestionAnswers(questionId) {
   const grid = document.getElementById('askGrid');
-  if (!grid?.classList.contains('board-view-list')) return;
-  const card = grid.querySelector(`.question-card[data-question-id="${questionId}"]`);
+  const card = grid?.querySelector(`.question-card[data-question-id="${questionId}"]`);
   const answers = card?.querySelector('.comments-box');
   if (!card || !answers) return;
-  answers.style.setProperty('display', 'block', 'important');
+
+  // 모든 보기 방식에서 제목을 누르면 답변 영역을 열고, 다시 누르면 닫습니다.
+  const isOpen = card.classList.contains('comment-compose-active');
+  if (isOpen) {
+    card.classList.remove('comment-compose-active');
+    answers.style.setProperty('display', 'none', 'important');
+    return;
+  }
+
   card.classList.add('comment-compose-active');
+  answers.style.setProperty('display', 'block', 'important');
   const input = answers.querySelector('[data-comment-input]');
   requestAnimationFrame(() => {
     answers.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
