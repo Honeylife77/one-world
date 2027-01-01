@@ -8340,7 +8340,7 @@ function renderCommentsTree(postId, comments) {
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
-                </div>
+                    </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
           <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
@@ -8791,7 +8791,7 @@ const questionDate = q.created_at
             ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
-            </div>
+                </div>
 
         <div class="question-actions">
           <button class="btn btn-outline btn-sm"
