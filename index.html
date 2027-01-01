@@ -8035,7 +8035,7 @@ function renderCommentsTree(postId, comments) {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
                 <span>${p.likes_count || 0}</span>
               </button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" data-open-post-comment="${p.id}" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
@@ -8051,16 +8051,30 @@ function renderCommentsTree(postId, comments) {
     }
 
     function openPostComment(postId) {
-      const form = document.getElementById(`post-comment-form-${postId}`);
       const card = document.getElementById(`post-${postId}`);
-      if (!form || !card) return;
+      const form = card?.querySelector(`#post-comment-form-${CSS.escape(String(postId))}`) ||
+        document.getElementById(`post-comment-form-${postId}`);
+      if (!form || !card) {
+        console.warn('댓글 입력창을 찾을 수 없습니다:', postId);
+        return;
+      }
       // 댓글 작성 전 화면 위치를 저장해 취소 시 정확히 복귀합니다.
       form.dataset.commentReturnScrollY = String(window.scrollY);
-      form.style.display = 'grid';
+      form.style.setProperty('display', 'grid', 'important');
       card.classList.add('comment-compose-active');
       form.querySelector('[data-comment-input]')?.focus({ preventScroll: true });
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
+
+    // 게시판 종류와 무관하게 댓글 버튼 클릭을 공통 처리합니다.
+    // 캡처 단계에서 처리해 카드/목록의 상위 클릭 이벤트 간섭을 방지합니다.
+    document.addEventListener('click', function(event) {
+      const button = event.target.closest('[data-open-post-comment]');
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openPostComment(button.dataset.openPostComment);
+    }, true);
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
