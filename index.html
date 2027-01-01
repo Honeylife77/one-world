@@ -7916,6 +7916,15 @@ function cancelAnswerCompose(button) {
   form.__composeFiles = [];
   form.dataset.composeMedia = '[]';
   renderComposePhotoPreview(form);
+
+  // 목록형 질문에서 제목을 눌러 펼친 답변 영역은 취소 시 다시 완전히 접습니다.
+  const questionCard = form.closest('.question-card');
+  const grid = questionCard?.closest('#askGrid');
+  if (questionCard && grid?.classList.contains('board-view-list')) {
+    const answers = questionCard.querySelector('.comments-box');
+    answers?.style.removeProperty('display');
+  }
+
   endCommentCompose(form);
 }
 
