@@ -5618,6 +5618,19 @@ const POST_COMPOSER_TOOL_I18N = {
   }
 };
 Object.entries(POST_COMPOSER_TOOL_I18N).forEach(([language, values]) => Object.assign(UI_EXTRA_I18N[language] ||= {}, values));
+const UI_DATE_LABEL_I18N = {
+  ko:'최종 수정', en:'Last edited', ja:'最終更新', zh:'最后修改',
+  es:'Última modificación', vi:'Chỉnh sửa lần cuối', fr:'Dernière modification',
+  de:'Zuletzt bearbeitet', pt:'Última edição', hi:'अंतिम संशोधन', ar:'آخر تعديل',
+  ru:'Последнее изменение', id:'Terakhir diedit', bn:'সর্বশেষ সম্পাদনা',
+  tr:'Son düzenleme', th:'แก้ไขล่าสุด', it:'Ultima modifica',
+  nl:'Laatst bewerkt', pl:'Ostatnia edycja', tl:'Huling na-edit'
+};
+Object.entries(UI_DATE_LABEL_I18N).forEach(([language, label]) => {
+  UI_EXTRA_I18N[language] ||= {};
+  UI_EXTRA_I18N[language].lastEdited = label;
+});
+
 
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
@@ -5849,7 +5862,7 @@ function applyUiLanguage(lang) {
     function updateCountersAndGreeting(isConnected = true) {
       const c = COUNTRY_MAP[currentProfile.country_code] || COUNTRIES[0];
       let localStr = '';
-      try { localStr = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c?.tz, hour:'2-digit', minute:'2-digit' }).format(new Date()); } catch {}
+      try { localStr = new Intl.DateTimeFormat(currentProfile.preferred_lang, { timeZone: c?.tz, hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).format(new Date()); } catch {}
       if (isConnected) {
         document.getElementById('greetingText').textContent = currentUser ? `${c?.flag || '🌍'} ${currentProfile.nickname} (${localStr})` : ui('welcomeMsg');
         document.getElementById('cntPosts').textContent = `${dataStore.posts.length.toLocaleString()}${ui('unitPosts')}`;
@@ -8588,7 +8601,7 @@ function renderCommentsTree(postId, comments) {
               <button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('saveChanges'))}</button>
             </div>
           </form>
-        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);">🕒 ${c.updated_at ? '최종 수정 ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }))}</div>` : ''}`}
+        ` : `<div style="margin-top:3px;">${escapeHtml(ct.text)}</div>${renderAttachedMedia(c.media_urls)}${(c.updated_at || c.created_at) ? `<div style="margin-top:4px;font-size:0.68rem;color:var(--muted);"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${c.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(new Date(c.updated_at || c.created_at).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }))}</div>` : ''}`}
         ${!isReply ? `
           <form id="reply-form-${c.id}" class="comment-compose-form" data-compose-media="[]" onsubmit="submitComment(event,'${postId}','${c.id}')"
             style="display:${window.openReplyInputs?.has(c.id) ? 'grid' : 'none'};gap:7px;margin-top:8px;">
@@ -8695,7 +8708,7 @@ function renderCommentsTree(postId, comments) {
     function renderPostCard(p, options = {}) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       const postDisplayDate = p.updated_at || p.created_at;
-      const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) : '';
+      const postDisplayDateText = postDisplayDate ? new Date(postDisplayDate).toLocaleString(currentProfile?.preferred_lang || 'ko', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }) : '';
       const sameTimeDateBelow = p.service_type === 'same_time' && !options.showCommentBodies && ['card','compact'].includes(getBoardViewMode('same_time'));
       const detailStatusInline = !!options.showCommentBodies && ['good_thing','same_time'].includes(p.service_type);
       if (dataStore.blockedUsers.has(authorName)) return '';
@@ -8733,11 +8746,11 @@ function renderCommentsTree(postId, comments) {
                 ${p.service_type === 'same_time' ? `<div class="detail-status-row detail-status-secondary">
                   ${weatherHtml}
                   <span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>
-                  ${postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
+                  ${postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${p.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
                 </div>` : `<div class="detail-status-row detail-status-origin">
                   <span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>
                 </div>`}
-                ${p.service_type === 'good_thing' && postDisplayDateText ? `<div class="detail-status-row detail-status-date"><span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span></div>` : ''}
+                ${p.service_type === 'good_thing' && postDisplayDateText ? `<div class="detail-status-row detail-status-date"><span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${p.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(postDisplayDateText)}</span></div>` : ''}
               ` : `
               <span class="same-time-author-verification">
                 <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
@@ -8750,12 +8763,12 @@ function renderCommentsTree(postId, comments) {
               ${detailStatusInline ? weatherHtml : (sameTimeCardView ? `<span class="same-time-weather-origin">${weatherHtml}${sameTimeOriginHtml}</span>` : (sameTimeInlineStatus ? weatherHtml : ''))}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && (detailStatusInline || p.service_type !== 'same_time' || sameTimeMode === 'list' || sameTimeCompactView) ? `<span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>` : ''}
               ${(p.category !== '오류 보고' && p.service_type !== 'error_report') && p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
-              ${postDisplayDateText && !sameTimeDateBelow ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
+              ${postDisplayDateText && !sameTimeDateBelow ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${p.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
               `}
 
                     </div>
           </div>
-          ${sameTimeDateBelow && postDisplayDateText ? `<div class="post-date-label same-time-date-below" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</div>` : ''}
+          ${sameTimeDateBelow && postDisplayDateText ? `<div class="post-date-label same-time-date-below" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;"><span class="post-date-clock" style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#334155;flex:0 0 18px;">🕒</span> ${p.updated_at ? ui('lastEdited') + ' ' : ''}${escapeHtml(postDisplayDateText)}</div>` : ''}
           ${p.service_type === 'same_time' && sameTimeMode !== 'list' && !sameTimeInlineStatus && !detailStatusInline ? `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">${weatherHtml}${sameTimeOriginHtml}</div>` : ''}
           ${p.service_type !== 'same_time' && !detailStatusInline ? weatherHtml : ''}
           <div class="post-list-preview" role="button" tabindex="0" onclick="handlePostPreviewClick('${p.id}', ${options.homeCard})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePostPreviewClick('${p.id}', ${options.homeCard})} " aria-label="게시글 전체 내용 보기">
