@@ -7987,11 +7987,38 @@ function parseSameTimeWeatherInfo(value) {
   return {condition:conditionMap.find(([, pattern]) => pattern.test(text))?.[0] || 'sunny',temperature:tempMatch ? String(Math.max(-20,Math.min(50,Number(tempMatch[1])))) : '20'};
 }
 
+    async function translateComposerEditContent(editPost, lang) {
+      if (!editPost || !NEW_TRANSLATION_LANGS.includes(lang)) return;
+      const fields = [
+        ['compTitle', String(editPost.title || '')],
+        ['compBody', String(editPost.body || '')],
+        ['compHashtags', Array.isArray(editPost.hashtags) ? editPost.hashtags.join(' ') : String(editPost.hashtags || '')]
+      ];
+      const editId = String(editPost.id);
+      await Promise.all(fields.map(async ([fieldId, source]) => {
+        if (!source.trim() || source.length > 5000 || !sb?.functions?.invoke) return;
+        try {
+          const result = await sb.functions.invoke('translate', { body: { text: source, from: 'auto', to: lang } });
+          if (result.error) throw result.error;
+          const translated = result.data?.translatedText;
+          const field = document.getElementById(fieldId);
+          if (!translated || !field || !field.isConnected) return;
+          if (String(document.getElementById('compEditId')?.value || '') !== editId) return;
+          if (field.value === source) field.value = translated;
+          if (fieldId === 'compBody') onComposerInput();
+        } catch (error) {
+          console.warn('게시글 수정 내용 번역 실패:', fieldId, lang, error);
+        }
+      }));
+    }
+
     function openComposer(serviceType, editPost = null) {
       if (!currentUser) return openAuthModal();
       document.getElementById('compServiceType').value = serviceType;
       document.getElementById('compEditId').value = editPost ? editPost.id : '';
-      document.getElementById('composerTitle').textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
+      const composerTitle = document.getElementById('composerTitle');
+      composerTitle.dataset.i18n = editPost ? 'compEditTitle' : 'compNewTitle';
+      composerTitle.textContent = editPost ? ui('compEditTitle') : ui('compNewTitle');
       const weatherWrap = document.getElementById('compWeatherWrap');
       weatherWrap.style.display = serviceType === 'same_time' ? 'grid' : 'none';
       initSameTimeTemperatureOptions();
@@ -8031,7 +8058,11 @@ document.getElementById('compBody').style.display = 'block';
 const previewToggle = document.getElementById('composerPreviewToggle');
 if (previewToggle) { previewToggle.classList.remove('is-active'); previewToggle.setAttribute('aria-pressed', 'false'); }
       pickers.compCountryPicker.setValue(editPost ? editPost.target_country_code : (globalCountryFilter !== 'ALL' && serviceType !== 'error_report' ? globalCountryFilter : currentProfile.country_code), true);
-      onComposerInput(); openModal('composerModal');
+      onComposerInput();
+      openModal('composerModal');
+      const composerLang = String(currentProfile?.preferred_lang || initialLang || 'ko').toLowerCase().split(/[-_]/)[0];
+      translateMissingUi(composerLang, document.getElementById('composerModal'));
+      if (editPost) translateComposerEditContent(editPost, composerLang);
     }
 
     async function optimizeImage(file) {
