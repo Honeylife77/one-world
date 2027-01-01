@@ -8460,14 +8460,14 @@ function renderVoteCard(v, options = {}) {
     (v.author_id === currentUser.id || currentProfile?.is_admin === true);
 
   return `
-    <div class="card">
+    <div class="card" data-vote-id="${v.id}">
       <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);">
         <span class="badge ${expired ? 'badge-rose' : 'badge-blue'}">
           ${expired ? '🔒' : '🗳️'}
         </span>
 
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;min-width:0;">
-          <span>${total}</span>
+          ${options.homeCard ? '' : `<span>${total}</span>`}
 
           <button class="btn btn-outline btn-sm"
             style="padding:2px 8px;"
@@ -8487,7 +8487,7 @@ ${canManageVote && !options.homeCard ? `
         </div>
       </div>
 
-      <h4 style="font-size:1.02rem;font-weight:700;">
+      <h4 style="font-size:1.02rem;font-weight:700;${options.homeCard ? 'cursor:pointer;' : ''}" ${options.homeCard ? `onclick="openHomeVoteInBoard('${v.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openHomeVoteInBoard('${v.id}');}"` : ''}>
         ${escapeHtml(getT(v.id, v.question, v.origin_lang).text)}
       </h4>
       <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);margin:4px 0 8px;">
@@ -8846,11 +8846,13 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
 ` : ''}
 
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.78rem;color:var(--muted);padding:5px 2px;">
-        <strong style="color:var(--text);">
-          ${authorCountry?.flag || '🌍'}
-          ${escapeHtml(authorNickname)}
-        </strong>
-        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-author-verified">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+        ${options.homeCard ? '' : `
+          <strong style="color:var(--text);">
+            ${authorCountry?.flag || '🌍'}
+            ${escapeHtml(authorNickname)}
+          </strong>
+          ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-author-verified">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+        `}
         <span>📅 ${questionDate}</span>
       </div>
       <div class="comments-box">
@@ -8928,6 +8930,17 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
       </div>
     </article>
   `;
+}
+
+function openHomeVoteInBoard(voteId) {
+  switchTab('vote');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const target = document.querySelector(`#voteGrid .card[data-vote-id="${voteId}"]`);
+    if (!target) return toast(ui('postNotFound'));
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('home-post-focus');
+    setTimeout(() => target.classList.remove('home-post-focus'), 1800);
+  }));
 }
 
 function openHomeQuestionInBoard(questionId) {
