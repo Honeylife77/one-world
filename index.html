@@ -5107,6 +5107,12 @@ for (const [language, labels] of Object.entries(UI_COMMON_BOARD_LABELS_20)) {
   Object.assign(UI_I18N[language] ||= {}, labels);
 }
 
+// 국가 점수 안내 및 도전 게시판 제목 번역을 실제 UI 사전에 병합합니다.
+for (const [language, labels] of Object.entries(UI_COUNTRY_SCORE_I18N_20)) {
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, labels);
+  Object.assign(UI_I18N[language] ||= {}, labels);
+}
+
 let activeUiLanguage = initialLang;
 
 function ui(key) {
