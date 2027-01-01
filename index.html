@@ -3863,7 +3863,33 @@ const UI_BOARD_LABEL_I18N = {
       pl:{likeAdded:'Polubiono ten wpis.',likeRemoved:'Cofnięto polubienie tego wpisu.'},
       tl:{likeAdded:'Ni-like mo ang post na ito.',likeRemoved:'Inalis na ang iyong like.'}
     };
+
     for (const [language, values] of Object.entries(UI_LIKE_TOAST_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
+    // 북마크 저장/해제 알림은 지원하는 20개 언어로 표시합니다.
+    const UI_BOOKMARK_TOAST_I18N = {
+      ko:{bookmarkAdded:'북마크에 저장했습니다.',bookmarkRemoved:'북마크를 해제했습니다.'},
+      en:{bookmarkAdded:'Added to bookmarks.',bookmarkRemoved:'Removed from bookmarks.'},
+      ja:{bookmarkAdded:'ブックマークに追加しました。',bookmarkRemoved:'ブックマークを解除しました。'},
+      zh:{bookmarkAdded:'已添加到书签。',bookmarkRemoved:'已从书签中移除。'},
+      es:{bookmarkAdded:'Añadido a marcadores.',bookmarkRemoved:'Eliminado de marcadores.'},
+      vi:{bookmarkAdded:'Đã thêm vào dấu trang.',bookmarkRemoved:'Đã xóa khỏi dấu trang.'},
+      fr:{bookmarkAdded:'Ajouté aux favoris.',bookmarkRemoved:'Retiré des favoris.'},
+      de:{bookmarkAdded:'Zu Lesezeichen hinzugefügt.',bookmarkRemoved:'Aus Lesezeichen entfernt.'},
+      pt:{bookmarkAdded:'Adicionado aos favoritos.',bookmarkRemoved:'Removido dos favoritos.'},
+      hi:{bookmarkAdded:'बुकमार्क में जोड़ दिया गया।',bookmarkRemoved:'बुकमार्क से हटा दिया गया।'},
+      ar:{bookmarkAdded:'تمت الإضافة إلى الإشارات المرجعية.',bookmarkRemoved:'تمت الإزالة من الإشارات المرجعية.'},
+      ru:{bookmarkAdded:'Добавлено в закладки.',bookmarkRemoved:'Удалено из закладок.'},
+      id:{bookmarkAdded:'Ditambahkan ke bookmark.',bookmarkRemoved:'Dihapus dari bookmark.'},
+      bn:{bookmarkAdded:'বুকমার্কে যোগ করা হয়েছে।',bookmarkRemoved:'বুকমার্ক থেকে সরানো হয়েছে।'},
+      tr:{bookmarkAdded:'Yer imlerine eklendi.',bookmarkRemoved:'Yer imlerinden kaldırıldı.'},
+      th:{bookmarkAdded:'เพิ่มลงในบุ๊กมาร์กแล้ว',bookmarkRemoved:'นำออกจากบุ๊กมาร์กแล้ว'},
+      it:{bookmarkAdded:'Aggiunto ai segnalibri.',bookmarkRemoved:'Rimosso dai segnalibri.'},
+      nl:{bookmarkAdded:'Toegevoegd aan bladwijzers.',bookmarkRemoved:'Verwijderd uit bladwijzers.'},
+      pl:{bookmarkAdded:'Dodano do zakładek.',bookmarkRemoved:'Usunięto z zakładek.'},
+      tl:{bookmarkAdded:'Idinagdag sa mga bookmark.',bookmarkRemoved:'Inalis sa mga bookmark.'}
+    };
+    for (const [language, values] of Object.entries(UI_BOOKMARK_TOAST_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
     const UI_COPY_I18N = {
       ko:{toastPublished:'게시물이 등록되었습니다!',toastCopied:'복사되었습니다!',toastCopyFailed:'복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'},
@@ -7501,7 +7527,18 @@ composerOriginalImages = [];
         toggleLike.pending.delete(id);
       }
     }
-    function toggleBookmark(id) { dataStore.bookmarks.has(id) ? dataStore.bookmarks.delete(id) : dataStore.bookmarks.add(id); localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks])); renderActiveView(); }
+    function toggleBookmark(id) {
+      const isBookmarked = dataStore.bookmarks.has(id);
+      if (isBookmarked) {
+        dataStore.bookmarks.delete(id);
+        toast(ui('bookmarkRemoved'));
+      } else {
+        dataStore.bookmarks.add(id);
+        toast(ui('bookmarkAdded'));
+      }
+      localStorage.setItem('ow_bookmarks', JSON.stringify([...dataStore.bookmarks]));
+      renderActiveView();
+    }
 // 열려 있는 답글 입력창과 댓글 수정 상태
 window.openReplyInputs = window.openReplyInputs || new Set();
 let editingCommentId = null;
