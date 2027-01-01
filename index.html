@@ -8421,7 +8421,7 @@ function renderCommentsTree(postId, comments) {
       const q = dataStore.questions.find(x => gf === 'ALL' || x.target_country_code === gf || x.target_country_code === 'ALL');
       document.getElementById('homeQuestionBox').innerHTML = q ? renderQuestionCard(q, { homeCard: true }) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyQ'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="switchTab('ask')">${escapeHtml(ui('btnAskQ'))}</button></div>`;
       const v = dataStore.votes[0];
-      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
+      document.getElementById('homeVoteBox').innerHTML = v ? renderVoteCard(v, { homeCard: true }) : `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyV'))}</p><button class="btn btn-outline btn-sm" style="width:fit-content;" onclick="openModal('createVoteModal')">${escapeHtml(ui('btnMakeVote'))}</button></div>`;
       const latestList = (followOnly ? filtered.filter(matchesFollowFilter) : filtered).slice(0, 3);
       document.getElementById('homeLatestGrid').innerHTML = latestList.map(p => renderPostCard(p, { hideCommentBodies: true, homeCard: true })).join('') || `<div class="card"><p style="color:var(--muted);font-size:0.9rem;">${escapeHtml(ui('emptyPosts'))}</p></div>`;
     }
@@ -8449,7 +8449,7 @@ function renderCommentsTree(postId, comments) {
         `<div class="card">${escapeHtml(ui('errorReportEmpty'))}</div>`;
     }
 
-function renderVoteCard(v) {
+function renderVoteCard(v, options = {}) {
   const opts = v.vote_options || [];
   const total = opts.reduce((s, o) => s + (o.votes_count || 0), 0);
   const myOpt = dataStore.myVoteRecords[v.id];
@@ -8475,7 +8475,7 @@ function renderVoteCard(v) {
             ${dataStore.showOriginSet.has(v.id) ? ui('transBtn') : ui('originBtn')}
           </button>
 
-${canManageVote ? `
+${canManageVote && !options.homeCard ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editVote('${v.id}')" aria-label="${ui('voteEdit')}" title="${ui('voteEdit')}">
     ✏️
   </button>
@@ -8806,7 +8806,7 @@ const questionDate = q.created_at
             ${dataStore.showOriginSet.has(q.id) ? ui('transBtn') : ui('originBtn')}
           </button>
 
-${canManageQuestion ? `
+${canManageQuestion && !options.homeCard ? `
   <button type="button" class="btn btn-outline btn-sm post-manage-icon-btn" style="min-width:32px;padding:5px;display:inline-flex;align-items:center;justify-content:center;" onclick="editQuestion('${q.id}')" aria-label="${escapeHtml(ui('btnEdit'))}" title="${escapeHtml(ui('btnEdit'))}">
     ✏️
   </button>
@@ -8815,7 +8815,7 @@ ${canManageQuestion ? `
   </button>
 ` : ''}
 
-          ${isAuthor ? `
+          ${isAuthor && !options.homeCard ? `
             <button class="btn btn-outline btn-sm"
               onclick="toggleCloseQuestion('${q.id}',${!q.is_closed})">
               ${q.is_closed ? ui('btnOpen') : ui('btnClose')}
