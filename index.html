@@ -8035,11 +8035,11 @@ function renderCommentsTree(postId, comments) {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
                 <span>${p.likes_count || 0}</span>
               </button>
-              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" data-open-post-comment="${p.id}" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
+              ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="event.preventDefault();event.stopPropagation();openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
-
+              <button type="button" class="btn btn-sm btn-outline" onclick="event.preventDefault();event.stopPropagation();openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>
             </div>
             <div style="display:flex;gap:5px;">
               ${isMine ? `<button class="btn btn-outline btn-sm" onclick="editPostById('${p.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="event.preventDefault();event.stopPropagation();deletePost('${p.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button class="btn btn-sm ${isFollowing?'btn-soft':'btn-outline'}" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing?ui('followingBtn'):ui('followBtn')}</button><button class="btn btn-outline btn-sm" onclick="reportTarget('post','${p.id}')">🚨</button><button class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫</button>`}
@@ -8066,15 +8066,6 @@ function renderCommentsTree(postId, comments) {
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // 게시판 종류와 무관하게 댓글 버튼 클릭을 공통 처리합니다.
-    // 캡처 단계에서 처리해 카드/목록의 상위 클릭 이벤트 간섭을 방지합니다.
-    document.addEventListener('click', function(event) {
-      const button = event.target.closest('[data-open-post-comment]');
-      if (!button) return;
-      event.preventDefault();
-      event.stopPropagation();
-      openPostComment(button.dataset.openPostComment);
-    }, true);
 
     function toggleOrigin(id) { dataStore.showOriginSet.has(id) ? dataStore.showOriginSet.delete(id) : dataStore.showOriginSet.add(id); renderActiveView(); }
     function searchHashtag(tag) { switchTab('talk'); document.getElementById('talkSearch').value = tag; renderTalk(); }
