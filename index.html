@@ -8229,10 +8229,8 @@ const questionDate = q.created_at
           </button>
 
 ${canManageQuestion ? `
-  <button class="btn btn-outline btn-sm"
-    onclick="editQuestion('${q.id}')">
-    ${escapeHtml(ui('btnEdit'))}
-  </button>
+  <button type="button" class="btn btn-outline btn-sm" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}"
+    onclick="editQuestion('${q.id}')">✏️</button>
 
   <button class="btn btn-danger btn-sm"
     onclick="deleteQuestion('${q.id}')">
@@ -8315,10 +8313,8 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
                 ` : ''}
 
                 ${currentUser && a.author_id === currentUser.id ? `
-                  <button class="btn btn-outline btn-sm"
-                    onclick="editAnswer('${a.id}')">
-                    ${escapeHtml(ui('btnEdit'))}
-                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" title="${escapeHtml(ui('btnEdit'))}" aria-label="${escapeHtml(ui('btnEdit'))}"
+                    onclick="editAnswer('${a.id}')">✏️</button>
 
                   <button class="btn btn-danger btn-sm"
                     onclick="deleteAnswer('${a.id}')">
