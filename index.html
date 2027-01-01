@@ -1168,6 +1168,11 @@
     .chat-input-row input[type="text"] { flex: 1; min-width: 0; }
     .board-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; position: relative; border-radius: 12px !important; cursor: pointer; }
     .comment-compose-form:not(:focus-within) .board-photo-btn { display: none !important; }
+    /* 팝업에서는 기존 게시글 카드의 전체 본문과 댓글 작성 도구를 그대로 표시 */
+    #postBodyModalContent .post-card .post-list-preview { display: block !important; overflow: visible !important; -webkit-line-clamp: unset !important; line-clamp: unset !important; }
+    #postBodyModalContent .post-card .post-list-preview h4,
+    #postBodyModalContent .post-card .post-list-preview > div { display: block !important; }
+    #postBodyModalContent .post-card .comment-compose-form .board-photo-btn { display: inline-flex !important; }
     .board-photo-btn > .chat-photo-camera-icon { display: block !important; width: 25px !important; height: 25px !important; margin: 0 !important; padding: 0 !important; pointer-events: none; }
     .chat-input-row .chat-photo-btn { box-sizing: border-box; display: inline-flex !important; flex: 0 0 48px; width: 48px; min-width: 48px; height: 44px; margin: 0; padding: 0 !important; align-items: center !important; justify-content: center !important; text-align: center; border-radius: 12px !important; font-size: 1.65rem !important; line-height: 1; }
     .chat-input-row .chat-photo-btn > span { display: flex !important; width: 100%; height: 100%; margin: 0; padding: 0; align-items: center !important; justify-content: center !important; line-height: 1; }
@@ -8042,69 +8047,12 @@ function renderCommentsTree(postId, comments) {
       if (!post) return;
       activePostDetailId = String(post.id);
       const title = getT(post.id + '_t', post.title, post.origin_lang);
-      const body = getT(post.id + '_b', post.body, post.origin_lang);
-      const authorName = post.profiles?.nickname || '회원';
-      const authorCountry = COUNTRY_MAP[post.author_country_code];
-      const targetCountry = COUNTRY_MAP[post.target_country_code];
-      const isMine = currentUser && post.author_id === currentUser.id;
-      const isFollowing = dataStore.followedUsers.has(authorName);
-      const comments = dataStore.commentsByPost[post.id] || [];
-      const media = (post.media_urls || []).filter(item => item.type === 'image' || item.type === 'video');
-      const mediaHtml = media.map(item => {
-        if (item.type === 'image') return `<img class="content-photo" src="${escapeHtml(item.url)}" alt="게시글 첨부 사진" style="width:100%;max-height:520px;object-fit:contain;">`;
-        if (item.url.includes('youtube.com') || item.url.includes('youtu.be')) {
-          const vid = item.url.split('v=')[1]?.split('&')[0] || item.url.split('/').pop();
-          return `<iframe style="width:100%;height:260px;border-radius:12px;border:0;" src="https://www.youtube.com/embed/${escapeHtml(vid)}" allowfullscreen></iframe>`;
-        }
-        return `<video src="${escapeHtml(item.url)}" controls style="width:100%;max-height:520px;border-radius:12px;"></video>`;
-      }).join('');
-      const commentsHtml = renderCommentsTree(post.id, comments);
-      const hashtagsHtml = (post.hashtags || []).map(h => {
-        const translated = getT(post.id, h, post.origin_lang);
-        return `<span class="hashtag" onclick="closeModal('postBodyModal');searchHashtag('${escapeHtml(h)}')">${escapeHtml(translated.text)}</span>`;
-      }).join('');
-      const weatherHtml = post.weather_info ? `<div class="badge badge-amber" style="width:fit-content;">☀️ ${escapeHtml(getT(post.id + '_weather', post.weather_info, 'ko').text)}</div>` : '';
-      const commentForm = post.allow_comments ? `
-        <form id="post-detail-comment-form" class="comment-compose-form" data-compose-media="[]" style="display:none;" onsubmit="submitComment(event,'${post.id}')">
-          <textarea class="input comment-compose-input" data-comment-input rows="1" placeholder="${escapeHtml(ui('phComment'))}" required></textarea>
-          ${renderCommentEmojiTools()}
-          <label for="post-detail-comment-photos" class="btn btn-outline chat-photo-btn board-photo-btn" onclick="event.preventDefault();this.closest('form')?.querySelector('[data-compose-photo-input]')?.click()" title="이미지 전송" data-i18n-title="chatImageTitle" aria-label="이미지 전송">
-            <svg class="chat-photo-camera-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          </label>
-          <input type="file" id="post-detail-comment-photos" data-compose-photo-input onchange="handleComposePhotoSelection(this)" accept="image/*" multiple style="display:none;">
-          <div class="compose-photo-preview" data-compose-photo-preview></div>
-          <div class="comment-compose-actions"><button type="button" class="btn btn-outline btn-sm" onclick="cancelPostDetailCommentComposer(this)">${escapeHtml(ui('cancel'))}</button><button type="submit" class="btn btn-primary btn-sm">${escapeHtml(ui('btnSubmit'))}</button></div>
-        </form>` : '';
       const contentEl = document.getElementById('postBodyModalContent');
       const titleEl = document.getElementById('postBodyModalTitle');
       if (!contentEl || !titleEl) return;
       titleEl.textContent = title.text || ui('boardPost') || '게시글';
-      contentEl.innerHTML = `
-        <article class="card post-card post-detail-card" style="padding:16px;border-radius:16px;background:var(--surface-solid);">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--muted);font-size:.85rem;">
-          <span class="badge badge-blue">${escapeHtml(post.author_country_code || '')} ${escapeHtml(authorCountry?.ko || authorCountry?.en || '대한민국')}</span>
-          <span>→ ${targetCountry?.flag || ''} ${escapeHtml(currentProfile.preferred_lang === 'ko' ? (targetCountry?.ko || post.target_country_code) : (targetCountry?.en || post.target_country_code))}</span>
-          ${post.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(post.category))}</span>` : ''}
-          ${isLocallyVerified(post.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
-        </div>
-        ${weatherHtml}
-        <div class="post-detail-full-body" style="font-size:1rem;line-height:1.8;margin:12px 0 16px;overflow-wrap:anywhere;">${renderRichBody(body.text || '')}</div>
-        ${mediaHtml ? `<div class="post-detail-media" style="display:grid;gap:12px;margin:14px 0;">${mediaHtml}</div>` : ''}
-        ${hashtagsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;">${hashtagsHtml}</div>` : ''}
-        <div class="post-detail-actions" style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-          <button type="button" class="btn btn-outline btn-sm ${dataStore.myLikes.has(post.id) ? 'active' : ''}" onclick="toggleLike('${post.id}')">좋아요 ${post.likes_count || 0}</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleBookmark('${post.id}')">${escapeHtml(ui('lblBookmark'))}</button>
-          <button type="button" class="btn btn-outline btn-sm" aria-label="댓글 작성" onclick="openPostDetailCommentComposer('${post.id}')">댓글 ${comments.length}</button>
-          ${isMine ? `<button type="button" class="btn btn-outline btn-sm" onclick="closeModal('postBodyModal');editPostById('${post.id}')">${escapeHtml(ui('btnEdit'))}</button><button type="button" class="btn btn-danger btn-sm" onclick="closeModal('postBodyModal');deletePost('${post.id}')">${escapeHtml(ui('btnDel'))}</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="toggleFollowAuthor('${escapeHtml(authorName)}')">${isFollowing ? escapeHtml(ui('followingBtn')) : escapeHtml(ui('followBtn'))}</button><button type="button" class="btn btn-outline btn-sm" onclick="reportTarget('post','${post.id}')">🚨 ${'신고'}</button><button type="button" class="btn btn-outline btn-sm" onclick="blockUser('${escapeHtml(authorName)}')">🚫 ${'차단'}</button>`}
-          <button type="button" class="btn btn-outline btn-sm" onclick="toggleOrigin('${post.id}')">${escapeHtml(dataStore.showOriginSet.has(post.id) ? ui('transBtn') : ui('originBtn'))}</button>
-        </div>
-        ${post.allow_comments ? `
-          <section style="margin-top:16px;">
-            <h4 style="font-size:1rem;font-weight:800;margin:0 0 10px;">💬 댓글 (${comments.length})</h4>
-            <div class="comments-box">${commentsHtml || `<p class="muted" style="font-size:.88rem;">아직 등록된 댓글이 없습니다.</p>`}${commentForm}</div>
-          </section>` : ''}
-        </article>
-      `;
+      // 요약 전의 기존 게시글 카드 UI를 그대로 팝업에 표시합니다.
+      contentEl.innerHTML = renderPostCard(post);
     }
 
     function openPostDetailCommentComposer(postId) {
