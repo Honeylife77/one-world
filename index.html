@@ -5082,7 +5082,12 @@ function getUiTranslationSource(el) {
   return el?.textContent?.trim() || '';
 }
 
+function normalizeUiLanguageCode(language) {
+  return String(language || 'ko').trim().toLowerCase().split(/[-_]/)[0];
+}
+
 async function translateUiElement(el, lang, kind) {
+  lang = normalizeUiLanguageCode(lang);
   if (!el || !el.isConnected || !NEW_TRANSLATION_LANGS.includes(lang)) return;
   const key = el.dataset?.i18n || el.dataset?.i18nTitle || el.dataset?.i18nPh || '';
   if (key && (UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key])) return;
@@ -5115,6 +5120,7 @@ async function translateUiElement(el, lang, kind) {
 }
 
 function translateMissingUi(lang, root = document) {
+  lang = normalizeUiLanguageCode(lang);
   if (!NEW_TRANSLATION_LANGS.includes(lang)) return;
   const scan = scope => {
     if (scope.matches?.('[data-i18n]')) translateUiElement(scope, lang, 'text');
@@ -5127,7 +5133,7 @@ function translateMissingUi(lang, root = document) {
   scan(root);
   if (!uiTranslationObserver && document.body) {
     uiTranslationObserver = new MutationObserver(records => {
-      const activeLang = currentProfile?.preferred_lang || initialLang || 'ko';
+      const activeLang = normalizeUiLanguageCode(currentProfile?.preferred_lang || initialLang || 'ko');
       if (!NEW_TRANSLATION_LANGS.includes(activeLang)) return;
       records.forEach(record => record.addedNodes.forEach(node => {
         if (node.nodeType === 1) scan(node);
@@ -5138,6 +5144,7 @@ function translateMissingUi(lang, root = document) {
 }
 
 function applyUiLanguage(lang) {
+  lang = normalizeUiLanguageCode(lang);
   document.documentElement.lang = lang;
   // 아랍어 텍스트만 RTL로 표시하고 페이지 전체 레이아웃은 LTR로 유지합니다.
   document.documentElement.dir = 'ltr';
