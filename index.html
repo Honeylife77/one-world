@@ -892,8 +892,9 @@
   box-shadow: none !important;
 }
 
-/* 게시글 카드 댓글 수: 기존 댓글 아이콘과 숫자만 표시, 클릭 불가 */
+/* 일반 게시글 카드의 댓글 수는 비활성, 상세 팝업 안에서는 댓글 작성 버튼으로 동작 */
 .post-comment-count { pointer-events:none !important; cursor:default !important; user-select:none; }
+#postBodyModalContent .post-comment-count { pointer-events:auto !important; cursor:pointer !important; }
 
 /* 일반 카드 아래의 빈 댓글 입력 영역은 숨기고, 상세 팝업에서는 유지 */
 .post-card > .comments-box { display:none !important; }
@@ -8401,7 +8402,7 @@ function renderCommentsTree(postId, comments) {
               <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
               </button>
-              ${p.allow_comments ? `<span class="post-reaction-btn post-comment-count" aria-label="댓글 ${comments.length}개" aria-disabled="true">💬 <span>${comments.length}</span></span>` : ''}
+              ${p.allow_comments ? `<button type="button" class="post-reaction-btn post-comment-count" onclick="openPostComment(\'${p.id}\', this)" aria-label="댓글 ${comments.length}개" title="댓글 작성">💬 <span>${comments.length}</span></button>` : ''}
 
             </div>
             <div style="display:flex;gap:5px;">
