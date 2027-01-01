@@ -2524,23 +2524,17 @@
       <div id="editVoteOptions"
         style="display:grid;gap:10px;"></div>
 
-      <button type="button" class="btn btn-outline"
-        onclick="addEditVoteOption()">
-        ＋ 선택지 추가
-      </button>
+      <button type="button" class="btn btn-outline" data-i18n="voteAddOption"
+        onclick="addEditVoteOption()">＋ 선택지 추가</button>
 
       <p style="font-size:0.8rem;color:var(--muted);margin:0;">
         <span data-i18n="voteEditRestriction">이미 투표 기록이 있는 선택지는 수정하거나 삭제할 수 없습니다.</span>
       </p>
 
       <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button type="button" class="btn btn-outline"
-          onclick="closeModal('editVoteModal')">
-          취소
-        </button>
-        <button type="submit" class="btn btn-primary">
-          수정 저장
-        </button>
+        <button type="button" class="btn btn-outline" data-i18n="cancel"
+          onclick="closeModal('editVoteModal')">취소</button>
+        <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
       </div>
     </form>
   </div>
@@ -4485,7 +4479,20 @@ const UI_BOARD_LABEL_I18N = {
       zh:{voteEditTitle:'✏️ 编辑投票',voteQuestionLabel:'投票问题',voteAddOption:'＋ 添加选项',voteEditRestriction:'已有投票记录的选项无法修改或删除。',photoAdd:'📷 添加照片'},
       es:{voteEditTitle:'✏️ Editar encuesta',voteQuestionLabel:'Pregunta de la encuesta',voteAddOption:'＋ Añadir opción',voteEditRestriction:'Las opciones que ya tienen votos no se pueden editar ni eliminar.',photoAdd:'📷 Añadir foto'},
       vi:{voteEditTitle:'✏️ Sửa cuộc bình chọn',voteQuestionLabel:'Câu hỏi bình chọn',voteAddOption:'＋ Thêm lựa chọn',voteEditRestriction:'Không thể sửa hoặc xóa lựa chọn đã có phiếu bầu.',photoAdd:'📷 Thêm ảnh'},
-      fr:{voteEditTitle:'✏️ Modifier le sondage',voteQuestionLabel:'Question du sondage',voteAddOption:'＋ Ajouter une option',voteEditRestriction:'Les options ayant déjà reçu des votes ne peuvent être ni modifiées ni supprimées.',photoAdd:'📷 Ajouter une photo'}
+      fr:{voteEditTitle:'✏️ Modifier le sondage',voteQuestionLabel:'Question du sondage',voteAddOption:'＋ Ajouter une option',voteEditRestriction:'Les options ayant déjà reçu des votes ne peuvent être ni modifiées ni supprimées.',photoAdd:'📷 Ajouter une photo'},
+      de:{voteEditTitle:'✏️ Umfrage bearbeiten',voteQuestionLabel:'Umfragefrage',voteAddOption:'＋ Option hinzufügen',voteEditRestriction:'Optionen mit vorhandenen Stimmen können nicht bearbeitet oder gelöscht werden.',photoAdd:'📷 Foto hinzufügen'},
+      pt:{voteEditTitle:'✏️ Editar enquete',voteQuestionLabel:'Pergunta da enquete',voteAddOption:'＋ Adicionar opção',voteEditRestriction:'Opções que já receberam votos não podem ser editadas nem excluídas.',photoAdd:'📷 Adicionar foto'},
+      hi:{voteEditTitle:'✏️ पोल संपादित करें',voteQuestionLabel:'पोल का प्रश्न',voteAddOption:'＋ विकल्प जोड़ें',voteEditRestriction:'जिन विकल्पों पर वोट पड़ चुके हैं, उन्हें संपादित या हटाया नहीं जा सकता।',photoAdd:'📷 फ़ोटो जोड़ें'},
+      ar:{voteEditTitle:'✏️ تعديل التصويت',voteQuestionLabel:'سؤال التصويت',voteAddOption:'＋ إضافة خيار',voteEditRestriction:'لا يمكن تعديل الخيارات التي حصلت على أصوات أو حذفها.',photoAdd:'📷 إضافة صورة'},
+      ru:{voteEditTitle:'✏️ Изменить опрос',voteQuestionLabel:'Вопрос опроса',voteAddOption:'＋ Добавить вариант',voteEditRestriction:'Варианты, за которые уже голосовали, нельзя изменять или удалять.',photoAdd:'📷 Добавить фото'},
+      id:{voteEditTitle:'✏️ Edit Jajak Pendapat',voteQuestionLabel:'Pertanyaan jajak pendapat',voteAddOption:'＋ Tambahkan opsi',voteEditRestriction:'Opsi yang sudah memiliki suara tidak dapat diedit atau dihapus.',photoAdd:'📷 Tambahkan foto'},
+      bn:{voteEditTitle:'✏️ ভোট সম্পাদনা করুন',voteQuestionLabel:'ভোটের প্রশ্ন',voteAddOption:'＋ বিকল্প যোগ করুন',voteEditRestriction:'যেসব বিকল্পে ইতিমধ্যে ভোট পড়েছে, সেগুলো সম্পাদনা বা মুছে ফেলা যাবে না।',photoAdd:'📷 ছবি যোগ করুন'},
+      tr:{voteEditTitle:'✏️ Anketi düzenle',voteQuestionLabel:'Anket sorusu',voteAddOption:'＋ Seçenek ekle',voteEditRestriction:'Oy verilmiş seçenekler düzenlenemez veya silinemez.',photoAdd:'📷 Fotoğraf ekle'},
+      th:{voteEditTitle:'✏️ แก้ไขแบบสำรวจ',voteQuestionLabel:'คำถามแบบสำรวจ',voteAddOption:'＋ เพิ่มตัวเลือก',voteEditRestriction:'ไม่สามารถแก้ไขหรือลบตัวเลือกที่มีผู้โหวตแล้วได้',photoAdd:'📷 เพิ่มรูปภาพ'},
+      it:{voteEditTitle:'✏️ Modifica sondaggio',voteQuestionLabel:'Domanda del sondaggio',voteAddOption:'＋ Aggiungi opzione',voteEditRestriction:'Le opzioni che hanno già ricevuto voti non possono essere modificate o eliminate.',photoAdd:'📷 Aggiungi foto'},
+      nl:{voteEditTitle:'✏️ Peiling bewerken',voteQuestionLabel:'Peilingvraag',voteAddOption:'＋ Optie toevoegen',voteEditRestriction:'Opties waarop al is gestemd, kunnen niet worden bewerkt of verwijderd.',photoAdd:'📷 Foto toevoegen'},
+      pl:{voteEditTitle:'✏️ Edytuj ankietę',voteQuestionLabel:'Pytanie ankiety',voteAddOption:'＋ Dodaj opcję',voteEditRestriction:'Opcje, na które oddano już głosy, nie mogą być edytowane ani usuwane.',photoAdd:'📷 Dodaj zdjęcie'},
+      tl:{voteEditTitle:'✏️ I-edit ang poll',voteQuestionLabel:'Tanong sa poll',voteAddOption:'＋ Magdagdag ng opsyon',voteEditRestriction:'Hindi maaaring i-edit o alisin ang mga opsyong may natanggap nang boto.',photoAdd:'📷 Magdagdag ng larawan'}
     };
     for (const [language, values] of Object.entries(UI_EDIT_MODAL_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
