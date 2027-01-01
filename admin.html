@@ -937,10 +937,6 @@
         chatRoomCounts = Object.fromEntries(countResults);
       }
 
-      document.getElementById('admUsers').textContent = uCnt.count || 0;
-      document.getElementById('admPosts').textContent = allPosts.length + allQuestions.length;
-      document.getElementById('admPendingReports').textContent = allReports.filter(r => r.status === 'pending').length;
-      document.getElementById('admChatMsgs').textContent = chatCountError ? '오류' : (chatTotalCount ?? 0);
       document.getElementById('admCacheCount').textContent = cacheStatsError ? '오류' : cacheTotalCount.toLocaleString('ko-KR');
 
       renderReports(); renderAdmChat(); renderAdmPosts(); renderAdmErrorPosts(); renderAdmQuestions(); renderAdmComments(); renderAdmVotes(); renderCache();
