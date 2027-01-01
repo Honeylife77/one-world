@@ -8339,7 +8339,7 @@ function renderCommentsTree(postId, comments) {
               <span class="badge">${ac?.flag||''} ${escapeHtml(authorName)} → ${tc?.flag||''} ${escapeHtml(isKo ? (tc?.ko||p.target_country_code) : (tc?.en||p.target_country_code))}</span>
               ${isLocallyVerified(p.author_id) ? `<span class="badge badge-green" title="IP 주소는 공개되지 않습니다.">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
               ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
-          <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
+
               ${p.category ? `<span class="badge badge-blue">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
               ${p.allow_comments ? `<span class="list-comment-count" aria-label="댓글 ${comments.length}개">💬 ${comments.length}</span>` : ''}
                     </div>
@@ -8793,6 +8793,7 @@ const questionDate = q.created_at
             ${tc ? tc.flag + ' ' + (isKo ? tc.ko : tc.en) : '🌍 ' + ui('optAll')}
           </span>
           ${isGuide ? `<span class="badge badge-amber">${escapeHtml(ui('guideBadge'))}</span>` : ''}
+          <span class="list-comment-count question-answer-count" aria-label="답변 ${answers.length}개">💬 ${answers.length}</span>
                 </div>
 
         <div class="question-actions">
