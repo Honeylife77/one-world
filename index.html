@@ -865,6 +865,18 @@
   flex-shrink: 1;
 }
 
+/* 질문하기 게시판 목록형: 국가/운영자 배지와 질문 제목만 표시 */
+#askGrid.board-view-list .question-card { padding: 12px 16px; gap: 7px; }
+#askGrid.board-view-list .question-card > div:nth-of-type(2),
+#askGrid.board-view-list .question-card .comments-box,
+#askGrid.board-view-list .question-card > div:has(.content-photo) { display: none !important; }
+#askGrid.board-view-list .question-card h4 { cursor: pointer; margin: 0; line-height: 1.5; }
+#askGrid.board-view-list .question-card h4:hover { color: var(--primary); }
+#askGrid.board-view-list .question-card h4 .question-list-author { display: inline-flex; margin-left: 6px; vertical-align: middle; }
+/* 질문 작성 사진 아이콘은 입력창을 활성화한 뒤 표시 */
+.ask-question-form:not(.comment-compose-active) .board-photo-btn { display: none !important; }
+.ask-question-form.comment-compose-active .board-photo-btn { display: inline-flex !important; visibility: visible !important; opacity: 1 !important; }
+
 /* 갤러리형에서는 버튼을 더 유연하게 배치 */
 #askGrid.board-view-gallery .question-actions {
   justify-content: flex-start;
@@ -8742,7 +8754,7 @@ const questionDate = q.created_at
   );
 
   return `
-    <article class="card question-card">
+    <article class="card question-card" data-question-id="${q.id}">
       <div style="display:flex;justify-content:space-between;font-size:0.76rem;gap:6px;flex-wrap:wrap;">
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <span class="badge ${q.is_closed ? 'badge-rose' : 'badge-amber'}">
@@ -8777,8 +8789,9 @@ ${canManageQuestion ? `
         </div>
       </div>
 
-      <h4 style="font-size:1.02rem;font-weight:700;">
+      <h4 style="font-size:1.02rem;font-weight:700;" onclick="toggleQuestionAnswers('${q.id}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleQuestionAnswers('${q.id}')}">
         Q. ${escapeHtml(getT(q.id, q.title, q.origin_lang).text)}
+        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-list-author">🇰🇷 ${escapeHtml(authorNickname)} ✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
       </h4>
       
 ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
@@ -8801,7 +8814,7 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
           ${authorCountry?.flag || '🌍'}
           ${escapeHtml(authorNickname)}
         </strong>
-        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
+        ${isLocallyVerified(q.author_id) ? `<span class="badge badge-green question-author-verified">✓ ${escapeHtml(localVerifiedLabel())}</span>` : ''}
         <span>📅 ${questionDate}</span>
       </div>
       <div class="comments-box">
@@ -8879,6 +8892,21 @@ ${(q.media_urls || []).filter(m => m.type === 'image').length ? `
       </div>
     </article>
   `;
+}
+
+function toggleQuestionAnswers(questionId) {
+  const grid = document.getElementById('askGrid');
+  if (!grid?.classList.contains('board-view-list')) return;
+  const card = grid.querySelector(`.question-card[data-question-id="${questionId}"]`);
+  const answers = card?.querySelector('.comments-box');
+  if (!card || !answers) return;
+  answers.style.setProperty('display', 'block', 'important');
+  card.classList.add('comment-compose-active');
+  const input = answers.querySelector('[data-comment-input]');
+  requestAnimationFrame(() => {
+    answers.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    input?.focus({ preventScroll: true });
+  });
 }
 
 function renderAsk() {
