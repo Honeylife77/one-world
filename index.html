@@ -1285,7 +1285,7 @@
           <button class="nav-tab" data-tab="messages">✉️ <span data-i18n="navMessages">메시지</span> <span id="messageUnreadBadge" class="badge badge-rose" style="display:none;padding:1px 6px;">0</span></button>
           <button class="nav-tab" data-tab="talk">📝 <span data-i18n="navTalk">자유 게시판</span></button>
           <button class="nav-tab" data-tab="country">🏯 <span data-i18n="navCountry">우리나라</span></button>
-          <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">세계에 질문</span></button>
+          <button class="nav-tab" data-tab="ask">❓ <span data-i18n="navAsk">질문</span></button>
           <button class="nav-tab" data-tab="vote">📊 <span data-i18n="navVote">세계 투표</span></button>
           <button class="nav-tab" data-tab="sametime">⏰ <span data-i18n="navSameTime">지금 이 순간</span></button>
           <button class="nav-tab" data-tab="good">💖 <span data-i18n="navGood">오늘의 좋은 일</span></button>
@@ -1412,7 +1412,7 @@
           <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.7rem;line-height:1;">❓</span><h4 style="font-size:1.08rem;font-weight:800;margin:0;" data-i18n="navAsk">질문</h4><span class="badge badge-amber" id="coreAskCount" style="margin-left:auto;">0</span></div>
           <p style="font-size:0.86rem;color:var(--muted);" data-i18n="coreAskDesc">특정 나라나 전 세계 사람들에게 궁금한 생활·문화·직장 이야기를 물어보고 답변받으세요.</p>
           <div class="feature-preview" id="coreAskPreview">❓ ...</div>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">세계에 질문하기 →</span>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:auto;" data-i18n="coreAskCta">질문하기 →</span>
         </div>
       </div>
 
@@ -1651,7 +1651,7 @@
 
     <section id="view-ask" class="view">
 <div class="section-head">
-  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">세계에 질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
+  <h3 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">❓ <span data-i18n="navAsk">질문</span><span class="badge badge-blue score-rule-badge" data-i18n="scoreAnswerHint">답변 작성 +2점</span></h3>
   <div class="board-view-controls">
     <button type="button" class="board-view-btn" data-board="ask" data-mode="card" onclick="setBoardViewMode('ask','card')" data-i18n-title="viewCard">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
@@ -5019,6 +5019,20 @@ Object.assign(UI_EXTRA_I18N, {ko:{lblLike:"좋아요",lblBookmark:"북마크",lb
 Object.assign(UI_EXTRA_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
 Object.assign(UI_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
 Object.assign(UI_STATIC_CORE_I18N.fr ||= {}, { btnEdit: '✏️ Modifier', btnDel: '🗑️ Supprimer' });
+
+// Keep the question board name consistent as "질문" in every supported language.
+const UI_QUESTION_BOARD_NAME_20 = {
+  ko:'질문', en:'Questions', ja:'質問', zh:'提问', es:'Preguntas',
+  vi:'Câu hỏi', fr:'Questions', de:'Fragen', pt:'Perguntas', hi:'प्रश्न',
+  ar:'الأسئلة', ru:'Вопросы', id:'Pertanyaan', bn:'প্রশ্ন',
+  tr:'Sorular', th:'คำถาม', it:'Domande', nl:'Vragen', pl:'Pytania', tl:'Mga Tanong'
+};
+for (const [language, label] of Object.entries(UI_QUESTION_BOARD_NAME_20)) {
+  const value = language === 'ko' ? '❓ 질문' : label;
+  Object.assign(UI_EXTRA_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
+  Object.assign(UI_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
+  Object.assign(UI_STATIC_CORE_I18N[language] ||= {}, { navAsk: value, boardAsk: value });
+}
 
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
