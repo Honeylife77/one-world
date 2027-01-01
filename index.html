@@ -3777,6 +3777,34 @@ async function setBoardViewMode(boardKey, mode) {
       UI_EXTRA_I18N[language].btnWritePost = label;
     }
 
+    // 홈 화면의 첫 질문 안내 문구를 20개 지원 언어로 표시합니다.
+    const UI_EMPTY_QUESTION_I18N = {
+      ko:'첫 번째 질문을 등록해 보세요!',
+      en:'Ask the very first question!',
+      ja:'最初の質問を投稿してみましょう！',
+      zh:'来提出第一个问题吧！',
+      es:'¡Haz la primera pregunta!',
+      vi:'Hãy đặt câu hỏi đầu tiên!',
+      fr:'Posez la toute première question !',
+      de:'Stelle die allererste Frage!',
+      pt:'Faça a primeira pergunta!',
+      hi:'अपना पहला सवाल पूछें!',
+      ar:'اطرح أول سؤال!',
+      ru:'Задайте самый первый вопрос!',
+      id:'Ajukan pertanyaan pertama!',
+      bn:'প্রথম প্রশ্নটি করুন!',
+      tr:'İlk soruyu sen sor!',
+      th:'มาถามคำถามแรกกันเลย!',
+      it:'Fai la primissima domanda!',
+      nl:'Stel de allereerste vraag!',
+      pl:'Zadaj pierwsze pytanie!',
+      tl:'Itanong ang pinakaunang tanong!'
+    };
+    for (const [language, label] of Object.entries(UI_EMPTY_QUESTION_I18N)) {
+      UI_EXTRA_I18N[language] ||= {};
+      UI_EXTRA_I18N[language].emptyQ = label;
+    }
+
     // 신규 언어는 별도 UI 번역이 없는 항목에 영어 기본 문구를 사용합니다.
 const NEW_TRANSLATION_LANGS = ['de', 'pt', 'hi', 'ar', 'ru', 'id', 'bn', 'tr', 'th', 'it', 'nl', 'pl', 'tl'];
 NEW_TRANSLATION_LANGS.forEach(language => { if (!UI_EXTRA_I18N[language]) UI_EXTRA_I18N[language] = {}; });
