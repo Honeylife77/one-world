@@ -837,6 +837,20 @@
     .comments-box { padding: 10px; background: var(--surface-2); border-radius: 14px; border: 1px solid var(--border); display: grid; gap: 8px; min-width: 0; }
     .comments-box form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; width: 100%; min-width: 0; align-items: end; }
     .comments-box form .comment-compose-input { grid-column: 1 / -1; width: 100%; min-height: 42px; resize: vertical; }
+    /* 게시글 댓글 입력창은 홈/게시판/상세보기 모두 동일한 한 줄 크기로 유지 */
+    .comments-box form .comment-compose-input,
+    .comment-compose-active .comments-box form .comment-compose-input {
+      box-sizing: border-box;
+      width: 100%;
+      height: 42px;
+      min-height: 42px !important;
+      max-height: 42px;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      line-height: 1.35;
+      resize: none;
+      overflow-y: auto;
+    }
     .comment-compose-tools { grid-column: 1 / -1; display: none; flex-wrap: wrap; align-items: center; gap: 5px; }
     .comment-compose-active .comment-compose-tools { display: flex; }
     .comment-emoji-btn { min-width: 34px; min-height: 32px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-solid); cursor: pointer; font-size: 1rem; }
