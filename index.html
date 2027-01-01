@@ -10524,11 +10524,33 @@ function updateBoardViewButtons() {
     }
 
     document.querySelectorAll('.nav-tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    document.getElementById('uiLangSelect').onchange = async e => {
-      const lang = e.target.value;
-      currentProfile.preferred_lang = lang; localStorage.setItem('ow_lang', lang);
-      if (currentUser && sb) await sb.from('profiles').update({ preferred_lang: lang }).eq('id', currentUser.id);
-      applyUiLanguage(lang); updateAuthUI(); computeCountryActivity(); updateSelectedCountryBox(); if (COUNTRY_MAP[globalCountryFilter]) loadSelectedCountryFacts(COUNTRY_MAP[globalCountryFilter]); if (globeState.ready) drawGlobe(); renderAll(); refreshChatLanguage(); if (worldMessageState.peerId) loadWorldConversation();
+    document.getElementById('uiLangSelect').onchange = e => {
+      const lang = normalizeUiLanguageCode(e.target.value);
+
+      // Apply the chosen language locally first; never wait for profile persistence.
+      if (currentProfile) currentProfile.preferred_lang = lang;
+      localStorage.setItem('ow_lang', lang);
+      applyUiLanguage(lang);
+
+      updateAuthUI();
+      computeCountryActivity();
+      updateSelectedCountryBox();
+      if (COUNTRY_MAP[globalCountryFilter]) loadSelectedCountryFacts(COUNTRY_MAP[globalCountryFilter]);
+      if (globeState.ready) drawGlobe();
+      renderAll();
+      refreshChatLanguage();
+      if (worldMessageState.peerId) loadWorldConversation();
+
+      // Save the preference in the background so a slow network cannot block the UI.
+      if (currentUser && sb) {
+        sb.from('profiles')
+          .update({ preferred_lang: lang })
+          .eq('id', currentUser.id)
+          .then(({ error }) => {
+            if (error) console.warn('[ONE WORLD] Could not save preferred language:', error);
+          })
+          .catch(error => console.warn('[ONE WORLD] Could not save preferred language:', error));
+      }
     };
     document.getElementById('chatMessages')?.addEventListener('click', event => {
       const bubble = event.target.closest('.chat-bubble');
