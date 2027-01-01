@@ -924,6 +924,50 @@
     .hashtag { color: var(--primary); font-weight: 600; font-size: 0.8rem; cursor: pointer; margin-right: 6px; }
     .card-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
+    /* 게시글 좋아요·북마크 아이콘 */
+    .post-reaction-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 4px 7px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .post-reaction-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .post-reaction-btn.is-active {
+      color: #eab308;
+      background: rgba(234, 179, 8, 0.10);
+    }
+    .post-reaction-btn svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .post-reaction-btn.is-active svg {
+      fill: currentColor;
+    }
+    .post-reaction-btn.bookmark-action {
+      width: 32px;
+      padding: 4px;
+    }
+
     .vote-opt { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; overflow: hidden; background: var(--surface-2); margin-top: 8px; }
     .vote-opt.voted { border-color: var(--primary); }
     .vote-fill { position: absolute; inset: 0 auto 0 0; background: var(--primary-soft); transition: width 0.35s; }
@@ -7925,9 +7969,14 @@ function renderCommentsTree(postId, comments) {
           ${(p.hashtags || []).length ? `<div>${p.hashtags.map((h, i) => { const th = getT(p.id, h, p.origin_lang); return `<span class="hashtag" onclick="searchHashtag('${escapeHtml(h)}')">${escapeHtml(th.text)}</span>`; }).join('')}</div>` : ''}
           <div class="card-footer">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="btn btn-sm ${dataStore.myLikes.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleLike('${p.id}')">👍 ${p.likes_count || 0}</button>
+              <button type="button" class="post-reaction-btn like-action ${dataStore.myLikes.has(p.id)?'is-active':''}" onclick="toggleLike('${p.id}')" aria-label="좋아요 ${p.likes_count || 0}" title="좋아요">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                <span>${p.likes_count || 0}</span>
+              </button>
               ${p.allow_comments ? `<button type="button" class="btn btn-sm btn-outline" onclick="openPostComment('${p.id}')" aria-label="댓글 작성" title="댓글 작성">💬 ${comments.length}</button>` : ''}
-              <button class="btn btn-sm ${dataStore.bookmarks.has(p.id)?'btn-soft':'btn-outline'}" onclick="toggleBookmark('${p.id}')">🔖</button>
+              <button type="button" class="post-reaction-btn bookmark-action ${dataStore.bookmarks.has(p.id)?'is-active':''}" onclick="toggleBookmark('${p.id}')" aria-label="북마크" title="북마크">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V22l-6-3.8L6 22V3.8Z"/></svg>
+              </button>
 
             </div>
             <div style="display:flex;gap:5px;">
