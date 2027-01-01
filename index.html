@@ -873,8 +873,8 @@
 #askGrid.board-view-list .question-card h4 { cursor: pointer; margin: 0; line-height: 1.5; }
 #askGrid.board-view-list .question-card h4:hover { color: var(--primary); }
 #askGrid.board-view-list .question-card h4 .question-list-author { display: inline-flex; margin-left: 6px; vertical-align: middle; }
-/* 목록형 게시글·질문·투표의 수정/삭제는 아이콘만 표시 */
-.board-view-list .post-manage-icon-btn {
+/* 모든 게시판 보기 방식에서 수정/삭제는 타원형 버튼 대신 아이콘만 표시 */
+:is(.board-view-card, .board-view-list, .board-view-compact) .post-manage-icon-btn {
   min-width: 28px !important;
   width: 28px !important;
   height: 28px !important;
@@ -887,7 +887,7 @@
   align-items: center !important;
   justify-content: center !important;
 }
-.board-view-list .post-manage-icon-btn:hover {
+:is(.board-view-card, .board-view-list, .board-view-compact) .post-manage-icon-btn:hover {
   background: transparent !important;
   box-shadow: none !important;
 }
