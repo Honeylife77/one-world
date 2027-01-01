@@ -736,6 +736,35 @@
   font-size: 0.88rem !important;
 }
 
+.post-card .post-list-preview {
+  cursor: pointer;
+}
+.post-card .post-list-preview:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.post-body-modal-box {
+  width: min(760px, calc(100vw - 28px));
+  max-width: 760px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+.post-body-modal-content {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 4px 2px 8px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.post-body-modal-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
 /* 목록형에서는 게시글 사진·동영상 미디어 숨김 */
 #talkGrid.board-view-list .media-grid,
 #countryGrid.board-view-list .media-grid,
@@ -7995,6 +8024,19 @@ function renderCommentsTree(postId, comments) {
       return key ? ui(key) : (category || '');
     }
 
+    function openPostBodyPreview(postId) {
+      const post = dataStore.posts.find(item => String(item.id) === String(postId));
+      if (!post) return;
+      const title = getT(post.id + '_t', post.title, post.origin_lang);
+      const body = getT(post.id + '_b', post.body, post.origin_lang);
+      const titleEl = document.getElementById('postBodyModalTitle');
+      const contentEl = document.getElementById('postBodyModalContent');
+      if (!titleEl || !contentEl) return;
+      titleEl.textContent = title.text || '';
+      contentEl.innerHTML = renderRichBody(body.text || '');
+      openModal('postBodyModal');
+    }
+
     function renderPostCard(p) {
       const authorName = p.profiles?.nickname || '회원', isKo = currentProfile.preferred_lang === 'ko';
       if (dataStore.blockedUsers.has(authorName)) return '';
@@ -8021,7 +8063,7 @@ function renderCommentsTree(postId, comments) {
             </div>
           </div>
            ${p.weather_info ? `<div class="badge badge-amber" style="width:fit-content;display:flex;align-items:center;gap:6px;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" fill="#ffffff" stroke="currentColor" stroke-width="1.7"/><path d="M12 6.8V12l3.4 2" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(getT(p.id + '_weather', p.weather_info, 'ko').text)}</span></div>` : ''}
-          <div class="post-list-preview">
+          <div class="post-list-preview" role="button" tabindex="0" onclick="openPostBodyPreview('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostBodyPreview('${p.id}')} " aria-label="게시글 전체 내용 보기">
             ${p.title ? `<h4 style="font-size:1.04rem;font-weight:800;">${escapeHtml(tt.text)}</h4>` : ''}
             <div style="font-size:0.9rem;">${renderRichBody(tb.text)}</div>
           </div>
@@ -10279,6 +10321,16 @@ function updateBoardViewButtons() {
         <button type="submit" class="btn btn-primary" data-i18n="saveChanges">수정 저장</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="postBodyModal" onclick="if(event.target===this)closeModal('postBodyModal')">
+  <div class="modal-box post-body-modal-box" role="dialog" aria-modal="true" aria-labelledby="postBodyModalTitle">
+    <div class="modal-head">
+      <h3 id="postBodyModalTitle" style="font-size:1.08rem;font-weight:800;margin:0;"></h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('postBodyModal')" aria-label="닫기" title="닫기">×</button>
+    </div>
+    <div id="postBodyModalContent" class="post-body-modal-content"></div>
   </div>
 </div>
 
