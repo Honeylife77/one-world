@@ -8711,8 +8711,8 @@ function renderCommentsTree(postId, comments) {
                   ${isGuide ? `<span class="badge badge-amber guide-status-badge">${escapeHtml(ui('guideBadge'))}</span>` : ''}
                   ${p.category ? `<span class="badge badge-blue category-status-badge">${escapeHtml(getLocalizedCategoryName(p.category))}</span>` : ''}
                 </div>
-                <div class="detail-status-row detail-status-secondary">
-                  ${p.service_type === 'same_time' ? weatherHtml : ''}
+                ${p.service_type === 'same_time' ? `<div class="detail-status-row detail-status-secondary">${weatherHtml}</div>` : ''}
+                <div class="detail-status-row detail-status-origin">
                   <span class="post-origin-action"><button class="btn btn-outline btn-sm" style="padding:2px 8px;" onclick="toggleOrigin('${p.id}')">${dataStore.showOriginSet.has(p.id)?ui('transBtn'):ui('originBtn')}</button></span>
                   ${p.service_type === 'same_time' && postDisplayDateText ? `<span class="post-date-label" style="font-size:0.7rem;color:var(--muted);white-space:nowrap;">🕒 ${p.updated_at ? '최종 수정 ' : ''}${escapeHtml(postDisplayDateText)}</span>` : ''}
                 </div>
