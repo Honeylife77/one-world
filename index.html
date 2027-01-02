@@ -11669,7 +11669,7 @@ function updateBoardViewButtons() {
     function localizeRuntimeMessage(message) {
       const raw = String(message ?? '');
       const exact = {
-        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','KR 국가의 현재 화면을 100% 기준으로 저장했습니다.':'mapZoomBaseSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','도움돼요를 취소했습니다.':'helpfulCanceled','좋아요를 눌렀습니다.':'likeAdded','좋아요를 취소했습니다.':'likeRemoved','북마크에 저장했습니다.':'bookmarkAdded','북마크를 해제했습니다.':'bookmarkRemoved','좋아요 처리 중 오류가 발생했습니다.':'likeError','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
+        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','도움돼요를 취소했습니다.':'helpfulCanceled','좋아요를 눌렀습니다.':'likeAdded','좋아요를 취소했습니다.':'likeRemoved','북마크에 저장했습니다.':'bookmarkAdded','북마크를 해제했습니다.':'bookmarkRemoved','좋아요 처리 중 오류가 발생했습니다.':'likeError','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
         '댓글을 수정하지 못했습니다. 권한을 확인해 주세요.':'commentNoUpdate','댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.':'commentNoDelete',
         '본인의 답변만 수정할 수 있습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 있습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
         '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
@@ -11680,6 +11680,8 @@ function updateBoardViewButtons() {
         '이미지 업로드에 실패했습니다. 다시 시도해 주세요.':'photoUploadFailed','이미지 파일을 선택해 주세요.':'photoUploadFailed','채팅방을 준비하지 못했습니다. 잠시 후 다시 시도해 주세요.':'chatDbError','사진을 첨부하지 못했습니다. 저장 공간 권한과 파일 형식을 확인해 주세요.':'photoUploadFailed','댓글이 등록되었습니다.':'commentPosted','질문 작성자만 답변을 채택하거나 취소할 수 있습니다.':'genericError','답변 채택 변경 중 오류가 발생했습니다.':'genericError','먼저 대화할 회원을 선택하세요.':'genericError','잠시 후 다시 전송해주세요.':'rateLimit','욕설이나 비속어가 포함된 메시지는 보낼 수 없습니다.':'profanity','쪽지를 전송하지 못했습니다. SQL 설정과 차단 여부를 확인해주세요.':'genericError','차단 설정을 확인하지 못했습니다.':'genericError','쪽지를 삭제하지 못했습니다.':'genericError','쪽지함을 불러오지 못했습니다.':'genericError'
       };
       if (exact[raw]) return ui(exact[raw]);
+      const mapZoomSaved = raw.match(/^([A-Z]{2}) 국가의 현재 화면을 100% 기준으로 저장했습니다\\.$/);
+      if (mapZoomSaved) return mapZoomSaved[1] + ' ' + ui('mapZoomBaseSaved');
       // 로그인 성공 알림은 한국어 문구라도 일반 오류로 치환하지 않습니다.
       if (raw === '로그인되었습니다!') return ui('toastSignedIn');
       if (raw === '🎉 로그인되었습니다!') return '🎉 ' + ui('toastSignedIn');
