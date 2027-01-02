@@ -6285,6 +6285,13 @@ function applyUiLanguage(lang) {
       const w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       if (animFrame) cancelAnimationFrame(animFrame);
 
+      // 러시아처럼 동서로 넓어 3D 지구본 앞면에 모두 담기 어려운 국가는 2D로 전환해 전체 영토를 보여줍니다.
+      if (zoomToCountry && maxAngularRadius > 1.25 && globeState.mode === 'globe') {
+        globeState.mode = 'flat';
+        document.getElementById('btnModeGlobe').className = 'btn btn-outline btn-sm';
+        document.getElementById('btnModeFlat').className = 'btn btn-primary btn-sm';
+        document.getElementById('btnSpin').style.display = 'none';
+      }
       if (globeState.mode === 'globe') {
         const startRot = [...globeState.rotation];
         const endRot = [-targetCoords[0], -targetCoords[1], 0];
@@ -6295,13 +6302,6 @@ function applyUiLanguage(lang) {
         const startScale = globeProj.scale();
         let endScale = startScale;
         if (zoomToCountry) {
-          // 러시아처럼 동서로 넓어 3D 지구본 앞면에 모두 담기 어려운 국가는 2D로 전환해 전체 영토를 보여줍니다.
-          if (maxAngularRadius > 1.25 && globeState.mode === 'globe') {
-            globeState.mode = 'flat';
-            document.getElementById('btnModeGlobe').className = 'btn btn-outline btn-sm';
-            document.getElementById('btnModeFlat').className = 'btn btn-primary btn-sm';
-            document.getElementById('btnSpin').style.display = 'none';
-          }
           const safeRadius = Math.max(0.012, maxAngularRadius * 1.12);
           let fitScale = (Math.min(w, h) * 0.36) / Math.max(0.012, Math.sin(Math.min(Math.PI / 2, safeRadius)));
           // 미국은 요청에 따라 이전 400% 화면을 100% 기준으로 유지합니다.
