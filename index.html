@@ -6463,7 +6463,7 @@ function applyUiLanguage(lang) {
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
         .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) selectGlobalCountry(c.code); });
 
-      // 게시글/질문 하나당 미세한 파란색 점 하나를 표시합니다.
+      // 현지인 인증 회원의 게시글/질문을 노란색 점으로 표시합니다.
       const activityDots = getGlobeActivityDots();
       mapG.selectAll('.globe-activity-dot')
         .data(activityDots)
@@ -6479,9 +6479,7 @@ function applyUiLanguage(lang) {
           return p && (globeState.mode !== 'globe' || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100;
         })
         .attr('r', 1.15)
-        .attr('fill', '#ff1744')
-        .attr('stroke', '#ffffff')
-        .attr('stroke-width', 0.4)
+        .attr('fill', '#ffeb3b')
         .attr('opacity', 0.95)
         .style('pointer-events', 'none');
 
