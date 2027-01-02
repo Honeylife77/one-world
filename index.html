@@ -15,6 +15,11 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script src="./countries.js"></script>
   <style>
+    .location-consent-row{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;line-height:1.5}
+    .location-consent-row label{display:flex;align-items:flex-start;gap:7px;flex:1;cursor:pointer}
+    .location-consent-row input{margin-top:3px;accent-color:var(--accent)}
+    .location-consent-help{flex:0 0 22px;width:22px;height:22px;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--text);font-weight:800;line-height:18px;cursor:pointer}
+
     :root {
       --primary: #2563eb; --primary-2: #06b6d4; --primary-soft: rgba(37, 99, 235, 0.12);
       --accent: #10b981; --rose: #f43f5e; --amber: #f59e0b;
@@ -2543,17 +2548,26 @@
             <div><label style="font-size:0.78rem;font-weight:700;" data-i18n="lblPasswordConfirm">비밀번호 확인</label><input id="authPasswordConfirm" class="input" type="password" data-i18n-ph="phPasswordConfirm" placeholder="비밀번호를 한 번 더 입력하세요" minlength="6" oninput="checkPasswordMatch()" /><div id="pwMatchMsg" style="font-size:0.76rem;margin-top:4px;font-weight:600;"></div></div>
             <div><label style="font-size:0.78rem;font-weight:700;" data-i18n="lblNickname">닉네임</label><input id="authNickname" class="input" data-i18n-ph="phNickname" placeholder="표시될 닉네임" /></div>
             <div><label style="font-size:0.78rem;font-weight:700;" data-i18n="lblCountry">실제 거주/설정 국가</label><div id="authCountryPicker"></div></div>
+            <div class="location-consent-row"><label><input id="signupLocationConsent" type="checkbox" /> <span data-i18n="locationConsentLabel">활동 위치를 지도에 표시하는 데 동의합니다.</span></label><button type="button" class="location-consent-help" aria-label="Location consent information" onclick="toggleLocationConsentHelp()">?</button></div>
           </div>
           <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="margin-top:4px;" data-i18n="tabLogin">로그인</button>
         </form>
       </div>
       <div id="authLoggedInBox" style="display:none;gap:12px;">
         <p style="font-size:0.88rem;"><span data-i18n="lblLoggedAccount">로그인 계정</span>: <strong id="loggedEmail"></strong></p>
-        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;"><input id="editNickname" class="input" required /><div id="editCountryPicker"></div><small style="font-size:11px;line-height:1.5;color:var(--muted);" data-i18n="memberIpPrivacyNote">국가 확인을 위해 최근 접속 IP와 IP 국가를 저장합니다. 이 정보는 관리자만 확인할 수 있으며 과거 IP 기록은 보관하지 않습니다.</small><button type="submit" class="btn btn-primary" data-i18n="btnSaveProfile">프로필 저장</button></form>
+        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;"><input id="editNickname" class="input" required /><div id="editCountryPicker"></div><div class="location-consent-row"><label><input id="editLocationConsent" type="checkbox" /> <span data-i18n="locationConsentLabel">활동 위치를 지도에 표시하는 데 동의합니다.</span></label><button type="button" class="location-consent-help" aria-label="Location consent information" onclick="toggleLocationConsentHelp()">?</button></div><small style="font-size:11px;line-height:1.5;color:var(--muted);" data-i18n="memberIpPrivacyNote">국가 확인을 위해 최근 접속 IP와 IP 국가를 저장합니다. 이 정보는 관리자만 확인할 수 있으며 과거 IP 기록은 보관하지 않습니다.</small><button type="submit" class="btn btn-primary" data-i18n="btnSaveProfile">프로필 저장</button></form>
         <div id="followSummaryBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <div id="blockedUsersBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <button class="btn btn-danger btn-sm" onclick="logout()" data-i18n="btnLogout">로그아웃</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="locationConsentHelpModal" onclick="if(event.target===this)closeModal('locationConsentHelpModal')">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head"><h3 data-i18n="locationConsentHelpTitle">위치정보 동의 안내</h3><button type="button" class="btn btn-sm" onclick="closeModal('locationConsentHelpModal')">✕</button></div>
+      <p style="font-size:0.9rem;line-height:1.65;" data-i18n="locationConsentHelpBody">동의하면 게시글이나 활동이 이루어진 대략적인 위치를 지구본과 지도에 작은 점으로 표시하는 데 사용할 수 있습니다. 정확한 GPS 위치나 집 주소를 공개하지 않으며, 위치정보 제공은 선택 사항입니다. 동의하지 않아도 회원가입과 사이트 이용에 제한이 없습니다. 동의 여부는 프로필 저장으로 변경할 수 있습니다.</p>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal('locationConsentHelpModal')" data-i18n="locationConsentHelpClose">닫기</button>
     </div>
   </div>
 
@@ -5840,13 +5854,36 @@ Object.entries(UI_SAME_TIME_NOTICE_I18N).forEach(([language, label]) => {
 const UI_POST_ACTION_LABEL_I18N = {ko:{likeLabel:'좋아요',bookmarkLabel:'북마크'},en:{likeLabel:'Like',bookmarkLabel:'Bookmark'},ja:{likeLabel:'いいね',bookmarkLabel:'ブックマーク'},zh:{likeLabel:'点赞',bookmarkLabel:'书签'},es:{likeLabel:'Me gusta',bookmarkLabel:'Guardar'},vi:{likeLabel:'Thích',bookmarkLabel:'Đánh dấu'},fr:{likeLabel:'J’aime',bookmarkLabel:'Enregistrer'},de:{likeLabel:'Gefällt mir',bookmarkLabel:'Lesezeichen'},pt:{likeLabel:'Gostei',bookmarkLabel:'Favorito'},hi:{likeLabel:'पसंद',bookmarkLabel:'बुकमार्क'},ar:{likeLabel:'إعجاب',bookmarkLabel:'إشارة مرجعية'},ru:{likeLabel:'Нравится',bookmarkLabel:'Закладка'},id:{likeLabel:'Suka',bookmarkLabel:'Penanda'},bn:{likeLabel:'পছন্দ',bookmarkLabel:'বুকমার্ক'},tr:{likeLabel:'Beğen',bookmarkLabel:'Yer işareti'},th:{likeLabel:'ถูกใจ',bookmarkLabel:'บันทึก'},it:{likeLabel:'Mi piace',bookmarkLabel:'Segnalibro'},nl:{likeLabel:'Vind ik leuk',bookmarkLabel:'Bladwijzer'},pl:{likeLabel:'Lubię to',bookmarkLabel:'Zakładka'},tl:{likeLabel:'Like',bookmarkLabel:'Bookmark'}};
 Object.entries(UI_POST_ACTION_LABEL_I18N).forEach(([language, labels]) => { UI_EXTRA_I18N[language] ||= {}; Object.assign(UI_EXTRA_I18N[language], labels); });
 
+const UI_LOCATION_CONSENT_I18N = {
+  ko:{locationConsentLabel:'활동 위치를 지도에 표시하는 데 동의합니다.',locationConsentHelpTitle:'위치정보 동의 안내',locationConsentHelpBody:'동의하면 게시글이나 활동이 이루어진 대략적인 위치를 지구본과 지도에 작은 점으로 표시하는 데 사용할 수 있습니다. 정확한 GPS 위치나 집 주소를 공개하지 않으며, 위치정보 제공은 선택 사항입니다. 동의하지 않아도 회원가입과 사이트 이용에 제한이 없습니다. 동의 여부는 프로필 저장으로 변경할 수 있습니다.',locationConsentHelpClose:'닫기'},
+  en:{locationConsentLabel:'I agree to show my approximate activity location on the map.',locationConsentHelpTitle:'About location consent',locationConsentHelpBody:'If you agree, your approximate activity area may be used to show a small dot on the globe and map. Your precise GPS location or home address will not be displayed. This is optional; declining will not limit registration or use of the site. You can change your choice by saving your profile.',locationConsentHelpClose:'Close'},
+  ja:{locationConsentLabel:'活動場所のおおよその位置を地図に表示することに同意します。',locationConsentHelpTitle:'位置情報への同意について',locationConsentHelpBody:'同意すると、投稿や活動が行われたおおよその場所を地球儀や地図上に小さな点で表示するために利用する場合があります。正確なGPS位置や自宅住所は公開しません。任意の設定で、同意しなくても登録やサイト利用に制限はありません。プロフィールを保存して変更できます。',locationConsentHelpClose:'閉じる'},
+  zh:{locationConsentLabel:'我同意在地图上显示大致活动位置。',locationConsentHelpTitle:'位置同意说明',locationConsentHelpBody:'同意后，您的大致活动区域可能用于在地球仪和地图上显示一个小点。不会公开精确 GPS 位置或家庭住址。此项为自愿选择；不同意也不会影响注册或使用网站。您可以通过保存个人资料更改选择。',locationConsentHelpClose:'关闭'},
+  es:{locationConsentLabel:'Acepto mostrar mi ubicación aproximada de actividad en el mapa.',locationConsentHelpTitle:'Información sobre el consentimiento de ubicación',locationConsentHelpBody:'Si aceptas, tu zona aproximada de actividad podrá utilizarse para mostrar un pequeño punto en el globo y el mapa. No se mostrará tu ubicación GPS exacta ni tu domicilio. Es opcional; rechazarlo no limita el registro ni el uso del sitio. Puedes cambiar tu elección al guardar tu perfil.',locationConsentHelpClose:'Cerrar'},
+  vi:{locationConsentLabel:'Tôi đồng ý hiển thị vị trí hoạt động gần đúng trên bản đồ.',locationConsentHelpTitle:'Thông tin về đồng ý vị trí',locationConsentHelpBody:'Nếu đồng ý, khu vực hoạt động gần đúng của bạn có thể được dùng để hiển thị một chấm nhỏ trên quả địa cầu và bản đồ. Vị trí GPS chính xác hoặc địa chỉ nhà sẽ không được công khai. Đây là tùy chọn; từ chối không hạn chế đăng ký hoặc sử dụng trang web. Bạn có thể đổi lựa chọn khi lưu hồ sơ.',locationConsentHelpClose:'Đóng'},
+  fr:{locationConsentLabel:'J’accepte d’afficher ma zone d’activité approximative sur la carte.',locationConsentHelpTitle:'À propos du consentement de localisation',locationConsentHelpBody:'Si vous acceptez, votre zone d’activité approximative pourra servir à afficher un petit point sur le globe et la carte. Votre position GPS exacte et votre adresse personnelle ne seront pas affichées. Ce choix est facultatif ; le refus ne limite ni l’inscription ni l’utilisation du site. Vous pouvez modifier votre choix en enregistrant votre profil.',locationConsentHelpClose:'Fermer'},
+  de:{locationConsentLabel:'Ich stimme zu, meinen ungefähren Aktivitätsort auf der Karte anzuzeigen.',locationConsentHelpTitle:'Informationen zur Standortzustimmung',locationConsentHelpBody:'Wenn Sie zustimmen, kann Ihr ungefährer Aktivitätsbereich verwendet werden, um einen kleinen Punkt auf Globus und Karte anzuzeigen. Ihr genauer GPS-Standort oder Ihre Wohnadresse wird nicht angezeigt. Die Zustimmung ist freiwillig; eine Ablehnung schränkt Registrierung und Nutzung nicht ein. Sie können Ihre Auswahl beim Speichern Ihres Profils ändern.',locationConsentHelpClose:'Schließen'},
+  pt:{locationConsentLabel:'Concordo em mostrar minha localização aproximada de atividade no mapa.',locationConsentHelpTitle:'Sobre o consentimento de localização',locationConsentHelpBody:'Se concordar, sua área aproximada de atividade poderá ser usada para mostrar um pequeno ponto no globo e no mapa. Sua localização GPS exata ou endereço residencial não será exibido. É opcional; recusar não limita o cadastro nem o uso do site. Você pode alterar sua escolha ao salvar seu perfil.',locationConsentHelpClose:'Fechar'},
+  hi:{locationConsentLabel:'मैं मानचित्र पर अपनी गतिविधि का अनुमानित स्थान दिखाने के लिए सहमत हूँ।',locationConsentHelpTitle:'स्थान सहमति के बारे में',locationConsentHelpBody:'सहमति देने पर आपकी गतिविधि का अनुमानित क्षेत्र ग्लोब और मानचित्र पर एक छोटा बिंदु दिखाने के लिए उपयोग किया जा सकता है। आपका सटीक GPS स्थान या घर का पता सार्वजनिक नहीं होगा। यह वैकल्पिक है; मना करने से पंजीकरण या साइट का उपयोग सीमित नहीं होगा। प्रोफ़ाइल सहेजकर आप अपना निर्णय बदल सकते हैं।',locationConsentHelpClose:'बंद करें'},
+  ar:{locationConsentLabel:'أوافق على عرض موقع نشاطي التقريبي على الخريطة.',locationConsentHelpTitle:'حول الموافقة على الموقع',locationConsentHelpBody:'عند الموافقة، قد تُستخدم منطقة نشاطك التقريبية لعرض نقطة صغيرة على الكرة الأرضية والخريطة. لن يُعرض موقع GPS الدقيق أو عنوان منزلك. هذا الخيار اختياري؛ ورفضه لا يقيّد التسجيل أو استخدام الموقع. يمكنك تغيير اختيارك عند حفظ ملفك الشخصي.',locationConsentHelpClose:'إغلاق'},
+  ru:{locationConsentLabel:'Я согласен(на) показывать примерное место активности на карте.',locationConsentHelpTitle:'О согласии на использование местоположения',locationConsentHelpBody:'Если вы согласитесь, примерный район вашей активности может использоваться для отображения небольшой точки на глобусе и карте. Точные GPS-координаты и домашний адрес не будут показаны. Это необязательно; отказ не ограничивает регистрацию или использование сайта. Вы можете изменить выбор, сохранив профиль.',locationConsentHelpClose:'Закрыть'},
+  id:{locationConsentLabel:'Saya setuju menampilkan perkiraan lokasi aktivitas di peta.',locationConsentHelpTitle:'Tentang persetujuan lokasi',locationConsentHelpBody:'Jika setuju, area perkiraan aktivitas Anda dapat digunakan untuk menampilkan titik kecil pada globe dan peta. Lokasi GPS yang tepat atau alamat rumah tidak akan ditampilkan. Ini opsional; menolak tidak membatasi pendaftaran atau penggunaan situs. Anda dapat mengubah pilihan dengan menyimpan profil.',locationConsentHelpClose:'Tutup'},
+  bn:{locationConsentLabel:'আমি মানচিত্রে আমার কার্যকলাপের আনুমানিক অবস্থান দেখাতে সম্মত।',locationConsentHelpTitle:'অবস্থান সম্মতি সম্পর্কে',locationConsentHelpBody:'সম্মতি দিলে আপনার কার্যকলাপের আনুমানিক এলাকা গ্লোব ও মানচিত্রে একটি ছোট বিন্দু দেখাতে ব্যবহার করা হতে পারে। আপনার সঠিক GPS অবস্থান বা বাড়ির ঠিকানা প্রকাশ করা হবে না। এটি ঐচ্ছিক; অসম্মতি জানালেও নিবন্ধন বা সাইট ব্যবহারে বাধা নেই। প্রোফাইল সংরক্ষণ করে সিদ্ধান্ত পরিবর্তন করতে পারবেন।',locationConsentHelpClose:'বন্ধ করুন'},
+  tr:{locationConsentLabel:'Yaklaşık etkinlik konumumun haritada gösterilmesini kabul ediyorum.',locationConsentHelpTitle:'Konum izni hakkında',locationConsentHelpBody:'Onay verirseniz yaklaşık etkinlik bölgeniz küre ve haritada küçük bir nokta göstermek için kullanılabilir. Kesin GPS konumunuz veya ev adresiniz gösterilmez. Bu isteğe bağlıdır; reddetmeniz kayıt olmanızı veya siteyi kullanmanızı kısıtlamaz. Profilinizi kaydederek seçiminizi değiştirebilirsiniz.',locationConsentHelpClose:'Kapat'},
+  th:{locationConsentLabel:'ฉันยินยอมให้แสดงตำแหน่งกิจกรรมโดยประมาณบนแผนที่',locationConsentHelpTitle:'เกี่ยวกับการยินยอมใช้ตำแหน่ง',locationConsentHelpBody:'หากยินยอม ระบบอาจใช้พื้นที่กิจกรรมโดยประมาณเพื่อแสดงจุดเล็ก ๆ บนลูกโลกและแผนที่ จะไม่แสดงตำแหน่ง GPS ที่แม่นยำหรือที่อยู่บ้าน ข้อนี้เป็นทางเลือก การไม่ยินยอมไม่จำกัดการสมัครหรือใช้งานเว็บไซต์ คุณเปลี่ยนการตั้งค่าได้โดยบันทึกโปรไฟล์',locationConsentHelpClose:'ปิด'},
+  it:{locationConsentLabel:'Acconsento a mostrare sulla mappa la mia posizione approssimativa di attività.',locationConsentHelpTitle:'Informazioni sul consenso alla posizione',locationConsentHelpBody:'Se acconsenti, la zona approssimativa delle tue attività potrà essere usata per mostrare un piccolo punto sul globo e sulla mappa. Non verranno mostrati la posizione GPS precisa o l’indirizzo di casa. È facoltativo; il rifiuto non limita la registrazione o l’uso del sito. Puoi modificare la scelta salvando il profilo.',locationConsentHelpClose:'Chiudi'},
+  nl:{locationConsentLabel:'Ik geef toestemming om mijn geschatte activiteitenlocatie op de kaart te tonen.',locationConsentHelpTitle:'Over toestemming voor locatie',locationConsentHelpBody:'Als je toestemming geeft, kan je geschatte activiteitengebied worden gebruikt om een klein punt op de wereldbol en kaart te tonen. Je exacte GPS-locatie of huisadres wordt niet weergegeven. Dit is optioneel; weigeren beperkt registratie of gebruik van de site niet. Je kunt je keuze wijzigen door je profiel op te slaan.',locationConsentHelpClose:'Sluiten'},
+  pl:{locationConsentLabel:'Zgadzam się na pokazywanie przybliżonej lokalizacji mojej aktywności na mapie.',locationConsentHelpTitle:'Informacje o zgodzie na lokalizację',locationConsentHelpBody:'Po wyrażeniu zgody przybliżony obszar Twojej aktywności może służyć do wyświetlania małej kropki na globusie i mapie. Dokładna lokalizacja GPS ani adres domowy nie będą pokazywane. Zgoda jest dobrowolna; odmowa nie ogranicza rejestracji ani korzystania z witryny. Możesz zmienić wybór, zapisując profil.',locationConsentHelpClose:'Zamknij'},
+  tl:{locationConsentLabel:'Pumapayag akong ipakita sa mapa ang tinatayang lokasyon ng aking aktibidad.',locationConsentHelpTitle:'Tungkol sa pahintulot sa lokasyon',locationConsentHelpBody:'Kung papayag ka, maaaring gamitin ang tinatayang lugar ng iyong aktibidad upang magpakita ng maliit na tuldok sa globo at mapa. Hindi ipapakita ang eksaktong GPS location o address ng bahay mo. Opsyonal ito; hindi maaapektuhan ang pagpaparehistro o paggamit ng site kung tatanggi ka. Maaari mong baguhin ang pagpili sa pag-save ng profile.',locationConsentHelpClose:'Isara'}
+};
+
 function ui(key) {
       const selectedLang = String(currentProfile.preferred_lang || 'ko').trim().toLowerCase();
       // Normalize language tags and country/legacy aliases before looking up UI labels.
       const baseLang = selectedLang.split(/[-_]/)[0];
       const lang = baseLang === 'in' ? 'id' : baseLang === 'sa' ? 'ar' :
         baseLang === 'bd' ? 'bn' : baseLang === 'russian' ? 'ru' : baseLang;
-      return UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
+      return UI_LOCATION_CONSENT_I18N[lang]?.[key] || UI_CANCEL_LABEL_I18N[lang]?.[key] || UI_EXTRA_I18N[lang]?.[key] || UI_I18N[lang]?.[key] || UI_STATIC_CORE_I18N[lang]?.[key] || UI_EXTRA_I18N.en?.[key] || UI_I18N.en[key] || UI_I18N.ko[key] || '';
     }
 
 // Translate fixed UI labels through the existing translation Edge Function when no dictionary entry exists.
@@ -8115,6 +8152,8 @@ await openAdminPostLink();
         document.getElementById('loggedEmail').textContent = currentUser.email;
         document.getElementById('editNickname').value = currentProfile.nickname;
         pickers.editCountryPicker?.setValue(currentProfile.country_code, true);
+        const locationConsentInput = document.getElementById('editLocationConsent');
+        if (locationConsentInput) locationConsentInput.checked = currentProfile.location_consent === true;
         adminWrap.style.display = currentProfile.is_admin ? 'inline' : 'none';
         document.getElementById('myPageBtn').style.display = 'inline-flex';
         renderFollowSummary(); renderBlockedList();
@@ -8150,6 +8189,13 @@ await openAdminPostLink();
       msg.textContent = ui('pwMatchErr'); msg.style.color = 'var(--rose)'; return false;
     }
 
+    function toggleLocationConsentHelp() {
+      const modal = document.getElementById('locationConsentHelpModal');
+      if (!modal) return;
+      if (modal.classList.contains('show')) closeModal('locationConsentHelpModal');
+      else openModal('locationConsentHelpModal');
+    }
+
     function openAuthModal() { updateAuthUI(); if (!currentUser) setAuthMode('login'); openModal('authModal'); }
 
     async function handleAuthSubmit(e) {
@@ -8165,13 +8211,14 @@ await openAdminPostLink();
         if (password !== document.getElementById('authPasswordConfirm').value) { checkPasswordMatch(); return toast(ui('pwMatchErr')); }
         const nickname = document.getElementById('authNickname').value.trim() || email.split('@')[0];
         const country_code = pickers.authCountryPicker.getValue();
+        const location_consent = document.getElementById('signupLocationConsent')?.checked === true;
         // 가입 직전에 선택한 표시 언어를 읽습니다. initialLang은 페이지 최초 로딩값이라
         // 화면에서 언어를 바꾼 경우 이전 언어(예: 한국어)가 남아 있을 수 있습니다.
         const signupLang = document.getElementById('uiLangSelect')?.value
           || currentProfile.preferred_lang
           || initialLang
           || 'en';
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code, preferred_lang: signupLang }, emailRedirectTo: SITE_URL } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { nickname, country_code, preferred_lang: signupLang, location_consent }, emailRedirectTo: SITE_URL } });
         if (error) return toast(localizeBackendError(error));
         if (!data.session) toast(ui('toastSignedUp'));
       } else {
@@ -8267,7 +8314,7 @@ async function updateProfile(e) {
 
   const { data, error } = await sb
     .from('profiles')
-    .update({ nickname, country_code })
+    .update({ nickname, country_code, location_consent: document.getElementById('editLocationConsent')?.checked === true, location_consent_updated_at: new Date().toISOString() })
     .eq('id', currentUser.id)
     .select('id')
     .maybeSingle();
@@ -8280,6 +8327,8 @@ async function updateProfile(e) {
 
   currentProfile.nickname = nickname;
   currentProfile.country_code = country_code;
+  currentProfile.location_consent = document.getElementById('editLocationConsent')?.checked === true;
+  currentProfile.location_consent_updated_at = new Date().toISOString();
   if (currentUser) { lastGlobeFocusedUserId = currentUser.id; focusCountryOnGlobe(String(country_code).toUpperCase()); }
 
   updateAuthUI();
