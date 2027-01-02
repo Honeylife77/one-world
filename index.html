@@ -8192,7 +8192,7 @@ await openAdminPostLink();
     function toggleLocationConsentHelp() {
       const modal = document.getElementById('locationConsentHelpModal');
       if (!modal) return;
-      if (modal.classList.contains('show')) closeModal('locationConsentHelpModal');
+      if (modal.classList.contains('open')) closeModal('locationConsentHelpModal');
       else openModal('locationConsentHelpModal');
     }
 
