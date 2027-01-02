@@ -6304,8 +6304,14 @@ function applyUiLanguage(lang) {
         if (zoomToCountry) {
           const safeRadius = Math.max(0.012, maxAngularRadius * 1.12);
           let fitScale = (Math.min(w, h) * 0.36) / Math.max(0.012, Math.sin(Math.min(Math.PI / 2, safeRadius)));
-          // 미국은 요청에 따라 이전 400% 화면을 100% 기준으로 유지합니다.
-          if (code === 'USA') fitScale *= 4;
+          // 국가별로 지정된 기존 화면 배율을 새 100% 기준으로 환산합니다.
+          const countryBasePercent = {
+            CHN: 183, RUS: 56, CAN: 42,
+            AUS: 182, IND: 182, BRA: 182, ARG: 182,
+            KAZ: 246, DZA: 137
+          };
+          // 미국은 기존에 합의한 400% 화면을 100% 기준으로 유지합니다.
+          fitScale *= code === 'USA' ? 4 : (countryBasePercent[code] || 100) / 100;
           endScale = Math.max(60, Math.min(5000, fitScale));
           mapCountryZoomLimits.globeFit = endScale;
           mapCountryZoomRatio = 1;
@@ -6331,7 +6337,14 @@ function applyUiLanguage(lang) {
           const bounds = d3.geoPath(fitProjection).bounds(feature);
           const bw = Math.max(1, bounds[1][0] - bounds[0][0]);
           const bh = Math.max(1, bounds[1][1] - bounds[0][1]);
-          const fitScale = Math.min((w * 0.84) / bw, (h * 0.84) / bh);
+          let fitScale = Math.min((w * 0.84) / bw, (h * 0.84) / bh);
+          // 2D 지도도 3D 지구본과 같은 국가별 100% 기준을 적용합니다.
+          const countryBasePercent = {
+            CHN: 183, RUS: 56, CAN: 42,
+            AUS: 182, IND: 182, BRA: 182, ARG: 182,
+            KAZ: 246, DZA: 137
+          };
+          fitScale *= code === 'USA' ? 4 : (countryBasePercent[code] || 100) / 100;
           endScale = Math.max(20, Math.min(1800, fitScale));
           mapCountryZoomLimits.flatFit = endScale;
           mapCountryZoomRatio = 1;
