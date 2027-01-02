@@ -6255,6 +6255,85 @@ function applyUiLanguage(lang) {
       }
     }
 
+    // 게시글/질문마다 국가 영역 안의 작은 활동 점을 생성합니다.
+    // ID 대신 작성 시각·국가·내용을 시드로 사용해 방문자마다 위치가 달라지지 않게 합니다.
+    function globePointSeed(value) {
+      let hash = 2166136261;
+      for (let i = 0; i < String(value).length; i++) {
+        hash ^= String(value).charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return hash >>> 0;
+    }
+
+    function globeSeededRandom(seed) {
+      let state = seed || 1;
+      return () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      };
+    }
+
+    function getGlobeActivityDots() {
+      const items = [
+        ...(dataStore.posts || []).map(item => ({ ...item, _globeType: 'post' })),
+        ...(dataStore.questions || []).map(item => ({ ...item, _globeType: 'question' }))
+      ].filter(item => item.target_country_code && item.target_country_code !== 'ALL' && item.created_at);
+
+      items.sort((a, b) =>
+        String(a.created_at).localeCompare(String(b.created_at)) ||
+        String(a.target_country_code).localeCompare(String(b.target_country_code)) ||
+        String(a._globeType).localeCompare(String(b._globeType)) ||
+        String(a.title || '').localeCompare(String(b.title || ''))
+      );
+
+      const placedByCountry = {};
+      const dots = [];
+
+      for (const item of items) {
+        const code = String(item.target_country_code).toUpperCase();
+        const feature = globeState.features.find(f => resolveCountryFromFeature(f)?.code === code);
+        if (!feature) continue;
+
+        const bounds = d3.geoBounds(feature);
+        const [[minLon, minLat], [maxLon, maxLat]] = bounds;
+        if (![minLon, minLat, maxLon, maxLat].every(Number.isFinite)) continue;
+
+        const seedText = [item.created_at, code, item._globeType, item.title || ''].join('|');
+        const random = globeSeededRandom(globePointSeed(seedText));
+        const placed = placedByCountry[code] || (placedByCountry[code] = []);
+        let point = null;
+
+        for (let attempt = 0; attempt < 100; attempt++) {
+          const candidate = [
+            minLon + random() * (maxLon - minLon),
+            minLat + random() * (maxLat - minLat)
+          ];
+          if (!d3.geoContains(feature, candidate)) continue;
+          if (placed.some(existing => d3.geoDistance(existing, candidate) < 0.012)) continue;
+          point = candidate;
+          break;
+        }
+
+        // 작은 섬·도시국가처럼 점을 분산할 공간이 부족하면 국가 내부의 유효 좌표를 우선 표시합니다.
+        if (!point) {
+          for (let attempt = 0; attempt < 100; attempt++) {
+            const candidate = [
+              minLon + random() * (maxLon - minLon),
+              minLat + random() * (maxLat - minLat)
+            ];
+            if (d3.geoContains(feature, candidate)) { point = candidate; break; }
+          }
+        }
+
+        if (point) {
+          placed.push(point);
+          dots.push({ code, coordinates: point });
+        }
+      }
+      return dots;
+    }
+
     function drawGlobe() {
       if (!globeState.ready || !mapG) return;
       const proj = globeState.mode === 'globe' ? globeProj : flatProj;
@@ -6264,7 +6343,7 @@ function applyUiLanguage(lang) {
       if (globeState.mode === 'globe') mapG.append('path').datum({ type: 'Sphere' }).attr('d', pathGen).attr('fill', 'var(--ocean)').attr('stroke', 'var(--border)').attr('stroke-width', 1.5);
       mapG.append('path').datum(d3.geoGraticule10()).attr('d', pathGen).attr('fill', 'none').attr('stroke', 'rgba(148,163,184,0.22)').attr('stroke-width', 0.6);
       mapG.selectAll('.country-path').data(globeState.features).enter().append('path').attr('class', 'country-path').attr('d', pathGen)
-        .attr('fill', d => { const c = resolveCountryFromFeature(d); if (!c) return 'var(--land)'; if (c.code === globeState.highlightedCountry || c.code === globalCountryFilter) return 'var(--rose)'; if (dataStore.countryActivity[c.code]) return 'var(--land-active)'; return 'var(--land)'; })
+        .attr('fill', d => { const c = resolveCountryFromFeature(d); if (!c) return 'var(--land)'; if (c.code === globeState.highlightedCountry || c.code === globalCountryFilter) return 'var(--rose)'; return 'var(--land)'; })
         .attr('stroke', 'rgba(255,255,255,0.45)').attr('stroke-width', 0.6).style('cursor', 'pointer')
         .on('mousemove', (event, d) => {
           const c = resolveCountryFromFeature(d), rect = document.getElementById('mapStage').getBoundingClientRect();
@@ -6274,6 +6353,28 @@ function applyUiLanguage(lang) {
         })
         .on('mouseleave', () => { tooltip.style.display = 'none'; })
         .on('click', (event, d) => { const c = resolveCountryFromFeature(d); if (c) selectGlobalCountry(c.code); });
+
+      // 게시글/질문 하나당 미세한 파란색 점 하나를 표시합니다.
+      const activityDots = getGlobeActivityDots();
+      mapG.selectAll('.globe-activity-dot')
+        .data(activityDots)
+        .enter()
+        .append('circle')
+        .attr('class', 'globe-activity-dot')
+        .attr('cx', d => {
+          const p = proj(d.coordinates);
+          return p && (globeState.mode !== 'globe' || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[0] : -100;
+        })
+        .attr('cy', d => {
+          const p = proj(d.coordinates);
+          return p && (globeState.mode !== 'globe' || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100;
+        })
+        .attr('r', 1.7)
+        .attr('fill', '#0284c7')
+        .attr('stroke', '#ffffff')
+        .attr('stroke-width', 0.45)
+        .attr('opacity', 0.95)
+        .style('pointer-events', 'none');
 
       const pinCountryCode = globeState.highlightedCountry || globalCountryFilter;
       if (pinCountryCode && pinCountryCode !== 'ALL') {
