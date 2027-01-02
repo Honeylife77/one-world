@@ -202,12 +202,12 @@
     .map-zoom-controls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: 6px; z-index: 10; }
     .map-zoom-controls #mapZoomLevel { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; padding: 5px 12px !important; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: #1f2937 !important; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
     .map-tooltip { position: absolute; pointer-events: none; background: rgba(15,23,42,0.92); color: #fff; padding: 6px 11px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; display: none; z-index: 20; white-space: nowrap; }
-    .map-minimap { position:absolute; top:12px; right:12px; width:176px; height:104px; z-index:8; border:1px solid rgba(148,163,184,.75); border-radius:10px; overflow:hidden; background:rgba(15,23,42,.88); box-shadow:0 3px 12px rgba(0,0,0,.22); }
-    .map-minimap svg { width:100%; height:100%; display:block; cursor:crosshair; touch-action:none; }
-    .map-minimap .mini-country { fill:#a8b5c5; stroke:rgba(255,255,255,.45); stroke-width:.45; }
-    .map-minimap .mini-viewport { fill:rgba(14,165,233,.24); stroke:#38bdf8; stroke-width:1.5; stroke-dasharray:3 2; pointer-events:none; }
+    .map-minimap { position:absolute; top:12px; left:12px; width:176px; height:104px; z-index:8; border:1px solid rgba(148,163,184,.75); border-radius:10px; overflow:hidden; background:rgba(15,23,42,.88); box-shadow:0 3px 12px rgba(0,0,0,.22); }
+    .map-minimap svg { width:100%; height:100%; display:block; }
+    .map-minimap .mini-country { fill:#38bdf8; stroke:rgba(255,255,255,.9); stroke-width:.8; }
+    .map-minimap .mini-country-center { fill:#f97316; stroke:#fff; stroke-width:1; }
     .map-minimap-label { position:absolute; top:5px; left:7px; z-index:1; color:#fff; font-size:9px; font-weight:700; pointer-events:none; text-shadow:0 1px 2px #000; }
-    @media (max-width:600px) { .map-minimap { width:126px; height:76px; top:8px; right:8px; } }
+    @media (max-width:600px) { .map-minimap { width:126px; height:76px; top:8px; left:8px; } }
     .active-countries-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
 
     .featured-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -6215,21 +6215,7 @@ function applyUiLanguage(lang) {
       miniWrap.append('div').attr('class','map-minimap-label').text('WORLD VIEW');
       miniSvg = miniWrap.append('svg').attr('viewBox','0 0 176 104').attr('preserveAspectRatio','xMidYMid meet');
       miniProjection = d3.geoNaturalEarth1().fitExtent([[5,5],[171,99]], {type:'Sphere'});
-      miniSvg.call(d3.drag().on('start drag', (event) => {
-        const point = miniProjection.invert([event.x, event.y]);
-        if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return;
-        if (globeState.mode === 'globe') {
-          globeState.spinning = false;
-          const spinButton = document.getElementById('btnSpin');
-          if (spinButton) spinButton.textContent = '▶';
-          globeState.rotation = [-point[0], -point[1], 0];
-          globeProj.rotate(globeState.rotation);
-        } else {
-          const current = flatProj(point);
-          flatProj.translate([w/2 + (w/2-current[0]), h/2 + (h/2-current[1])]);
-        }
-        drawGlobe();
-      }));
+      // 미니맵은 선택 국가 전체 영역을 보여주는 위치 안내용으로 사용합니다.
       mapSvg.call(d3.drag().on('drag', (event) => {
         if (animFrame) cancelAnimationFrame(animFrame);
         if (globeState.mode === 'globe') {
@@ -6306,12 +6292,12 @@ function applyUiLanguage(lang) {
           let fitScale = (Math.min(w, h) * 0.36) / Math.max(0.012, Math.sin(Math.min(Math.PI / 2, safeRadius)));
           // 국가별로 지정된 기존 화면 배율을 새 100% 기준으로 환산합니다.
           const countryBasePercent = {
-            CHN: 183, RUS: 56, CAN: 42,
-            AUS: 182, IND: 182, BRA: 182, ARG: 182,
-            KAZ: 246, DZA: 137
+            CN: 183, RU: 56, CA: 42,
+            AU: 182, IN: 182, BR: 182, AR: 182,
+            KZ: 246, DZ: 137
           };
           // 미국은 기존에 합의한 400% 화면을 100% 기준으로 유지합니다.
-          fitScale *= code === 'USA' ? 4 : (countryBasePercent[code] || 100) / 100;
+          fitScale *= code === 'US' ? 4 : (countryBasePercent[code] || 100) / 100;
           endScale = Math.max(60, Math.min(5000, fitScale));
           mapCountryZoomLimits.globeFit = endScale;
           mapCountryZoomRatio = 1;
@@ -6340,11 +6326,11 @@ function applyUiLanguage(lang) {
           let fitScale = Math.min((w * 0.84) / bw, (h * 0.84) / bh);
           // 2D 지도도 3D 지구본과 같은 국가별 100% 기준을 적용합니다.
           const countryBasePercent = {
-            CHN: 183, RUS: 56, CAN: 42,
-            AUS: 182, IND: 182, BRA: 182, ARG: 182,
-            KAZ: 246, DZA: 137
+            CN: 183, RU: 56, CA: 42,
+            AU: 182, IN: 182, BR: 182, AR: 182,
+            KZ: 246, DZ: 137
           };
-          fitScale *= code === 'USA' ? 4 : (countryBasePercent[code] || 100) / 100;
+          fitScale *= code === 'US' ? 4 : (countryBasePercent[code] || 100) / 100;
           endScale = Math.max(20, Math.min(1800, fitScale));
           mapCountryZoomLimits.flatFit = endScale;
           mapCountryZoomRatio = 1;
@@ -6515,24 +6501,26 @@ function applyUiLanguage(lang) {
     }
 
     function drawMapMiniMap() {
-      if (!miniSvg || !miniProjection || !globeState.features?.length) return;
-      const stage = document.getElementById('mapStage');
-      const stageWidth = stage?.clientWidth || 640, stageHeight = stage?.clientHeight || 350;
+      if (!miniSvg || !globeState.features?.length) return;
       miniSvg.selectAll('*').remove();
-      const miniPath = d3.geoPath(miniProjection);
-      miniSvg.selectAll('.mini-country').data(globeState.features).enter().append('path')
-        .attr('class','mini-country').attr('d',miniPath);
-      let viewport;
-      if (globeState.mode === 'globe') {
-        const center = [-globeState.rotation[0], -globeState.rotation[1]];
-        const radius = Math.max(8, Math.min(89, Math.atan((Math.min(stageWidth,stageHeight)*0.5) / Math.max(1,globeProj.scale())) * 180 / Math.PI));
-        viewport = d3.geoCircle().center(center).radius(radius).precision(3)();
-      } else {
-        const corners = [[0,0],[stageWidth,0],[stageWidth,stageHeight],[0,stageHeight]]
-          .map(([x,y]) => flatProj.invert([x,y])).filter(p => p && Number.isFinite(p[0]) && Number.isFinite(p[1]));
-        if (corners.length === 4) viewport = {type:'Polygon',coordinates:[[...corners,corners[0]]]};
+      const selectedCode = (globalCountryFilter && globalCountryFilter !== 'ALL')
+        ? globalCountryFilter
+        : (currentProfile?.country_code || '');
+      const feature = globeState.features.find(f => resolveCountryFromFeature(f)?.code === String(selectedCode).toUpperCase());
+      if (!feature?.geometry) {
+        miniSvg.append('text').attr('x',88).attr('y',55).attr('text-anchor','middle')
+          .attr('fill','#fff').attr('font-size',10).text('Select a country');
+        return;
       }
-      if (viewport) miniSvg.append('path').datum(viewport).attr('class','mini-viewport').attr('d',miniPath);
+      const projection = d3.geoMercator().fitExtent([[9,17],[167,96]], feature);
+      const miniPath = d3.geoPath(projection);
+      miniSvg.append('path').datum(feature).attr('class','mini-country').attr('d',miniPath);
+      const center = d3.geoCentroid(feature);
+      const point = projection(center);
+      if (point && point.every(Number.isFinite)) {
+        miniSvg.append('circle').attr('class','mini-country-center')
+          .attr('cx',point[0]).attr('cy',point[1]).attr('r',2.7);
+      }
     }
 
     function setMapProjection(mode) { globeState.mode = mode; document.getElementById('btnModeGlobe').className = mode==='globe'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnModeFlat').className = mode==='flat'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnSpin').style.display = mode==='globe'?'inline-flex':'none'; if (globalCountryFilter && globalCountryFilter !== 'ALL') focusCountryOnGlobe(globalCountryFilter, true); else drawGlobe(); }
