@@ -6047,9 +6047,32 @@ function applyUiLanguage(lang) {
       dataStore.countryActivity = act;
       const bar = document.getElementById('activeCountriesBar');
       const top = Object.entries(act).sort((a, b) => (b[1].posts + b[1].questions) - (a[1].posts + a[1].questions)).slice(0, 6);
-      const isKo = currentProfile.preferred_lang === 'ko';
+      const lang = String(currentProfile?.preferred_lang || 'ko').split(/[-_]/)[0];
+      const countryActivityLabel = {
+        ko: n => `관련 게시물 및 질문 ${n}개`,
+        en: n => `${n} related posts and questions`,
+        ja: n => `関連する投稿・質問 ${n}件`,
+        zh: n => `相关帖子和问题 ${n}条`,
+        es: n => `${n} publicaciones y preguntas relacionadas`,
+        vi: n => `${n} bài viết và câu hỏi liên quan`,
+        fr: n => `${n} publications et questions associées`,
+        de: n => `${n} zugehörige Beiträge und Fragen`,
+        pt: n => `${n} publicações e perguntas relacionadas`,
+        hi: n => `संबंधित पोस्ट और प्रश्न ${n}`,
+        ar: n => `${n} منشورات وأسئلة ذات صلة`,
+        ru: n => `${n} связанных публикаций и вопросов`,
+        id: n => `${n} postingan dan pertanyaan terkait`,
+        bn: n => `সম্পর্কিত পোস্ট ও প্রশ্ন ${n}টি`,
+        tr: n => `${n} ilgili gönderi ve soru`,
+        th: n => `โพสต์และคำถามที่เกี่ยวข้อง ${n} รายการ`,
+        it: n => `${n} post e domande correlati`,
+        nl: n => `${n} gerelateerde berichten en vragen`,
+        pl: n => `${n} powiązanych postów i pytań`,
+        tl: n => `${n} kaugnay na post at tanong`
+      };
+      const makeCountryActivityLabel = countryActivityLabel[lang] || countryActivityLabel.en;
       bar.innerHTML = `<span>🔥</span> ` + (top.length
-        ? top.map(([code, st]) => { const c = COUNTRY_MAP[code]; return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${isKo ? (c?.ko||code) : (c?.en||code)} (${st.posts + st.questions})</button>`; }).join('')
+        ? top.map(([code, st]) => { const c = COUNTRY_MAP[code]; return `<button type="button" class="cp-chip" onclick="selectGlobalCountry('${code}')">${c?.flag||''} ${lang === 'ko' ? (c?.ko||code) : (c?.en||code)} (${makeCountryActivityLabel(st.posts + st.questions)})</button>`; }).join('')
         : `<span>${escapeHtml(ui('emptyPosts'))}</span>`);
     }
 
