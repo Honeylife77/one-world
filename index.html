@@ -6417,10 +6417,10 @@ function applyUiLanguage(lang) {
           const p = proj(d.coordinates);
           return p && (globeState.mode !== 'globe' || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100;
         })
-        .attr('r', 1.35)
+        .attr('r', 0.675)
         .attr('fill', '#0284c7')
         .attr('stroke', '#ffffff')
-        .attr('stroke-width', 0.45)
+        .attr('stroke-width', 0.225)
         .attr('opacity', 0.95)
         .style('pointer-events', 'none');
 
