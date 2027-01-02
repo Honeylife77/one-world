@@ -11683,8 +11683,6 @@ function updateBoardViewButtons() {
       // 지도 기준 저장 완료 문구는 국가 코드가 앞에 붙으므로 별도로 분리해 번역합니다.
       const mapZoomSaved = raw.match(/^([A-Z]{2}) 국가의 현재 화면을 100% 기준으로 저장했습니다\.$/);
       if (mapZoomSaved) return mapZoomSaved[1] + ' ' + ui('mapZoomBaseSaved');
-      const mapZoomSaved = raw.match(/^([A-Z]{2}) 국가의 현재 화면을 100% 기준으로 저장했습니다\\.$/);
-      if (mapZoomSaved) return mapZoomSaved[1] + ' ' + ui('mapZoomBaseSaved');
       // 로그인 성공 알림은 한국어 문구라도 일반 오류로 치환하지 않습니다.
       if (raw === '로그인되었습니다!') return ui('toastSignedIn');
       if (raw === '🎉 로그인되었습니다!') return '🎉 ' + ui('toastSignedIn');
