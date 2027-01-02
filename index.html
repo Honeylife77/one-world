@@ -6188,6 +6188,7 @@ function applyUiLanguage(lang) {
     }
 
     let mapSvg, mapG, globeProj, flatProj, pathGen;
+    let mapCountryZoomLimits = { globeFit: null, flatFit: null };
     function setupMapSvg() {
       const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       d3.select(stage).select('svg').remove();
@@ -6259,6 +6260,7 @@ function applyUiLanguage(lang) {
           const safeRadius = Math.max(0.012, maxAngularRadius * 1.12);
           const fitScale = (Math.min(w, h) * 0.43) / Math.max(0.012, Math.sin(Math.min(Math.PI / 2, safeRadius)));
           endScale = Math.max(95, Math.min(5000, fitScale));
+          mapCountryZoomLimits.globeFit = endScale;
         }
         const startTime = performance.now();
         function step(now) {
@@ -6280,6 +6282,7 @@ function applyUiLanguage(lang) {
           const bw = Math.max(1, bounds[1][0] - bounds[0][0]);
           const bh = Math.max(1, bounds[1][1] - bounds[0][1]);
           endScale = Math.max(70, Math.min(1800, Math.min((w * 0.84) / bw, (h * 0.84) / bh)));
+          mapCountryZoomLimits.flatFit = endScale;
           const centerX = (bounds[0][0] + bounds[1][0]) / 2;
           const centerY = (bounds[0][1] + bounds[1][1]) / 2;
           endTranslate = [w / 2 - centerX * endScale, h / 2 - centerY * endScale];
@@ -6444,7 +6447,37 @@ function applyUiLanguage(lang) {
     }
 
     function setMapProjection(mode) { globeState.mode = mode; document.getElementById('btnModeGlobe').className = mode==='globe'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnModeFlat').className = mode==='flat'?'btn btn-primary btn-sm':'btn btn-outline btn-sm'; document.getElementById('btnSpin').style.display = mode==='globe'?'inline-flex':'none'; if (globalCountryFilter && globalCountryFilter !== 'ALL') focusCountryOnGlobe(globalCountryFilter, true); else drawGlobe(); }
-    function zoomMap(f) { if (!globeState.ready) return; if (globeState.mode==='globe') globeProj.scale(Math.max(95,Math.min(700,globeProj.scale()*f))); else flatProj.scale(Math.max(70,Math.min(1800,flatProj.scale()*f))); drawGlobe(); }
+    function zoomMap(f) {
+      if (!globeState.ready) return;
+      const stage = document.getElementById('mapStage');
+      const w = stage.clientWidth || 640, h = stage.clientHeight || 350;
+      const selected = (globalCountryFilter && globalCountryFilter !== 'ALL') ? globalCountryFilter : currentProfile?.country_code;
+      if (selected && selected !== 'ALL') {
+        if (globeState.mode === 'globe') {
+          const worldMin = Math.min(w, h) * 0.44;
+          const fit = mapCountryZoomLimits.globeFit || globeProj.scale();
+          const next = Math.max(worldMin, Math.min(fit * 1.5, globeProj.scale() * f));
+          globeProj.scale(next);
+        } else {
+          const worldMin = w / 5.4;
+          const fit = mapCountryZoomLimits.flatFit || flatProj.scale();
+          const next = Math.max(worldMin, Math.min(fit * 1.5, flatProj.scale() * f));
+          const [tx, ty] = flatProj.translate();
+          const cx = w / 2, cy = h / 2;
+          const ratio = next / flatProj.scale();
+          flatProj.scale(next).translate([cx + (tx - cx) * ratio, cy + (ty - cy) * ratio]);
+        }
+      } else if (globeState.mode === 'globe') {
+        globeProj.scale(Math.max(Math.min(w, h) * 0.44, Math.min(5000, globeProj.scale() * f)));
+      } else {
+        const [tx, ty] = flatProj.translate();
+        const oldScale = flatProj.scale();
+        const next = Math.max(w / 5.4, Math.min(5000, oldScale * f));
+        const ratio = next / oldScale;
+        flatProj.scale(next).translate([w / 2 + (tx - w / 2) * ratio, h / 2 + (ty - h / 2) * ratio]);
+      }
+      drawGlobe();
+    }
     function resetMapView() { const s = document.getElementById('mapStage'), w = s.clientWidth||640, h = s.clientHeight||350; if (animFrame) cancelAnimationFrame(animFrame); globeState.rotation=[-127,-36,0]; globeState.highlightedCountry = null; globeProj.scale(Math.min(w,h)*0.44).rotate(globeState.rotation); flatProj.scale(w/5.4).translate([w/2,h/1.95]); globeState.spinning = globeState.mode === 'globe'; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; drawGlobe(); }
     function zoomToSelectedCountry() { if (!globeState.ready) return; const code = globalCountryFilter && globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile?.country_code; if (!code) return toast('먼저 국가를 선택해 주세요.'); focusCountryOnGlobe(String(code).toUpperCase(), true); }
     function toggleGlobeSpin() { globeState.spinning = !globeState.spinning; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; }
