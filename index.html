@@ -6298,7 +6298,7 @@ function applyUiLanguage(lang) {
           };
           // 미국은 기존에 합의한 400% 화면을 100% 기준으로 유지합니다.
           fitScale *= code === 'US' ? 4 : (countryBasePercent[code] || 100) / 100;
-          endScale = Math.max(60, Math.min(5000, fitScale));
+          endScale = Math.max(1, Math.min(5000, fitScale));
           mapCountryZoomLimits.globeFit = endScale;
           mapCountryZoomRatio = 1;
           mapCountryZoomMaxRatio = 4;
@@ -6331,7 +6331,7 @@ function applyUiLanguage(lang) {
             KZ: 246, DZ: 137
           };
           fitScale *= code === 'US' ? 4 : (countryBasePercent[code] || 100) / 100;
-          endScale = Math.max(20, Math.min(1800, fitScale));
+          endScale = Math.max(1, Math.min(1800, fitScale));
           mapCountryZoomLimits.flatFit = endScale;
           mapCountryZoomRatio = 1;
           mapCountryZoomMaxRatio = 4;
