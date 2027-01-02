@@ -8287,7 +8287,7 @@ async function updateProfile(e) {
 
   currentProfile.nickname = nickname;
   currentProfile.country_code = country_code;
-profile state  if (currentUser) { lastGlobeFocusedUserId = currentUser.id; focusCountryOnGlobe(String(country_code).toUpperCase()); }
+  if (currentUser) { lastGlobeFocusedUserId = currentUser.id; focusCountryOnGlobe(String(country_code).toUpperCase()); }
 
   updateAuthUI();
   if (globeState.ready) drawGlobe();
