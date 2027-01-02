@@ -6507,6 +6507,9 @@ function applyUiLanguage(lang) {
         ? globalCountryFilter
         : (currentProfile?.country_code || '');
       const feature = globeState.features.find(f => resolveCountryFromFeature(f)?.code === String(selectedCode).toUpperCase());
+      const countryInfo = feature ? resolveCountryFromFeature(feature) : null;
+      const label = document.querySelector('#mapStage .map-minimap-label');
+      if (label) label.textContent = countryInfo ? `${countryInfo.flag || ''} ${getLocalizedCountryName(countryInfo)}`.trim() : 'COUNTRY VIEW';
       if (!feature?.geometry) {
         miniSvg.append('text').attr('x',88).attr('y',55).attr('text-anchor','middle')
           .attr('fill','#fff').attr('font-size',10).text('Select a country');
