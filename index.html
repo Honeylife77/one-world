@@ -6293,7 +6293,7 @@ function applyUiLanguage(lang) {
           let fitScale = (Math.min(w, h) * 0.36) / Math.max(0.012, Math.sin(Math.min(Math.PI / 2, safeRadius)));
           // 국가별로 지정된 기존 화면 배율을 새 100% 기준으로 환산합니다.
           const countryBasePercent = {
-            CN: 183, RU: 56, CA: 42,
+            CN: 183, RU: 448, CA: 448,
             AU: 182, IN: 182, BR: 182, AR: 182,
             KZ: 246, DZ: 137
           };
@@ -6325,7 +6325,7 @@ function applyUiLanguage(lang) {
           // 경도 경계가 넓은 국가는 단순 bounds 계산 시 축척이 잘못될 수 있습니다.
           const fitProjection = d3.geoNaturalEarth1().fitExtent([[w * 0.08, h * 0.08], [w * 0.92, h * 0.92]], feature);
           const countryBasePercent = {
-            CN: 183, RU: 56, CA: 42,
+            CN: 183, RU: 448, CA: 448,
             AU: 182, IN: 182, BR: 182, AR: 182,
             KZ: 246, DZ: 137
           };
