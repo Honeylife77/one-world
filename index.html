@@ -8213,7 +8213,12 @@ const LOCATION_CAPTURE_I18N = {ko:{"button":"현재 위치 확인","saved":"위�
         try {
           const latitude = Math.round(position.coords.latitude * 100) / 100;
           const longitude = Math.round(position.coords.longitude * 100) / 100;
-          const { error } = await sb.from('member_approximate_locations').upsert({ user_id: currentUser.id, latitude, longitude, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+          const consentUpdatedAt = new Date().toISOString();
+          const { error: consentError } = await sb.from('profiles').update({ location_consent: true, location_consent_updated_at: consentUpdatedAt }).eq('id', currentUser.id);
+          if (consentError) throw consentError;
+          currentProfile.location_consent = true;
+          currentProfile.location_consent_updated_at = consentUpdatedAt;
+          const { error } = await sb.from('member_approximate_locations').upsert({ user_id: currentUser.id, latitude, longitude, updated_at: consentUpdatedAt }, { onConflict: 'user_id' });
           if (error) throw error;
           await loadPublicApproximateLocations(); if (globeState.ready) drawGlobe(); toast(locationCaptureText('saved'));
         } catch (error) { console.error('대략적인 위치 저장 실패:', error); toast(locationCaptureText('failed')); }
