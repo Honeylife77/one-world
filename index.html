@@ -2558,7 +2558,7 @@
       </div>
       <div id="authLoggedInBox" style="display:none;gap:12px;">
         <p style="font-size:0.88rem;"><span data-i18n="lblLoggedAccount">로그인 계정</span>: <strong id="loggedEmail"></strong></p>
-        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;"><input id="editNickname" class="input" required /><div id="editCountryPicker"></div><div class="location-consent-row"><label><input id="editLocationConsent" type="checkbox" /> <span data-i18n="locationConsentLabel">활동 위치를 지도에 표시하는 데 동의합니다.</span></label><button type="button" class="location-consent-help" aria-label="Location consent information" onclick="toggleLocationConsentHelp()">?</button></div><button type="submit" class="btn btn-primary" data-i18n="btnSaveProfile">프로필 저장</button></form>
+        <form onsubmit="updateProfile(event)" style="display:grid;gap:10px;"><input id="editNickname" class="input" required /><div id="editCountryPicker"></div><div class="location-consent-row"><label><input id="editLocationConsent" type="checkbox" /> <span data-i18n="locationConsentLabel">활동 위치를 지도에 표시하는 데 동의합니다.</span></label><button type="button" class="location-consent-help" aria-label="Location consent information" onclick="toggleLocationConsentHelp()">?</button></div><button type="button" class="btn btn-outline btn-sm" id="captureApproxLocationBtn" onclick="captureApproximateMemberLocation()"></button><button type="submit" class="btn btn-primary" data-i18n="btnSaveProfile">프로필 저장</button></form>
         <div id="followSummaryBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <div id="blockedUsersBox" style="font-size:0.82rem;color:var(--muted);"></div>
         <button class="btn btn-danger btn-sm" onclick="logout()" data-i18n="btnLogout">로그아웃</button>
@@ -3092,6 +3092,7 @@ function getLocalizedCountryName(countryOrCode) {
     let activeTab = 'home';
     let fontScale = parseFloat(localStorage.getItem('ow_font_scale') || '1') || 1;
 
+    let publicApproximateLocations = [];
     const dataStore = {
       posts: [], commentsByPost: {}, myLikes: new Set(),
       bookmarks: new Set(safeJson('ow_bookmarks', [])),
@@ -6523,6 +6524,11 @@ function applyUiLanguage(lang) {
         .attr('opacity', 0.95)
         .style('pointer-events', 'none');
 
+      mapG.selectAll(".globe-member-location-dot").data(publicApproximateLocations).enter().append("circle").attr("class", "globe-member-location-dot")
+        .attr("cx", d => { const p = proj(d.coordinates); return p && (globeState.mode !== "globe" || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[0] : -100; })
+        .attr("cy", d => { const p = proj(d.coordinates); return p && (globeState.mode !== "globe" || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100; })
+        .attr("r", 2.1).attr("fill", "#f97316").attr("stroke", "#fff").attr("stroke-width", 0.65).attr("opacity", 0.95).style("pointer-events", "none");
+
       const pinCountryCode = globeState.highlightedCountry || globalCountryFilter;
       if (pinCountryCode && pinCountryCode !== 'ALL') {
         const coords = getCountryCenter(pinCountryCode);
@@ -7975,6 +7981,7 @@ if (currentUser) {
 }
 
 updateAuthUI();
+await loadPublicApproximateLocations();
 startSitePresence();
 if (currentUser) setTimeout(() => initWorldMessage(), 0);
 else { if (worldMessageState.realtime) { sb?.removeChannel(worldMessageState.realtime); worldMessageState.realtime = null; } worldMessageState.loaded = false; updateWorldMessageUnread(0); }
@@ -8157,6 +8164,7 @@ await openAdminPostLink();
         pickers.editCountryPicker?.setValue(currentProfile.country_code, true);
         const locationConsentInput = document.getElementById('editLocationConsent');
         if (locationConsentInput) locationConsentInput.checked = currentProfile.location_consent === true;
+        updateLocationCaptureButton();
         adminWrap.style.display = currentProfile.is_admin ? 'inline' : 'none';
         document.getElementById('myPageBtn').style.display = 'inline-flex';
         renderFollowSummary(); renderBlockedList();
@@ -8190,6 +8198,34 @@ await openAdminPostLink();
       if (!pw2) { msg.textContent = ''; return false; }
       if (pw === pw2) { msg.textContent = ui('pwMatchOk'); msg.style.color = 'var(--accent)'; return true; }
       msg.textContent = ui('pwMatchErr'); msg.style.color = 'var(--rose)'; return false;
+    }
+
+const LOCATION_CAPTURE_I18N = {ko:{"button":"현재 위치 확인","saved":"위치 정보가 저장되었습니다.","permission":"브라우저에서 위치 권한을 허용해 주세요.","consent":"위치정보 제공에 먼저 동의해 주세요.","failed":"현재 위치를 확인할 수 없습니다."},en:{"button":"Share approximate location","saved":"Approximate location saved.","permission":"Please allow location access in your browser.","consent":"Please consent to location sharing first.","failed":"Unable to determine your current location."},ja:{"button":"現在地を確認","saved":"おおよその位置を保存しました。","permission":"ブラウザーで位置情報の使用を許可してください。","consent":"先に位置情報の共有に同意してください。","failed":"現在地を取得できません。"},zh:{"button":"获取当前位置","saved":"已保存大致位置。","permission":"请在浏览器中允许获取位置信息。","consent":"请先同意共享位置信息。","failed":"无法获取当前位置。"},es:{"button":"Compartir ubicación aproximada","saved":"Ubicación aproximada guardada.","permission":"Permite el acceso a la ubicación en tu navegador.","consent":"Primero debes aceptar compartir la ubicación.","failed":"No se pudo determinar tu ubicación."},vi:{"button":"Chia sẻ vị trí gần đúng","saved":"Đã lưu vị trí gần đúng.","permission":"Vui lòng cho phép truy cập vị trí trong trình duyệt.","consent":"Vui lòng đồng ý chia sẻ vị trí trước.","failed":"Không thể xác định vị trí hiện tại."},fr:{"button":"Partager la position approximative","saved":"Position approximative enregistrée.","permission":"Autorisez l’accès à la position dans votre navigateur.","consent":"Veuillez d’abord accepter le partage de position.","failed":"Impossible de déterminer votre position."},de:{"button":"Ungefähren Standort teilen","saved":"Ungefährer Standort gespeichert.","permission":"Bitte erlauben Sie den Standortzugriff im Browser.","consent":"Bitte stimmen Sie zuerst der Standortfreigabe zu.","failed":"Der aktuelle Standort konnte nicht ermittelt werden."},pt:{"button":"Compartilhar localização aproximada","saved":"Localização aproximada salva.","permission":"Permita o acesso à localização no navegador.","consent":"Primeiro, aceite compartilhar sua localização.","failed":"Não foi possível determinar sua localização."},hi:{"button":"अनुमानित स्थान साझा करें","saved":"अनुमानित स्थान सहेजा गया।","permission":"कृपया ब्राउज़र में स्थान की अनुमति दें।","consent":"कृपया पहले स्थान साझा करने की सहमति दें।","failed":"वर्तमान स्थान प्राप्त नहीं किया जा सका।"},ar:{"button":"مشاركة الموقع التقريبي","saved":"تم حفظ الموقع التقريبي.","permission":"يرجى السماح بالوصول إلى الموقع في المتصفح.","consent":"يرجى الموافقة أولاً على مشاركة الموقع.","failed":"تعذّر تحديد موقعك الحالي."},ru:{"button":"Поделиться примерным местоположением","saved":"Примерное местоположение сохранено.","permission":"Разрешите доступ к местоположению в браузере.","consent":"Сначала согласитесь на передачу местоположения.","failed":"Не удалось определить ваше местоположение."},id:{"button":"Bagikan lokasi perkiraan","saved":"Lokasi perkiraan disimpan.","permission":"Izinkan akses lokasi di browser.","consent":"Setujui berbagi lokasi terlebih dahulu.","failed":"Lokasi saat ini tidak dapat ditentukan."},bn:{"button":"আনুমানিক অবস্থান শেয়ার করুন","saved":"আনুমানিক অবস্থান সংরক্ষিত হয়েছে।","permission":"ব্রাউজারে অবস্থানের অনুমতি দিন।","consent":"আগে অবস্থান শেয়ার করার সম্মতি দিন।","failed":"বর্তমান অবস্থান নির্ধারণ করা যায়নি।"},tr:{"button":"Yaklaşık konumu paylaş","saved":"Yaklaşık konum kaydedildi.","permission":"Lütfen tarayıcıda konum erişimine izin verin.","consent":"Önce konum paylaşımına izin verin.","failed":"Mevcut konumunuz belirlenemedi."},th:{"button":"แชร์ตำแหน่งโดยประมาณ","saved":"บันทึกตำแหน่งโดยประมาณแล้ว","permission":"โปรดอนุญาตการเข้าถึงตำแหน่งในเบราว์เซอร์","consent":"โปรดยินยอมแชร์ตำแหน่งก่อน","failed":"ไม่สามารถระบุตำแหน่งปัจจุบันได้"},it:{"button":"Condividi posizione approssimativa","saved":"Posizione approssimativa salvata.","permission":"Consenti l’accesso alla posizione nel browser.","consent":"Acconsenti prima alla condivisione della posizione.","failed":"Impossibile determinare la posizione attuale."},nl:{"button":"Geschatte locatie delen","saved":"Geschatte locatie opgeslagen.","permission":"Sta locatietoegang toe in je browser.","consent":"Geef eerst toestemming voor het delen van je locatie.","failed":"Je huidige locatie kan niet worden bepaald."},pl:{"button":"Udostępnij przybliżoną lokalizację","saved":"Przybliżona lokalizacja została zapisana.","permission":"Zezwól przeglądarce na dostęp do lokalizacji.","consent":"Najpierw wyraź zgodę na udostępnianie lokalizacji.","failed":"Nie można ustalić bieżącej lokalizacji."},tl:{"button":"Ibahagi ang tinatayang lokasyon","saved":"Na-save ang tinatayang lokasyon.","permission":"Payagan ang access sa lokasyon sa browser.","consent":"Pumayag muna sa pagbabahagi ng lokasyon.","failed":"Hindi matukoy ang kasalukuyang lokasyon."}};
+    function locationCaptureText(key) { const lang = currentProfile?.preferred_lang || initialLang || 'en'; return LOCATION_CAPTURE_I18N[lang]?.[key] || LOCATION_CAPTURE_I18N.en[key]; }
+    function updateLocationCaptureButton() { const button = document.getElementById('captureApproxLocationBtn'); if (button) button.textContent = locationCaptureText('button'); }
+
+    async function captureApproximateMemberLocation() {
+      if (!currentUser || !sb) return;
+      if (document.getElementById('editLocationConsent')?.checked !== true) { toast(locationCaptureText('consent')); return; }
+      if (!navigator.geolocation) { toast(locationCaptureText('failed')); return; }
+      const button = document.getElementById('captureApproxLocationBtn'); if (button) button.disabled = true;
+      navigator.geolocation.getCurrentPosition(async position => {
+        try {
+          const latitude = Math.round(position.coords.latitude * 100) / 100;
+          const longitude = Math.round(position.coords.longitude * 100) / 100;
+          const { error } = await sb.from('member_approximate_locations').upsert({ user_id: currentUser.id, latitude, longitude, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+          if (error) throw error;
+          await loadPublicApproximateLocations(); if (globeState.ready) drawGlobe(); toast(locationCaptureText('saved'));
+        } catch (error) { console.error('대략적인 위치 저장 실패:', error); toast(locationCaptureText('failed')); }
+        finally { if (button) button.disabled = false; }
+      }, error => { console.warn('브라우저 위치 확인 실패:', error); toast(error.code === 1 ? locationCaptureText('permission') : locationCaptureText('failed')); if (button) button.disabled = false; }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    }
+
+    async function loadPublicApproximateLocations() {
+      if (!sb) return;
+      const { data, error } = await sb.rpc('get_public_approximate_member_locations');
+      if (error) { console.warn('공개 대략 위치 불러오기 실패:', error); return; }
+      publicApproximateLocations = (data || []).filter(item => Number.isFinite(Number(item.latitude)) && Number.isFinite(Number(item.longitude)) && COUNTRY_MAP[String(item.country_code || '').toUpperCase()]).map(item => ({ country_code: String(item.country_code).toUpperCase(), coordinates: [Number(item.longitude), Number(item.latitude)] }));
     }
 
     function toggleLocationConsentHelp() {
@@ -8335,6 +8371,8 @@ async function updateProfile(e) {
   if (currentUser) { lastGlobeFocusedUserId = currentUser.id; focusCountryOnGlobe(String(country_code).toUpperCase()); }
 
   updateAuthUI();
+  await loadPublicApproximateLocations();
+  if (globeState.ready) drawGlobe();
   closeModal('authModal');
   updateCountersAndGreeting();
   toast(ui('toastProfileSaved'));
