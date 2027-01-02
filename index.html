@@ -6517,17 +6517,17 @@ function applyUiLanguage(lang) {
           const p = proj(d.coordinates);
           return p && (globeState.mode !== 'globe' || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100;
         })
-        .attr('r', 0.675)
-        .attr('fill', '#0284c7')
+        .attr('r', 1.15)
+        .attr('fill', '#ff1744')
         .attr('stroke', '#ffffff')
-        .attr('stroke-width', 0.225)
+        .attr('stroke-width', 0.4)
         .attr('opacity', 0.95)
         .style('pointer-events', 'none');
 
       mapG.selectAll(".globe-member-location-dot").data(publicApproximateLocations).enter().append("circle").attr("class", "globe-member-location-dot")
         .attr("cx", d => { const p = proj(d.coordinates); return p && (globeState.mode !== "globe" || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[0] : -100; })
         .attr("cy", d => { const p = proj(d.coordinates); return p && (globeState.mode !== "globe" || d3.geoDistance(d.coordinates, [-globeState.rotation[0], -globeState.rotation[1]]) < Math.PI / 2) ? p[1] : -100; })
-        .attr("r", 2.1).attr("fill", "#f97316").attr("stroke", "#fff").attr("stroke-width", 0.65).attr("opacity", 0.95).style("pointer-events", "none");
+        .attr("r", 2.8).attr("fill", "#ff1744").attr("stroke", "#fff").attr("stroke-width", 0.85).attr("opacity", 0.95).style("pointer-events", "none");
 
       const pinCountryCode = globeState.highlightedCountry || globalCountryFilter;
       if (pinCountryCode && pinCountryCode !== 'ALL') {
