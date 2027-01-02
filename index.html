@@ -6498,11 +6498,13 @@ function applyUiLanguage(lang) {
           }
         }
       }
-      drawMapMiniMap(w, h);
+      drawMapMiniMap();
     }
 
-    function drawMapMiniMap(stageWidth, stageHeight) {
+    function drawMapMiniMap() {
       if (!miniSvg || !miniProjection || !globeState.features?.length) return;
+      const stage = document.getElementById('mapStage');
+      const stageWidth = stage?.clientWidth || 640, stageHeight = stage?.clientHeight || 350;
       miniSvg.selectAll('*').remove();
       const miniPath = d3.geoPath(miniProjection);
       miniSvg.selectAll('.mini-country').data(globeState.features).enter().append('path')
