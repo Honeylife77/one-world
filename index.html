@@ -8205,9 +8205,9 @@ const LOCATION_CAPTURE_I18N = {ko:{"button":"현재 위치 확인","saved":"위�
     function updateLocationCaptureButton() { const button = document.getElementById('captureApproxLocationBtn'); if (button) button.textContent = locationCaptureText('button'); }
 
     async function captureApproximateMemberLocation() {
-      if (!currentUser || !sb) { window.alert('Location check stopped: Please sign in first.'); return; }
-      if (document.getElementById('editLocationConsent')?.checked !== true) { window.alert('Location check stopped: Please enable location consent first.'); return; }
-      if (!navigator.geolocation) { window.alert('Location check failed: Geolocation is unavailable in this browser.'); return; }
+      if (!currentUser || !sb) { window.alert('로그인 후 이용해 주세요.'); return; }
+      if (document.getElementById('editLocationConsent')?.checked !== true) { window.alert(locationCaptureText('consent')); return; }
+      if (!navigator.geolocation) { window.alert(locationCaptureText('failed')); return; }
       const button = document.getElementById('captureApproxLocationBtn');
       if (button) button.disabled = true;
       let stage = 'requesting browser location';
@@ -8228,7 +8228,7 @@ const LOCATION_CAPTURE_I18N = {ko:{"button":"현재 위치 확인","saved":"위�
             stage = 'refreshing public map locations';
             await loadPublicApproximateLocations();
             if (globeState.ready) drawGlobe();
-            window.alert('Location saved successfully.');
+            window.alert(locationCaptureText('saved'));
           } catch (error) {
             console.error('Approximate location save failed:', stage, error);
             const detail = [error?.code, error?.message, error?.details, error?.hint].filter(Boolean).join(' / ');
@@ -8236,7 +8236,7 @@ const LOCATION_CAPTURE_I18N = {ko:{"button":"현재 위치 확인","saved":"위�
           } finally { if (button) button.disabled = false; }
         }, error => {
           console.warn('Browser geolocation failed:', error);
-          window.alert('Location check failed: code ' + error?.code + ' / ' + (error?.message || 'Unknown browser location error'));
+          window.alert(locationCaptureText(error?.code === 1 ? 'permission' : 'failed') + '\n\n진단 정보: ' + (error?.code ?? 'unknown') + ' / ' + (error?.message || 'Unknown browser location error'));
           if (button) button.disabled = false;
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
       } catch (error) {
