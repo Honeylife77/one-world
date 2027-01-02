@@ -206,6 +206,7 @@
     .map-minimap svg { width:100%; height:100%; display:block; }
     .map-minimap .mini-country { fill:#38bdf8; stroke:rgba(255,255,255,.9); stroke-width:.8; }
     .map-minimap .mini-country-center { fill:#f97316; stroke:#fff; stroke-width:1; }
+    .map-minimap .mini-viewport { fill:rgba(250,204,21,.24); stroke:#facc15; stroke-width:1.6; stroke-dasharray:3 2; pointer-events:none; }
     .map-minimap-label { position:absolute; top:5px; left:7px; z-index:1; color:#fff; font-size:9px; font-weight:700; pointer-events:none; text-shadow:0 1px 2px #000; }
     @media (max-width:600px) { .map-minimap { width:126px; height:76px; top:8px; left:8px; } }
     .active-countries-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; font-size: 0.78rem; color: var(--muted); }
@@ -6202,7 +6203,7 @@ function applyUiLanguage(lang) {
     let mapSvg, mapG, globeProj, flatProj, pathGen, miniSvg, miniProjection;
     let mapCountryZoomLimits = { globeFit: null, flatFit: null };
     let mapCountryZoomRatio = 1;
-    let mapCountryZoomMaxRatio = 1.5;
+    let mapCountryZoomMaxRatio = 5;
     function setupMapSvg() {
       const stage = document.getElementById('mapStage'), w = stage.clientWidth || 640, h = stage.clientHeight || 350;
       d3.select(stage).select('svg').remove();
@@ -6265,7 +6266,7 @@ function applyUiLanguage(lang) {
           lineStart() {}, lineEnd() {}, polygonStart() {}, polygonEnd() {}, sphere() {}
         });
       }
-      mapCountryZoomMaxRatio = 4;
+      mapCountryZoomMaxRatio = 5;
 
       const stage = document.getElementById('mapStage');
       const w = stage.clientWidth || 640, h = stage.clientHeight || 350;
@@ -6319,26 +6320,27 @@ function applyUiLanguage(lang) {
         let endScale = startScale;
         let endTranslate = [w / 2, h / 2];
         if (zoomToCountry && feature?.geometry) {
-          const fitProjection = d3.geoNaturalEarth1().scale(1).translate([0, 0]);
-          const bounds = d3.geoPath(fitProjection).bounds(feature);
-          const bw = Math.max(1, bounds[1][0] - bounds[0][0]);
-          const bh = Math.max(1, bounds[1][1] - bounds[0][1]);
-          let fitScale = Math.min((w * 0.84) / bw, (h * 0.84) / bh);
-          // 2D 지도도 3D 지구본과 같은 국가별 100% 기준을 적용합니다.
+          // fitExtent로 국가 전체의 실제 표시 영역을 먼저 맞춘 뒤,
+          // 국가별 기준 배율을 중심 기준으로 적용합니다. 러시아·캐나다처럼
+          // 경도 경계가 넓은 국가는 단순 bounds 계산 시 축척이 잘못될 수 있습니다.
+          const fitProjection = d3.geoNaturalEarth1().fitExtent([[w * 0.08, h * 0.08], [w * 0.92, h * 0.92]], feature);
           const countryBasePercent = {
             CN: 183, RU: 56, CA: 42,
             AU: 182, IN: 182, BR: 182, AR: 182,
             KZ: 246, DZ: 137
           };
-          fitScale *= code === 'US' ? 4 : (countryBasePercent[code] || 100) / 100;
-          endScale = Math.max(1, Math.min(1800, fitScale));
+          const baseRatio = code === 'US' ? 4 : (countryBasePercent[String(code).toUpperCase()] || 100) / 100;
+          const fitScale = fitProjection.scale();
+          const fitTranslate = fitProjection.translate();
+          endScale = Math.max(1, Math.min(5000, fitScale * baseRatio));
           mapCountryZoomLimits.flatFit = endScale;
           mapCountryZoomRatio = 1;
-          mapCountryZoomMaxRatio = 4;
+          mapCountryZoomMaxRatio = 5;
           updateMapZoomLabel(1);
-          const centerX = (bounds[0][0] + bounds[1][0]) / 2;
-          const centerY = (bounds[0][1] + bounds[1][1]) / 2;
-          endTranslate = [w / 2 - centerX * endScale, h / 2 - centerY * endScale];
+          endTranslate = [
+            w / 2 + (fitTranslate[0] - w / 2) * baseRatio,
+            h / 2 + (fitTranslate[1] - h / 2) * baseRatio
+          ];
         } else if (zoomToCountry) {
           const p = flatProj(targetCoords);
           endTranslate = [startTranslate[0] + (w / 2 - p[0]), startTranslate[1] + (h / 2 - p[1])];
@@ -6518,6 +6520,27 @@ function applyUiLanguage(lang) {
       const projection = d3.geoMercator().fitExtent([[9,17],[167,96]], feature);
       const miniPath = d3.geoPath(projection);
       miniSvg.append('path').datum(feature).attr('class','mini-country').attr('d',miniPath);
+
+      // 현재 메인 지도에서 보이는 범위를 국가 미니맵 위에 표시합니다.
+      // 메인 지도를 마우스로 드래그하거나 확대/축소하면 이 표시도 함께 이동합니다.
+      let viewportGeometry = null;
+      const stage = document.getElementById('mapStage');
+      const stageWidth = stage?.clientWidth || 640;
+      const stageHeight = stage?.clientHeight || 350;
+      if (globeState.mode === 'flat' && flatProj) {
+        const corners = [[0,0],[stageWidth,0],[stageWidth,stageHeight],[0,stageHeight]]
+          .map(([x,y]) => flatProj.invert([x,y]))
+          .filter(p => p && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+        if (corners.length === 4) viewportGeometry = { type:'Polygon', coordinates:[[...corners,corners[0]]] };
+      } else if (globeState.mode === 'globe' && globeProj) {
+        const center = [-globeState.rotation[0], -globeState.rotation[1]];
+        const radius = Math.max(2, Math.min(89, Math.atan((Math.min(stageWidth,stageHeight) * 0.5) / Math.max(1,globeProj.scale())) * 180 / Math.PI));
+        viewportGeometry = d3.geoCircle().center(center).radius(radius).precision(4)();
+      }
+      if (viewportGeometry) {
+        miniSvg.append('path').datum(viewportGeometry)
+          .attr('class','mini-viewport').attr('d',miniPath);
+      }
       const center = d3.geoCentroid(feature);
       const point = projection(center);
       if (point && point.every(Number.isFinite)) {
@@ -6560,7 +6583,7 @@ function applyUiLanguage(lang) {
       drawGlobe();
     }
     function updateMapZoomLabel(ratio = 1) { const el = document.getElementById('mapZoomLevel'); if (el) el.textContent = `${Math.round(Math.max(0.08, Math.min(mapCountryZoomMaxRatio, ratio)) * 100)}%`; }
-    function resetMapView() { const s = document.getElementById('mapStage'), w = s.clientWidth||640, h = s.clientHeight||350; if (animFrame) cancelAnimationFrame(animFrame); mapCountryZoomLimits = { globeFit: null, flatFit: null }; mapCountryZoomRatio = 1; mapCountryZoomMaxRatio = 4; globeState.rotation=[-127,-36,0]; globeState.highlightedCountry = null; globeProj.scale(Math.min(w,h)*0.44).rotate(globeState.rotation); flatProj.scale(w/5.4).translate([w/2,h/1.95]); globeState.spinning = globeState.mode === 'globe'; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; updateMapZoomLabel(1); drawGlobe(); }
+    function resetMapView() { const s = document.getElementById('mapStage'), w = s.clientWidth||640, h = s.clientHeight||350; if (animFrame) cancelAnimationFrame(animFrame); mapCountryZoomLimits = { globeFit: null, flatFit: null }; mapCountryZoomRatio = 1; mapCountryZoomMaxRatio = 5; globeState.rotation=[-127,-36,0]; globeState.highlightedCountry = null; globeProj.scale(Math.min(w,h)*0.44).rotate(globeState.rotation); flatProj.scale(w/5.4).translate([w/2,h/1.95]); globeState.spinning = globeState.mode === 'globe'; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; updateMapZoomLabel(1); drawGlobe(); }
     function zoomToSelectedCountry() { if (!globeState.ready) return; const code = globalCountryFilter && globalCountryFilter !== 'ALL' ? globalCountryFilter : currentProfile?.country_code; if (!code) return toast('먼저 국가를 선택해 주세요.'); focusCountryOnGlobe(String(code).toUpperCase(), true); }
     function toggleGlobeSpin() { globeState.spinning = !globeState.spinning; document.getElementById('btnSpin').textContent = globeState.spinning ? '⏸' : '▶'; }
     setInterval(() => { if (globeState.ready && globeState.mode === 'globe' && globeState.spinning && activeTab === 'home') { globeState.rotation[0] += 0.35; globeProj.rotate(globeState.rotation); drawGlobe(); } }, 60);
