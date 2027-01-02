@@ -4495,6 +4495,31 @@ const UI_BOARD_LABEL_I18N = {
     };
     for (const [language, values] of Object.entries(UI_COMMON_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
 
+    // 국가별 지도 확대 기준 저장 완료 알림은 20개 언어로 표시합니다.
+    const UI_MAP_ZOOM_BASE_I18N = {
+      ko:{mapZoomBaseSaved:'국가의 현재 화면을 100% 기준으로 저장했습니다.'},
+      en:{mapZoomBaseSaved:'The current view has been saved as the 100% baseline for this country.'},
+      ja:{mapZoomBaseSaved:'現在の表示を、この国の100%基準として保存しました。'},
+      zh:{mapZoomBaseSaved:'已将当前视图保存为该国家的100%基准。'},
+      es:{mapZoomBaseSaved:'La vista actual se ha guardado como referencia del 100% para este país.'},
+      vi:{mapZoomBaseSaved:'Đã lưu chế độ xem hiện tại làm mức chuẩn 100% cho quốc gia này.'},
+      fr:{mapZoomBaseSaved:'La vue actuelle a été enregistrée comme référence à 100 % pour ce pays.'},
+      de:{mapZoomBaseSaved:'Die aktuelle Ansicht wurde als 100-%-Basis für dieses Land gespeichert.'},
+      pt:{mapZoomBaseSaved:'A visualização atual foi salva como referência de 100% para este país.'},
+      hi:{mapZoomBaseSaved:'वर्तमान दृश्य को इस देश के लिए 100% आधार के रूप में सहेज लिया गया है।'},
+      ar:{mapZoomBaseSaved:'تم حفظ العرض الحالي كخط أساس بنسبة 100٪ لهذا البلد.'},
+      ru:{mapZoomBaseSaved:'Текущий вид сохранён как базовый масштаб 100% для этой страны.'},
+      id:{mapZoomBaseSaved:'Tampilan saat ini disimpan sebagai patokan 100% untuk negara ini.'},
+      bn:{mapZoomBaseSaved:'বর্তমান দৃশ্যটি এই দেশের জন্য ১০০% ভিত্তি হিসেবে সংরক্ষণ করা হয়েছে।'},
+      tr:{mapZoomBaseSaved:'Geçerli görünüm bu ülke için %100 temel görünüm olarak kaydedildi.'},
+      th:{mapZoomBaseSaved:'บันทึกมุมมองปัจจุบันเป็นค่าพื้นฐาน 100% สำหรับประเทศนี้แล้ว'},
+      it:{mapZoomBaseSaved:'La visualizzazione attuale è stata salvata come riferimento del 100% per questo paese.'},
+      nl:{mapZoomBaseSaved:'De huidige weergave is opgeslagen als de 100%-basis voor dit land.'},
+      pl:{mapZoomBaseSaved:'Bieżący widok został zapisany jako punkt odniesienia 100% dla tego kraju.'},
+      tl:{mapZoomBaseSaved:'Na-save ang kasalukuyang view bilang 100% baseline para sa bansang ito.'}
+    };
+    for (const [language, values] of Object.entries(UI_MAP_ZOOM_BASE_I18N)) Object.assign(UI_EXTRA_I18N[language], values);
+
     // 좋아요 등록/취소 알림은 지원하는 20개 언어로 각각 표시합니다.
     const UI_LIKE_TOAST_I18N = {
       ko:{likeAdded:'좋아요를 눌렀습니다.',likeRemoved:'좋아요를 취소했습니다.'},
@@ -11644,7 +11669,7 @@ function updateBoardViewButtons() {
     function localizeRuntimeMessage(message) {
       const raw = String(message ?? '');
       const exact = {
-        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','도움돼요를 취소했습니다.':'helpfulCanceled','좋아요를 눌렀습니다.':'likeAdded','좋아요를 취소했습니다.':'likeRemoved','북마크에 저장했습니다.':'bookmarkAdded','북마크를 해제했습니다.':'bookmarkRemoved','좋아요 처리 중 오류가 발생했습니다.':'likeError','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
+        '이메일 인증이 필요합니다. 가입한 이메일의 인증 링크를 확인해 주세요.':'authUnconfirmed','프로필이 저장되었습니다.':'toastProfileSaved','KR 국가의 현재 화면을 100% 기준으로 저장했습니다.':'mapZoomBaseSaved','게시물이 삭제되었습니다.':'postDeleted','도움돼요가 반영되었습니다.':'helpfulSuccess','도움돼요를 취소했습니다.':'helpfulCanceled','좋아요를 눌렀습니다.':'likeAdded','좋아요를 취소했습니다.':'likeRemoved','북마크에 저장했습니다.':'bookmarkAdded','북마크를 해제했습니다.':'bookmarkRemoved','좋아요 처리 중 오류가 발생했습니다.':'likeError','차단을 해제했습니다.':'messageUnblocked','해당 회원을 차단했습니다.':'messageBlocked','수정할 권한이 없습니다.':'commentPermission','댓글 내용을 입력해 주세요.':'commentEmpty','댓글이 등록되었습니다.':'commentPosted','댓글이 수정되었습니다.':'commentUpdated','댓글이 삭제되었습니다.':'commentDeleted',
         '댓글을 수정하지 못했습니다. 권한을 확인해 주세요.':'commentNoUpdate','댓글을 삭제하지 못했습니다. 권한을 확인해 주세요.':'commentNoDelete',
         '본인의 답변만 수정할 수 있습니다.':'answerPermissionEdit','본인의 답변만 삭제할 수 있습니다.':'answerPermissionDelete','답변을 입력해 주세요.':'answerEmpty',
         '답변이 수정되었습니다.':'answerUpdated','답변이 삭제되었습니다.':'answerDeleted','질문을 찾을 수 없습니다.':'questionNotFound',
